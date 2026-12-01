@@ -6,11 +6,34 @@
   "flow": "https://flow.team/l/QjPs7",
   "issue": "-",
   "project": "기능 업데이트",
-  "status": "대기",
+  "status": "기획진행",
   "qa": "",
   "references": [],
-  "materials": [],
+  "materials": [
+    {
+      "kind": "관리자UI",
+      "label": "블로그페이 UI (관리자 · 쇼핑몰 저장 HTML)",
+      "url": "https://drive.google.com/drive/folders/1Ph5xIdDGqmwArWrck9EwBO0SLRWI_a7t",
+      "note": "상점운영정책 · 쿠폰 상품선택 팝업 · 전체주문관리 · 주문정보 · SMS자동발송 · 알림톡설정 · 상품상세 · 주문하기 · 주문완료 · 구매목록 · 주문서형 상품"
+    },
+    {
+      "kind": "기타",
+      "label": "피그마 선물하기 v1.1 UI",
+      "url": "https://www.figma.com/design/WTlvrYddGVCU2TQgkZEpdV?node-id=8705-6629",
+      "note": "화면 구성 기준"
+    }
+  ],
   "planLinks": [],
   "note": "",
-  "versions": []
+  "versions": [
+    {
+      "version": "v1.0",
+      "date": "2026-12-01",
+      "reason": "-",
+      "changes": "최초 작성",
+      "summary": "최초 작성",
+      "author": "최수빈",
+      "reviewer": "-"
+    }
+  ]
 }
