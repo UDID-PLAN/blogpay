@@ -126,7 +126,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
       if (!(ch.sheets || []).some((y) => y.id === g.sheet)) fail(`${sh.id}: 디스크립션 ${a.n}번 이동 대상 시트가 없습니다: ${g.sheet}`);
       return `<button type="button" class="fchip go-btn" data-go-sheet="${esc(g.sheet)}"${g.state ? ` data-go-state="${esc(g.state)}"` : ''}${g.n ? ` data-go-n="${g.n}"` : ''} data-flow-key="${esc(g.label)}">${esc(g.label)}</button>`;
     }).join('');
-    const annoLi = (a) => `<li data-n="${a.n}"${a.opens ? ` data-opens="${esc(a.opens)}"` : ''}><span class="n">${a.n}</span><div><strong>${esc(a.title)}</strong>${list(a.lines)}${caseBtns(a)}${a.go ? `<div class="cases">${goBtns(a)}</div>` : ''}</div></li>`;
+    const annoLi = (a) => `<li data-n="${a.n}"${a.opens ? ` data-opens="${esc(a.opens)}"` : ''}><span class="n">${a.n}</span><div><strong>${esc(a.title)}</strong>${a.lines && a.lines.length ? list(a.lines) : ''}${caseBtns(a)}${a.go ? `<div class="cases">${goBtns(a)}</div>` : ''}</div></li>`;
     const firstState = devs[d0]?.states?.[0]?.id;
     const ownLists = keys.filter((k) => devs[k]).flatMap((k) => devs[k].states).filter((s, i, a) => s.annotations && a.findIndex((x) => x.id === s.id) === i);
     const annos = `<ol class="annos${ownLists.some((s) => s.id === firstState) ? '' : ' on'}" data-for="*">${(sh.annotations || []).map(annoLi).join('')}</ol>`
