@@ -56,5 +56,49 @@
       "name": "개발완료",
       "tone": "gray"
     }
+  ],
+  "releaseStatuses": [
+    {
+      "name": "요청",
+      "tone": "mute"
+    },
+    {
+      "name": "진행",
+      "tone": "blue"
+    },
+    {
+      "name": "피드백",
+      "tone": "amber"
+    },
+    {
+      "name": "완료",
+      "tone": "ink"
+    },
+    {
+      "name": "보류",
+      "tone": "gray"
+    }
+  ],
+  "qaStates": [
+    {
+      "name": "불가",
+      "tone": "mute",
+      "hint": "개발단에서만 확인 가능한 건. 기획 QA 대상 아님"
+    },
+    {
+      "name": "작업필요",
+      "tone": "amber",
+      "hint": "기획자가 관리자 화면을 직접 조작해 QA 가능한 건"
+    },
+    {
+      "name": "진행",
+      "tone": "blue",
+      "hint": "기획 QA 진행 중"
+    },
+    {
+      "name": "완료",
+      "tone": "ink",
+      "hint": "기획 QA 완료"
+    }
   ]
 }

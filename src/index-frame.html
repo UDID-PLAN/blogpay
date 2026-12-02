@@ -24,44 +24,71 @@
     <h2>서비스 공통 링크</h2>
 {{COMMON}}
 
-    <h2>요청 리스트</h2>
-{{REQUESTS}}
+    <h2>요청·배포 관리</h2>
+{{TABBAR}}
+{{PANELS}}
   </main>
 </div>
 <script>
 (function () {
-  var rows = [].slice.call(document.querySelectorAll('.index-table tbody tr[data-status]'));
-  var state = { status: '', project: '', q: '' };
-  var count = document.getElementById('result-count');
-  var empty = document.getElementById('empty-row');
-  function apply() {
-    var shown = 0;
-    rows.forEach(function (tr) {
-      var ok = (!state.status || tr.dataset.status === state.status) &&
-               (!state.project || tr.dataset.project === state.project) &&
-               (!state.q || tr.dataset.q.indexOf(state.q) > -1);
-      tr.hidden = !ok;
-      if (ok) shown++;
-    });
-    count.textContent = '총 ' + shown + '건' + (shown !== rows.length ? ' (전체 ' + rows.length + '건)' : '');
-    empty.hidden = shown !== 0;
-  }
-  [].slice.call(document.querySelectorAll('.fchip')).forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var g = btn.dataset.group;
-      [].slice.call(document.querySelectorAll('.fchip[data-group="' + g + '"]')).forEach(function (x) {
-        x.classList.toggle('active', x === btn);
-        x.setAttribute('aria-pressed', x === btn ? 'true' : 'false');
+  var panels = [].slice.call(document.querySelectorAll('.rel-panel'));
+  var tabs = [].slice.call(document.querySelectorAll('.rel-tab'));
+
+  // 패널마다 독립된 필터(진행상태·프로젝트·검색)
+  panels.forEach(function (panel) {
+    var rows = [].slice.call(panel.querySelectorAll('tbody tr[data-status]'));
+    var state = { status: '', project: '', q: '' };
+    var count = panel.querySelector('.result-count');
+    var empty = panel.querySelector('.empty-row');
+    var search = panel.querySelector('.search');
+    function apply() {
+      var shown = 0;
+      rows.forEach(function (tr) {
+        var ok = (!state.status || tr.dataset.status === state.status) &&
+                 (!state.project || tr.dataset.project === state.project) &&
+                 (!state.q || tr.dataset.q.indexOf(state.q) > -1);
+        tr.hidden = !ok;
+        if (ok) shown++;
       });
-      state[g] = btn.dataset.value;
+      count.textContent = '총 ' + shown + '건' + (shown !== rows.length ? ' (전체 ' + rows.length + '건)' : '');
+      empty.hidden = shown !== 0;
+    }
+    [].slice.call(panel.querySelectorAll('.fchip')).forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var g = btn.dataset.group;
+        [].slice.call(panel.querySelectorAll('.fchip[data-group="' + g + '"]')).forEach(function (x) {
+          x.classList.toggle('active', x === btn);
+          x.setAttribute('aria-pressed', x === btn ? 'true' : 'false');
+        });
+        state[g] = btn.dataset.value;
+        apply();
+      });
+    });
+    search.addEventListener('input', function (e) {
+      state.q = e.target.value.trim().toLowerCase();
       apply();
     });
-  });
-  document.getElementById('q').addEventListener('input', function (e) {
-    state.q = e.target.value.trim().toLowerCase();
     apply();
   });
-  apply();
+
+  // 탭 전환 — URL 해시(#release-2701)로 직접 링크 가능
+  function show(id) {
+    if (!panels.some(function (p) { return p.dataset.panel === id; })) id = 'all';
+    tabs.forEach(function (t) {
+      var on = t.dataset.target === id;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    panels.forEach(function (p) { p.hidden = p.dataset.panel !== id; });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      show(t.dataset.target);
+      history.replaceState(null, '', t.dataset.target === 'all' ? location.pathname + location.search : '#' + t.dataset.target);
+    });
+  });
+  window.addEventListener('hashchange', function () { show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
 })();
 
 // [기획 추출] 기획서(requests/…)는 CSS를 링크로 쓰므로, 내려받을 때 src/doc.css를 다시 내장해 단일 파일(공유본)로 만든다.

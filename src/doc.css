@@ -253,6 +253,16 @@ details > summary { cursor: pointer; margin-top: var(--sp-2); color: var(--body)
 .more[open] > summary::after { content: "▴"; }
 .more-list { display: flex; flex-direction: column; gap: var(--sp-1); margin: var(--sp-2) 0 0; padding: 0; list-style: none; }
 .more-list li { margin: 0; }
+/* 정기배포 탭 — 요청 리스트와 같은 표 규격을 쓰고, 열 구성만 다르다 (이슈·상태·제목·내용·플로우·기획서·QA·관련 이슈·비고) */
+.rel-tabs { display: flex; gap: var(--sp-1); margin: 0 0 var(--sp-4); border-bottom: var(--bw) solid var(--hairline); overflow-x: auto; }
+.rel-tab { appearance: none; flex: none; display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-3) var(--sp-4); border: 0; border-bottom: var(--bw-focus) solid transparent; background: transparent; color: var(--body); font-family: inherit; font-size: var(--fs-sm); line-height: var(--lh-sm); font-weight: var(--fw-medium); cursor: pointer; white-space: nowrap; }
+.rel-tab:hover { color: var(--ink); }
+.rel-tab.active { color: var(--link-deep); border-bottom-color: var(--link); }
+.rel-tab:focus-visible { outline: var(--bw-focus) solid var(--link); outline-offset: calc(var(--bw-focus) * -1); }
+.rel-tab .count { color: var(--body); font-size: var(--fs-xs); line-height: var(--lh-xs); font-weight: var(--fw-regular); }
+.rel-panel[hidden] { display: none; }
+.release-table { --table-min: calc(var(--col-xs) * 3 + var(--col-md) * 2 + var(--col-lg) * 3 + var(--col-fluid-min)); }
+.release-table td .tag + .reflist { margin-top: var(--sp-2); }
 .reflist { list-style: none; margin: 0; padding: 0; }
 .reflist li { margin: 0 0 var(--sp-1); }
 .reflist li:last-child { margin-bottom: 0; }

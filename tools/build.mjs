@@ -192,6 +192,43 @@ function linkBtn(label, url, primary) {
   return `<a class="btn${primary ? ' primary' : ''}" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
 }
 
+// 정기배포 탭 데이터(releases/<id>/release.json) 검사·로드 — 최신 배포가 앞
+function loadReleases(site) {
+  const dir = P('releases');
+  if (!fs.existsSync(dir)) return [];
+  const stNames = (site.releaseStatuses || []).map((x) => x.name);
+  const qaNames = (site.qaStates || []).map((x) => x.name);
+  const isUrl = (u) => /^https?:\/\//.test(u || '');
+  return fs.readdirSync(dir)
+    .filter((s) => !s.startsWith('_') && fs.existsSync(P('releases', s, 'release.json')))
+    .sort().reverse()
+    .map((id) => {
+      const rel = readJson(P('releases', id, 'release.json'));
+      const at = `releases/${id}/release.json`;
+      if (!rel.label) fail(`${at}: label이 없습니다`);
+      if (!Array.isArray(rel.items)) fail(`${at}: items는 배열이어야 합니다`);
+      const seen = new Set();
+      rel.items.forEach((it, i) => {
+        const w = `${at} items[${i}]`;
+        if (!it.issue) fail(`${w}: issue(이슈 번호)가 없습니다`);
+        if (seen.has(it.issue)) fail(`${w}: 이슈 번호가 중복됩니다 (${it.issue})`);
+        seen.add(it.issue);
+        if (!it.title) fail(`${w}: title이 없습니다`);
+        if (!stNames.includes(it.status)) fail(`${w}: status가 올바르지 않습니다: "${it.status ?? ''}" (허용: ${stNames.join(' / ')})`);
+        if (it.flow && !isUrl(it.flow)) fail(`${w}: flow는 http(s) 링크여야 합니다`);
+        const qa = it.qa || { state: '불가', links: [] };
+        if (!qaNames.includes(qa.state)) fail(`${w}: qa.state가 올바르지 않습니다: "${qa.state ?? ''}" (허용: ${qaNames.join(' / ')})`);
+        const groups = { plans: it.plans, 'qa.links': qa.links, related: it.related, notes: it.notes };
+        for (const [g, arr] of Object.entries(groups)) {
+          if (arr === undefined) continue;
+          if (!Array.isArray(arr)) fail(`${w}: ${g}는 배열이어야 합니다`);
+          arr.forEach((l, j) => { if (!l.label || !isUrl(l.url)) fail(`${w} ${g}[${j}]: label과 http(s) url이 필요합니다`); });
+        }
+      });
+      return { ...rel, id };
+    });
+}
+
 function cmdIndex() {
   const site = readJson(P('site.json'));
   const common = `<div class="links">${(site.commonLinks || []).filter((l) => l.url).map((l) => linkBtn(l.label, l.url)).join('\n')}</div>`;
@@ -280,7 +317,7 @@ function cmdIndex() {
   const table = `<div class="table-wrap"><table class="index-table">
 <colgroup><col class="w-sm"><col class="w-xs"><col class="w-md"><col class="w-xs"><col class="w-md"><col class="w-fluid"><col class="w-xs"><col class="w-md"><col class="w-lg"><col class="w-md"></colgroup>
 <thead><tr><th>요청일</th><th>이슈 번호</th><th>프로젝트</th><th>진행상태</th><th>제목</th><th>내용</th><th>플로우</th><th>기획서</th><th>비고</th><th>기획 추출</th></tr></thead>
-<tbody>${rows.join('\n') || '<tr><td colspan="10" class="mute">등록된 요청 건이 없습니다.</td></tr>'}<tr id="empty-row" hidden><td colspan="10" class="mute">조건에 맞는 요청이 없습니다.</td></tr></tbody></table></div>`;
+<tbody>${rows.join('\n') || '<tr><td colspan="10" class="mute">등록된 요청 건이 없습니다.</td></tr>'}<tr class="empty-row" hidden><td colspan="10" class="mute">조건에 맞는 요청이 없습니다.</td></tr></tbody></table></div>`;
 
   // 필터: 진행상태·프로젝트(선택형) + 키워드 검색(제목·내용·이슈 번호·요청일)
   const chips = (group, names) => `<div class="chips"><button type="button" class="fchip active" data-group="${group}" data-value="" aria-pressed="true">전체</button>`
@@ -288,18 +325,76 @@ function cmdIndex() {
   const filters = `<div class="filters">
   <div class="filter-row"><span class="filter-label">진행상태</span>${chips('status', statusNames)}</div>
   <div class="filter-row"><span class="filter-label">프로젝트</span>${chips('project', (site.projectTags || []).map((t) => t.name))}</div>
-  <div class="filter-row"><span class="filter-label">검색</span><div class="chips search-wrap"><input id="q" class="search" type="search" placeholder="제목·내용·이슈 번호 검색" autocomplete="off"><span id="result-count" class="mute"></span></div></div>
+  <div class="filter-row"><span class="filter-label">검색</span><div class="chips search-wrap"><input class="search" type="search" placeholder="제목·내용·이슈 번호 검색" autocomplete="off"><span class="mute result-count"></span></div></div>
 </div>`;
+
+  // ── 정기배포 탭: 시트 한 행 구조에 맞춰 옆으로 늘어놓지 않고, 관련 이슈·기획서·비고는 한 칸 안에 세로 목록으로 쌓는다.
+  const relStatuses = site.releaseStatuses || [];
+  const relTones = Object.fromEntries(relStatuses.map((x) => [x.name, x.tone || 'neutral']));
+  const qaDefs = site.qaStates || [];
+  const qaTones = Object.fromEntries(qaDefs.map((x) => [x.name, x.tone || 'neutral']));
+  const qaHints = Object.fromEntries(qaDefs.map((x) => [x.name, x.hint || '']));
+  const mkTag = (name, tonesMap) => `<span class="tag tone-${esc(tonesMap[name] || 'neutral')}">${esc(name)}</span>`;
+  const linkList = (arr) => (arr && arr.length ? `<ul class="reflist">${arr.map((l) => `<li>${aLink(l)}</li>`).join('')}</ul>` : '');
+  const dash = '<span class="mute">-</span>';
+
+  function releasePanel(rel) {
+    const items = [...rel.items].sort((x, y) => (x.no ?? 0) - (y.no ?? 0));
+    const rrows = items.map((it) => {
+      const qa = it.qa || { state: '불가', links: [] };
+      let siteBtn = '';
+      if (it.slug && fs.existsSync(P('requests', it.slug, 'request.json'))) {
+        const v = [...(readJson(P('requests', it.slug, 'request.json')).versions || [])].pop();
+        const f = v ? `requests/${it.slug}/${v.version}/${it.slug}_${v.version}.html` : '';
+        if (f && fs.existsSync(P(f))) siteBtn = `<div class="vbtns"><a class="btn primary" href="${esc(f)}" target="_blank" rel="noopener noreferrer">${esc(v.version)}</a></div>`;
+      }
+      const plan = siteBtn + linkList(it.plans) || dash;
+      const qaCell = qa.state === '불가'
+        ? `<span class="mute" title="${esc(qaHints['불가'])}">-</span>`
+        : mkTag(qa.state, qaTones) + linkList(qa.links);
+      const q = esc([it.issue, it.title, it.content].join(' ')).toLowerCase();
+      return `<tr data-status="${esc(it.status)}" data-q="${q}">
+  <td class="nowrap">#${esc(it.issue)}</td>
+  <td>${mkTag(it.status, relTones)}</td>
+  <td><strong>${esc(it.title)}</strong></td>
+  <td class="col-content">${contentCell(it.content)}</td>
+  <td class="nowrap">${it.flow ? aLink({ label: '플로우', url: it.flow }) : dash}</td>
+  <td>${plan}</td>
+  <td>${qaCell}</td>
+  <td>${linkList(it.related) || dash}</td>
+  <td>${linkList(it.notes) || dash}</td></tr>`;
+    });
+    const count = (name) => items.filter((it) => it.status === name).length;
+    const qaCount = items.filter((it) => (it.qa || {}).state !== '불가').length;
+    const summary = `<p class="meta">배포 대상 ${items.length}건 · ${relStatuses.map((x) => `${esc(x.name)} ${count(x.name)}`).join(' · ')} · 기획 QA 대상 ${qaCount}건${rel.sheet ? ` · <a href="${esc(rel.sheet)}" target="_blank" rel="noopener noreferrer">원본 시트</a>` : ''}</p>`;
+    const rfilters = `<div class="filters">
+  <div class="filter-row"><span class="filter-label">진행상태</span>${chips('status', relStatuses.map((x) => x.name))}</div>
+  <div class="filter-row"><span class="filter-label">검색</span><div class="chips search-wrap"><input class="search" type="search" placeholder="제목·내용·이슈 번호 검색" autocomplete="off"><span class="mute result-count"></span></div></div>
+</div>`;
+    const rtable = `<div class="table-wrap"><table class="index-table release-table">
+<colgroup><col class="w-xs"><col class="w-xs"><col class="w-md"><col class="w-fluid"><col class="w-xs"><col class="w-lg"><col class="w-md"><col class="w-lg"><col class="w-lg"></colgroup>
+<thead><tr><th>이슈 번호</th><th>진행상태</th><th>제목</th><th>내용</th><th>플로우</th><th>기획서</th><th>QA</th><th>관련 이슈</th><th>비고</th></tr></thead>
+<tbody>${rrows.join('\n') || '<tr><td colspan="9" class="mute">등록된 배포 건이 없습니다.</td></tr>'}<tr class="empty-row" hidden><td colspan="9" class="mute">조건에 맞는 건이 없습니다.</td></tr></tbody></table></div>`;
+    const legend = `<p class="meta">QA 표기 · ${qaDefs.map((x) => `${x.name === '불가' ? '-' : esc(x.name)}: ${esc(x.hint)}`).join(' / ')}</p>`;
+    return summary + rfilters + rtable + legend;
+  }
+
+  const releases = loadReleases(site);
+  const tabDefs = [{ id: 'all', label: '전체 요청', n: reqs.length, body: filters + table }]
+    .concat(releases.map((r) => ({ id: `release-${r.id}`, label: r.label, n: r.items.length, body: releasePanel(r) })));
+  const tabbar = `<div class="rel-tabs" role="tablist">${tabDefs.map((t, i) => `<button type="button" class="rel-tab${i === 0 ? ' active' : ''}" role="tab" id="tab-${esc(t.id)}" data-target="${esc(t.id)}" aria-controls="panel-${esc(t.id)}" aria-selected="${i === 0}">${esc(t.label)}<span class="count">${t.n}</span></button>`).join('')}</div>`;
+  const panels = tabDefs.map((t, i) => `<section class="rel-panel" id="panel-${esc(t.id)}" data-panel="${esc(t.id)}" role="tabpanel" aria-labelledby="tab-${esc(t.id)}"${i === 0 ? '' : ' hidden'}>${t.body}</section>`).join('\n');
 
   const html = fill(read(P('src', 'index-frame.html')), {
     CSS: read(P('src', 'doc.css')),
     UPDATED: new Date().toISOString().slice(0, 10),
     COMMON: common,
-    REQUESTS: filters + table,
+    TABBAR: tabbar,
+    PANELS: panels,
   });
   assertSelfContained(html, 'index');
   fs.writeFileSync(P('index.html'), html);
-  console.log(`✔ 인덱스 생성: index.html (요청 건 ${reqs.length}개)`);
+  console.log(`✔ 인덱스 생성: index.html (요청 건 ${reqs.length}개, 정기배포 탭 ${releases.length}개)`);
   const layout = checkLayout();
   if (layout.errors.length) { console.error('✖ 레이아웃 넘침 발견 (열 너비 토큰·패딩을 조정하세요)\n' + layout.errors.map((e) => '  ' + e).join('\n')); process.exit(1); }
   if (!layout.skipped) console.log('✔ 레이아웃 검사 통과');

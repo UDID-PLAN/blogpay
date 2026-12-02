@@ -25,16 +25,19 @@ export function checkLayout({ quiet = false } = {}) {
   const chrome = findChrome();
   if (!chrome) { if (!quiet) console.warn('⚠ Chrome을 찾지 못해 레이아웃 검사를 건너뜁니다. (CHROME_BIN으로 경로 지정 가능)'); return { skipped: true, errors: [] }; }
   const site = JSON.parse(fs.readFileSync(path.join(ROOT, 'site.json'), 'utf8'));
-  const tags = [...(site.projectTags || []).map((t) => ({ col: '프로젝트', ...t })), ...(site.statuses || []).map((t) => ({ col: '진행상태', ...t }))];
+  const tags = [...(site.projectTags || []).map((t) => ({ col: '프로젝트', ...t })), ...(site.statuses || []).map((t) => ({ col: '진행상태', ...t })), ...(site.releaseStatuses || []).map((t) => ({ col: '진행상태', ...t })), ...(site.qaStates || []).filter((t) => t.name !== '불가').map((t) => ({ col: 'QA', ...t }))];
   const probe = `<script>window.addEventListener('load',function(){
 var out=[];var tags=${JSON.stringify(tags)};
 var inner=function(c){var s=getComputedStyle(c);return c.clientWidth-parseFloat(s.paddingLeft)-parseFloat(s.paddingRight)};
-var ths={};document.querySelectorAll('.index-table th').forEach(function(th){ths[th.textContent.trim()]=th;
-  var r=document.createRange();r.selectNodeContents(th);var need=r.getBoundingClientRect().width;
-  if(need>inner(th)+0.5)out.push('머리글 "'+th.textContent.trim()+'" 글자 '+need.toFixed(0)+'px > 열 내부 '+inner(th).toFixed(0)+'px')});
-document.querySelectorAll('.index-table tbody td').forEach(function(td){if(td.scrollWidth>td.clientWidth+1)out.push('셀 넘침: "'+td.textContent.trim().slice(0,16)+'" '+td.scrollWidth+'px > '+td.clientWidth+'px')});
-tags.forEach(function(t){var th=ths[t.col];if(!th)return;var sp=document.createElement('span');sp.className='tag tone-'+t.tone;sp.textContent=t.name;document.body.appendChild(sp);
-  var w=sp.getBoundingClientRect().width;sp.remove();if(w>inner(th)+0.5)out.push('태그 "'+t.name+'"('+t.col+') '+w.toFixed(0)+'px > 열 내부 '+inner(th).toFixed(0)+'px')});
+function measure(label){
+  var ths={};document.querySelectorAll('.rel-panel:not([hidden]) .index-table th').forEach(function(th){ths[th.textContent.trim()]=th;
+    var r=document.createRange();r.selectNodeContents(th);var need=r.getBoundingClientRect().width;
+    if(need>inner(th)+0.5)out.push(label+' 머리글 "'+th.textContent.trim()+'" 글자 '+need.toFixed(0)+'px > 열 내부 '+inner(th).toFixed(0)+'px')});
+  document.querySelectorAll('.rel-panel:not([hidden]) .index-table tbody td').forEach(function(td){if(td.scrollWidth>td.clientWidth+1)out.push(label+' 셀 넘침: "'+td.textContent.trim().slice(0,16)+'" '+td.scrollWidth+'px > '+td.clientWidth+'px')});
+  tags.forEach(function(t){var th=ths[t.col];if(!th)return;var sp=document.createElement('span');sp.className='tag tone-'+t.tone;sp.textContent=t.name;document.body.appendChild(sp);
+    var w=sp.getBoundingClientRect().width;sp.remove();if(w>inner(th)+0.5)out.push(label+' 태그 "'+t.name+'"('+t.col+') '+w.toFixed(0)+'px > 열 내부 '+inner(th).toFixed(0)+'px')});
+}
+document.querySelectorAll('.rel-tab').forEach(function(tab){tab.click();measure('['+tab.dataset.target+']')});
 document.title='LAYOUT:'+JSON.stringify(out)});</script>`;
   const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').replace('</body>', probe + '</body>');
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'blogpay-layout-'));
