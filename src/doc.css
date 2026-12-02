@@ -534,3 +534,5 @@ a.link-btn { text-decoration: none; color: inherit; }
   .dock-unit { display: none; }
   .note-bar { display: block; }
 }
+
+.go-link { color: var(--link); text-decoration: underline; cursor: pointer; }

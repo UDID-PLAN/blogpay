@@ -42,7 +42,12 @@ export function renderSpec(spec, { dir, fail, warn }) {
   const copyBox = (l) => `${l.t ? inline(l.t) : ''}<button type="button" class="fchip copy-btn" data-copy="${esc(l.copy.replace(/\{\{(.+?)\}\}/g, '$1').replace(/\*\*(.+?)\*\*/g, '$1'))}">${ico('copy')}복사</button>`;
   // {t, link:"URL", label?}: 이동할 페이지가 있을 때 [이동] 버튼 표시. 새 탭으로 연다
   const linkBox = (l) => `${l.t ? inline(l.t) : ''}<a class="fchip copy-btn link-btn" href="${esc(l.link)}" target="_blank" rel="noopener noreferrer">${icon('external')}${esc(l.label || '이동')}</a>`;
-  const line = (l) => (typeof l === 'string' ? inline(l) : l.copy ? copyBox(l) : l.link ? linkBox(l) : l.ref ? `<span class="ref">${esc(l.t)}</span>` : inline(l.t));
+  // {t, go:{label?, sheet, state?, n?}}: 문구 뒤에 밑줄 링크. 누르면 해당 화면으로 이동 (다른 챕터 가능)
+  const goText = (l) => {
+    if (!(spec.chapters || []).some((c) => (c.sheets || []).some((y) => y.id === l.go.sheet))) fail(`이동 대상 시트가 없습니다: ${l.go.sheet}`);
+    return `${inline(l.t)}<a href="javascript:;" class="go-link" data-go-sheet="${esc(l.go.sheet)}"${l.go.state ? ` data-go-state="${esc(l.go.state)}"` : ''}${l.go.n ? ` data-go-n="${l.go.n}"` : ''}>${esc(l.go.label || '링크')}</a>`;
+  };
+  const line = (l) => (typeof l === 'string' ? inline(l) : l.copy ? copyBox(l) : l.go ? goText(l) : l.link ? linkBox(l) : l.ref ? `<span class="ref">${esc(l.t)}</span>` : inline(l.t));
   const li = (x) => `<li>${line(x)}${x && x.sub && x.sub.length ? `<ul>${x.sub.map(li).join('')}</ul>` : ''}</li>`;
   const list = (arr) => (arr && arr.length ? `<ul>${arr.map(li).join('')}</ul>` : '<p class="mute">해당 없음</p>');
 
