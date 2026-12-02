@@ -7,7 +7,7 @@
 //   sheets[] type=document           : { id, type, title, tab?, kind: "revisions" | "html", htmlFile? }
 //   sheets[] (화면)                  : { id, tab, title, menuPath, kind: "new"|"extend", intro: string[],
 //                                        devices: { pc: {states:[state]}, mobile: null|{…} },
-//                                        annotations[]: { n, title, lines: (string | {t, ref?:true, sub?:[…]})[], opens?, cases?: [{label, image?, marks?, imageMobile?, marksMobile?}] },   // cases: 첫 항목=현재 화면, 이후 image로 화면 전체를 바꿔 보여줌. 해당 번호 마커만 표시(marks로 위치 지정)
+//                                        annotations[]: { n, title, lines: (string | {t, ref?:true, sub?:[…]})[], opens?, showCase?: '번호:케이스순번'(설명 클릭 시 해당 케이스 화면으로 전환), cases?: [{label, image?, marks?, imageMobile?, marksMobile?}] },   // cases: 첫 항목=현재 화면, 이후 image로 화면 전체를 바꿔 보여줌. 해당 번호 마커만 표시(marks로 위치 지정)
 //                                        blocks: { policy[], policyHtml, flow, questions[] } }   // 비어 있으면 해당 탭은 비활성
 //   state                            : { id, label, image, group?, marks[{n,x,y,w,h,opens?}], annotations?[], overlays?[{id,label,image,box:{x,y,w}}] }
 //                                      group = 같은 값끼리 상태 칩 하나(드롭다운)로 묶임 / annotations = 이 상태에서만 보이는 설명
@@ -126,7 +126,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
       if (!(ch.sheets || []).some((y) => y.id === g.sheet)) fail(`${sh.id}: 디스크립션 ${a.n}번 이동 대상 시트가 없습니다: ${g.sheet}`);
       return `<button type="button" class="fchip go-btn" data-go-sheet="${esc(g.sheet)}"${g.state ? ` data-go-state="${esc(g.state)}"` : ''}${g.n ? ` data-go-n="${g.n}"` : ''} data-flow-key="${esc(g.label)}">${esc(g.label)}</button>`;
     }).join('');
-    const annoLi = (a) => `<li data-n="${a.n}"${a.opens ? ` data-opens="${esc(a.opens)}"` : ''}><span class="n">${a.n}</span><div><strong>${esc(a.title)}</strong>${a.lines && a.lines.length ? list(a.lines) : ''}${caseBtns(a)}${a.go ? `<div class="cases">${goBtns(a)}</div>` : ''}</div></li>`;
+    const annoLi = (a) => `<li data-n="${a.n}"${a.opens ? ` data-opens="${esc(a.opens)}"` : ''}${a.showCase ? ` data-showcase="${esc(a.showCase)}"` : ''}><span class="n">${a.n}</span><div><strong>${esc(a.title)}</strong>${a.lines && a.lines.length ? list(a.lines) : ''}${caseBtns(a)}${a.go ? `<div class="cases">${goBtns(a)}</div>` : ''}</div></li>`;
     const firstState = devs[d0]?.states?.[0]?.id;
     const ownLists = keys.filter((k) => devs[k]).flatMap((k) => devs[k].states).filter((s, i, a) => s.annotations && a.findIndex((x) => x.id === s.id) === i);
     const annos = `<ol class="annos${ownLists.some((s) => s.id === firstState) ? '' : ' on'}" data-for="*">${(sh.annotations || []).map(annoLi).join('')}</ol>`
@@ -227,7 +227,7 @@ $('.spec-chapter').forEach(function(ch){
       var li=items(n).filter(function(e){return e.tagName==='LI';})[0];if(li&&scrollList)li.scrollIntoView({block:'nearest',behavior:'smooth'});}
     $('.mark,.annos > li',sh).forEach(function(e){var n=e.getAttribute('data-n');
       e.addEventListener('mouseenter',function(){hot(n,true);});e.addEventListener('mouseleave',function(){hot(n,false);});
-      e.addEventListener('click',function(){var o=e.tagName==='LI'&&e.getAttribute('data-opens');if(o){var ov=$('.spec-view.on .ovl[data-ovl="'+o+'"]',sh)[0];if(ov){pickN(n,false);ovl(o,true);return;}var ob=$('[data-state-btn="'+o+'"]',sh)[0];if(ob){ob.click();return;}}pickN(n,e.classList.contains('mark'));});});
+      e.addEventListener('click',function(){var sc=e.tagName==='LI'&&e.getAttribute('data-showcase');if(sc){var p=sc.split(':'),cb=$('.cases [data-case-n="'+p[0]+'"]',sh)[+p[1]];if(cb){if(!cb.classList.contains('active')||caseN!==p[0])cb.click();pickN(n,false);return;}}var o=e.tagName==='LI'&&e.getAttribute('data-opens');if(o){var ov=$('.spec-view.on .ovl[data-ovl="'+o+'"]',sh)[0];if(ov){pickN(n,false);ovl(o,true);return;}var ob=$('[data-state-btn="'+o+'"]',sh)[0];if(ob){ob.click();return;}}pickN(n,e.classList.contains('mark'));});});
     $('[data-panel-btn]',sh).forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-panel-btn'),was=b.classList.contains('active');
       $('[data-panel-btn]',sh).forEach(function(x){x.classList.remove('active');x.setAttribute('aria-expanded','false');});$('.spec-drawer',sh).forEach(function(d){d.classList.remove('on');});
       if(!was){b.classList.add('active');b.setAttribute('aria-expanded','true');$('.spec-drawer[data-panel="'+k+'"]',sh).forEach(function(d){d.classList.add('on');});}PANEL=was?null:k;});});
