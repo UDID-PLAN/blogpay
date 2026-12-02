@@ -261,11 +261,12 @@ details > summary { cursor: pointer; margin-top: var(--sp-2); color: var(--body)
 .rel-tab:focus-visible { outline: var(--bw-focus) solid var(--link); outline-offset: calc(var(--bw-focus) * -1); }
 .rel-tab .count { color: var(--body); font-size: var(--fs-xs); line-height: var(--lh-xs); font-weight: var(--fw-regular); }
 .rel-panel[hidden] { display: none; }
-.release-table { --table-min: calc(var(--col-xs) * 3 + var(--col-md) * 2 + var(--col-lg) * 3 + var(--col-fluid-min)); }
+.release-table { --table-min: calc(var(--col-xs) * 3 + var(--col-md) * 3 + var(--col-lg) * 2 + var(--col-fluid-min)); }
 .release-table td .tag + .reflist { margin-top: var(--sp-2); }
 .reflist { list-style: none; margin: 0; padding: 0; }
 .reflist li { margin: 0 0 var(--sp-1); }
 .reflist li:last-child { margin-bottom: 0; }
+.reflist li .cell-content { margin-top: var(--sp-1); }
 
 /* 필터 */
 .filters { display: flex; flex-direction: column; gap: var(--sp-3); margin-bottom: var(--sp-4); }

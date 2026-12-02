@@ -272,11 +272,12 @@ details > summary { cursor: pointer; margin-top: var(--sp-2); color: var(--body)
 .rel-tab:focus-visible { outline: var(--bw-focus) solid var(--link); outline-offset: calc(var(--bw-focus) * -1); }
 .rel-tab .count { color: var(--body); font-size: var(--fs-xs); line-height: var(--lh-xs); font-weight: var(--fw-regular); }
 .rel-panel[hidden] { display: none; }
-.release-table { --table-min: calc(var(--col-xs) * 3 + var(--col-md) * 2 + var(--col-lg) * 3 + var(--col-fluid-min)); }
+.release-table { --table-min: calc(var(--col-xs) * 3 + var(--col-md) * 3 + var(--col-lg) * 2 + var(--col-fluid-min)); }
 .release-table td .tag + .reflist { margin-top: var(--sp-2); }
 .reflist { list-style: none; margin: 0; padding: 0; }
 .reflist li { margin: 0 0 var(--sp-1); }
 .reflist li:last-child { margin-bottom: 0; }
+.reflist li .cell-content { margin-top: var(--sp-1); }
 
 /* 필터 */
 .filters { display: flex; flex-direction: column; gap: var(--sp-3); margin-bottom: var(--sp-4); }
@@ -560,10 +561,11 @@ a.link-btn { text-decoration: none; color: inherit; }
 <div class="links"><a class="btn" href="https://docs.google.com/spreadsheets/d/1C3m7kCTFUsG5W4HaEhWHsYV11MGNMs2WmcWD5x1brsY/edit?usp=drive_link" target="_blank" rel="noopener noreferrer">IA</a>
 <a class="btn" href="https://bean701.shop.blogpay.co.kr/controller/main" target="_blank" rel="noopener noreferrer">블로그페이 관리자</a>
 <a class="btn" href="https://docs.google.com/spreadsheets/d/1KqcZjmv2obnjHZFXwX9C2frbKiH1MiXt72KHiD488Rw/edit?gid=1775355266#gid=1775355266" target="_blank" rel="noopener noreferrer">기획요청서</a>
-<a class="btn" href="https://drive.google.com/drive/u/0/folders/1Ph5xIdDGqmwArWrck9EwBO0SLRWI_a7t" target="_blank" rel="noopener noreferrer">UI HTML</a></div>
+<a class="btn" href="https://drive.google.com/drive/u/0/folders/1Ph5xIdDGqmwArWrck9EwBO0SLRWI_a7t" target="_blank" rel="noopener noreferrer">UI HTML</a>
+<a class="btn" href="https://drive.google.com/drive/u/0/folders/1mLB3DiIkOlCw9OVFID4Egp4_hyAGPZzq" target="_blank" rel="noopener noreferrer">2701 정기배포</a></div>
 
     <h2>요청·배포 관리</h2>
-<div class="rel-tabs" role="tablist"><button type="button" class="rel-tab active" role="tab" id="tab-all" data-target="all" aria-controls="panel-all" aria-selected="true">전체 요청<span class="count">5</span></button><button type="button" class="rel-tab" role="tab" id="tab-release-2701" data-target="release-2701" aria-controls="panel-release-2701" aria-selected="false">2027/01 정기배포<span class="count">15</span></button></div>
+<div class="rel-tabs" role="tablist"><button type="button" class="rel-tab active" role="tab" id="tab-all" data-target="all" aria-controls="panel-all" aria-selected="true">기획요청<span class="count">5</span></button><button type="button" class="rel-tab" role="tab" id="tab-release-2701" data-target="release-2701" aria-controls="panel-release-2701" aria-selected="false">2027/01 정기배포<span class="count">15</span></button></div>
 <section class="rel-panel" id="panel-all" data-panel="all" role="tabpanel" aria-labelledby="tab-all"><div class="filters">
   <div class="filter-row"><span class="filter-label">진행상태</span><div class="chips"><button type="button" class="fchip active" data-group="status" data-value="" aria-pressed="true">전체</button><button type="button" class="fchip" data-group="status" data-value="대기" aria-pressed="false">대기</button><button type="button" class="fchip" data-group="status" data-value="보류" aria-pressed="false">보류</button><button type="button" class="fchip" data-group="status" data-value="기획진행" aria-pressed="false">기획진행</button><button type="button" class="fchip" data-group="status" data-value="기획완료" aria-pressed="false">기획완료</button><button type="button" class="fchip" data-group="status" data-value="개발진행" aria-pressed="false">개발진행</button><button type="button" class="fchip" data-group="status" data-value="개발완료" aria-pressed="false">개발완료</button></div></div>
   <div class="filter-row"><span class="filter-label">프로젝트</span><div class="chips"><button type="button" class="fchip active" data-group="project" data-value="" aria-pressed="true">전체</button><button type="button" class="fchip" data-group="project" data-value="기능 업데이트" aria-pressed="false">기능 업데이트</button><button type="button" class="fchip" data-group="project" data-value="이슈사항" aria-pressed="false">이슈사항</button><button type="button" class="fchip" data-group="project" data-value="1본부 개발" aria-pressed="false">1본부 개발</button></div></div>
@@ -758,11 +760,11 @@ TO BE : 신규 가입 시 PRO로 연결되어 PRO 서비스 온보딩 진행
   <td><div class="vbtns"><a class="btn primary" href="requests/gift-feature/v1.0/gift-feature_v1.0.html" target="_blank" rel="noopener noreferrer" title="2026-12-01 · 최초 작성">v1.0</a></div></td>
   <td><span class="mute">-</span></td>
   <td><div class="vbtns vbtns-extract"><a class="btn" href="requests/gift-feature/v1.0/gift-feature_v1.0.html" download="gift-feature_v1.0.html" data-extract title="v1.0 기획서를 HTML 파일로 내려받습니다 (스타일·이미지 내장)">기획 추출</a></div></td></tr><tr class="empty-row" hidden><td colspan="10" class="mute">조건에 맞는 요청이 없습니다.</td></tr></tbody></table></div></section>
-<section class="rel-panel" id="panel-release-2701" data-panel="release-2701" role="tabpanel" aria-labelledby="tab-release-2701" hidden><p class="meta">배포 대상 15건 · 요청 7 · 진행 5 · 피드백 0 · 완료 3 · 보류 0 · 기획 QA 대상 13건 · <a href="https://docs.google.com/spreadsheets/d/1Es8yJFkk9tkYHpCVVJLTIqx4-LrQDQiaKySGUWbjeRU/edit?gid=1775355266#gid=1775355266" target="_blank" rel="noopener noreferrer">원본 시트</a></p><div class="filters">
+<section class="rel-panel" id="panel-release-2701" data-panel="release-2701" role="tabpanel" aria-labelledby="tab-release-2701" hidden><div class="filters">
   <div class="filter-row"><span class="filter-label">진행상태</span><div class="chips"><button type="button" class="fchip active" data-group="status" data-value="" aria-pressed="true">전체</button><button type="button" class="fchip" data-group="status" data-value="요청" aria-pressed="false">요청</button><button type="button" class="fchip" data-group="status" data-value="진행" aria-pressed="false">진행</button><button type="button" class="fchip" data-group="status" data-value="피드백" aria-pressed="false">피드백</button><button type="button" class="fchip" data-group="status" data-value="완료" aria-pressed="false">완료</button><button type="button" class="fchip" data-group="status" data-value="보류" aria-pressed="false">보류</button></div></div>
   <div class="filter-row"><span class="filter-label">검색</span><div class="chips search-wrap"><input class="search" type="search" placeholder="제목·내용·이슈 번호 검색" autocomplete="off"><span class="mute result-count"></span></div></div>
 </div><div class="table-wrap"><table class="index-table release-table">
-<colgroup><col class="w-xs"><col class="w-xs"><col class="w-md"><col class="w-fluid"><col class="w-xs"><col class="w-lg"><col class="w-md"><col class="w-lg"><col class="w-lg"></colgroup>
+<colgroup><col class="w-xs"><col class="w-xs"><col class="w-md"><col class="w-fluid"><col class="w-xs"><col class="w-md"><col class="w-md"><col class="w-lg"><col class="w-lg"></colgroup>
 <thead><tr><th>이슈 번호</th><th>진행상태</th><th>제목</th><th>내용</th><th>플로우</th><th>기획서</th><th>QA</th><th>관련 이슈</th><th>비고</th></tr></thead>
 <tbody><tr data-status="완료" data-q="2265 [통합/셀러 관리자] 주문 관련 구매/취소 버튼 중복 클릭 방지 배경 : 
 옵션 취소를 요청했는데 payapp 에서 3번 취소가 됨
@@ -775,7 +777,19 @@ TO BE : 신규 가입 시 PRO로 연결되어 PRO 서비스 온보딩 진행
 내용 : 
 주문과 관련한 버튼 범위 산출
 ex) 결제 승인, 취소 등등
-한번 클릭시, button disabled 로 변경.">
+한번 클릭시, button disabled 로 변경. 동일옵션 취소가 페이앱에서 3번 처리된 현상 확인 요청 동일옵션 취소가 페이앱에서 3번 처리된 현상 확인 요청
+
+블로그페이에서 3900원 옵션 취소를 1회 진행했는데 페이앱에서 3번 취소되어 확인 요청
+블로그페이에서 취소 진행 후 결제가 취소된게 맞는지 확인 및 이유 확인 부탁드립니다.
+
+===
+
+확인결과 요청이 3번 보내진것이 확인 됩니다.
+해당 부분의 경우 딜레이가 존재하는데 딜레이로 인하여 3번 접수가 된것으로 보입니다.
+관련하여 추가 작업이 예정되어 있으므로 작업 후 회신 드리겠습니다.
+
+관련 내용의 패치가 적용되었습니다.
+이후 1회 클릭 이후 통신이 정상적으로 완료될때까지 버튼이 눌리지 않도록 추가 변경되었습니다.">
   <td class="nowrap">#2265</td>
   <td><span class="tag tone-ink">완료</span></td>
   <td><strong>[통합/셀러 관리자] 주문 관련 구매/취소 버튼 중복 클릭 방지</strong></td>
@@ -794,7 +808,17 @@ ex) 결제 승인, 취소 등등
   <td class="nowrap"><a href="https://flow.team/l/QmzQK" target="_blank" rel="noopener noreferrer">플로우</a></td>
   <td><span class="mute">-</span></td>
   <td><span class="mute" title="개발단에서만 확인 가능한 건. 기획 QA 대상 아님">-</span></td>
-  <td><ul class="reflist"><li><a href="https://flow.team/l/QmNKM" target="_blank" rel="noopener noreferrer">동일옵션 취소가 페이앱에서 3번 처리된 현상 확인 요청</a></li></ul></td>
+  <td><ul class="reflist"><li><a href="https://flow.team/l/QmNKM" target="_blank" rel="noopener noreferrer">동일옵션 취소가 페이앱에서 3번 처리된 현상 확인 요청</a><details class="cell-content"><summary><span class="ell">블로그페이에서 3900원 옵션 취소를 1회 진행했는데 페이앱에서 3번 취소되어 확인 요청 / 블로그페이에서 취소 진행 후 결제가 취소된게 맞는지 확인 및 이유 확인 부탁드립니다. / 확인결과 요청이 3번 보내진것이 확인 됩니다. / 해당 부분의 경우 딜레이가 존재하는데 딜레이로 인하여 3번 접수가 된것으로 보입니다. / 관련하여 추가 작업이 예정되어 있으므로 작업 후 회신 드리겠습니다. / 관련 내용의 패치가 적용되었습니다. / 이후 1회 클릭 이후 통신이 정상적으로 완료될때까지 버튼이 눌리지 않도록 추가 변경되었습니다.</span></summary><div>블로그페이에서 3900원 옵션 취소를 1회 진행했는데 페이앱에서 3번 취소되어 확인 요청
+블로그페이에서 취소 진행 후 결제가 취소된게 맞는지 확인 및 이유 확인 부탁드립니다.
+
+===
+
+확인결과 요청이 3번 보내진것이 확인 됩니다.
+해당 부분의 경우 딜레이가 존재하는데 딜레이로 인하여 3번 접수가 된것으로 보입니다.
+관련하여 추가 작업이 예정되어 있으므로 작업 후 회신 드리겠습니다.
+
+관련 내용의 패치가 적용되었습니다.
+이후 1회 클릭 이후 통신이 정상적으로 완료될때까지 버튼이 눌리지 않도록 추가 변경되었습니다.</div></details></li></ul></td>
   <td><span class="mute">-</span></td></tr>
 <tr data-status="완료" data-q="2307 [건의] 취소/환불 일괄처리 기능 개발 서비스 &gt; am 관리자(❌), 판매점 관리자 pro(🟢), 판매점 관리자 basic(🟢), 쇼핑몰(🟢), 주문서(🟢)
 채널 &gt; pc(🟢) mo (🟢)
@@ -808,7 +832,28 @@ ex) 결제 승인, 취소 등등
 
 개발 요건 &gt;
 1. 주문관리 &gt; 취소/환불 메뉴 : 일괄로 처리하는 기능 개발 요청. (현재는 개별 취소 처리만 가능)
-2. 카드 결제만 일괄 승인취소 기능으로 요청.">
+2. 카드 결제만 일괄 승인취소 기능으로 요청. [건의] 취소/환불 일괄처리 기능 개발 [건의] 취소/환불 일괄처리 기능 개발
+
+1. 작업명
+- [건의] 취소/환불 일괄처리 기능 개발
+
+2. 작업내용
+- 주문관리 &gt; 취소/환불 메뉴에서 일괄로 처리하는 기능 개발 요청(현재는 개별 취소 처리만 가능)
+
+3. 요청자
+- 제휴사업팀 이수훈 과장
+
+4. 작업배경
+- 스룩 이용하던 판매자 블로그페이로 이전
+- 기존 스룩에서는 일괄 승인취소 가능했는데 해당 기능이 없어 불편해서 개선 요청
+- 판매가 많을 때 취소건만 하루에 100건이 넘을 때도 있는데 다 개별로 눌러서 처리하기 어렵다고 전달
+
+5. 이슈사항
+- 카드결제, 무통장 어떤 수준의 일괄취소 기능인 지 확인중
+
+===
+
+카드결제만, 일괄 승인취소 기능으로 요청">
   <td class="nowrap">#2307</td>
   <td><span class="tag tone-ink">완료</span></td>
   <td><strong>[건의] 취소/환불 일괄처리 기능 개발</strong></td>
@@ -828,7 +873,26 @@ ex) 결제 승인, 취소 등등
   <td class="nowrap"><a href="https://flow.team/l/QwYnq" target="_blank" rel="noopener noreferrer">플로우</a></td>
   <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1UMzehhC-S4rVOqcp4u2hQl4sihAlR_Xg/view" target="_blank" rel="noopener noreferrer">취소환불일괄처리 V1.1 (261020)</a></li></ul></td>
   <td><span class="tag tone-amber">작업필요</span></td>
-  <td><ul class="reflist"><li><a href="https://flow.team/l/Qw8Ya" target="_blank" rel="noopener noreferrer">[건의] 취소/환불 일괄처리 기능 개발</a></li></ul></td>
+  <td><ul class="reflist"><li><a href="https://flow.team/l/Qw8Ya" target="_blank" rel="noopener noreferrer">[건의] 취소/환불 일괄처리 기능 개발</a><details class="cell-content"><summary><span class="ell">1. 작업명 / - [건의] 취소/환불 일괄처리 기능 개발 / 2. 작업내용 / - 주문관리 &gt; 취소/환불 메뉴에서 일괄로 처리하는 기능 개발 요청(현재는 개별 취소 처리만 가능) / 3. 요청자 / - 제휴사업팀 이수훈 과장 / 4. 작업배경 / - 스룩 이용하던 판매자 블로그페이로 이전 / - 기존 스룩에서는 일괄 승인취소 가능했는데 해당 기능이 없어 불편해서 개선 요청 / - 판매가 많을 때 취소건만 하루에 100건이 넘을 때도 있는데 다 개별로 눌러서 처리하기 어렵다고 전달 / 5. 이슈사항 / - 카드결제, 무통장 어떤 수준의 일괄취소 기능인 지 확인중 / 카드결제만, 일괄 승인취소 기능으로 요청</span></summary><div>1. 작업명
+- [건의] 취소/환불 일괄처리 기능 개발
+
+2. 작업내용
+- 주문관리 &gt; 취소/환불 메뉴에서 일괄로 처리하는 기능 개발 요청(현재는 개별 취소 처리만 가능)
+
+3. 요청자
+- 제휴사업팀 이수훈 과장
+
+4. 작업배경
+- 스룩 이용하던 판매자 블로그페이로 이전
+- 기존 스룩에서는 일괄 승인취소 가능했는데 해당 기능이 없어 불편해서 개선 요청
+- 판매가 많을 때 취소건만 하루에 100건이 넘을 때도 있는데 다 개별로 눌러서 처리하기 어렵다고 전달
+
+5. 이슈사항
+- 카드결제, 무통장 어떤 수준의 일괄취소 기능인 지 확인중
+
+===
+
+카드결제만, 일괄 승인취소 기능으로 요청</div></details></li></ul></td>
   <td><span class="mute">-</span></td></tr>
 <tr data-status="완료" data-q="2276 상품페이지 배너 view on/off 관련 수정 주문서의 경우 상품 결제 수단에 따라 배너 on / off 가 결정되나
 쇼핑몰의 경우는 상점 결제 수단에 따라 결정되므로
@@ -857,7 +921,45 @@ ex) 결제 승인, 취소 등등
 <tr data-status="진행" data-q="2032 페이앱 탈퇴회원 처리 종류 &gt; 개선 (🟠)
 서비스 &gt; am 관리자(🟢), 판매점 관리자 pro(🟢), 판매점 관리자 basic(🟢), 쇼핑몰(🟢), 주문서(🟢)
 채널 &gt; pc (🟢) mo (🟢)
-우선순위 &gt; 보통">
+우선순위 &gt; 보통 [#2148] 적립금 자동 소멸 기능 추가 [#2148] 적립금 자동 소멸 기능 추가
+
+적립금 설정에 자동 소멸 기능 설정 기능 추가 요청 드립니다. (적립금 관련 로그 내역 확인 후)
+
+===
+
+현재 tblsavedmoneyhistory 테이블에 create_at 인덱스를 추가해야 하는데, 데이터량이 많아 바로 진행할 경우 db에 무리가 갈 수 있다는 의견이 있었습니다.
+
+작업을 위해 탈퇴 회원과 미사용 상점의 데이터를 먼저 삭제한 후 인덱스를 생성하기로 했습니다.
+
+다만, 미사용 상점 체크는 이사님께 siteid를 전달해 확인을 받아야 하는데, 이사님께서 이번 주 금요일까지 휴가이신 관계로 전체적인 일정은 다음 주로 미뤄지게 되었습니다. 다음 주에 미사용 상점 리스트를 회신받는 대로 데이터 삭제 후 인덱스 작업을 진행할 예정입니다.
+
+===
+
+철희 과장님과 논의한 결과, 이슈가 되었던 인덱스 추가 문제로 인해
+#2032 페이앱 탈퇴회원 처리 선작업 및 데이터 정리가 우선 진행되어야 합니다.
+
+개발 일정 : 기존 일정대로 먼저 진행
+운영 반영 일정 : #2032 작업 완료 및 데이터 정리 이후(1월 이후)로 연기
+
+위 내용에 따라 개발은 선행하되, 운영 배포 일정만 1월 이후로 조정하여 진행.
+
+===
+
+[#2326] 페이앱 api v2 적용 업무 우선순위 문제로, 잠시 홀딩합니다. [#2326] 페이앱 api v2 적용 [#2326] 페이앱 api v2 적용
+
+종류 &gt; 개선 (🟠)
+서비스 &gt;
+am 관리자(-), 판매점 관리자 pro(🟢), 판매점 관리자 basic(🟢), 쇼핑몰(🟢), 주문서(🟢)
+채널 &gt; pc (🟢) mo (🟢)
+우선순위 &gt; 높음 ✨
+
+개발 배경
+최근 보안 이슈로 payapp api 의 개선 필요.
+v2 개발.
+페이앱 docs : https://docs.payapp.kr/dev_center01.html
+
+개발 요건
+v2 적용.">
   <td class="nowrap">#2032</td>
   <td><span class="tag tone-blue">진행</span></td>
   <td><strong>페이앱 탈퇴회원 처리</strong></td>
@@ -868,12 +970,52 @@ ex) 결제 승인, 취소 등등
   <td class="nowrap"><a href="https://flow.team/l/Qa1Vu" target="_blank" rel="noopener noreferrer">플로우</a></td>
   <td><span class="mute">-</span></td>
   <td><span class="tag tone-amber">작업필요</span></td>
-  <td><ul class="reflist"><li><a href="https://flow.team/l/1maqS" target="_blank" rel="noopener noreferrer">[#2148] 적립금 자동 소멸 기능 추가</a></li><li><a href="https://flow.team/l/QNZZT" target="_blank" rel="noopener noreferrer">[#2326] 페이앱 API v2 적용</a></li></ul></td>
+  <td><ul class="reflist"><li><a href="https://flow.team/l/1maqS" target="_blank" rel="noopener noreferrer">[#2148] 적립금 자동 소멸 기능 추가</a><details class="cell-content"><summary><span class="ell">적립금 설정에 자동 소멸 기능 설정 기능 추가 요청 드립니다. (적립금 관련 로그 내역 확인 후) / 현재 tblSavedMoneyHistory 테이블에 create_at 인덱스를 추가해야 하는데, 데이터량이 많아 바로 진행할 경우 DB에 무리가 갈 수 있다는 의견이 있었습니다. / 작업을 위해 탈퇴 회원과 미사용 상점의 데이터를 먼저 삭제한 후 인덱스를 생성하기로 했습니다. / 다만, 미사용 상점 체크는 이사님께 siteId를 전달해 확인을 받아야 하는데, 이사님께서 이번 주 금요일까지 휴가이신 관계로 전체적인 일정은 다음 주로 미뤄지게 되었습니다. 다음 주에 미사용 상점 리스트를 회신받는 대로 데이터 삭제 후 인덱스 작업을 진행할 예정입니다. / 철희 과장님과 논의한 결과, 이슈가 되었던 인덱스 추가 문제로 인해 / #2032 페이앱 탈퇴회원 처리 선작업 및 데이터 정리가 우선 진행되어야 합니다. / 개발 일정 : 기존 일정대로 먼저 진행 / 운영 반영 일정 : #2032 작업 완료 및 데이터 정리 이후(1월 이후)로 연기 / 위 내용에 따라 개발은 선행하되, 운영 배포 일정만 1월 이후로 조정하여 진행. / [#2326] 페이앱 API v2 적용 업무 우선순위 문제로, 잠시 홀딩합니다.</span></summary><div>적립금 설정에 자동 소멸 기능 설정 기능 추가 요청 드립니다. (적립금 관련 로그 내역 확인 후)
+
+===
+
+현재 tblSavedMoneyHistory 테이블에 create_at 인덱스를 추가해야 하는데, 데이터량이 많아 바로 진행할 경우 DB에 무리가 갈 수 있다는 의견이 있었습니다.
+
+작업을 위해 탈퇴 회원과 미사용 상점의 데이터를 먼저 삭제한 후 인덱스를 생성하기로 했습니다.
+
+다만, 미사용 상점 체크는 이사님께 siteId를 전달해 확인을 받아야 하는데, 이사님께서 이번 주 금요일까지 휴가이신 관계로 전체적인 일정은 다음 주로 미뤄지게 되었습니다. 다음 주에 미사용 상점 리스트를 회신받는 대로 데이터 삭제 후 인덱스 작업을 진행할 예정입니다.
+
+===
+
+철희 과장님과 논의한 결과, 이슈가 되었던 인덱스 추가 문제로 인해
+#2032 페이앱 탈퇴회원 처리 선작업 및 데이터 정리가 우선 진행되어야 합니다.
+
+개발 일정 : 기존 일정대로 먼저 진행
+운영 반영 일정 : #2032 작업 완료 및 데이터 정리 이후(1월 이후)로 연기
+
+위 내용에 따라 개발은 선행하되, 운영 배포 일정만 1월 이후로 조정하여 진행.
+
+===
+
+[#2326] 페이앱 API v2 적용 업무 우선순위 문제로, 잠시 홀딩합니다.</div></details></li><li><a href="https://flow.team/l/QNZZT" target="_blank" rel="noopener noreferrer">[#2326] 페이앱 API v2 적용</a><details class="cell-content"><summary><span class="ell">종류 &gt; 개선 (🟠) / 서비스 &gt; / AM 관리자(-), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢) / 채널 &gt; PC (🟢) MO (🟢) / 우선순위 &gt; 높음 ✨ / 개발 배경 / 최근 보안 이슈로 Payapp api 의 개선 필요. / v2 개발. / 페이앱 docs : https://docs.payapp.kr/dev_center01.html / 개발 요건 / v2 적용.</span></summary><div>종류 &gt; 개선 (🟠)
+서비스 &gt;
+AM 관리자(-), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢)
+채널 &gt; PC (🟢) MO (🟢)
+우선순위 &gt; 높음 ✨
+
+개발 배경
+최근 보안 이슈로 Payapp api 의 개선 필요.
+v2 개발.
+페이앱 docs : <a href="https://docs.payapp.kr/dev_center01.html" target="_blank" rel="noopener noreferrer">https://docs.payapp.kr/dev_center01.html</a>
+
+개발 요건
+v2 적용.</div></details></li></ul></td>
   <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1PSA0WuNAjw-Cz8BkqEKeFvBidaY6_0ma/view" target="_blank" rel="noopener noreferrer">적립금 자동 소멸 기능 추가 기획</a></li></ul></td></tr>
 <tr data-status="진행" data-q="2096 상품 &gt; 쿠폰/적립금 사용 불가 기능 추가 상품 등록/수정 시 쿠폰/적립금 사용 불가 기능 추가 요청 드립니다.
 
 추가 요건 : 
-운영 이슈 - [건의]직접수령 일괄 설정 기능 제공 요청 추가.">
+운영 이슈 - [건의]직접수령 일괄 설정 기능 제공 요청 추가. [건의]직접수령 일괄 설정 기능 제공 요청 [건의]직접수령 일괄 설정 기능 제공 요청
+
+직접수령 일괄 설정 가능하도록 기능 제공 요청주셔서 전달 드립니다.
+
+===
+
+해당 기능 관련해서 상점에서 지속적으로 문의하고 있는 부분으로 가능 여부 확인 부탁드립니다.">
   <td class="nowrap">#2096</td>
   <td><span class="tag tone-blue">진행</span></td>
   <td><strong>상품 &gt; 쿠폰/적립금 사용 불가 기능 추가</strong></td>
@@ -884,8 +1026,12 @@ ex) 결제 승인, 취소 등등
   <td class="nowrap"><a href="https://flow.team/l/16Sj5" target="_blank" rel="noopener noreferrer">플로우</a></td>
   <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1uWLk9CyqEliz-kUId9zisnbrTsloD2bY/view" target="_blank" rel="noopener noreferrer">쿠폰, 적립금 사용 불가 기능 추가 v1.7 (261103)</a></li></ul></td>
   <td><span class="tag tone-amber">작업필요</span></td>
-  <td><ul class="reflist"><li><a href="https://flow.team/l/QwjUM" target="_blank" rel="noopener noreferrer">[건의]직접수령 일괄 설정 기능 제공 요청</a></li></ul></td>
-  <td><ul class="reflist"><li><a href="https://docs.google.com/spreadsheets/d/1Es8yJFkk9tkYHpCVVJLTIqx4-LrQDQiaKySGUWbjeRU/edit?gid=1552196407#gid=1552196407&amp;range=B2" target="_blank" rel="noopener noreferrer">참고 이미지 (시트 이미지 탭 B2)</a></li></ul></td></tr>
+  <td><ul class="reflist"><li><a href="https://flow.team/l/QwjUM" target="_blank" rel="noopener noreferrer">[건의]직접수령 일괄 설정 기능 제공 요청</a><details class="cell-content"><summary><span class="ell">직접수령 일괄 설정 가능하도록 기능 제공 요청주셔서 전달 드립니다. / 해당 기능 관련해서 상점에서 지속적으로 문의하고 있는 부분으로 가능 여부 확인 부탁드립니다.</span></summary><div>직접수령 일괄 설정 가능하도록 기능 제공 요청주셔서 전달 드립니다.
+
+===
+
+해당 기능 관련해서 상점에서 지속적으로 문의하고 있는 부분으로 가능 여부 확인 부탁드립니다.</div></details></li></ul></td>
+  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1YTOpEozA8HouYP1D8r0iNA9prkDggmmI/view?usp=drive_link" target="_blank" rel="noopener noreferrer">참고 이미지</a></li></ul></td></tr>
 <tr data-status="진행" data-q="2305 글로벌 구매대행 서비스(몰테일) 연동 서비스 &gt; am 관리자(❌), 판매점 관리자(🟢), 쇼핑몰(🟢), 주문서(🟢)
 채널 &gt;  pc (🟢) mo (🟢)
 
@@ -894,7 +1040,19 @@ ex) 결제 승인, 취소 등등
 제휴 마케팅팀 검토 요청 및 추진 확정
 
 주의 및 고려할 사항
-현재 웹서버에서 접근 제한되어있는 ip 해제 처리 필요 (@최철희 과장님 검토진행)">
+현재 웹서버에서 접근 제한되어있는 ip 해제 처리 필요 (@최철희 과장님 검토진행) 몰테일 연동 검토 요청 몰테일 연동 검토 요청
+
+1. 작업명
+- 몰테일 연동 검토 요청
+
+2. 작업내용
+- 몰테일 해외 고객 주문 시스템 연동 검토
+
+3. 이슈사항
+- 기존에 검토 요청 진행했다고 문의
+
+4. 확인 요청자
+- 제휴사업팀 윤동근 팀장">
   <td class="nowrap">#2305</td>
   <td><span class="tag tone-blue">진행</span></td>
   <td><strong>글로벌 구매대행 서비스(몰테일) 연동</strong></td>
@@ -910,7 +1068,17 @@ ex) 결제 승인, 취소 등등
   <td class="nowrap"><a href="https://flow.team/l/QwYgN" target="_blank" rel="noopener noreferrer">플로우</a></td>
   <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/14ZXc9877lid1pbmdpTZpy3liK8TKSTWU/view" target="_blank" rel="noopener noreferrer">몰테일 화면정의서 (2026-11-11)</a></li></ul></td>
   <td><span class="tag tone-amber">작업필요</span></td>
-  <td><ul class="reflist"><li><a href="https://flow.team/l/Qw33N" target="_blank" rel="noopener noreferrer">몰테일 연동 검토 요청</a></li></ul></td>
+  <td><ul class="reflist"><li><a href="https://flow.team/l/Qw33N" target="_blank" rel="noopener noreferrer">몰테일 연동 검토 요청</a><details class="cell-content"><summary><span class="ell">1. 작업명 / - 몰테일 연동 검토 요청 / 2. 작업내용 / - 몰테일 해외 고객 주문 시스템 연동 검토 / 3. 이슈사항 / - 기존에 검토 요청 진행했다고 문의 / 4. 확인 요청자 / - 제휴사업팀 윤동근 팀장</span></summary><div>1. 작업명
+- 몰테일 연동 검토 요청
+
+2. 작업내용
+- 몰테일 해외 고객 주문 시스템 연동 검토
+
+3. 이슈사항
+- 기존에 검토 요청 진행했다고 문의
+
+4. 확인 요청자
+- 제휴사업팀 윤동근 팀장</div></details></li></ul></td>
   <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1rn5sqGiKvHHGiFI77q0gG_M-gU7xh9vX/view" target="_blank" rel="noopener noreferrer">몰테일 서비스 소개서 V0.1</a></li><li><a href="https://drive.google.com/file/d/1f3ytA17yJD3tz4L-IVnQZk-UhRc4nSOy/view" target="_blank" rel="noopener noreferrer">몰테일 연동 건 검토 요청서</a></li></ul></td></tr>
 <tr data-status="진행" data-q="2264 seo 및 ai 검색 최적화 (aeo/geo) gpt·gemini 검색에서 블로그페이와 판매자 상품을 잘 노출시키는 작업
 
@@ -979,7 +1147,63 @@ pc에서 현재 이미지 저장이 불가하도록 막혀있는 부분에 영�
 참고 사항
 현재 top.php 의 viewport 메타태그 내 user-scalable=no 로 화면 확대/축소 막혀있음.
 위 태그 제거 필요
-long press(이미지 꾹 누르기) 이벤트 막는 작업은 css 와 javascript 로 같이 처리 필요.">
+long press(이미지 꾹 누르기) 이벤트 막는 작업은 css 와 javascript 로 같이 처리 필요. [건의]앱을 통해 링크 접속시 쇼핑몰 확대 가능하도록 기능 제공 요청 [건의]앱을 통해 링크 접속시 쇼핑몰 확대 가능하도록 기능 제공 요청
+
+앱에서 링크 클릭하여 접속시 이미지 확대 기능 제공 요청 주셨습니다.
+예전에 요청드린 내용인데 당시에 어떤 이유로 처리가 안된지 기억이 안납니다.
+가능 여부 재확인 요청드립니다.
+
+- 동일 문의 건 : (관련이슈 참고)
+
+===
+
+확인 내용 전달드립니다.
+[현재]
+- 이미지 불펌 이슈로 업체들이 모바일 터치 이벤트를 막아달라는 요청으로 터치 못하게 차단 처리 된 상태
+[가능 여부 확인중]
+- 축소, 확대만 가능하게 개발하는 방향으로 개발 검토 후 진행 가능 시 진행
+
+===
+
+개발 가능합니다.
+다만, 아래 사항에 대해 확인 부탁드립니다.
+
+1. 상품 상세 페이지에서만 확대/축소 기능이 필요한것인지 쇼핑몰 전체에 대해 확대, 축소 기능이 필요한것인지?
+2. 상품 상세페이지 중 상품 이미지만 확대/축소인지 상품 상세 페이지 전체 확대, 축소인지?
+
+===
+
+가능하다면 쇼핑몰 전체 페이지에서 대해서 확대/축소 기능을 제공하는게 좋을 것 같습니다.
+
+===
+
+위 내용으로 진행하되 영향도 및 문제 여부에 대해서는 추가 검토 진행할 예정이고 혹시 문제있을시 피드백 드리겠습니다.
+
+===
+
+과거 이미지 불펌 이슈로 막았다는 히스토리 때문에 문의드립니다.
+
+이미지 불펌 기능은 그대로 유지하려고 하는데
+대상 이미지는 상품목록, 상품 상세페이지에 있는 상품 이미지 로 정리하면 될까요? 그 외 불펌되면 안되는 이미지가 있다면 확인 부탁드립니다.
+
+===
+
+현재 상태를 그대로 유지해 주시면됩니다.
+별도로 추가할 내용은 없습니다. [건의] 상품 상세페이지 이미지 확대기능 제공 요청 [건의] 상품 상세페이지 이미지 확대기능 제공 요청
+
+블로그페이서는 카카오톡이나 인스타등을 통한 링크 접속시 상품 상세페이지 이미지 확대가 되지 않는데 타사에서는 해당 기능이 제공되어 저희쪽도 확대 가능하도록 기능 제공 요청 주셔서 전달 드립니다.
+
+===
+
+스마트폰에서 이미지 확대하는 기능입니다.
+
+===
+
+해당 부분은 운영팀에서 요청이 들어와서 수정한 부분이라고 합니다.
+
+===
+
+테스트시 블로그페이에서는 화면 확대가 불가능한 상태로 확인됩니다.">
   <td class="nowrap">#2309</td>
   <td><span class="tag tone-mute">요청</span></td>
   <td><strong>[건의] 앱을 통해 링크 접속시 쇼핑몰 확대 가능하도록 기능 제공 요청</strong></td>
@@ -1002,7 +1226,59 @@ Long press(이미지 꾹 누르기) 이벤트 막는 작업은 css 와 javascrip
   <td class="nowrap"><a href="https://flow.team/l/QMTW1" target="_blank" rel="noopener noreferrer">플로우</a></td>
   <td><span class="mute">-</span></td>
   <td><span class="tag tone-amber">작업필요</span></td>
-  <td><ul class="reflist"><li><a href="https://flow.team/l/Qsoms" target="_blank" rel="noopener noreferrer">[건의]앱을 통해 링크 접속시 쇼핑몰 확대 가능하도록 기능 제공 요청</a></li><li><a href="https://flow.team/l/P0FYD" target="_blank" rel="noopener noreferrer">[건의] 상품 상세페이지 이미지 확대기능 제공 요청</a></li></ul></td>
+  <td><ul class="reflist"><li><a href="https://flow.team/l/Qsoms" target="_blank" rel="noopener noreferrer">[건의]앱을 통해 링크 접속시 쇼핑몰 확대 가능하도록 기능 제공 요청</a><details class="cell-content"><summary><span class="ell">앱에서 링크 클릭하여 접속시 이미지 확대 기능 제공 요청 주셨습니다. / 예전에 요청드린 내용인데 당시에 어떤 이유로 처리가 안된지 기억이 안납니다. / 가능 여부 재확인 요청드립니다. / - 동일 문의 건 : (관련이슈 참고) / 확인 내용 전달드립니다. / [현재] / - 이미지 불펌 이슈로 업체들이 모바일 터치 이벤트를 막아달라는 요청으로 터치 못하게 차단 처리 된 상태 / [가능 여부 확인중] / - 축소, 확대만 가능하게 개발하는 방향으로 개발 검토 후 진행 가능 시 진행 / 개발 가능합니다. / 다만, 아래 사항에 대해 확인 부탁드립니다. / 1. 상품 상세 페이지에서만 확대/축소 기능이 필요한것인지 쇼핑몰 전체에 대해 확대, 축소 기능이 필요한것인지? / 2. 상품 상세페이지 중 상품 이미지만 확대/축소인지 상품 상세 페이지 전체 확대, 축소인지? / 가능하다면 쇼핑몰 전체 페이지에서 대해서 확대/축소 기능을 제공하는게 좋을 것 같습니다. / 위 내용으로 진행하되 영향도 및 문제 여부에 대해서는 추가 검토 진행할 예정이고 혹시 문제있을시 피드백 드리겠습니다. / 과거 이미지 불펌 이슈로 막았다는 히스토리 때문에 문의드립니다. / 이미지 불펌 기능은 그대로 유지하려고 하는데 / 대상 이미지는 상품목록, 상품 상세페이지에 있는 상품 이미지 로 정리하면 될까요? 그 외 불펌되면 안되는 이미지가 있다면 확인 부탁드립니다. / 현재 상태를 그대로 유지해 주시면됩니다. / 별도로 추가할 내용은 없습니다.</span></summary><div>앱에서 링크 클릭하여 접속시 이미지 확대 기능 제공 요청 주셨습니다.
+예전에 요청드린 내용인데 당시에 어떤 이유로 처리가 안된지 기억이 안납니다.
+가능 여부 재확인 요청드립니다.
+
+- 동일 문의 건 : (관련이슈 참고)
+
+===
+
+확인 내용 전달드립니다.
+[현재]
+- 이미지 불펌 이슈로 업체들이 모바일 터치 이벤트를 막아달라는 요청으로 터치 못하게 차단 처리 된 상태
+[가능 여부 확인중]
+- 축소, 확대만 가능하게 개발하는 방향으로 개발 검토 후 진행 가능 시 진행
+
+===
+
+개발 가능합니다.
+다만, 아래 사항에 대해 확인 부탁드립니다.
+
+1. 상품 상세 페이지에서만 확대/축소 기능이 필요한것인지 쇼핑몰 전체에 대해 확대, 축소 기능이 필요한것인지?
+2. 상품 상세페이지 중 상품 이미지만 확대/축소인지 상품 상세 페이지 전체 확대, 축소인지?
+
+===
+
+가능하다면 쇼핑몰 전체 페이지에서 대해서 확대/축소 기능을 제공하는게 좋을 것 같습니다.
+
+===
+
+위 내용으로 진행하되 영향도 및 문제 여부에 대해서는 추가 검토 진행할 예정이고 혹시 문제있을시 피드백 드리겠습니다.
+
+===
+
+과거 이미지 불펌 이슈로 막았다는 히스토리 때문에 문의드립니다.
+
+이미지 불펌 기능은 그대로 유지하려고 하는데
+대상 이미지는 상품목록, 상품 상세페이지에 있는 상품 이미지 로 정리하면 될까요? 그 외 불펌되면 안되는 이미지가 있다면 확인 부탁드립니다.
+
+===
+
+현재 상태를 그대로 유지해 주시면됩니다.
+별도로 추가할 내용은 없습니다.</div></details></li><li><a href="https://flow.team/l/P0FYD" target="_blank" rel="noopener noreferrer">[건의] 상품 상세페이지 이미지 확대기능 제공 요청</a><details class="cell-content"><summary><span class="ell">블로그페이서는 카카오톡이나 인스타등을 통한 링크 접속시 상품 상세페이지 이미지 확대가 되지 않는데 타사에서는 해당 기능이 제공되어 저희쪽도 확대 가능하도록 기능 제공 요청 주셔서 전달 드립니다. / 스마트폰에서 이미지 확대하는 기능입니다. / 해당 부분은 운영팀에서 요청이 들어와서 수정한 부분이라고 합니다. / 테스트시 블로그페이에서는 화면 확대가 불가능한 상태로 확인됩니다.</span></summary><div>블로그페이서는 카카오톡이나 인스타등을 통한 링크 접속시 상품 상세페이지 이미지 확대가 되지 않는데 타사에서는 해당 기능이 제공되어 저희쪽도 확대 가능하도록 기능 제공 요청 주셔서 전달 드립니다.
+
+===
+
+스마트폰에서 이미지 확대하는 기능입니다.
+
+===
+
+해당 부분은 운영팀에서 요청이 들어와서 수정한 부분이라고 합니다.
+
+===
+
+테스트시 블로그페이에서는 화면 확대가 불가능한 상태로 확인됩니다.</div></details></li></ul></td>
   <td><span class="mute">-</span></td></tr>
 <tr data-status="요청" data-q="2320 블로그페이 옵션 사용 상품 정책 변경 작업 1. 작업명
 - [#2320] 블로그페이 옵션 사용 상품 정책 변경 작업
@@ -1113,7 +1389,7 @@ Long press(이미지 꾹 누르기) 이벤트 막는 작업은 css 와 javascrip
   <td><span class="mute">-</span></td>
   <td><span class="tag tone-amber">작업필요</span></td>
   <td><span class="mute">-</span></td>
-  <td><ul class="reflist"><li><a href="https://docs.google.com/spreadsheets/d/1Es8yJFkk9tkYHpCVVJLTIqx4-LrQDQiaKySGUWbjeRU/edit?gid=1552196407#gid=1552196407&amp;range=B3" target="_blank" rel="noopener noreferrer">참고 이미지 (시트 이미지 탭 B3)</a></li></ul></td></tr>
+  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1AEbcdAb4437SriUjipYYxEDnVbTdfSpe/view?usp=drive_link" target="_blank" rel="noopener noreferrer">참고 이미지</a></li></ul></td></tr>
 <tr data-status="요청" data-q="2324 구매자 취소요청시 sms 금액오류 종류 &gt; 오류 (🟠)
 서비스 &gt; am 관리자(-), 판매점 관리자 pro(-), 판매점 관리자 basic(-), 쇼핑몰(🟢), 주문서(🟢)
 채널 &gt; pc (🟢) mo (🟢)

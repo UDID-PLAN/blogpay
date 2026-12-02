@@ -337,6 +337,13 @@ function cmdIndex() {
   const mkTag = (name, tonesMap) => `<span class="tag tone-${esc(tonesMap[name] || 'neutral')}">${esc(name)}</span>`;
   const linkList = (arr) => (arr && arr.length ? `<ul class="reflist">${arr.map((l) => `<li>${aLink(l)}</li>`).join('')}</ul>` : '');
   const dash = '<span class="mute">-</span>';
+  // 관련 이슈: 제목 링크 + 상세 내용(펼침). 상세 첫 줄이 제목과 같으면 중복이라 본문에서 뺀다.
+  const relatedList = (arr) => (arr && arr.length ? `<ul class="reflist">${arr.map((l) => {
+    const body = String(l.detail || '').trim().split('\n');
+    if (body.length && body[0].trim() === String(l.label).trim()) body.shift();
+    const rest = body.join('\n').trim();
+    return `<li>${aLink(l)}${rest ? contentCell(rest) : ''}</li>`;
+  }).join('')}</ul>` : '');
 
   function releasePanel(rel) {
     const items = [...rel.items].sort((x, y) => (x.no ?? 0) - (y.no ?? 0));
@@ -352,7 +359,7 @@ function cmdIndex() {
       const qaCell = qa.state === '불가'
         ? `<span class="mute" title="${esc(qaHints['불가'])}">-</span>`
         : mkTag(qa.state, qaTones) + linkList(qa.links);
-      const q = esc([it.issue, it.title, it.content].join(' ')).toLowerCase();
+      const q = esc([it.issue, it.title, it.content, ...(it.related || []).map((r) => `${r.label} ${r.detail || ''}`)].join(' ')).toLowerCase();
       return `<tr data-status="${esc(it.status)}" data-q="${q}">
   <td class="nowrap">#${esc(it.issue)}</td>
   <td>${mkTag(it.status, relTones)}</td>
@@ -361,26 +368,23 @@ function cmdIndex() {
   <td class="nowrap">${it.flow ? aLink({ label: '플로우', url: it.flow }) : dash}</td>
   <td>${plan}</td>
   <td>${qaCell}</td>
-  <td>${linkList(it.related) || dash}</td>
+  <td>${relatedList(it.related) || dash}</td>
   <td>${linkList(it.notes) || dash}</td></tr>`;
     });
-    const count = (name) => items.filter((it) => it.status === name).length;
-    const qaCount = items.filter((it) => (it.qa || {}).state !== '불가').length;
-    const summary = `<p class="meta">배포 대상 ${items.length}건 · ${relStatuses.map((x) => `${esc(x.name)} ${count(x.name)}`).join(' · ')} · 기획 QA 대상 ${qaCount}건${rel.sheet ? ` · <a href="${esc(rel.sheet)}" target="_blank" rel="noopener noreferrer">원본 시트</a>` : ''}</p>`;
     const rfilters = `<div class="filters">
   <div class="filter-row"><span class="filter-label">진행상태</span>${chips('status', relStatuses.map((x) => x.name))}</div>
   <div class="filter-row"><span class="filter-label">검색</span><div class="chips search-wrap"><input class="search" type="search" placeholder="제목·내용·이슈 번호 검색" autocomplete="off"><span class="mute result-count"></span></div></div>
 </div>`;
     const rtable = `<div class="table-wrap"><table class="index-table release-table">
-<colgroup><col class="w-xs"><col class="w-xs"><col class="w-md"><col class="w-fluid"><col class="w-xs"><col class="w-lg"><col class="w-md"><col class="w-lg"><col class="w-lg"></colgroup>
+<colgroup><col class="w-xs"><col class="w-xs"><col class="w-md"><col class="w-fluid"><col class="w-xs"><col class="w-md"><col class="w-md"><col class="w-lg"><col class="w-lg"></colgroup>
 <thead><tr><th>이슈 번호</th><th>진행상태</th><th>제목</th><th>내용</th><th>플로우</th><th>기획서</th><th>QA</th><th>관련 이슈</th><th>비고</th></tr></thead>
 <tbody>${rrows.join('\n') || '<tr><td colspan="9" class="mute">등록된 배포 건이 없습니다.</td></tr>'}<tr class="empty-row" hidden><td colspan="9" class="mute">조건에 맞는 건이 없습니다.</td></tr></tbody></table></div>`;
     const legend = `<p class="meta">QA 표기 · ${qaDefs.map((x) => `${x.name === '불가' ? '-' : esc(x.name)}: ${esc(x.hint)}`).join(' / ')}</p>`;
-    return summary + rfilters + rtable + legend;
+    return rfilters + rtable + legend;
   }
 
   const releases = loadReleases(site);
-  const tabDefs = [{ id: 'all', label: '전체 요청', n: reqs.length, body: filters + table }]
+  const tabDefs = [{ id: 'all', label: '기획요청', n: reqs.length, body: filters + table }]
     .concat(releases.map((r) => ({ id: `release-${r.id}`, label: r.label, n: r.items.length, body: releasePanel(r) })));
   const tabbar = `<div class="rel-tabs" role="tablist">${tabDefs.map((t, i) => `<button type="button" class="rel-tab${i === 0 ? ' active' : ''}" role="tab" id="tab-${esc(t.id)}" data-target="${esc(t.id)}" aria-controls="panel-${esc(t.id)}" aria-selected="${i === 0}">${esc(t.label)}<span class="count">${t.n}</span></button>`).join('')}</div>`;
   const panels = tabDefs.map((t, i) => `<section class="rel-panel" id="panel-${esc(t.id)}" data-panel="${esc(t.id)}" role="tabpanel" aria-labelledby="tab-${esc(t.id)}"${i === 0 ? '' : ' hidden'}>${t.body}</section>`).join('\n');
