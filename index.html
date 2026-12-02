@@ -272,11 +272,13 @@ details > summary { cursor: pointer; margin-top: var(--sp-2); color: var(--body)
 .rel-tab:focus-visible { outline: var(--bw-focus) solid var(--link); outline-offset: calc(var(--bw-focus) * -1); }
 .rel-tab .count { color: var(--body); font-size: var(--fs-xs); line-height: var(--lh-xs); font-weight: var(--fw-regular); }
 .rel-panel[hidden] { display: none; }
-.release-table { --table-min: calc(var(--col-xs) * 3 + var(--col-md) * 3 + var(--col-lg) * 2 + var(--col-fluid-min)); }
+.release-table { --table-min: calc(var(--col-xs) * 3 + var(--col-md) * 3 + var(--col-lg) + var(--col-fluid-min) * 2); }
 .release-table td .tag + .reflist { margin-top: var(--sp-2); }
 .reflist { list-style: none; margin: 0; padding: 0; }
 .reflist li { margin: 0 0 var(--sp-1); }
 .reflist li:last-child { margin-bottom: 0; }
+.reflist.split li { margin: 0; }
+.reflist.split li + li { margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: var(--bw) solid var(--hairline); }
 .reflist li .cell-content { margin-top: var(--sp-1); }
 
 /* 필터 */
@@ -764,7 +766,7 @@ TO BE : 신규 가입 시 PRO로 연결되어 PRO 서비스 온보딩 진행
   <div class="filter-row"><span class="filter-label">진행상태</span><div class="chips"><button type="button" class="fchip active" data-group="status" data-value="" aria-pressed="true">전체</button><button type="button" class="fchip" data-group="status" data-value="요청" aria-pressed="false">요청</button><button type="button" class="fchip" data-group="status" data-value="진행" aria-pressed="false">진행</button><button type="button" class="fchip" data-group="status" data-value="피드백" aria-pressed="false">피드백</button><button type="button" class="fchip" data-group="status" data-value="완료" aria-pressed="false">완료</button><button type="button" class="fchip" data-group="status" data-value="보류" aria-pressed="false">보류</button></div></div>
   <div class="filter-row"><span class="filter-label">검색</span><div class="chips search-wrap"><input class="search" type="search" placeholder="제목·내용·이슈 번호 검색" autocomplete="off"><span class="mute result-count"></span></div></div>
 </div><div class="table-wrap"><table class="index-table release-table">
-<colgroup><col class="w-xs"><col class="w-xs"><col class="w-md"><col class="w-fluid"><col class="w-xs"><col class="w-md"><col class="w-md"><col class="w-lg"><col class="w-lg"></colgroup>
+<colgroup><col class="w-xs"><col class="w-xs"><col class="w-md"><col class="w-fluid"><col class="w-xs"><col class="w-md"><col class="w-md"><col class="w-fluid"><col class="w-lg"></colgroup>
 <thead><tr><th>이슈 번호</th><th>진행상태</th><th>제목</th><th>내용</th><th>플로우</th><th>기획서</th><th>QA</th><th>관련 이슈</th><th>비고</th></tr></thead>
 <tbody><tr data-status="완료" data-q="2265 [통합/셀러 관리자] 주문 관련 구매/취소 버튼 중복 클릭 방지 배경 : 
 옵션 취소를 요청했는데 payapp 에서 3번 취소가 됨
@@ -808,7 +810,7 @@ ex) 결제 승인, 취소 등등
   <td class="nowrap"><a href="https://flow.team/l/QmzQK" target="_blank" rel="noopener noreferrer">플로우</a></td>
   <td><span class="mute">-</span></td>
   <td><span class="mute" title="개발단에서만 확인 가능한 건. 기획 QA 대상 아님">-</span></td>
-  <td><ul class="reflist"><li><a href="https://flow.team/l/QmNKM" target="_blank" rel="noopener noreferrer">동일옵션 취소가 페이앱에서 3번 처리된 현상 확인 요청</a><details class="cell-content"><summary><span class="ell">블로그페이에서 3900원 옵션 취소를 1회 진행했는데 페이앱에서 3번 취소되어 확인 요청 / 블로그페이에서 취소 진행 후 결제가 취소된게 맞는지 확인 및 이유 확인 부탁드립니다. / 확인결과 요청이 3번 보내진것이 확인 됩니다. / 해당 부분의 경우 딜레이가 존재하는데 딜레이로 인하여 3번 접수가 된것으로 보입니다. / 관련하여 추가 작업이 예정되어 있으므로 작업 후 회신 드리겠습니다. / 관련 내용의 패치가 적용되었습니다. / 이후 1회 클릭 이후 통신이 정상적으로 완료될때까지 버튼이 눌리지 않도록 추가 변경되었습니다.</span></summary><div>블로그페이에서 3900원 옵션 취소를 1회 진행했는데 페이앱에서 3번 취소되어 확인 요청
+  <td><ul class="reflist split"><li><a href="https://flow.team/l/QmNKM" target="_blank" rel="noopener noreferrer">동일옵션 취소가 페이앱에서 3번 처리된 현상 확인 요청</a><details class="cell-content"><summary><span class="ell">블로그페이에서 3900원 옵션 취소를 1회 진행했는데 페이앱에서 3번 취소되어 확인 요청 / 블로그페이에서 취소 진행 후 결제가 취소된게 맞는지 확인 및 이유 확인 부탁드립니다. / 확인결과 요청이 3번 보내진것이 확인 됩니다. / 해당 부분의 경우 딜레이가 존재하는데 딜레이로 인하여 3번 접수가 된것으로 보입니다. / 관련하여 추가 작업이 예정되어 있으므로 작업 후 회신 드리겠습니다. / 관련 내용의 패치가 적용되었습니다. / 이후 1회 클릭 이후 통신이 정상적으로 완료될때까지 버튼이 눌리지 않도록 추가 변경되었습니다.</span></summary><div>블로그페이에서 3900원 옵션 취소를 1회 진행했는데 페이앱에서 3번 취소되어 확인 요청
 블로그페이에서 취소 진행 후 결제가 취소된게 맞는지 확인 및 이유 확인 부탁드립니다.
 
 ===
@@ -873,7 +875,7 @@ ex) 결제 승인, 취소 등등
   <td class="nowrap"><a href="https://flow.team/l/QwYnq" target="_blank" rel="noopener noreferrer">플로우</a></td>
   <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1UMzehhC-S4rVOqcp4u2hQl4sihAlR_Xg/view" target="_blank" rel="noopener noreferrer">취소환불일괄처리 V1.1 (261020)</a></li></ul></td>
   <td><span class="tag tone-amber">작업필요</span></td>
-  <td><ul class="reflist"><li><a href="https://flow.team/l/Qw8Ya" target="_blank" rel="noopener noreferrer">[건의] 취소/환불 일괄처리 기능 개발</a><details class="cell-content"><summary><span class="ell">1. 작업명 / - [건의] 취소/환불 일괄처리 기능 개발 / 2. 작업내용 / - 주문관리 &gt; 취소/환불 메뉴에서 일괄로 처리하는 기능 개발 요청(현재는 개별 취소 처리만 가능) / 3. 요청자 / - 제휴사업팀 이수훈 과장 / 4. 작업배경 / - 스룩 이용하던 판매자 블로그페이로 이전 / - 기존 스룩에서는 일괄 승인취소 가능했는데 해당 기능이 없어 불편해서 개선 요청 / - 판매가 많을 때 취소건만 하루에 100건이 넘을 때도 있는데 다 개별로 눌러서 처리하기 어렵다고 전달 / 5. 이슈사항 / - 카드결제, 무통장 어떤 수준의 일괄취소 기능인 지 확인중 / 카드결제만, 일괄 승인취소 기능으로 요청</span></summary><div>1. 작업명
+  <td><ul class="reflist split"><li><a href="https://flow.team/l/Qw8Ya" target="_blank" rel="noopener noreferrer">[건의] 취소/환불 일괄처리 기능 개발</a><details class="cell-content"><summary><span class="ell">1. 작업명 / - [건의] 취소/환불 일괄처리 기능 개발 / 2. 작업내용 / - 주문관리 &gt; 취소/환불 메뉴에서 일괄로 처리하는 기능 개발 요청(현재는 개별 취소 처리만 가능) / 3. 요청자 / - 제휴사업팀 이수훈 과장 / 4. 작업배경 / - 스룩 이용하던 판매자 블로그페이로 이전 / - 기존 스룩에서는 일괄 승인취소 가능했는데 해당 기능이 없어 불편해서 개선 요청 / - 판매가 많을 때 취소건만 하루에 100건이 넘을 때도 있는데 다 개별로 눌러서 처리하기 어렵다고 전달 / 5. 이슈사항 / - 카드결제, 무통장 어떤 수준의 일괄취소 기능인 지 확인중 / 카드결제만, 일괄 승인취소 기능으로 요청</span></summary><div>1. 작업명
 - [건의] 취소/환불 일괄처리 기능 개발
 
 2. 작업내용
@@ -970,7 +972,7 @@ v2 적용.">
   <td class="nowrap"><a href="https://flow.team/l/Qa1Vu" target="_blank" rel="noopener noreferrer">플로우</a></td>
   <td><span class="mute">-</span></td>
   <td><span class="tag tone-amber">작업필요</span></td>
-  <td><ul class="reflist"><li><a href="https://flow.team/l/1maqS" target="_blank" rel="noopener noreferrer">[#2148] 적립금 자동 소멸 기능 추가</a><details class="cell-content"><summary><span class="ell">적립금 설정에 자동 소멸 기능 설정 기능 추가 요청 드립니다. (적립금 관련 로그 내역 확인 후) / 현재 tblSavedMoneyHistory 테이블에 create_at 인덱스를 추가해야 하는데, 데이터량이 많아 바로 진행할 경우 DB에 무리가 갈 수 있다는 의견이 있었습니다. / 작업을 위해 탈퇴 회원과 미사용 상점의 데이터를 먼저 삭제한 후 인덱스를 생성하기로 했습니다. / 다만, 미사용 상점 체크는 이사님께 siteId를 전달해 확인을 받아야 하는데, 이사님께서 이번 주 금요일까지 휴가이신 관계로 전체적인 일정은 다음 주로 미뤄지게 되었습니다. 다음 주에 미사용 상점 리스트를 회신받는 대로 데이터 삭제 후 인덱스 작업을 진행할 예정입니다. / 철희 과장님과 논의한 결과, 이슈가 되었던 인덱스 추가 문제로 인해 / #2032 페이앱 탈퇴회원 처리 선작업 및 데이터 정리가 우선 진행되어야 합니다. / 개발 일정 : 기존 일정대로 먼저 진행 / 운영 반영 일정 : #2032 작업 완료 및 데이터 정리 이후(1월 이후)로 연기 / 위 내용에 따라 개발은 선행하되, 운영 배포 일정만 1월 이후로 조정하여 진행. / [#2326] 페이앱 API v2 적용 업무 우선순위 문제로, 잠시 홀딩합니다.</span></summary><div>적립금 설정에 자동 소멸 기능 설정 기능 추가 요청 드립니다. (적립금 관련 로그 내역 확인 후)
+  <td><ul class="reflist split"><li><a href="https://flow.team/l/1maqS" target="_blank" rel="noopener noreferrer">[#2148] 적립금 자동 소멸 기능 추가</a><details class="cell-content"><summary><span class="ell">적립금 설정에 자동 소멸 기능 설정 기능 추가 요청 드립니다. (적립금 관련 로그 내역 확인 후) / 현재 tblSavedMoneyHistory 테이블에 create_at 인덱스를 추가해야 하는데, 데이터량이 많아 바로 진행할 경우 DB에 무리가 갈 수 있다는 의견이 있었습니다. / 작업을 위해 탈퇴 회원과 미사용 상점의 데이터를 먼저 삭제한 후 인덱스를 생성하기로 했습니다. / 다만, 미사용 상점 체크는 이사님께 siteId를 전달해 확인을 받아야 하는데, 이사님께서 이번 주 금요일까지 휴가이신 관계로 전체적인 일정은 다음 주로 미뤄지게 되었습니다. 다음 주에 미사용 상점 리스트를 회신받는 대로 데이터 삭제 후 인덱스 작업을 진행할 예정입니다. / 철희 과장님과 논의한 결과, 이슈가 되었던 인덱스 추가 문제로 인해 / #2032 페이앱 탈퇴회원 처리 선작업 및 데이터 정리가 우선 진행되어야 합니다. / 개발 일정 : 기존 일정대로 먼저 진행 / 운영 반영 일정 : #2032 작업 완료 및 데이터 정리 이후(1월 이후)로 연기 / 위 내용에 따라 개발은 선행하되, 운영 배포 일정만 1월 이후로 조정하여 진행. / [#2326] 페이앱 API v2 적용 업무 우선순위 문제로, 잠시 홀딩합니다.</span></summary><div>적립금 설정에 자동 소멸 기능 설정 기능 추가 요청 드립니다. (적립금 관련 로그 내역 확인 후)
 
 ===
 
@@ -1026,7 +1028,7 @@ v2 적용.</div></details></li></ul></td>
   <td class="nowrap"><a href="https://flow.team/l/16Sj5" target="_blank" rel="noopener noreferrer">플로우</a></td>
   <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1uWLk9CyqEliz-kUId9zisnbrTsloD2bY/view" target="_blank" rel="noopener noreferrer">쿠폰, 적립금 사용 불가 기능 추가 v1.7 (261103)</a></li></ul></td>
   <td><span class="tag tone-amber">작업필요</span></td>
-  <td><ul class="reflist"><li><a href="https://flow.team/l/QwjUM" target="_blank" rel="noopener noreferrer">[건의]직접수령 일괄 설정 기능 제공 요청</a><details class="cell-content"><summary><span class="ell">직접수령 일괄 설정 가능하도록 기능 제공 요청주셔서 전달 드립니다. / 해당 기능 관련해서 상점에서 지속적으로 문의하고 있는 부분으로 가능 여부 확인 부탁드립니다.</span></summary><div>직접수령 일괄 설정 가능하도록 기능 제공 요청주셔서 전달 드립니다.
+  <td><ul class="reflist split"><li><a href="https://flow.team/l/QwjUM" target="_blank" rel="noopener noreferrer">[건의]직접수령 일괄 설정 기능 제공 요청</a><details class="cell-content"><summary><span class="ell">직접수령 일괄 설정 가능하도록 기능 제공 요청주셔서 전달 드립니다. / 해당 기능 관련해서 상점에서 지속적으로 문의하고 있는 부분으로 가능 여부 확인 부탁드립니다.</span></summary><div>직접수령 일괄 설정 가능하도록 기능 제공 요청주셔서 전달 드립니다.
 
 ===
 
@@ -1068,7 +1070,7 @@ v2 적용.</div></details></li></ul></td>
   <td class="nowrap"><a href="https://flow.team/l/QwYgN" target="_blank" rel="noopener noreferrer">플로우</a></td>
   <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/14ZXc9877lid1pbmdpTZpy3liK8TKSTWU/view" target="_blank" rel="noopener noreferrer">몰테일 화면정의서 (2026-11-11)</a></li></ul></td>
   <td><span class="tag tone-amber">작업필요</span></td>
-  <td><ul class="reflist"><li><a href="https://flow.team/l/Qw33N" target="_blank" rel="noopener noreferrer">몰테일 연동 검토 요청</a><details class="cell-content"><summary><span class="ell">1. 작업명 / - 몰테일 연동 검토 요청 / 2. 작업내용 / - 몰테일 해외 고객 주문 시스템 연동 검토 / 3. 이슈사항 / - 기존에 검토 요청 진행했다고 문의 / 4. 확인 요청자 / - 제휴사업팀 윤동근 팀장</span></summary><div>1. 작업명
+  <td><ul class="reflist split"><li><a href="https://flow.team/l/Qw33N" target="_blank" rel="noopener noreferrer">몰테일 연동 검토 요청</a><details class="cell-content"><summary><span class="ell">1. 작업명 / - 몰테일 연동 검토 요청 / 2. 작업내용 / - 몰테일 해외 고객 주문 시스템 연동 검토 / 3. 이슈사항 / - 기존에 검토 요청 진행했다고 문의 / 4. 확인 요청자 / - 제휴사업팀 윤동근 팀장</span></summary><div>1. 작업명
 - 몰테일 연동 검토 요청
 
 2. 작업내용
@@ -1226,7 +1228,7 @@ Long press(이미지 꾹 누르기) 이벤트 막는 작업은 css 와 javascrip
   <td class="nowrap"><a href="https://flow.team/l/QMTW1" target="_blank" rel="noopener noreferrer">플로우</a></td>
   <td><span class="mute">-</span></td>
   <td><span class="tag tone-amber">작업필요</span></td>
-  <td><ul class="reflist"><li><a href="https://flow.team/l/Qsoms" target="_blank" rel="noopener noreferrer">[건의]앱을 통해 링크 접속시 쇼핑몰 확대 가능하도록 기능 제공 요청</a><details class="cell-content"><summary><span class="ell">앱에서 링크 클릭하여 접속시 이미지 확대 기능 제공 요청 주셨습니다. / 예전에 요청드린 내용인데 당시에 어떤 이유로 처리가 안된지 기억이 안납니다. / 가능 여부 재확인 요청드립니다. / - 동일 문의 건 : (관련이슈 참고) / 확인 내용 전달드립니다. / [현재] / - 이미지 불펌 이슈로 업체들이 모바일 터치 이벤트를 막아달라는 요청으로 터치 못하게 차단 처리 된 상태 / [가능 여부 확인중] / - 축소, 확대만 가능하게 개발하는 방향으로 개발 검토 후 진행 가능 시 진행 / 개발 가능합니다. / 다만, 아래 사항에 대해 확인 부탁드립니다. / 1. 상품 상세 페이지에서만 확대/축소 기능이 필요한것인지 쇼핑몰 전체에 대해 확대, 축소 기능이 필요한것인지? / 2. 상품 상세페이지 중 상품 이미지만 확대/축소인지 상품 상세 페이지 전체 확대, 축소인지? / 가능하다면 쇼핑몰 전체 페이지에서 대해서 확대/축소 기능을 제공하는게 좋을 것 같습니다. / 위 내용으로 진행하되 영향도 및 문제 여부에 대해서는 추가 검토 진행할 예정이고 혹시 문제있을시 피드백 드리겠습니다. / 과거 이미지 불펌 이슈로 막았다는 히스토리 때문에 문의드립니다. / 이미지 불펌 기능은 그대로 유지하려고 하는데 / 대상 이미지는 상품목록, 상품 상세페이지에 있는 상품 이미지 로 정리하면 될까요? 그 외 불펌되면 안되는 이미지가 있다면 확인 부탁드립니다. / 현재 상태를 그대로 유지해 주시면됩니다. / 별도로 추가할 내용은 없습니다.</span></summary><div>앱에서 링크 클릭하여 접속시 이미지 확대 기능 제공 요청 주셨습니다.
+  <td><ul class="reflist split"><li><a href="https://flow.team/l/Qsoms" target="_blank" rel="noopener noreferrer">[건의]앱을 통해 링크 접속시 쇼핑몰 확대 가능하도록 기능 제공 요청</a><details class="cell-content"><summary><span class="ell">앱에서 링크 클릭하여 접속시 이미지 확대 기능 제공 요청 주셨습니다. / 예전에 요청드린 내용인데 당시에 어떤 이유로 처리가 안된지 기억이 안납니다. / 가능 여부 재확인 요청드립니다. / - 동일 문의 건 : (관련이슈 참고) / 확인 내용 전달드립니다. / [현재] / - 이미지 불펌 이슈로 업체들이 모바일 터치 이벤트를 막아달라는 요청으로 터치 못하게 차단 처리 된 상태 / [가능 여부 확인중] / - 축소, 확대만 가능하게 개발하는 방향으로 개발 검토 후 진행 가능 시 진행 / 개발 가능합니다. / 다만, 아래 사항에 대해 확인 부탁드립니다. / 1. 상품 상세 페이지에서만 확대/축소 기능이 필요한것인지 쇼핑몰 전체에 대해 확대, 축소 기능이 필요한것인지? / 2. 상품 상세페이지 중 상품 이미지만 확대/축소인지 상품 상세 페이지 전체 확대, 축소인지? / 가능하다면 쇼핑몰 전체 페이지에서 대해서 확대/축소 기능을 제공하는게 좋을 것 같습니다. / 위 내용으로 진행하되 영향도 및 문제 여부에 대해서는 추가 검토 진행할 예정이고 혹시 문제있을시 피드백 드리겠습니다. / 과거 이미지 불펌 이슈로 막았다는 히스토리 때문에 문의드립니다. / 이미지 불펌 기능은 그대로 유지하려고 하는데 / 대상 이미지는 상품목록, 상품 상세페이지에 있는 상품 이미지 로 정리하면 될까요? 그 외 불펌되면 안되는 이미지가 있다면 확인 부탁드립니다. / 현재 상태를 그대로 유지해 주시면됩니다. / 별도로 추가할 내용은 없습니다.</span></summary><div>앱에서 링크 클릭하여 접속시 이미지 확대 기능 제공 요청 주셨습니다.
 예전에 요청드린 내용인데 당시에 어떤 이유로 처리가 안된지 기억이 안납니다.
 가능 여부 재확인 요청드립니다.
 
@@ -1417,7 +1419,7 @@ SMS 발송시 취소금액 0원 표기 오류 수정</div></details></td>
   <td><span class="mute">-</span></td>
   <td><span class="tag tone-amber">작업필요</span></td>
   <td><span class="mute">-</span></td>
-  <td><span class="mute">-</span></td></tr><tr class="empty-row" hidden><td colspan="9" class="mute">조건에 맞는 건이 없습니다.</td></tr></tbody></table></div><p class="meta">QA 표기 · -: 개발단에서만 확인 가능한 건. 기획 QA 대상 아님 / 작업필요: 기획자가 관리자 화면을 직접 조작해 QA 가능한 건 / 진행: 기획 QA 진행 중 / 완료: 기획 QA 완료</p></section>
+  <td><span class="mute">-</span></td></tr><tr class="empty-row" hidden><td colspan="9" class="mute">조건에 맞는 건이 없습니다.</td></tr></tbody></table></div></section>
   </main>
 </div>
 <script>

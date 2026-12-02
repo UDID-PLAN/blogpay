@@ -338,7 +338,7 @@ function cmdIndex() {
   const linkList = (arr) => (arr && arr.length ? `<ul class="reflist">${arr.map((l) => `<li>${aLink(l)}</li>`).join('')}</ul>` : '');
   const dash = '<span class="mute">-</span>';
   // 관련 이슈: 제목 링크 + 상세 내용(펼침). 상세 첫 줄이 제목과 같으면 중복이라 본문에서 뺀다.
-  const relatedList = (arr) => (arr && arr.length ? `<ul class="reflist">${arr.map((l) => {
+  const relatedList = (arr) => (arr && arr.length ? `<ul class="reflist split">${arr.map((l) => {
     const body = String(l.detail || '').trim().split('\n');
     if (body.length && body[0].trim() === String(l.label).trim()) body.shift();
     const rest = body.join('\n').trim();
@@ -376,11 +376,10 @@ function cmdIndex() {
   <div class="filter-row"><span class="filter-label">검색</span><div class="chips search-wrap"><input class="search" type="search" placeholder="제목·내용·이슈 번호 검색" autocomplete="off"><span class="mute result-count"></span></div></div>
 </div>`;
     const rtable = `<div class="table-wrap"><table class="index-table release-table">
-<colgroup><col class="w-xs"><col class="w-xs"><col class="w-md"><col class="w-fluid"><col class="w-xs"><col class="w-md"><col class="w-md"><col class="w-lg"><col class="w-lg"></colgroup>
+<colgroup><col class="w-xs"><col class="w-xs"><col class="w-md"><col class="w-fluid"><col class="w-xs"><col class="w-md"><col class="w-md"><col class="w-fluid"><col class="w-lg"></colgroup>
 <thead><tr><th>이슈 번호</th><th>진행상태</th><th>제목</th><th>내용</th><th>플로우</th><th>기획서</th><th>QA</th><th>관련 이슈</th><th>비고</th></tr></thead>
 <tbody>${rrows.join('\n') || '<tr><td colspan="9" class="mute">등록된 배포 건이 없습니다.</td></tr>'}<tr class="empty-row" hidden><td colspan="9" class="mute">조건에 맞는 건이 없습니다.</td></tr></tbody></table></div>`;
-    const legend = `<p class="meta">QA 표기 · ${qaDefs.map((x) => `${x.name === '불가' ? '-' : esc(x.name)}: ${esc(x.hint)}`).join(' / ')}</p>`;
-    return rfilters + rtable + legend;
+    return rfilters + rtable;
   }
 
   const releases = loadReleases(site);
