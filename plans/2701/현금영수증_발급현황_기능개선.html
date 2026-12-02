@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>현금영수증 발급현황 기능 개선 기획서 (UI 목업 포함)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        .header {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: #ffffff;
+            padding: 36px 40px;
+        }
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+        .header .subtitle {
+            font-size: 15px;
+            color: #93c5fd;
+            font-weight: 500;
+        }
+        .header-meta {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            display: table;
+            width: 100%;
+            font-size: 13px;
+            color: #e0f2fe;
+        }
+        .header-meta-item {
+            display: table-cell;
+            width: 33.33%;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section:last-child {
+            margin-bottom: 0;
+        }
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f172a;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #2563eb;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        .section-title span {
+            background: #2563eb;
+            color: #fff;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-block;
+            text-align: center;
+            line-height: 24px;
+            font-size: 13px;
+            margin-right: 10px;
+        }
+        .grid-2 {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+        .grid-col {
+            display: table-cell;
+            width: 50%;
+            vertical-align: top;
+            padding-right: 12px;
+        }
+        .grid-col:last-child {
+            padding-right: 0;
+            padding-left: 12px;
+        }
+        .card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            height: 100%;
+        }
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 12px;
+        }
+        .card ul {
+            padding-left: 18px;
+            font-size: 13px;
+            color: #475569;
+        }
+        .card li {
+            margin-bottom: 6px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 10px 14px;
+            text-align: left;
+        }
+        th {
+            background-color: #f1f5f9;
+            color: #334155;
+            font-weight: 600;
+        }
+        td {
+            color: #475569;
+        }
+
+        /* Mockup Component Styles */
+        .mockup-container {
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            background: #f1f5f9;
+            padding: 16px;
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+        .mockup-header {
+            font-weight: bold;
+            font-size: 14px;
+            color: #0f172a;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px solid #cbd5e1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .mockup-search-table {
+            width: 100%;
+            background: #ffffff;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+        }
+        .mockup-search-table th {
+            background-color: #f8fafc;
+            width: 18%;
+            padding: 6px 10px;
+            font-weight: bold;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+            vertical-align: middle;
+        }
+        .mockup-search-table td {
+            padding: 6px 10px;
+            border: 1px solid #e2e8f0;
+            background: #fff;
+        }
+        .mockup-input {
+            border: 1px solid #cbd5e1;
+            border-radius: 3px;
+            padding: 3px 6px;
+            font-size: 12px;
+            color: #334155;
+        }
+        .mockup-select {
+            border: 1px solid #2563eb;
+            background-color: #eff6ff;
+            border-radius: 3px;
+            padding: 3px 6px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #1e40af;
+        }
+        .mockup-btn-group {
+            text-align: center;
+            margin: 10px 0;
+        }
+        .btn-search {
+            background: #1e40af;
+            color: #fff;
+            padding: 5px 16px;
+            border-radius: 3px;
+            font-weight: bold;
+            display: inline-block;
+        }
+        .btn-excel {
+            background: #16a34a;
+            color: #fff;
+            padding: 5px 12px;
+            border-radius: 3px;
+            font-weight: bold;
+            display: inline-block;
+            float: right;
+            margin-bottom: 8px;
+        }
+        .mockup-list-table {
+            width: 100%;
+            background: #ffffff;
+            border-collapse: collapse;
+            text-align: center;
+        }
+        .mockup-list-table th {
+            background: #e2e8f0;
+            color: #1e293b;
+            padding: 8px 4px;
+            font-size: 11px;
+            border: 1px solid #cbd5e1;
+            text-align: center;
+        }
+        .mockup-list-table td {
+            padding: 8px 4px;
+            font-size: 11px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+        }
+        .highlight-col {
+            background-color: #eff6ff !important;
+            font-weight: bold;
+            color: #1d4ed8 !important;
+        }
+        .highlight-badge {
+            background: #2563eb;
+            color: #fff;
+            padding: 1px 4px;
+            border-radius: 3px;
+            font-size: 10px;
+            margin-left: 4px;
+        }
+
+        .checklist {
+            list-style: none;
+        }
+        .checklist li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            color: #334155;
+        }
+        .checklist li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #2563eb;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 문서 헤더 -->
+    <div class="header">
+        <h1>[기획서] 현금영수증 발급현황 기능 개선</h1>
+        <div class="subtitle">결제수단별 조회 필터 및 엑셀 다운로드 기능 추가</div>
+        <div class="header-meta">
+            <div class="header-meta-item"><strong>요청 상점:</strong> totcompany20202</div>
+            <div class="header-meta-item"><strong>작성일:</strong> 2026-05-21</div>
+            <div class="header-meta-item"><strong>적용 화면:</strong> /controller/order/orderlist_cashlist</div>
+        </div>
+    </div>
+
+    <!-- 문서 본문 -->
+    <div class="content">
+
+        <!-- 1. 추진 배경 및 목적 -->
+        <div class="section">
+            <div class="section-title"><span>1</span> 추진 배경 및 목적</div>
+            <div class="grid-2">
+                <div class="grid-col">
+                    <div class="card">
+                        <div class="card-title">1-1. 현상 및 문제점</div>
+                        <ul>
+                            <li><strong>결제수단별 구분 조회 불가:</strong> 무통장입금, 계좌이체, 가상계좌 등 결제수단 구분 없이 전체 내역이 혼재되어 조회되므로 수작업 분류 필요</li>
+                            <li><strong>엑셀 다운로드 부재:</strong> 국세청 제출 및 자사 회계 정산용 추출 기능이 없어 화면 캡처나 수동 입력에 의존</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="grid-col">
+                    <div class="card">
+                        <div class="card-title">1-2. 개선 목적</div>
+                        <ul>
+                            <li>현금영수증 발급현황 화면에 <strong>결제수단별 필터</strong> 추가</li>
+                            <li>전체 내역을 한 번에 추출할 수 있는 <strong>엑셀 다운로드 기능</strong> 도입</li>
+                            <li>조회 및 회계 집계 업무 처리 효율 증대</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 주요 개선 내용 -->
+        <div class="section">
+            <div class="section-title"><span>2</span> 주요 개선 내용</div>
+            <table>
+                <colgroup>
+                    <col style="width: 25%;">
+                    <col style="width: 75%;">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th>개선 항목</th>
+                        <th>상세 내용</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>① 결제수단별 조회 필터</strong></td>
+                        <td>
+                            검색 조건에 '결제수단' 드롭다운(Select Box) 추가<br>
+                            - <strong>조회 가능 수단 (6개):</strong> 무통장입금, 계좌이체, 가상계좌, 카카오페이, 네이버페이, 토스페이<br>
+                            - <strong>제외 대상:</strong> 카드, 휴대폰 결제, 적립금, 페이코, 애플페이 등 PG사/자사에서 현금영수증을 직접 발행하지 않는 수단
+                        </td>
+                    </tr>
+                    <tr>
+                        <td><strong>② 엑셀 다운로드 기능</strong></td>
+                        <td>
+                            검색 결과 목록 상단에 <strong>[엑셀 다운로드]</strong> 버튼 제공<br>
+                            - 현재 설정된 검색 조건(기간, 검색어, 발행상태, 결제수단 등)에 부합하는 전체 데이터를 .xlsx 파일로 내보냄<br>
+                            - 엑셀 다운로드 권한이 제한된 부계정 로그인 시 버튼 비노출 및 다운로드 차단
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 3. 화면 UI/UX 기획 및 목업 (신규 추가) -->
+        <div class="section">
+            <div class="section-title"><span>3</span> 화면 UI/UX 기획 및 화면 목업 (Mockup)</div>
+            
+            <p style="font-size: 13px; color: #475569; margin-bottom: 12px;">
+                기존 현금영수증 발급현황 관리자 화면에 <strong>'결제수단 필터'</strong>와 <strong>'엑셀 다운로드'</strong> 버튼, 그리고 목록 내 <strong>'결제수단' 열</strong>을 추가한 화면 구성안입니다.
+            </p>
+
+            <!-- UI MOCKUP BOARD -->
+            <div class="mockup-container">
+                <div class="mockup-header">
+                    <span>[관리자 화면 목업] 현금영수증 발급현황</span>
+                    <span style="font-size: 11px; font-weight: normal; color: #64748b;">URL: /controller/order/orderlist_cashlist</span>
+                </div>
+
+                <!-- 검색 조건 영역 -->
+                <table class="mockup-search-table">
+                    <tr>
+                        <th>발행일자</th>
+                        <td>
+                            <input type="text" class="mockup-input" value="2026-05-01" style="width: 80px;"> ~ 
+                            <input type="text" class="mockup-input" value="2026-05-21" style="width: 80px;">
+                        </td>
+                        <th>발행상태</th>
+                        <td>
+                            <select class="mockup-input"><option>전체</option><option>발행</option></select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>발행용도</th>
+                        <td>
+                            <select class="mockup-input"><option>전체</option><option>소득공제용</option></select>
+                        </td>
+                        <th style="color: #2563eb; background-color: #eff6ff;">결제수단 <span class="highlight-badge">NEW</span></th>
+                        <td style="background-color: #eff6ff;">
+                            <select class="mockup-select">
+                                <option>전체</option>
+                                <option selected>무통장입금</option>
+                                <option>계좌이체</option>
+                                <option>가상계좌</option>
+                                <option>카카오페이</option>
+                                <option>네이버페이</option>
+                                <option>토스페이</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>검색어</th>
+                        <td colspan="3">
+                            <select class="mockup-input"><option>주문자명</option></select>
+                            <input type="text" class="mockup-input" placeholder="검색어 입력" style="width: 150px;">
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="mockup-btn-group">
+                    <span class="btn-search">검색</span>
+                </div>
+
+                <!-- 목록 상단 영역 -->
+                <div style="clear: both; overflow: hidden; margin-top: 15px; margin-bottom: 6px; vertical-align: bottom;">
+                    <span style="font-weight: bold; color: #334155; line-height: 28px;">[검색결과: 총 3건]</span>
+                    <span class="btn-excel">📊 엑셀 다운로드 <span class="highlight-badge">NEW</span></span>
+                </div>
+
+                <!-- 목록 테이블 영역 -->
+                <table class="mockup-list-table">
+                    <thead>
+                        <tr>
+                            <th>NO</th>
+                            <th>주문번호</th>
+                            <th class="highlight-col">결제수단 <span class="highlight-badge">NEW</span></th>
+                            <th>발행금액</th>
+                            <th>발행상태</th>
+                            <th>발행용도</th>
+                            <th>신분확인번호</th>
+                            <th>주문자명</th>
+                            <th>상품명</th>
+                            <th>발행일시</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1003</td>
+                            <td>20260521-003</td>
+                            <td class="highlight-col">무통장</td>
+                            <td>50,000</td>
+                            <td>발행</td>
+                            <td>소득공제용</td>
+                            <td>010-****-1234</td>
+                            <td>김철수</td>
+                            <td>오버핏 반팔티</td>
+                            <td>2026-05-21 11:00</td>
+                        </tr>
+                        <tr>
+                            <td>1002</td>
+                            <td>20260521-002</td>
+                            <td class="highlight-col">무통장</td>
+                            <td>35,000</td>
+                            <td>발행</td>
+                            <td>지출증빙용</td>
+                            <td>123-**-56789</td>
+                            <td>이영희</td>
+                            <td>데님 팬츠</td>
+                            <td>2026-05-21 10:30</td>
+                        </tr>
+                        <tr>
+                            <td>1001</td>
+                            <td>20260521-001</td>
+                            <td class="highlight-col">무통장</td>
+                            <td>12,000</td>
+                            <td>발행</td>
+                            <td>소득공제용</td>
+                            <td>010-****-5678</td>
+                            <td>홍길동</td>
+                            <td>기본 캡모자</td>
+                            <td>2026-05-21 10:00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 4. 엑셀 다운로드 데이터 명세 -->
+        <div class="section">
+            <div class="section-title"><span>4</span> 엑셀 다운로드 데이터 명세</div>
+            <p style="font-size: 13px; color: #64748b; margin-bottom: 10px;">다운로드되는 엑셀 파일은 총 12개 컬럼으로 구성됩니다. (파일명: <code>현금영수증발급현황_YYYYMMDD.xlsx</code>)</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 8%; text-align: center;">No</th>
+                        <th style="width: 20%;">컬럼명</th>
+                        <th style="width: 47%;">설명</th>
+                        <th style="width: 25%;">데이터 예시</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td style="text-align: center;">1</td><td><strong>발행번호</strong></td><td>현금영수증 발급 고유 번호</td><td>1001</td></tr>
+                    <tr><td style="text-align: center;">2</td><td><strong>주문번호</strong></td><td>해당 주문 고유 번호</td><td>20260521-ABC000001</td></tr>
+                    <tr><td style="text-align: center;">3</td><td><strong>결제수단</strong></td><td>결제에 사용된 수단 명칭</td><td>무통장</td></tr>
+                    <tr><td style="text-align: center;">4</td><td><strong>발행금액</strong></td><td>현금영수증 발급 금액</td><td>35000</td></tr>
+                    <tr><td style="text-align: center;">5</td><td><strong>발행상태</strong></td><td>발행 / 발행(자동) / 대기 / 확인중 / 발행불가 / 발행지연 / 취소</td><td>발행</td></tr>
+                    <tr><td style="text-align: center;">6</td><td><strong>발행용도</strong></td><td>소득공제용 / 지출증빙용</td><td>소득공제용</td></tr>
+                    <tr><td style="text-align: center;">7</td><td><strong>신분확인번호</strong></td><td>휴대폰번호 또는 사업자등록번호</td><td>010-****-5678</td></tr>
+                    <tr><td style="text-align: center;">8</td><td><strong>주문자명</strong></td><td>주문 고객 이름</td><td>홍길동</td></tr>
+                    <tr><td style="text-align: center;">9</td><td><strong>연락처</strong></td><td>주문자 연락처</td><td>010-1234-5678</td></tr>
+                    <tr><td style="text-align: center;">10</td><td><strong>상품명</strong></td><td>주문한 상품 명칭 (복수 상품 시 쉼표로 연결)</td><td>반팔티</td></tr>
+                    <tr><td style="text-align: center;">11</td><td><strong>발행일</strong></td><td>현금영수증 발급 처리 일시</td><td>2026-05-21 10:00:00</td></tr>
+                    <tr><td style="text-align: center;">12</td><td><strong>취소일</strong></td><td>현금영수증 취소 처리 일시</td><td>2026-05-21 11:30:00</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 5. 검증 및 QA 체크리스트 -->
+        <div class="section">
+            <div class="section-title"><span>5</span> 검증 및 QA 체크리스트 (기획/운영 관점)</div>
+            <ul class="checklist">
+                <li><strong>조회 필터 검증:</strong> 특정 결제수단(예: 무통장입금) 선택 후 검색 시 해당 결제수단의 발급 내역만 정확히 조회되는가?</li>
+                <li><strong>전체 조회 검증:</strong> '전체' 선택 시 기존과 동일하게 모든 결제수단 내역이 통합 조회되는가?</li>
+                <li><strong>엑셀 정합성 검증:</strong> 화면에서 검색된 조건과 엑셀 파일 내 데이터의 건수 및 항목이 일치하는가?</li>
+                <li><strong>엑셀 항목 검증:</strong> 엑셀 다운로드 시 12개 컬럼이 누락 없이 정상 표시되는가?</li>
+                <li><strong>권한 통제 검증:</strong> 엑셀 다운로드 권한이 없는 부계정 접속 시 버튼 비노출 및 다운로드가 차단되는가?</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>블로그페이 GEO 현황 분석 리포트</title>
+<style>
+  :root {
+    --ink:        #1a1d21;
+    --ink-soft:   #4a5056;
+    --ink-faint:  #7b838b;
+    --line:       #e3e6e9;
+    --line-soft:  #f0f2f4;
+    --bg:         #ffffff;
+    --bg-soft:    #f8f9fa;
+    --accent:     #1f6feb;
+    --crit:       #c9322e;
+    --crit-bg:    #fdf3f2;
+    --warn:       #b4690e;
+    --warn-bg:    #fdf8f0;
+    --good:       #1a7f4b;
+    --good-bg:    #f1f8f4;
+    --mono:       "D2Coding", "Consolas", "Menlo", monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0 24px 100px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Malgun Gothic", "맑은 고딕", -apple-system, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 920px; margin: 0 auto; }
+
+  /* ---------- 표지 ---------- */
+  header {
+    padding: 56px 0 28px;
+    border-bottom: 2px solid var(--ink);
+    margin-bottom: 40px;
+  }
+  header .eyebrow {
+    font-size: 12.5px;
+    letter-spacing: .14em;
+    color: var(--ink-faint);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  header h1 {
+    margin: 0 0 18px;
+    font-size: 31px;
+    line-height: 1.3;
+    letter-spacing: -.02em;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 28px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+  .meta b { color: var(--ink); font-weight: 600; }
+  .meta code {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 1px 6px;
+  }
+
+  /* ---------- 결론 박스 ---------- */
+  .verdict {
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 4px;
+    background: var(--bg-soft);
+    padding: 22px 26px;
+    margin: 0 0 44px;
+  }
+  .verdict h2 {
+    margin: 0 0 10px;
+    font-size: 16.5px;
+    letter-spacing: -.01em;
+  }
+  .verdict p { margin: 0 0 10px; }
+  .verdict p:last-child { margin-bottom: 0; }
+
+  /* ---------- 섹션 ---------- */
+  section { margin-bottom: 52px; }
+  h2.sec {
+    font-size: 21px;
+    letter-spacing: -.02em;
+    margin: 0 0 6px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  h2.sec .num {
+    display: inline-block;
+    min-width: 30px;
+    color: var(--ink-faint);
+    font-weight: 700;
+  }
+  .sec-lead {
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin: 12px 0 26px;
+  }
+  h3 {
+    font-size: 16px;
+    margin: 32px 0 12px;
+    letter-spacing: -.01em;
+  }
+
+  p { margin: 0 0 14px; }
+
+  /* ---------- 표 ---------- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0 22px;
+    font-size: 13.8px;
+  }
+  th, td {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line-soft);
+    vertical-align: top;
+  }
+  thead th {
+    background: var(--bg-soft);
+    border-bottom: 1.5px solid var(--line);
+    font-weight: 700;
+    font-size: 12.5px;
+    letter-spacing: .02em;
+    color: var(--ink-soft);
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: 1px solid var(--line); }
+  td.nowrap { white-space: nowrap; }
+
+  /* ---------- 코드 ---------- */
+  code {
+    font-family: var(--mono);
+    font-size: 12.8px;
+    background: var(--line-soft);
+    border-radius: 3px;
+    padding: 1.5px 5px;
+    word-break: break-all;
+  }
+  pre {
+    background: #1c2128;
+    color: #e6edf3;
+    border-radius: 5px;
+    padding: 15px 18px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 12.8px;
+    line-height: 1.65;
+    margin: 14px 0 18px;
+  }
+  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+  .loc {
+    display: block;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-faint);
+    margin-bottom: 5px;
+  }
+
+  /* ---------- 배지 ---------- */
+  .badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: .02em;
+    padding: 2px 8px;
+    border-radius: 3px;
+    white-space: nowrap;
+    vertical-align: 1px;
+  }
+  .b-crit { background: var(--crit-bg); color: var(--crit); border: 1px solid #f2d4d2; }
+  .b-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #f0e0c4; }
+  .b-good { background: var(--good-bg); color: var(--good); border: 1px solid #cfe5d8; }
+  .b-none { background: var(--line-soft); color: var(--ink-soft); border: 1px solid var(--line); }
+
+  /* ---------- 지표 카드 ---------- */
+  .metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+    gap: 12px;
+    margin: 22px 0 10px;
+  }
+  .metric {
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 15px 16px;
+  }
+  .metric .k {
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    margin-bottom: 7px;
+    font-weight: 600;
+  }
+  .metric .v { font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+  .metric.crit { border-color: #f2d4d2; background: var(--crit-bg); }
+  .metric.crit .v { color: var(--crit); }
+  .metric.warn { border-color: #f0e0c4; background: var(--warn-bg); }
+  .metric.warn .v { color: var(--warn); }
+
+  /* ---------- 블로커 ---------- */
+  .blocker {
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    margin: 0 0 20px;
+    overflow: hidden;
+  }
+  .blocker > .hd {
+    padding: 13px 20px;
+    background: var(--bg-soft);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    flex-wrap: wrap;
+  }
+  .blocker > .hd .idx {
+    width: 23px; height: 23px;
+    flex: 0 0 23px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .blocker > .hd h3 {
+    margin: 0;
+    font-size: 15.5px;
+    flex: 1 1 auto;
+  }
+  .blocker.c1 > .hd { background: var(--crit-bg); border-bottom-color: #f2d4d2; }
+  .blocker.c1 > .hd .idx { background: var(--crit); }
+  .blocker > .bd { padding: 18px 20px 6px; }
+  .blocker > .bd > *:last-child { margin-bottom: 14px; }
+
+  /* ---------- 리스트 ---------- */
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 7px; }
+  li > ul, li > ol { margin-top: 7px; margin-bottom: 0; }
+
+  ul.chk { list-style: none; padding-left: 0; }
+  ul.chk li {
+    padding-left: 24px;
+    position: relative;
+    margin-bottom: 9px;
+  }
+  ul.chk li::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 10px;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--ink-faint);
+  }
+
+  /* ---------- 콜아웃 ---------- */
+  .note {
+    border-left: 3px solid var(--line);
+    padding: 3px 0 3px 17px;
+    margin: 16px 0;
+    color: var(--ink-soft);
+    font-size: 14px;
+  }
+  .note.crit { border-left-color: var(--crit); color: var(--ink); }
+  .note.warn { border-left-color: var(--warn); color: var(--ink); }
+  .note b { color: var(--ink); }
+
+  /* ---------- 단계 ---------- */
+  .phase {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .phase:last-child { border-bottom: none; }
+  .phase .n {
+    flex: 0 0 60px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-faint);
+    letter-spacing: .04em;
+    padding-top: 3px;
+  }
+  .phase .c { flex: 1 1 auto; }
+  .phase .c h4 {
+    margin: 0 0 7px;
+    font-size: 15px;
+  }
+  .phase .c p { margin: 0 0 7px; font-size: 14px; }
+  .phase .c p:last-child { margin-bottom: 0; }
+
+  /* ---------- 푸터 ---------- */
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 2px solid var(--ink);
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+  footer h3 { margin: 0 0 11px; font-size: 15px; color: var(--ink); }
+  footer section { margin-bottom: 26px; }
+  footer section:last-child { margin-bottom: 0; }
+
+  @media print {
+    body { padding: 0; font-size: 10.5pt; }
+    pre { background: #f4f4f4; color: #000; border: 1px solid #ccc; }
+    .blocker, .metric, table { page-break-inside: avoid; }
+    section { page-break-inside: auto; }
+  }
+  @media (max-width: 620px) {
+    body { padding: 0 16px 60px; }
+    header h1 { font-size: 24px; }
+    .phase { flex-direction: column; gap: 6px; }
+    th, td { padding: 9px 10px; font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">BLOGPAY · GEO 사전 분석</div>
+  <h1>블로그페이 GEO 현황 분석 리포트</h1>
+  <div class="meta">
+    <span><b>대상</b> BlogPay repository</span>
+    <span><b>브랜치</b> <code>feature/2264-issue</code></span>
+    <span><b>작성</b> 2026-11-17</span>
+    <span><b>범위</b> 전체 소스 (사용자단)</span>
+    <span><b>코드 변경</b> 0건 (조사만)</span>
+  </div>
+</header>
+
+<div class="verdict">
+  <h2>결론</h2>
+  <p><b>현재 구조 그대로는 GEO를 적용할 수 없다는 판단이 맞습니다.</b> AI가 상품을 인용하려면 ⑴ 본문을 읽을 수 있어야 하고 ⑵ 어느 URL이 정본인지 알아야 하고 ⑶ 가격·재고를 확정적으로 읽어야 하는데, 세 가지가 모두 막혀 있습니다.</p>
+  <p>다만 <b>막는 요인은 4개로 특정되며, 그중 2개는 파일 1~2개 수정으로 해결됩니다.</b> 상품 스키마에 필요한 데이터는 이미 전부 존재하고, 수정 지점이 단일 템플릿으로 수렴하는 구조라 투입 대비 효과가 좋은 편입니다. 전면 재설계는 필요하지 않습니다.</p>
+  <p>가장 먼저 확인해야 할 것은 코드가 아니라 <b>운영 DB의 <code>UseRobot</code> 플래그 분포</b>입니다. 이 값이 꺼진 쇼핑몰에는 GEO 작업이 아무 효과가 없어, 작업 범위와 기대 효과가 이 숫자로 결정됩니다.</p>
+</div>
+
+<!-- ============ 1 ============ -->
+<section>
+  <h2 class="sec"><span class="num">1</span>현황 지표</h2>
+  <p class="sec-lead">저장소 전체를 <code>git grep</code>으로 전수 조사한 결과입니다.</p>
+
+  <div class="metrics">
+    <div class="metric crit">
+      <div class="k">JSON-LD 구조화 데이터</div>
+      <div class="v">0건</div>
+    </div>
+    <div class="metric crit">
+      <div class="k">sitemap.xml</div>
+      <div class="v">기능 전무</div>
+    </div>
+    <div class="metric crit">
+      <div class="k">AI 크롤러 UA 대응</div>
+      <div class="v">0건</div>
+    </div>
+    <div class="metric warn">
+      <div class="k">robots.txt</div>
+      <div class="v">기본 전면차단</div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th style="width:23%">항목</th><th>현황</th><th style="width:30%">위치</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>JSON-LD</td>
+        <td><span class="badge b-crit">없음</span> <code>ld+json</code> / <code>schema.org</code> / <code>itemprop</code> 전부 0건</td>
+        <td class="nowrap">-</td>
+      </tr>
+      <tr>
+        <td>sitemap</td>
+        <td><span class="badge b-crit">없음</span> 매치는 FontAwesome 아이콘뿐. robots.txt에 <code>Sitemap:</code> 지시문도 없음</td>
+        <td class="nowrap">-</td>
+      </tr>
+      <tr>
+        <td>AI 크롤러</td>
+        <td><span class="badge b-crit">없음</span> GPTBot · ClaudeBot · PerplexityBot · CCBot · Google-Extended 언급 0건</td>
+        <td class="nowrap">-</td>
+      </tr>
+      <tr>
+        <td>robots.txt</td>
+        <td><span class="badge b-warn">조건부</span> 동적 생성됨. <code>UseRobot</code>이 꺼지면 <code>Disallow: /</code> 전면 차단</td>
+        <td><code>RobotController.php</code></td>
+      </tr>
+      <tr>
+        <td>canonical</td>
+        <td><span class="badge b-crit">결함</span> 모든 페이지가 도메인 루트를 가리킴</td>
+        <td><code>inc/top.php:34</code></td>
+      </tr>
+      <tr>
+        <td>상세설명 이미지</td>
+        <td><span class="badge b-crit">결함</span> 크롤러에게 <code>src</code> 속성이 없음</td>
+        <td><code>GoodsInfo.php:514</code></td>
+      </tr>
+      <tr>
+        <td><code>&lt;title&gt;</code></td>
+        <td><span class="badge b-warn">미흡</span> 사이트 단위 고정 - 상품명이 들어가지 않음</td>
+        <td><code>inc/top.php:22</code></td>
+      </tr>
+      <tr>
+        <td>meta description</td>
+        <td><span class="badge b-warn">미흡</span> 사이트 단위 고정 - 상품별 없음</td>
+        <td><code>inc/top.php:31</code></td>
+      </tr>
+      <tr>
+        <td><code>og:type</code></td>
+        <td><span class="badge b-warn">오류</span> 상품 페이지에도 <code>article</code> 하드코딩</td>
+        <td><code>inc/metaTag.php:6</code></td>
+      </tr>
+      <tr>
+        <td>meta keywords</td>
+        <td><span class="badge b-none">빈값</span> <code>content=""</code> 로 출력</td>
+        <td><code>inc/metaTag.php:5</code></td>
+      </tr>
+      <tr>
+        <td>리뷰 · 평점</td>
+        <td><span class="badge b-crit">비가시</span> 빈 div에 ajax 주입  크롤러가 못 읽음</td>
+        <td><code>product_view.php:1713</code></td>
+      </tr>
+      <tr>
+        <td><code>og:*</code> 태그</td>
+        <td><span class="badge b-good">있음</span> url · title · description · image. 상품상세는 <code>og:title</code>만 상품명으로 바뀜</td>
+        <td><code>inc/top.php:36-51</code></td>
+      </tr>
+      <tr>
+        <td><code>twitter:*</code> · <code>hreflang</code></td>
+        <td><span class="badge b-none">없음</span></td>
+        <td class="nowrap">-</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ============ 2 ============ -->
+<section>
+  <h2 class="sec"><span class="num">2</span>유리한 조건</h2>
+  <p class="sec-lead">먼저 좋은 소식입니다. 아래 다섯 가지 때문에 GEO 작업이 생각보다 저렴해집니다.</p>
+
+  <h3>① 수정 지점이 단일하다</h3>
+  <p>사용자단 <code>&lt;head&gt;</code>를 출력하는 실사용 파일은 <code>views/shop/default/inc/top.php</code> <b>하나</b>입니다. 회원가입 등 6개 페이지만 <code>top_head.php</code>를 쓰고, 나머지 상품상세·메인은 모두 이 파일을 include합니다.</p>
+  <p><code>TemplateViewFinder</code>의 <code>ALLOWED_TEMPLATES</code>가 <code>['default']</code>이고 <code>currentLayoutTemplate()</code>이 <code>'default'</code> 하드코딩이라, <code>shop.good.*</code>는 전부 <code>views/shop/default/good/</code>로 해석됩니다.</p>
+  <div class="note"><b>함의:</b> 관리자단과 달리 사용자단에는 pro/basic/mobile 분기가 없습니다. 모바일은 같은 파일 안 <code>$mobile</code> 변수 분기입니다. 즉 <b>파일 2개 수정이 전 테넌트 · PC · 모바일에 동시 적용</b>됩니다.</div>
+
+  <h3>② Product 스키마 데이터가 이미 전부 있다</h3>
+  <p>새로 수집할 데이터가 없습니다. <code>$goodsView</code>에 이미 들어 있습니다.</p>
+  <table>
+    <thead><tr><th style="width:30%">스키마 항목</th><th style="width:28%">BlogPay 필드</th><th>비고</th></tr></thead>
+    <tbody>
+      <tr><td><code>name</code></td><td><code>goodName</code></td><td>서버사이드 <code>&lt;h1&gt;</code> 출력</td></tr>
+      <tr><td><code>offers.price</code></td><td><code>goodPrice</code></td><td>정가 <code>displayPrice</code>도 있어 할인율 계산 중</td></tr>
+      <tr><td><code>availability</code></td><td><code>checkSoldout</code> · <code>inven</code></td><td>런타임 Redis/APC 재고까지 반영</td></tr>
+      <tr><td><code>brand</code></td><td><code>brand</code></td><td>GA4 이벤트에서 이미 사용 중</td></tr>
+      <tr><td><code>manufacturer</code></td><td><code>maker</code></td><td>네이버 EP에서 사용 중</td></tr>
+      <tr><td><code>sku</code></td><td><code>goodsCode</code></td><td>-</td></tr>
+      <tr><td><code>category</code></td><td><code>cate1</code>~<code>cate4</code></td><td>4단 계층</td></tr>
+      <tr><td>원산지</td><td><code>orign</code></td><td>컬럼명 오타 주의 (<code>Orign</code>)</td></tr>
+      <tr><td><code>additionalProperty</code></td><td><code>templateField[]</code></td><td><b>구조화 배열</b> - 아래 ③ 참고</td></tr>
+      <tr><td><code>priceCurrency</code></td><td>없음</td><td>KRW 하드코딩 필요</td></tr>
+      <tr><td><code>description</code></td><td>전용 필드 없음</td><td>HTML 덩어리뿐 - 블로커 ① 참고</td></tr>
+    </tbody>
+  </table>
+
+  <h3>③ 상품정보제공고시가 구조화 배열이다</h3>
+  <p><code>templateField[]</code>가 <code>['fieldName' =&gt; ..., 'data' =&gt; ...]</code> 형태로 들어옵니다. <code>additionalProperty</code>에 그대로 매핑되며, 한국 쇼핑몰에서 이 수준으로 정리된 경우는 드뭅니다.</p>
+  <span class="loc">web/app/Bp/Business/Shop/Goods/GoodsInfo.php:497-499</span>
+
+  <h3>④ 재활용할 선례가 있다</h3>
+  <p><code>ShopPartnerController</code>(348행)가 네이버 · 다음 EP 피드를 이미 생성합니다. 상품ID · 상품명 · 가격 · 링크 · 이미지 · 카테고리 4단 · 제조사 · 원산지 · 배송비 · 리뷰수 매핑이 <code>goodsTable::getGoodsEpList()</code>에 완성돼 있습니다.</p>
+  <div class="note"><b>함의:</b> sitemap이나 상품 피드를 만들 때 이 쿼리·컨트롤러 패턴을 복제하면 신규 코드가 거의 필요 없습니다. GEO 작업에서 가장 저렴한 출발점입니다.</div>
+
+  <h3>⑤ 핵심 정보가 서버사이드 렌더링된다</h3>
+  <p>AI 크롤러는 JS를 실행하지 않는 경우가 많아 이게 가장 중요한 전제입니다. 아래는 모두 HTML에 직접 들어갑니다.</p>
+  <ul class="chk">
+    <li>상품명 - <code>&lt;h1&gt;</code>으로 출력 (<code>product_view.php:379</code>)</li>
+    <li>가격 · 정가 · 할인율 (<code>:411-437</code>)</li>
+    <li>품절 · 판매중 분기, 판매수량</li>
+    <li>상세설명 본문 전문 (<code>:1663</code>) - 단 이미지 문제 있음</li>
+    <li>상품정보제공고시 테이블 (<code>:1685-1703</code>)</li>
+    <li>리뷰 · 문의 <b>개수</b> (본문은 ajax)</li>
+  </ul>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <h2 class="sec"><span class="num">3</span>막는 요인 4가지</h2>
+  <p class="sec-lead">우선순위 순입니다. ①을 해결하지 않으면 나머지를 해도 AI가 읽을 본문이 없습니다.</p>
+
+  <div class="blocker c1">
+    <div class="hd">
+      <span class="idx">1</span>
+      <h3>상세설명 이미지의 <code>src</code>가 제거된다</h3>
+      <span class="badge b-crit">최대 리스크</span>
+    </div>
+    <div class="bd">
+      <span class="loc">web/app/Bp/Business/Shop/Goods/GoodsInfo.php:514-516</span>
+<pre><code>preg_replace('|src="(/img/editor[^"]*)|',
+    ' class="lazy" data-original="' . getImageCacheAddress(...) . '$1',
+    $goodsView['goodContent']);</code></pre>
+      <p>에디터 이미지의 <code>src=</code>를 <code>data-original=</code>로 <b>치환</b>합니다. 결과 HTML에 <code>src</code>가 없습니다. 한국 쇼핑몰 상세설명은 대부분 이미지에 글자를 박아 넣기 때문에, <b>AI에게는 상세설명이 사실상 비어 있는 것과 같습니다.</b></p>
+
+      <p>추가 조사에서 더 심각한 사실이 확인됐습니다 - <b>lazyload가 아예 동작하지 않습니다.</b></p>
+      <ul class="chk">
+        <li><code>jquery.lazyload.js</code> 로드가 <b>주석 처리</b>돼 있음 (<code>inc/top.php:129</code>)</li>
+        <li>대체 구현 <code>image_lazy.js</code>는 <code>data-src</code>를 읽는데 PHP는 <code>data-original</code>을 생성 - <b>속성명 불일치</b></li>
+        <li>그 스크립트조차 주문서(<code>order_form_blog.php:189</code>)에서만 로드되고, <b>상품상세에는 lazy 관련 스크립트가 0건</b></li>
+      </ul>
+
+      <div class="note crit"><b>GEO 이전의 실제 버그 의심 건입니다.</b> 코드상으로는 사용자 브라우저에서도 이 이미지들이 표시되지 않습니다. 운영에서 정상 보인다면 조사에서 못 찾은 경로가 있는 것이므로 <b>실물 확인이 반드시 필요</b>합니다. 다만 그 경우에도 <b>크롤러에게 <code>src</code>가 없다는 결론은 변하지 않습니다.</b></div>
+
+      <p>참고로 치환 대상은 <code>/img/editor</code> 경로뿐이라, 외부 URL 이미지와 <code>class="editImage"</code> 이미지는 <code>src</code>가 유지됩니다.</p>
+    </div>
+  </div>
+
+  <div class="blocker">
+    <div class="hd">
+      <span class="idx">2</span>
+      <h3>canonical이 전부 도메인 루트를 가리킨다</h3>
+      <span class="badge b-crit">높음</span>
+    </div>
+    <div class="bd">
+      <span class="loc">web/resources/views/shop/default/inc/top.php:34</span>
+<pre><code>&lt;link rel="canonical" href="&lt;?= ServiceConstant::HTTPS . $OwnDomain['Domain'] ?&gt;"&gt;</code></pre>
+      <p><code>$OwnDomain['Domain']</code>은 <code>tblDomain</code>에서 가져온 <b>도메인명만</b>이고 경로가 붙지 않습니다. 결과적으로 <b>상품 1만 개가 전부 사이트 루트를 정본으로 선언</b>합니다. 크롤러 입장에서 개별 상품 페이지가 모두 중복 · 비정규 페이지로 보입니다.</p>
+      <p>게다가 <code>og:url</code>은 쿼리까지 포함한 현재 전체 URI를 출력합니다(<code>:36</code>). <b>두 신호가 서로 모순</b>됩니다.</p>
+      <div class="note">커스텀 도메인을 설정하지 않은 테넌트(<code>{siteid}.shop.blogpay.co.kr</code>만 쓰는 경우)는 <code>$OwnDomain</code>이 없어 <b>canonical이 아예 출력되지 않습니다.</b></div>
+    </div>
+  </div>
+
+  <div class="blocker">
+    <div class="hd">
+      <span class="idx">3</span>
+      <h3>같은 상품에 URL이 3개 이상이다</h3>
+      <span class="badge b-warn">중간</span>
+    </div>
+    <div class="bd">
+      <table>
+        <thead><tr><th style="width:42%">URL</th><th>용도</th></tr></thead>
+        <tbody>
+          <tr><td><code>/good/product_view?goodNum={숫자}</code></td><td>표준 상품상세 - <b>쿼리스트링 의존</b></td></tr>
+          <tr><td><code>/view/good/{code}</code></td><td>주문서 버전 (같은 상품, 다른 뷰)</td></tr>
+          <tr><td><code>/v/g/{code}</code></td><td>단축 URL  301 redirect</td></tr>
+        </tbody>
+      </table>
+      <p>여기에 링크 생성 지점마다 <code>&amp;sCateNum=</code> · <code>&amp;listType=</code> · <code>&amp;sOrder=</code> · <code>&amp;preview=1</code> · <code>?caoc=</code> 같은 파라미터가 붙어 <b>URL 변종이 사실상 무한</b>합니다.</p>
+      <p>상품 식별자가 경로가 아니라 쿼리라는 점도 불리합니다. <code>/product/123-상품명</code> 형태에 비해 AI 인용 측면에서 약하고, 쿼리 URL을 덜 신뢰하는 엔진도 있습니다.</p>
+      <div class="note">canonical이 무의미하고(블로커 ②) robots.txt에 파라미터 지시도 없어, <b>중복 해소 신호가 전혀 없는 상태</b>입니다.</div>
+    </div>
+  </div>
+
+  <div class="blocker">
+    <div class="hd">
+      <span class="idx">4</span>
+      <h3><code>UseRobot</code> 기본값이 전면 차단이다</h3>
+      <span class="badge b-warn">전제 조건</span>
+    </div>
+    <div class="bd">
+      <p><code>RobotController</code>는 <code>tblSiteInfo.UseRobot</code>이 꺼져 있으면 <code>Disallow: /</code>를 출력하고, <code>inc/top.php:25-29</code>는 <code>noindex, nofollow, noarchive</code> 메타를 내보냅니다. <b>신규 사이트 기본값이 0</b>입니다.</p>
+      <div class="note warn"><b>이 플래그가 꺼진 테넌트에는 GEO 작업이 아무 효과가 없습니다.</b> 작업 가치 산정에 직결되므로, 착수 전 운영 DB에서 <code>UseRobot=1</code> 비율을 먼저 확인하는 것이 비용 대비 가장 중요합니다.</div>
+      <p>참고로 플래그가 켜진 경우 <code>/board/</code> · <code>/controller</code> · <code>/member</code> · <code>/api</code> · <code>/view/paid</code> 등을 차단하고 나머지를 허용합니다. 상품상세 <code>/view/good</code>과 <code>/good/product_view</code>는 <b>허용 범위</b>에 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h2 class="sec"><span class="num">4</span>구현 시 제약</h2>
+  <p class="sec-lead">작업 착수 전 반드시 공유되어야 할 두 가지입니다.</p>
+
+  <h3>런타임은 PHP 7.2.24다</h3>
+  <p><code>web/resources/CLAUDE.md:234-238</code>에 VM 실측값으로 명시돼 있습니다. 호스트에 설치된 PHP 8.3이 아니라 <b>7.2 기준으로 작성·검증</b>해야 합니다.</p>
+  <p>사용 불가 문법: <code>??=</code> · <code>fn() =&gt;</code> · <code>match</code> · <code>?-&gt;</code> · 배열 언패킹 · 후행 콤마. JSON-LD를 짜려면 <code>json_encode(array_filter([...]))</code> 수준으로 써야 합니다.</p>
+  <div class="note">현재 <code>resources/</code> 1,238개 파일이 PHP 7.2 린트 통과 상태(실패 0건)이며, <b>이 상태를 유지</b>해야 합니다. 검증은 Vagrant VM의 PHP 7.2로 합니다.</div>
+
+  <h3><code>web/resources/CLAUDE.md</code>가 별도로 존재한다</h3>
+  <p>31KB 분량으로 프레젠테이션 계층을 전담합니다. 렌더링 파이프라인 2경로, raw include 관행, PHP 문법 상한, 검증 환경이 정리돼 있어 <b>뷰 작업 시 필독</b>입니다. 기존에 참조하던 <code>web/app/CLAUDE.md</code>와는 다른 문서입니다.</p>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+  <h2 class="sec"><span class="num">5</span>권고 단계</h2>
+  <p class="sec-lead">순서가 중요합니다. 2단계를 건너뛰고 3단계를 하면 AI가 읽을 본문이 없는 상태에서 스키마만 붙는 결과가 됩니다.</p>
+
+  <div class="phase">
+    <div class="n">사전</div>
+    <div class="c">
+      <h4>운영 DB <code>UseRobot</code> 분포 확인</h4>
+      <p>코드 작업이 아닙니다. <code>tblSiteInfo</code>에서 <code>UseRobot=1</code> 쇼핑몰 비율을 조회합니다. 이 숫자가 작업 범위(전 테넌트 / 일부 시범)와 기대 효과를 결정합니다.</p>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="n">1단계</div>
+    <div class="c">
+      <h4>기반 정비 - GEO 없이도 가치 있고 위험이 낮음</h4>
+      <p>canonical 경로 수정 · <code>og:type</code> 동적화 · <code>&lt;title&gt;</code>과 meta description 상품별 생성 · sitemap 생성 후 robots.txt에 <code>Sitemap:</code> 연결.</p>
+      <p>sitemap은 <code>ShopPartnerController</code>의 EP 쿼리를 재활용하면 신규 코드가 최소화됩니다.</p>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="n">2단계</div>
+    <div class="c">
+      <h4>상세설명 이미지 문제 해결 - 선결 조건</h4>
+      <p>블로커 ①이 해결되지 않으면 JSON-LD를 넣어도 AI가 읽을 본문이 없습니다. <code>src</code>를 유지하면서 지연 로딩하는 방식(<code>src</code> + 네이티브 <code>loading="lazy"</code>)으로 바꾸는 것이 가장 단순합니다.</p>
+      <p>작업 전 운영 화면에서 현재 이미지가 실제로 표시되는지 확인이 필요합니다.</p>
+    </div>
+  </div>
+
+  <div class="phase">
+    <div class="n">3단계</div>
+    <div class="c">
+      <h4>JSON-LD 주입 레이어</h4>
+      <p>뷰 945개가 순수 PHP 레거시이므로 개별 뷰 수정이 아니라 <code>inc/top.php</code> 단일 지점에서 스키마를 생성·주입하는 설계가 맞습니다.</p>
+      <p>대상 스키마: <code>Product</code> · <code>Offer</code> · <code>AggregateRating</code> · <code>BreadcrumbList</code> · <code>Organization</code>.</p>
+      <p><code>AggregateRating</code>은 별점 데이터가 존재하나(<code>bbsTable::getBbsGoodRateStarsInfo()</code>) 현재 상품상세에 전달되지 않으므로, <code>GoodsInfo::productView()</code>에 호출 추가가 필요합니다. 리뷰 <b>개수</b>는 이미 SSR되어 절반은 준비된 상태입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ footer ============ -->
+<footer>
+  <section>
+    <h3>검증한 것</h3>
+    <ul class="chk">
+      <li>JSON-LD · sitemap · AI 크롤러 UA 0건 - <code>git grep</code> 전수 조사</li>
+      <li><code>src</code>  <code>data-original</code> 치환 - 코드 직접 확인</li>
+      <li>lazyload 속성 불일치 및 상품상세 미로드 - 코드 직접 확인</li>
+      <li>canonical 경로 누락 - 코드 및 <code>getSiteDomain()</code> 반환 구조 확인</li>
+      <li>PHP 7.2 제약 - <code>web/resources/CLAUDE.md</code> 확인</li>
+      <li>robots.txt 동적 생성 및 Disallow 목록 - <code>RobotController</code> 전문 확인</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>확인하지 못한 것</h3>
+    <ul class="chk">
+      <li><b>브라우저로 실제 화면을 열지 않았습니다.</b> 블로커 ①의 이미지가 운영에서 실제로 보이는지는 코드 추론입니다. 보인다면 조사에서 못 찾은 경로가 있는 것입니다.</li>
+      <li>운영 DB 미조회 - <code>UseRobot=1</code> 비율, <code>subtitle</code> 필드 충전율</li>
+      <li><code>product_view.php</code> 2,700행 전수 및 모바일 분기 전체</li>
+      <li>카테고리 목록 · 게시판 페이지의 렌더링 경로</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3>리스크</h3>
+    <p>블로커 ①은 GEO 문제이면서 동시에 <b>현재 서비스의 실제 버그일 가능성</b>이 있습니다. 상세설명 이미지가 사용자에게도 보이지 않는 상태라면 우선순위가 GEO보다 높습니다. 반대로 정상 표시된다면 lazyload 미동작으로 오판하지 않도록, 실제 동작 경로를 먼저 확인한 뒤 수정 방향을 정해야 합니다.</p>
+  </section>
+</footer>
+
+</div>
+</body>
+</html>
+
