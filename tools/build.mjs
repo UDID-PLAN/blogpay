@@ -355,7 +355,8 @@ function cmdIndex() {
         const f = v ? `requests/${it.slug}/${v.version}/${it.slug}_${v.version}.html` : '';
         if (f && fs.existsSync(P(f))) siteBtn = `<div class="vbtns"><a class="btn primary" href="${esc(f)}" target="_blank" rel="noopener noreferrer">${esc(v.version)}</a></div>`;
       }
-      const plan = siteBtn + linkList(it.plans) || dash;
+      const htmlBtns = (it.plans || []).filter((l) => l.html).map((l) => `<a class="btn primary" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" title="${esc(l.label)}">기획서 HTML</a>`).join('');
+      const plan = (siteBtn + (htmlBtns ? `<div class="vbtns">${htmlBtns}</div>` : '') + linkList((it.plans || []).filter((l) => !l.html))) || dash;
       const qaCell = qa.state === '불가'
         ? `<span class="mute" title="${esc(qaHints['불가'])}">-</span>`
         : mkTag(qa.state, qaTones) + linkList(qa.links);
