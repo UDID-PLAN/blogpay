@@ -121,9 +121,9 @@ export function renderSpec(spec, { dir, fail, warn }) {
     // 케이스 전환: 같은 화면에서 조건에 따라 달라지는 모습(예: 사용함/사용안함, 사업자/개인)을 디스크립션 버튼으로 전환. 첫 번째 케이스는 현재 화면(image 생략)
     // 케이스 전환 시 해당 번호 마커만 남긴다. case.marks로 케이스 이미지의 위치를 지정(생략하면 기본 위치)
     const caseBtns = (a) => (a.cases && a.cases.length ? `<div class="cases">${a.cases.map((c, i) => `<button type="button" class="fchip${i === 0 ? ' active' : ''}" data-case="${c.image ? imgData(c.image, `${sh.id} case ${c.label}`) : ''}" data-case-n="${a.n}"${c.marks ? ` data-case-marks="${esc(JSON.stringify(c.marks))}"` : ''}${c.imageMobile ? ` data-case-m="${imgData(c.imageMobile, `${sh.id} case ${c.label} mobile`)}"` : ''}${c.marksMobile ? ` data-case-marks-m="${esc(JSON.stringify(c.marksMobile))}"` : ''}>${esc(c.label)}</button>`).join('')}</div>` : '');
-    // go: 다른 화면으로 이동하는 버튼 {label, sheet, state?, n?} (같은 챕터의 시트). 예: 동의 후 '추가 회원정보 입력' 화면으로
+    // go: 다른 화면으로 이동하는 버튼 {label, sheet, state?, n?} (문서 안의 어느 챕터 시트든 가능). 예: 동의 후 '추가 회원정보 입력' 화면으로
     const goBtns = (a) => [].concat(a.go || []).map((g) => {
-      if (!(ch.sheets || []).some((y) => y.id === g.sheet)) fail(`${sh.id}: 디스크립션 ${a.n}번 이동 대상 시트가 없습니다: ${g.sheet}`);
+      if (!(spec.chapters || []).some((c) => (c.sheets || []).some((y) => y.id === g.sheet))) fail(`${sh.id}: 디스크립션 ${a.n}번 이동 대상 시트가 없습니다: ${g.sheet}`);
       return `<button type="button" class="fchip go-btn" data-go-sheet="${esc(g.sheet)}"${g.state ? ` data-go-state="${esc(g.state)}"` : ''}${g.n ? ` data-go-n="${g.n}"` : ''} data-flow-key="${esc(g.label)}">${esc(g.label)}</button>`;
     }).join('');
     const annoLi = (a) => `<li data-n="${a.n}"${a.opens ? ` data-opens="${esc(a.opens)}"` : ''}${a.showCase ? ` data-showcase="${esc(a.showCase)}"` : ''}><span class="n">${a.n}</span><div><strong>${esc(a.title)}</strong>${a.lines && a.lines.length ? list(a.lines) : ''}${caseBtns(a)}${a.go ? `<div class="cases">${goBtns(a)}</div>` : ''}</div></li>`;
