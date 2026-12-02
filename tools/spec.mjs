@@ -45,7 +45,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
   // {t, go:{label?, sheet, state?, n?}}: 문구 뒤에 밑줄 링크. 누르면 해당 화면으로 이동 (다른 챕터 가능)
   const goText = (l) => {
     if (!(spec.chapters || []).some((c) => (c.sheets || []).some((y) => y.id === l.go.sheet))) fail(`이동 대상 시트가 없습니다: ${l.go.sheet}`);
-    return `${inline(l.t)}<a href="javascript:;" class="go-link" data-go-sheet="${esc(l.go.sheet)}"${l.go.state ? ` data-go-state="${esc(l.go.state)}"` : ''}${l.go.n ? ` data-go-n="${l.go.n}"` : ''}>${esc(l.go.label || '링크')}</a>`;
+    return `${inline(l.t)}<a href="javascript:;" class="go-link" data-no-flow="1" data-go-sheet="${esc(l.go.sheet)}"${l.go.state ? ` data-go-state="${esc(l.go.state)}"` : ''}${l.go.n ? ` data-go-n="${l.go.n}"` : ''}>${esc(l.go.label || '링크')}</a>`;
   };
   const line = (l) => (typeof l === 'string' ? inline(l) : l.copy ? copyBox(l) : l.go ? goText(l) : l.link ? linkBox(l) : l.ref ? `<span class="ref">${esc(l.t)}</span>` : inline(l.t));
   const li = (x) => `<li>${line(x)}${x && x.sub && x.sub.length ? `<ul>${x.sub.map(li).join('')}</ul>` : ''}</li>`;
@@ -237,7 +237,7 @@ $('.spec-chapter').forEach(function(ch){
     $('[data-panel-btn]',sh).forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-panel-btn'),was=b.classList.contains('active');
       $('[data-panel-btn]',sh).forEach(function(x){x.classList.remove('active');x.setAttribute('aria-expanded','false');});$('.spec-drawer',sh).forEach(function(d){d.classList.remove('on');});
       if(!was){b.classList.add('active');b.setAttribute('aria-expanded','true');$('.spec-drawer[data-panel="'+k+'"]',sh).forEach(function(d){d.classList.add('on');});}PANEL=was?null:k;});});
-    GO[sh.getAttribute('data-sheet')]=function(state,n,open){if(state){var sb=$('[data-state-btn="'+state+'"]',sh)[0];if(sb)sb.click();}clearSel();if(n)focus(String(n),true);if(open)ovl(open,true);var fb=$('[data-panel-btn="flow"]',sh)[0];if(fb&&!fb.disabled&&!fb.classList.contains('active'))fb.click();};
+    GO[sh.getAttribute('data-sheet')]=function(state,n,open,noflow){if(state){var sb=$('[data-state-btn="'+state+'"]',sh)[0];if(sb)sb.click();}clearSel();if(n)focus(String(n),true);if(open)ovl(open,true);var fb=noflow?null:$('[data-panel-btn="flow"]',sh)[0];if(fb&&!fb.disabled&&!fb.classList.contains('active'))fb.click();};
   });
 });
 document.addEventListener('click',function(){$('.menu-list').forEach(function(x){x.hidden=true;});});
@@ -246,7 +246,7 @@ function toast(m){TOAST.textContent=m;TOAST.hidden=false;clearTimeout(TT);TT=set
 $('[data-copy]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var t=b.getAttribute('data-copy');var done=function(){toast('복사되었습니다.');};
   var fb=function(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch(x){}a.remove();done();};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fb);}else{fb();}});});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')$('.ovl').forEach(function(o){o.hidden=true;});});
-$('[data-go-sheet]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var id=b.getAttribute('data-go-sheet'),sh=$('.spec-sheet[data-sheet="'+id+'"]')[0];if(!sh)return;var ch=sh.closest('.spec-chapter'),cb=$('[data-chapter-btn="'+ch.getAttribute('data-chapter')+'"]')[0];if(cb)cb.click();var sb=$('[data-sheet-btn="'+id+'"]',ch)[0];if(sb)sb.click();GO[id](b.getAttribute('data-go-state'),b.getAttribute('data-go-n'),b.getAttribute('data-go-open'));$('[data-flow-key]').forEach(function(f){f.classList.toggle('here',f.getAttribute('data-flow-key')===b.getAttribute('data-flow-key'));});});});
+$('[data-go-sheet]').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var id=b.getAttribute('data-go-sheet'),sh=$('.spec-sheet[data-sheet="'+id+'"]')[0];if(!sh)return;var ch=sh.closest('.spec-chapter'),cb=$('[data-chapter-btn="'+ch.getAttribute('data-chapter')+'"]')[0];if(cb)cb.click();var sb=$('[data-sheet-btn="'+id+'"]',ch)[0];if(sb)sb.click();GO[id](b.getAttribute('data-go-state'),b.getAttribute('data-go-n'),b.getAttribute('data-go-open'),b.hasAttribute('data-no-flow'));$('[data-flow-key]').forEach(function(f){f.classList.toggle('here',f.getAttribute('data-flow-key')===b.getAttribute('data-flow-key'));});});});
 $('[data-state-btn],[data-sheet-btn],[data-chapter-btn]').forEach(function(b){b.addEventListener('click',function(){$('[data-flow-key].here').forEach(function(f){f.classList.remove('here');});});});
 // 하단 탭(정책·사용자 흐름·확인 필요)은 사용자가 직접 닫기 전까지 1차·2차 탭을 옮겨도 같은 탭을 펼친 상태로 유지한다.
 function syncPanel(){$('.spec-chapter.on .spec-sheet.on').forEach(function(sh){$('[data-panel-btn]',sh).forEach(function(x){x.classList.remove('active');x.setAttribute('aria-expanded','false');});$('.spec-drawer',sh).forEach(function(d){d.classList.remove('on');});if(!PANEL)return;var b=$('[data-panel-btn="'+PANEL+'"]',sh)[0];if(b&&!b.disabled){b.classList.add('active');b.setAttribute('aria-expanded','true');$('.spec-drawer[data-panel="'+PANEL+'"]',sh).forEach(function(d){d.classList.add('on');});}});}
