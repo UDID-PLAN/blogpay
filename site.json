@@ -6,7 +6,11 @@
     },
     {
       "label": "블로그페이 관리자",
-      "url": "https://bean701.shop.blogpay.co.kr/controller/main"
+      "url": "https://malltest.shop.blogpay.co.kr/controller/main"
+    },
+    {
+      "label": "블로그페이 쇼핑몰",
+      "url": "https://malltest.shop.blogpay.co.kr/"
     },
     {
       "label": "기획요청서",
