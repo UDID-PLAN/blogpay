@@ -770,369 +770,141 @@ TO BE : 신규 가입 시 PRO로 연결되어 PRO 서비스 온보딩 진행
 </div><div class="table-wrap"><table class="index-table release-table">
 <colgroup><col class="w-xs"><col class="w-xs"><col class="w-md"><col class="w-fluid"><col class="w-xs"><col class="w-md"><col class="w-md"><col class="w-fluid"><col class="w-lg"></colgroup>
 <thead><tr><th>이슈 번호</th><th>진행상태</th><th>제목</th><th>내용</th><th>플로우</th><th>기획서</th><th>QA</th><th>관련 이슈</th><th>비고</th></tr></thead>
-<tbody><tr data-status="완료" data-q="2265 [통합/셀러 관리자] 주문 관련 구매/취소 버튼 중복 클릭 방지 배경 : 
-옵션 취소를 요청했는데 payapp 에서 3번 취소가 됨
-
-원인 : 
-주문 취소를 요청했음에도 버튼을 여러번 눌러서 payapp 으로 여러건의 취소 요청을 전송하게됨.
-
-업무 요건
-범위 : 통합관리자 (am) 및 셀러 관리자
-내용 : 
-주문과 관련한 버튼 범위 산출
-ex) 결제 승인, 취소 등등
-한번 클릭시, button disabled 로 변경. 동일옵션 취소가 페이앱에서 3번 처리된 현상 확인 요청 동일옵션 취소가 페이앱에서 3번 처리된 현상 확인 요청
-
-블로그페이에서 3900원 옵션 취소를 1회 진행했는데 페이앱에서 3번 취소되어 확인 요청
-블로그페이에서 취소 진행 후 결제가 취소된게 맞는지 확인 및 이유 확인 부탁드립니다.
-
-===
-
-확인결과 요청이 3번 보내진것이 확인 됩니다.
-해당 부분의 경우 딜레이가 존재하는데 딜레이로 인하여 3번 접수가 된것으로 보입니다.
-관련하여 추가 작업이 예정되어 있으므로 작업 후 회신 드리겠습니다.
-
-관련 내용의 패치가 적용되었습니다.
-이후 1회 클릭 이후 통신이 정상적으로 완료될때까지 버튼이 눌리지 않도록 추가 변경되었습니다.">
-  <td class="nowrap">#2265</td>
-  <td><span class="tag tone-ink">완료</span></td>
-  <td><strong>[통합/셀러 관리자] 주문 관련 구매/취소 버튼 중복 클릭 방지</strong></td>
-  <td class="col-content"><details class="cell-content"><summary><span class="ell">배경 : / 옵션 취소를 요청했는데 Payapp 에서 3번 취소가 됨 / 원인 : / 주문 취소를 요청했음에도 버튼을 여러번 눌러서 payapp 으로 여러건의 취소 요청을 전송하게됨. / 업무 요건 / 범위 : 통합관리자 (am) 및 셀러 관리자 / 내용 : / 주문과 관련한 버튼 범위 산출 / ex) 결제 승인, 취소 등등 / 한번 클릭시, button disabled 로 변경.</span></summary><div>배경 : 
-옵션 취소를 요청했는데 Payapp 에서 3번 취소가 됨
-
-원인 : 
-주문 취소를 요청했음에도 버튼을 여러번 눌러서 payapp 으로 여러건의 취소 요청을 전송하게됨.
-
-업무 요건
-범위 : 통합관리자 (am) 및 셀러 관리자
-내용 : 
-주문과 관련한 버튼 범위 산출
-ex) 결제 승인, 취소 등등
-한번 클릭시, button disabled 로 변경.</div></details></td>
-  <td class="nowrap"><a href="https://flow.team/l/QmzQK" target="_blank" rel="noopener noreferrer">플로우</a></td>
-  <td><span class="mute">-</span></td>
-  <td><span class="mute" title="개발단에서만 확인 가능한 건. 기획 QA 대상 아님">-</span></td>
-  <td><ul class="reflist split"><li><a href="https://flow.team/l/QmNKM" target="_blank" rel="noopener noreferrer">동일옵션 취소가 페이앱에서 3번 처리된 현상 확인 요청</a><details class="cell-content"><summary><span class="ell">블로그페이에서 3900원 옵션 취소를 1회 진행했는데 페이앱에서 3번 취소되어 확인 요청 / 블로그페이에서 취소 진행 후 결제가 취소된게 맞는지 확인 및 이유 확인 부탁드립니다. / 확인결과 요청이 3번 보내진것이 확인 됩니다. / 해당 부분의 경우 딜레이가 존재하는데 딜레이로 인하여 3번 접수가 된것으로 보입니다. / 관련하여 추가 작업이 예정되어 있으므로 작업 후 회신 드리겠습니다. / 관련 내용의 패치가 적용되었습니다. / 이후 1회 클릭 이후 통신이 정상적으로 완료될때까지 버튼이 눌리지 않도록 추가 변경되었습니다.</span></summary><div>블로그페이에서 3900원 옵션 취소를 1회 진행했는데 페이앱에서 3번 취소되어 확인 요청
-블로그페이에서 취소 진행 후 결제가 취소된게 맞는지 확인 및 이유 확인 부탁드립니다.
-
-===
-
-확인결과 요청이 3번 보내진것이 확인 됩니다.
-해당 부분의 경우 딜레이가 존재하는데 딜레이로 인하여 3번 접수가 된것으로 보입니다.
-관련하여 추가 작업이 예정되어 있으므로 작업 후 회신 드리겠습니다.
-
-관련 내용의 패치가 적용되었습니다.
-이후 1회 클릭 이후 통신이 정상적으로 완료될때까지 버튼이 눌리지 않도록 추가 변경되었습니다.</div></details></li></ul></td>
-  <td><span class="mute">-</span></td></tr>
-<tr data-status="완료" data-q="2307 [건의] 취소/환불 일괄처리 기능 개발 서비스 &gt; am 관리자(❌), 판매점 관리자 pro(🟢), 판매점 관리자 basic(🟢), 쇼핑몰(🟢), 주문서(🟢)
-채널 &gt; pc(🟢) mo (🟢)
-우선순위 &gt;🚨긴급 - 핫픽스
-
-개발 배경 &gt;
-스룩 이용하던 판매자 블로그페이로 이전.
-기존 스룩에서는 일괄 승인취소 가능했는데 해당 기능이 없어 불편.
-판매가 많을 때 취소건만 하루에 100건이 넘을 때도 있는데 다 개별로 눌러서
-처리하기 어렵다고 전달.
-
-개발 요건 &gt;
-1. 주문관리 &gt; 취소/환불 메뉴 : 일괄로 처리하는 기능 개발 요청. (현재는 개별 취소 처리만 가능)
-2. 카드 결제만 일괄 승인취소 기능으로 요청. [건의] 취소/환불 일괄처리 기능 개발 [건의] 취소/환불 일괄처리 기능 개발
-
-1. 작업명
-- [건의] 취소/환불 일괄처리 기능 개발
-
-2. 작업내용
-- 주문관리 &gt; 취소/환불 메뉴에서 일괄로 처리하는 기능 개발 요청(현재는 개별 취소 처리만 가능)
-
-3. 요청자
-- 제휴사업팀 이수훈 과장
-
-4. 작업배경
-- 스룩 이용하던 판매자 블로그페이로 이전
-- 기존 스룩에서는 일괄 승인취소 가능했는데 해당 기능이 없어 불편해서 개선 요청
-- 판매가 많을 때 취소건만 하루에 100건이 넘을 때도 있는데 다 개별로 눌러서 처리하기 어렵다고 전달
-
-5. 이슈사항
-- 카드결제, 무통장 어떤 수준의 일괄취소 기능인 지 확인중
-
-===
-
-카드결제만, 일괄 승인취소 기능으로 요청">
-  <td class="nowrap">#2307</td>
-  <td><span class="tag tone-ink">완료</span></td>
-  <td><strong>[건의] 취소/환불 일괄처리 기능 개발</strong></td>
-  <td class="col-content"><details class="cell-content"><summary><span class="ell">서비스 &gt; AM 관리자(❌), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢) / 채널 &gt; PC(🟢) MO (🟢) / 우선순위 &gt;🚨긴급 - 핫픽스 / 개발 배경 &gt; / 스룩 이용하던 판매자 블로그페이로 이전. / 기존 스룩에서는 일괄 승인취소 가능했는데 해당 기능이 없어 불편. / 판매가 많을 때 취소건만 하루에 100건이 넘을 때도 있는데 다 개별로 눌러서 / 처리하기 어렵다고 전달. / 개발 요건 &gt; / 1. 주문관리 &gt; 취소/환불 메뉴 : 일괄로 처리하는 기능 개발 요청. (현재는 개별 취소 처리만 가능) / 2. 카드 결제만 일괄 승인취소 기능으로 요청.</span></summary><div>서비스 &gt; AM 관리자(❌), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢)
-채널 &gt; PC(🟢) MO (🟢)
-우선순위 &gt;🚨긴급 - 핫픽스
-
-개발 배경 &gt;
-스룩 이용하던 판매자 블로그페이로 이전.
-기존 스룩에서는 일괄 승인취소 가능했는데 해당 기능이 없어 불편.
-판매가 많을 때 취소건만 하루에 100건이 넘을 때도 있는데 다 개별로 눌러서
-처리하기 어렵다고 전달.
-
-개발 요건 &gt;
-1. 주문관리 &gt; 취소/환불 메뉴 : 일괄로 처리하는 기능 개발 요청. (현재는 개별 취소 처리만 가능)
-2. 카드 결제만 일괄 승인취소 기능으로 요청.</div></details></td>
-  <td class="nowrap"><a href="https://flow.team/l/QwYnq" target="_blank" rel="noopener noreferrer">플로우</a></td>
-  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1UMzehhC-S4rVOqcp4u2hQl4sihAlR_Xg/view" target="_blank" rel="noopener noreferrer">취소환불일괄처리 V1.1 (261020)</a></li></ul></td>
-  <td><span class="tag tone-amber">작업필요</span></td>
-  <td><ul class="reflist split"><li><a href="https://flow.team/l/Qw8Ya" target="_blank" rel="noopener noreferrer">[건의] 취소/환불 일괄처리 기능 개발</a><details class="cell-content"><summary><span class="ell">1. 작업명 / - [건의] 취소/환불 일괄처리 기능 개발 / 2. 작업내용 / - 주문관리 &gt; 취소/환불 메뉴에서 일괄로 처리하는 기능 개발 요청(현재는 개별 취소 처리만 가능) / 3. 요청자 / - 제휴사업팀 이수훈 과장 / 4. 작업배경 / - 스룩 이용하던 판매자 블로그페이로 이전 / - 기존 스룩에서는 일괄 승인취소 가능했는데 해당 기능이 없어 불편해서 개선 요청 / - 판매가 많을 때 취소건만 하루에 100건이 넘을 때도 있는데 다 개별로 눌러서 처리하기 어렵다고 전달 / 5. 이슈사항 / - 카드결제, 무통장 어떤 수준의 일괄취소 기능인 지 확인중 / 카드결제만, 일괄 승인취소 기능으로 요청</span></summary><div>1. 작업명
-- [건의] 취소/환불 일괄처리 기능 개발
-
-2. 작업내용
-- 주문관리 &gt; 취소/환불 메뉴에서 일괄로 처리하는 기능 개발 요청(현재는 개별 취소 처리만 가능)
-
-3. 요청자
-- 제휴사업팀 이수훈 과장
-
-4. 작업배경
-- 스룩 이용하던 판매자 블로그페이로 이전
-- 기존 스룩에서는 일괄 승인취소 가능했는데 해당 기능이 없어 불편해서 개선 요청
-- 판매가 많을 때 취소건만 하루에 100건이 넘을 때도 있는데 다 개별로 눌러서 처리하기 어렵다고 전달
-
-5. 이슈사항
-- 카드결제, 무통장 어떤 수준의 일괄취소 기능인 지 확인중
-
-===
-
-카드결제만, 일괄 승인취소 기능으로 요청</div></details></li></ul></td>
-  <td><span class="mute">-</span></td></tr>
-<tr data-status="완료" data-q="2276 상품페이지 배너 view on/off 관련 수정 주문서의 경우 상품 결제 수단에 따라 배너 on / off 가 결정되나
-쇼핑몰의 경우는 상점 결제 수단에 따라 결정되므로
-단품 일때와 쇼핑몰일때의 기준이 동일하도록 작업">
-  <td class="nowrap">#2276</td>
-  <td><span class="tag tone-ink">완료</span></td>
-  <td><strong>상품페이지 배너 view on/off 관련 수정</strong></td>
-  <td class="col-content"><details class="cell-content"><summary><span class="ell">주문서의 경우 상품 결제 수단에 따라 배너 on / off 가 결정되나 / 쇼핑몰의 경우는 상점 결제 수단에 따라 결정되므로 / 단품 일때와 쇼핑몰일때의 기준이 동일하도록 작업</span></summary><div>주문서의 경우 상품 결제 수단에 따라 배너 on / off 가 결정되나
-쇼핑몰의 경우는 상점 결제 수단에 따라 결정되므로
-단품 일때와 쇼핑몰일때의 기준이 동일하도록 작업</div></details></td>
-  <td class="nowrap"><a href="https://flow.team/l/QpFpv" target="_blank" rel="noopener noreferrer">플로우</a></td>
-  <td><span class="mute">-</span></td>
-  <td><span class="tag tone-amber">작업필요</span></td>
-  <td><span class="mute">-</span></td>
-  <td><span class="mute">-</span></td></tr>
-<tr data-status="진행" data-q="2149 am관리자 sms/알림톡 차단 기능 추가 am관리자에서 휴대폰 번호 등록 시 전체 판매점에서 발송하는 sms/알림톡 차단 기능 추가 요청 드립니다.">
-  <td class="nowrap">#2149</td>
-  <td><span class="tag tone-blue">진행</span></td>
-  <td><strong>AM관리자 SMS/알림톡 차단 기능 추가</strong></td>
-  <td class="col-content"><details class="cell-content"><summary><span class="ell">AM관리자에서 휴대폰 번호 등록 시 전체 판매점에서 발송하는 SMS/알림톡 차단 기능 추가 요청 드립니다.</span></summary><div>AM관리자에서 휴대폰 번호 등록 시 전체 판매점에서 발송하는 SMS/알림톡 차단 기능 추가 요청 드립니다.</div></details></td>
-  <td class="nowrap"><a href="https://flow.team/l/1maHy" target="_blank" rel="noopener noreferrer">플로우</a></td>
-  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1dGKS0ELXr0VYUjo-Ar7K_bp4RPc05GtS/view" target="_blank" rel="noopener noreferrer">AM관리자 SMS, 알림톡 차단 기능 추가</a></li></ul></td>
-  <td><span class="tag tone-amber">작업필요</span></td>
-  <td><span class="mute">-</span></td>
-  <td><span class="mute">-</span></td></tr>
-<tr data-status="진행" data-q="2032 페이앱 탈퇴회원 처리 종류 &gt; 개선 (🟠)
-서비스 &gt; am 관리자(🟢), 판매점 관리자 pro(🟢), 판매점 관리자 basic(🟢), 쇼핑몰(🟢), 주문서(🟢)
+<tbody><tr data-status="요청" data-q="2324 구매자 취소요청시 sms 금액오류 종류 &gt; 오류 (🟠)
+서비스 &gt; am 관리자(-), 판매점 관리자 pro(-), 판매점 관리자 basic(-), 쇼핑몰(🟢), 주문서(🟢)
 채널 &gt; pc (🟢) mo (🟢)
-우선순위 &gt; 보통 [#2148] 적립금 자동 소멸 기능 추가 [#2148] 적립금 자동 소멸 기능 추가
-
-적립금 설정에 자동 소멸 기능 설정 기능 추가 요청 드립니다. (적립금 관련 로그 내역 확인 후)
-
-===
-
-현재 tblsavedmoneyhistory 테이블에 create_at 인덱스를 추가해야 하는데, 데이터량이 많아 바로 진행할 경우 db에 무리가 갈 수 있다는 의견이 있었습니다.
-
-작업을 위해 탈퇴 회원과 미사용 상점의 데이터를 먼저 삭제한 후 인덱스를 생성하기로 했습니다.
-
-다만, 미사용 상점 체크는 이사님께 siteid를 전달해 확인을 받아야 하는데, 이사님께서 이번 주 금요일까지 휴가이신 관계로 전체적인 일정은 다음 주로 미뤄지게 되었습니다. 다음 주에 미사용 상점 리스트를 회신받는 대로 데이터 삭제 후 인덱스 작업을 진행할 예정입니다.
-
-===
-
-철희 과장님과 논의한 결과, 이슈가 되었던 인덱스 추가 문제로 인해
-#2032 페이앱 탈퇴회원 처리 선작업 및 데이터 정리가 우선 진행되어야 합니다.
-
-개발 일정 : 기존 일정대로 먼저 진행
-운영 반영 일정 : #2032 작업 완료 및 데이터 정리 이후(1월 이후)로 연기
-
-위 내용에 따라 개발은 선행하되, 운영 배포 일정만 1월 이후로 조정하여 진행.
-
-===
-
-[#2326] 페이앱 api v2 적용 업무 우선순위 문제로, 잠시 홀딩합니다. [#2326] 페이앱 api v2 적용 [#2326] 페이앱 api v2 적용
-
-종류 &gt; 개선 (🟠)
-서비스 &gt;
-am 관리자(-), 판매점 관리자 pro(🟢), 판매점 관리자 basic(🟢), 쇼핑몰(🟢), 주문서(🟢)
-채널 &gt; pc (🟢) mo (🟢)
-우선순위 &gt; 높음 ✨
 
 개발 배경
-최근 보안 이슈로 payapp api 의 개선 필요.
-v2 개발.
-페이앱 docs : https://docs.payapp.kr/dev_center01.html
+as-is 오류
+개발팀 내부 테스트 중 발견
 
 개발 요건
-v2 적용.">
-  <td class="nowrap">#2032</td>
-  <td><span class="tag tone-blue">진행</span></td>
-  <td><strong>페이앱 탈퇴회원 처리</strong></td>
-  <td class="col-content"><details class="cell-content"><summary><span class="ell">종류 &gt; 개선 (🟠) / 서비스 &gt; AM 관리자(🟢), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢) / 채널 &gt; PC (🟢) MO (🟢) / 우선순위 &gt; 보통</span></summary><div>종류 &gt; 개선 (🟠)
-서비스 &gt; AM 관리자(🟢), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢)
-채널 &gt; PC (🟢) MO (🟢)
-우선순위 &gt; 보통</div></details></td>
-  <td class="nowrap"><a href="https://flow.team/l/Qa1Vu" target="_blank" rel="noopener noreferrer">플로우</a></td>
-  <td><span class="mute">-</span></td>
-  <td><span class="tag tone-amber">작업필요</span></td>
-  <td><ul class="reflist split"><li><a href="https://flow.team/l/1maqS" target="_blank" rel="noopener noreferrer">[#2148] 적립금 자동 소멸 기능 추가</a><details class="cell-content"><summary><span class="ell">적립금 설정에 자동 소멸 기능 설정 기능 추가 요청 드립니다. (적립금 관련 로그 내역 확인 후) / 현재 tblSavedMoneyHistory 테이블에 create_at 인덱스를 추가해야 하는데, 데이터량이 많아 바로 진행할 경우 DB에 무리가 갈 수 있다는 의견이 있었습니다. / 작업을 위해 탈퇴 회원과 미사용 상점의 데이터를 먼저 삭제한 후 인덱스를 생성하기로 했습니다. / 다만, 미사용 상점 체크는 이사님께 siteId를 전달해 확인을 받아야 하는데, 이사님께서 이번 주 금요일까지 휴가이신 관계로 전체적인 일정은 다음 주로 미뤄지게 되었습니다. 다음 주에 미사용 상점 리스트를 회신받는 대로 데이터 삭제 후 인덱스 작업을 진행할 예정입니다. / 철희 과장님과 논의한 결과, 이슈가 되었던 인덱스 추가 문제로 인해 / #2032 페이앱 탈퇴회원 처리 선작업 및 데이터 정리가 우선 진행되어야 합니다. / 개발 일정 : 기존 일정대로 먼저 진행 / 운영 반영 일정 : #2032 작업 완료 및 데이터 정리 이후(1월 이후)로 연기 / 위 내용에 따라 개발은 선행하되, 운영 배포 일정만 1월 이후로 조정하여 진행. / [#2326] 페이앱 API v2 적용 업무 우선순위 문제로, 잠시 홀딩합니다.</span></summary><div>적립금 설정에 자동 소멸 기능 설정 기능 추가 요청 드립니다. (적립금 관련 로그 내역 확인 후)
-
-===
-
-현재 tblSavedMoneyHistory 테이블에 create_at 인덱스를 추가해야 하는데, 데이터량이 많아 바로 진행할 경우 DB에 무리가 갈 수 있다는 의견이 있었습니다.
-
-작업을 위해 탈퇴 회원과 미사용 상점의 데이터를 먼저 삭제한 후 인덱스를 생성하기로 했습니다.
-
-다만, 미사용 상점 체크는 이사님께 siteId를 전달해 확인을 받아야 하는데, 이사님께서 이번 주 금요일까지 휴가이신 관계로 전체적인 일정은 다음 주로 미뤄지게 되었습니다. 다음 주에 미사용 상점 리스트를 회신받는 대로 데이터 삭제 후 인덱스 작업을 진행할 예정입니다.
-
-===
-
-철희 과장님과 논의한 결과, 이슈가 되었던 인덱스 추가 문제로 인해
-#2032 페이앱 탈퇴회원 처리 선작업 및 데이터 정리가 우선 진행되어야 합니다.
-
-개발 일정 : 기존 일정대로 먼저 진행
-운영 반영 일정 : #2032 작업 완료 및 데이터 정리 이후(1월 이후)로 연기
-
-위 내용에 따라 개발은 선행하되, 운영 배포 일정만 1월 이후로 조정하여 진행.
-
-===
-
-[#2326] 페이앱 API v2 적용 업무 우선순위 문제로, 잠시 홀딩합니다.</div></details></li><li><a href="https://flow.team/l/QNZZT" target="_blank" rel="noopener noreferrer">[#2326] 페이앱 API v2 적용</a><details class="cell-content"><summary><span class="ell">종류 &gt; 개선 (🟠) / 서비스 &gt; / AM 관리자(-), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢) / 채널 &gt; PC (🟢) MO (🟢) / 우선순위 &gt; 높음 ✨ / 개발 배경 / 최근 보안 이슈로 Payapp api 의 개선 필요. / v2 개발. / 페이앱 docs : https://docs.payapp.kr/dev_center01.html / 개발 요건 / v2 적용.</span></summary><div>종류 &gt; 개선 (🟠)
-서비스 &gt;
-AM 관리자(-), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢)
-채널 &gt; PC (🟢) MO (🟢)
-우선순위 &gt; 높음 ✨
-
-개발 배경
-최근 보안 이슈로 Payapp api 의 개선 필요.
-v2 개발.
-페이앱 docs : <a href="https://docs.payapp.kr/dev_center01.html" target="_blank" rel="noopener noreferrer">https://docs.payapp.kr/dev_center01.html</a>
-
-개발 요건
-v2 적용.</div></details></li></ul></td>
-  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1PSA0WuNAjw-Cz8BkqEKeFvBidaY6_0ma/view" target="_blank" rel="noopener noreferrer">적립금 자동 소멸 기능 추가 기획</a></li></ul></td></tr>
-<tr data-status="진행" data-q="2096 상품 &gt; 쿠폰/적립금 사용 불가 기능 추가 상품 등록/수정 시 쿠폰/적립금 사용 불가 기능 추가 요청 드립니다.
-
-추가 요건 : 
-운영 이슈 - [건의]직접수령 일괄 설정 기능 제공 요청 추가. [건의]직접수령 일괄 설정 기능 제공 요청 [건의]직접수령 일괄 설정 기능 제공 요청
-
-직접수령 일괄 설정 가능하도록 기능 제공 요청주셔서 전달 드립니다.
-
-===
-
-해당 기능 관련해서 상점에서 지속적으로 문의하고 있는 부분으로 가능 여부 확인 부탁드립니다.">
-  <td class="nowrap">#2096</td>
-  <td><span class="tag tone-blue">진행</span></td>
-  <td><strong>상품 &gt; 쿠폰/적립금 사용 불가 기능 추가</strong></td>
-  <td class="col-content"><details class="cell-content"><summary><span class="ell">상품 등록/수정 시 쿠폰/적립금 사용 불가 기능 추가 요청 드립니다. / 추가 요건 : / 운영 이슈 - [건의]직접수령 일괄 설정 기능 제공 요청 추가.</span></summary><div>상품 등록/수정 시 쿠폰/적립금 사용 불가 기능 추가 요청 드립니다.
-
-추가 요건 : 
-운영 이슈 - [건의]직접수령 일괄 설정 기능 제공 요청 추가.</div></details></td>
-  <td class="nowrap"><a href="https://flow.team/l/16Sj5" target="_blank" rel="noopener noreferrer">플로우</a></td>
-  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1uWLk9CyqEliz-kUId9zisnbrTsloD2bY/view" target="_blank" rel="noopener noreferrer">쿠폰, 적립금 사용 불가 기능 추가 v1.7 (261103)</a></li></ul></td>
-  <td><span class="tag tone-amber">작업필요</span></td>
-  <td><ul class="reflist split"><li><a href="https://flow.team/l/QwjUM" target="_blank" rel="noopener noreferrer">[건의]직접수령 일괄 설정 기능 제공 요청</a><details class="cell-content"><summary><span class="ell">직접수령 일괄 설정 가능하도록 기능 제공 요청주셔서 전달 드립니다. / 해당 기능 관련해서 상점에서 지속적으로 문의하고 있는 부분으로 가능 여부 확인 부탁드립니다.</span></summary><div>직접수령 일괄 설정 가능하도록 기능 제공 요청주셔서 전달 드립니다.
-
-===
-
-해당 기능 관련해서 상점에서 지속적으로 문의하고 있는 부분으로 가능 여부 확인 부탁드립니다.</div></details></li></ul></td>
-  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1YTOpEozA8HouYP1D8r0iNA9prkDggmmI/view?usp=drive_link" target="_blank" rel="noopener noreferrer">참고 이미지</a></li></ul></td></tr>
-<tr data-status="진행" data-q="2305 글로벌 구매대행 서비스(몰테일) 연동 서비스 &gt; am 관리자(❌), 판매점 관리자(🟢), 쇼핑몰(🟢), 주문서(🟢)
-채널 &gt;  pc (🟢) mo (🟢)
-
-개발 배경
-몰테일(https://post.malltail.com/)에서 블로그페이로 제휴 사업 제안
-제휴 마케팅팀 검토 요청 및 추진 확정
-
-주의 및 고려할 사항
-현재 웹서버에서 접근 제한되어있는 ip 해제 처리 필요 (@최철희 과장님 검토진행) 몰테일 연동 검토 요청 몰테일 연동 검토 요청
-
-1. 작업명
-- 몰테일 연동 검토 요청
-
-2. 작업내용
-- 몰테일 해외 고객 주문 시스템 연동 검토
-
-3. 이슈사항
-- 기존에 검토 요청 진행했다고 문의
-
-4. 확인 요청자
-- 제휴사업팀 윤동근 팀장">
-  <td class="nowrap">#2305</td>
-  <td><span class="tag tone-blue">진행</span></td>
-  <td><strong>글로벌 구매대행 서비스(몰테일) 연동</strong></td>
-  <td class="col-content"><details class="cell-content"><summary><span class="ell">서비스 &gt; AM 관리자(❌), 판매점 관리자(🟢), 쇼핑몰(🟢), 주문서(🟢) / 채널 &gt;  PC (🟢) MO (🟢) / 개발 배경 / 몰테일(https://post.malltail.com/)에서 블로그페이로 제휴 사업 제안 / 제휴 마케팅팀 검토 요청 및 추진 확정 / 주의 및 고려할 사항 / 현재 웹서버에서 접근 제한되어있는 IP 해제 처리 필요 (@최철희 과장님 검토진행)</span></summary><div>서비스 &gt; AM 관리자(❌), 판매점 관리자(🟢), 쇼핑몰(🟢), 주문서(🟢)
-채널 &gt;  PC (🟢) MO (🟢)
-
-개발 배경
-몰테일(<a href="https://post.malltail.com/)에서" target="_blank" rel="noopener noreferrer">https://post.malltail.com/)에서</a> 블로그페이로 제휴 사업 제안
-제휴 마케팅팀 검토 요청 및 추진 확정
-
-주의 및 고려할 사항
-현재 웹서버에서 접근 제한되어있는 IP 해제 처리 필요 (@최철희 과장님 검토진행)</div></details></td>
-  <td class="nowrap"><a href="https://flow.team/l/QwYgN" target="_blank" rel="noopener noreferrer">플로우</a></td>
-  <td><div class="vbtns"><a class="btn primary" href="https://udid-plan.github.io/blogpay/plans/2701/2026-11-11-blogpay-moltail-screen-spec.html" target="_blank" rel="noopener noreferrer" title="몰테일 화면정의서 (2026-11-11)">기획서 HTML</a></div></td>
-  <td><span class="tag tone-amber">작업필요</span></td>
-  <td><ul class="reflist split"><li><a href="https://flow.team/l/Qw33N" target="_blank" rel="noopener noreferrer">몰테일 연동 검토 요청</a><details class="cell-content"><summary><span class="ell">1. 작업명 / - 몰테일 연동 검토 요청 / 2. 작업내용 / - 몰테일 해외 고객 주문 시스템 연동 검토 / 3. 이슈사항 / - 기존에 검토 요청 진행했다고 문의 / 4. 확인 요청자 / - 제휴사업팀 윤동근 팀장</span></summary><div>1. 작업명
-- 몰테일 연동 검토 요청
-
-2. 작업내용
-- 몰테일 해외 고객 주문 시스템 연동 검토
-
-3. 이슈사항
-- 기존에 검토 요청 진행했다고 문의
-
-4. 확인 요청자
-- 제휴사업팀 윤동근 팀장</div></details></li></ul></td>
-  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1rn5sqGiKvHHGiFI77q0gG_M-gU7xh9vX/view" target="_blank" rel="noopener noreferrer">몰테일 서비스 소개서 V0.1</a></li><li><a href="https://drive.google.com/file/d/1f3ytA17yJD3tz4L-IVnQZk-UhRc4nSOy/view" target="_blank" rel="noopener noreferrer">몰테일 연동 건 검토 요청서</a></li></ul></td></tr>
-<tr data-status="진행" data-q="2264 seo 및 ai 검색 최적화 (aeo/geo) gpt·gemini 검색에서 블로그페이와 판매자 상품을 잘 노출시키는 작업
-
-핵심 포인트만 말하면:
-목표: gpt·gemini 등 ai 검색에서 블로그페이 솔루션과 판매자 상품이 검색·추천되도록 개선
-개선 대상: 블로그페이 자체 솔루션, 블로그페이 판매자 쇼핑몰 및 상품
-솔루션 개선: 기능·요금제·업종별 소개, 이용 방법, faq, 고객 사례 페이지 강화
-상품 개선: 상품명, 가격, 재고, 이미지, 설명, 브랜드, 카테고리, 배송·교환 정보를 명확하게 구성
-검색 최적화: 페이지 제목·설명, 고유 url, 내부 링크, 구조화 데이터, 검색 수집 환경 개선
-판매자 지원:  원산지,브랜드,제조사 등 필요 시 상품 정보 작성 가이드와 필수 정보 누락 안내 제공
-중요한 요소: ai가 블로그페이의 기능과 판매자 상품 정보를 쉽게 수집하고 정확하게 이해할 수 있어야 함
-주의점: 상품상세뿐 아니라 상품목록, 카테고리, 쇼핑몰 소개, faq 등 공개 페이지도 함께 개선해야 함
-
-ai 검색 노출 강화는 블로그페이 자체 정보와 판매자 상품 정보를 명확하게 정리해 gpt·gemini 등에서 검색과 추천이 잘되도록 만드는 작업">
-  <td class="nowrap">#2264</td>
-  <td><span class="tag tone-blue">진행</span></td>
-  <td><strong>SEO 및 AI 검색 최적화 (AEO/GEO)</strong></td>
-  <td class="col-content"><details class="cell-content"><summary><span class="ell">GPT·Gemini 검색에서 블로그페이와 판매자 상품을 잘 노출시키는 작업 / 핵심 포인트만 말하면: / 목표: GPT·Gemini 등 AI 검색에서 블로그페이 솔루션과 판매자 상품이 검색·추천되도록 개선 / 개선 대상: 블로그페이 자체 솔루션, 블로그페이 판매자 쇼핑몰 및 상품 / 솔루션 개선: 기능·요금제·업종별 소개, 이용 방법, FAQ, 고객 사례 페이지 강화 / 상품 개선: 상품명, 가격, 재고, 이미지, 설명, 브랜드, 카테고리, 배송·교환 정보를 명확하게 구성 / 검색 최적화: 페이지 제목·설명, 고유 URL, 내부 링크, 구조화 데이터, 검색 수집 환경 개선 / 판매자 지원:  원산지,브랜드,제조사 등 필요 시 상품 정보 작성 가이드와 필수 정보 누락 안내 제공 / 중요한 요소: AI가 블로그페이의 기능과 판매자 상품 정보를 쉽게 수집하고 정확하게 이해할 수 있어야 함 / 주의점: 상품상세뿐 아니라 상품목록, 카테고리, 쇼핑몰 소개, FAQ 등 공개 페이지도 함께 개선해야 함 / AI 검색 노출 강화는 블로그페이 자체 정보와 판매자 상품 정보를 명확하게 정리해 GPT·Gemini 등에서 검색과 추천이 잘되도록 만드는 작업</span></summary><div>GPT·Gemini 검색에서 블로그페이와 판매자 상품을 잘 노출시키는 작업
-
-핵심 포인트만 말하면:
-목표: GPT·Gemini 등 AI 검색에서 블로그페이 솔루션과 판매자 상품이 검색·추천되도록 개선
-개선 대상: 블로그페이 자체 솔루션, 블로그페이 판매자 쇼핑몰 및 상품
-솔루션 개선: 기능·요금제·업종별 소개, 이용 방법, FAQ, 고객 사례 페이지 강화
-상품 개선: 상품명, 가격, 재고, 이미지, 설명, 브랜드, 카테고리, 배송·교환 정보를 명확하게 구성
-검색 최적화: 페이지 제목·설명, 고유 URL, 내부 링크, 구조화 데이터, 검색 수집 환경 개선
-판매자 지원:  원산지,브랜드,제조사 등 필요 시 상품 정보 작성 가이드와 필수 정보 누락 안내 제공
-중요한 요소: AI가 블로그페이의 기능과 판매자 상품 정보를 쉽게 수집하고 정확하게 이해할 수 있어야 함
-주의점: 상품상세뿐 아니라 상품목록, 카테고리, 쇼핑몰 소개, FAQ 등 공개 페이지도 함께 개선해야 함
-
-AI 검색 노출 강화는 블로그페이 자체 정보와 판매자 상품 정보를 명확하게 정리해 GPT·Gemini 등에서 검색과 추천이 잘되도록 만드는 작업</div></details></td>
-  <td class="nowrap"><a href="https://flow.team/l/QBKi1" target="_blank" rel="noopener noreferrer">플로우</a></td>
-  <td><div class="vbtns"><a class="btn primary" href="https://udid-plan.github.io/blogpay/plans/2701/GEO_%EB%B6%84%EC%84%9D_%EB%82%B4%EC%9A%A9.html" target="_blank" rel="noopener noreferrer" title="GEO 분석 내용">기획서 HTML</a></div></td>
-  <td><span class="mute" title="개발단에서만 확인 가능한 건. 기획 QA 대상 아님">-</span></td>
-  <td><span class="mute">-</span></td>
-  <td><span class="mute">-</span></td></tr>
-<tr data-status="요청" data-q="2256 현금영수증 조회 관련 기능 추가 요청 현금영수증 발급현황에서 기능 추가 건의 사항 전달 드립니다.
-1. 현금영수증 발급현황에 결제 수단별 현금영수증 조회 기능 추가 건의
-2. 현금영수증 발급현황에 엑셀 다운로드 기능 추가 건의
-
-현재 전체 주문관리에서는 발행일 기준 현금영수증 조회가 불가능한데 현금 영수증 발급 현황에 기능 추가가 어렵다면 전체 주문관리에서 발행일 기준 현금영수증 조회가 가능하도록 처리가 되어도 조회가 가능할 것 같아 건의 사항 전달 드립니다.">
-  <td class="nowrap">#2256</td>
+sms 발송시 취소금액 0원 표기 오류 수정">
+  <td class="nowrap">#2324</td>
   <td><span class="tag tone-mute">요청</span></td>
-  <td><strong>현금영수증 조회 관련 기능 추가 요청</strong></td>
-  <td class="col-content"><details class="cell-content"><summary><span class="ell">현금영수증 발급현황에서 기능 추가 건의 사항 전달 드립니다. / 1. 현금영수증 발급현황에 결제 수단별 현금영수증 조회 기능 추가 건의 / 2. 현금영수증 발급현황에 엑셀 다운로드 기능 추가 건의 / 현재 전체 주문관리에서는 발행일 기준 현금영수증 조회가 불가능한데 현금 영수증 발급 현황에 기능 추가가 어렵다면 전체 주문관리에서 발행일 기준 현금영수증 조회가 가능하도록 처리가 되어도 조회가 가능할 것 같아 건의 사항 전달 드립니다.</span></summary><div>현금영수증 발급현황에서 기능 추가 건의 사항 전달 드립니다.
-1. 현금영수증 발급현황에 결제 수단별 현금영수증 조회 기능 추가 건의
-2. 현금영수증 발급현황에 엑셀 다운로드 기능 추가 건의
+  <td><strong>구매자 취소요청시 SMS 금액오류</strong></td>
+  <td class="col-content"><details class="cell-content"><summary><span class="ell">종류 &gt; 오류 (🟠) / 서비스 &gt; AM 관리자(-), 판매점 관리자 PRO(-), 판매점 관리자 BASIC(-), 쇼핑몰(🟢), 주문서(🟢) / 채널 &gt; PC (🟢) MO (🟢) / 개발 배경 / as-is 오류 / 개발팀 내부 테스트 중 발견 / 개발 요건 / SMS 발송시 취소금액 0원 표기 오류 수정</span></summary><div>종류 &gt; 오류 (🟠)
+서비스 &gt; AM 관리자(-), 판매점 관리자 PRO(-), 판매점 관리자 BASIC(-), 쇼핑몰(🟢), 주문서(🟢)
+채널 &gt; PC (🟢) MO (🟢)
 
-현재 전체 주문관리에서는 발행일 기준 현금영수증 조회가 불가능한데 현금 영수증 발급 현황에 기능 추가가 어렵다면 전체 주문관리에서 발행일 기준 현금영수증 조회가 가능하도록 처리가 되어도 조회가 가능할 것 같아 건의 사항 전달 드립니다.</div></details></td>
-  <td class="nowrap"><a href="https://flow.team/l/QAO36" target="_blank" rel="noopener noreferrer">플로우</a></td>
-  <td><div class="vbtns"><a class="btn primary" href="https://udid-plan.github.io/blogpay/plans/2701/%ED%98%84%EA%B8%88%EC%98%81%EC%88%98%EC%A6%9D_%EB%B0%9C%EA%B8%89%ED%98%84%ED%99%A9_%EA%B8%B0%EB%8A%A5%EA%B0%9C%EC%84%A0.html" target="_blank" rel="noopener noreferrer" title="현금영수증 발급현황 기능개선">기획서 HTML</a></div></td>
+개발 배경
+as-is 오류
+개발팀 내부 테스트 중 발견
+
+개발 요건
+SMS 발송시 취소금액 0원 표기 오류 수정</div></details></td>
+  <td class="nowrap"><a href="https://flow.team/l/Qya8N" target="_blank" rel="noopener noreferrer">플로우</a></td>
+  <td><span class="mute">-</span></td>
+  <td><span class="tag tone-amber">작업필요</span></td>
+  <td><span class="mute">-</span></td>
+  <td><span class="mute">-</span></td></tr>
+<tr data-status="요청" data-q="2319 회원 혜택 표기 관련 확인 요청 종류 &gt; 오류 (🟠)
+서비스 &gt; am 관리자(-), 판매점 관리자 pro(-), 판매점 관리자 basic(-), 쇼핑몰(🟢), 주문서(🟢)
+채널 &gt; pc (🟢) mo (🟢)
+개발 요건 &gt; 이미지 오류 해결">
+  <td class="nowrap">#2319</td>
+  <td><span class="tag tone-mute">요청</span></td>
+  <td><strong>회원 혜택 표기 관련 확인 요청</strong></td>
+  <td class="col-content"><details class="cell-content"><summary><span class="ell">종류 &gt; 오류 (🟠) / 서비스 &gt; AM 관리자(-), 판매점 관리자 PRO(-), 판매점 관리자 BASIC(-), 쇼핑몰(🟢), 주문서(🟢) / 채널 &gt; PC (🟢) MO (🟢) / 개발 요건 &gt; 이미지 오류 해결</span></summary><div>종류 &gt; 오류 (🟠)
+서비스 &gt; AM 관리자(-), 판매점 관리자 PRO(-), 판매점 관리자 BASIC(-), 쇼핑몰(🟢), 주문서(🟢)
+채널 &gt; PC (🟢) MO (🟢)
+개발 요건 &gt; 이미지 오류 해결</div></details></td>
+  <td class="nowrap"><a href="https://flow.team/l/QNZHA" target="_blank" rel="noopener noreferrer">플로우</a></td>
+  <td><span class="mute">-</span></td>
+  <td><span class="tag tone-amber">작업필요</span></td>
+  <td><span class="mute">-</span></td>
+  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1AEbcdAb4437SriUjipYYxEDnVbTdfSpe/view?usp=drive_link" target="_blank" rel="noopener noreferrer">참고 이미지</a></li></ul></td></tr>
+<tr data-status="요청" data-q="2323 매거진 게시판 개발 종류 &gt; 신규 (🟠)
+서비스 &gt; am 관리자(-), 판매점 관리자 pro(🟢), 판매점 관리자 basic(🟢), 쇼핑몰(🟢), 주문서(🟢)
+채널 &gt; pc (🟢) mo (🟢)
+우선순위 &gt; 높음 ✨
+
+개발 배경
+팬톡으로 타서비스로 이관 상담 문의 발생
+니즈 중 매거진 게시판 필요">
+  <td class="nowrap">#2323</td>
+  <td><span class="tag tone-mute">요청</span></td>
+  <td><strong>매거진 게시판 개발</strong></td>
+  <td class="col-content"><details class="cell-content"><summary><span class="ell">종류 &gt; 신규 (🟠) / 서비스 &gt; AM 관리자(-), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢) / 채널 &gt; PC (🟢) MO (🟢) / 우선순위 &gt; 높음 ✨ / 개발 배경 / 팬톡으로 타서비스로 이관 상담 문의 발생 / 니즈 중 매거진 게시판 필요</span></summary><div>종류 &gt; 신규 (🟠)
+서비스 &gt; AM 관리자(-), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢)
+채널 &gt; PC (🟢) MO (🟢)
+우선순위 &gt; 높음 ✨
+
+개발 배경
+팬톡으로 타서비스로 이관 상담 문의 발생
+니즈 중 매거진 게시판 필요</div></details></td>
+  <td class="nowrap"><a href="https://flow.team/l/QNJEX" target="_blank" rel="noopener noreferrer">플로우</a></td>
+  <td><div class="vbtns"><a class="btn primary" href="https://udid-plan.github.io/blogpay/plans/2701/magazine-board.html" target="_blank" rel="noopener noreferrer" title="매거진 게시판 기획 (HTML)">기획서 HTML</a></div></td>
+  <td><span class="tag tone-amber">작업필요</span></td>
+  <td><span class="mute">-</span></td>
+  <td><span class="mute">-</span></td></tr>
+<tr data-status="요청" data-q="2281 회원 무료배송 기능 종류 &gt; 신규 (🟠)
+서비스 &gt; am 관리자(-), 판매점 관리자 pro(🟢), 판매점 관리자 basic(🟢), 쇼핑몰(🟢), 주문서(🟢)
+채널 &gt; pc (🟢) mo (🟢)
+우선순위 &gt; 높음 ✨
+
+개발 배경
+팬톡으로 회원에게 무료배송 제공 가능 기능 문의 들어옴.
+=&gt; 사장님 요청 사항">
+  <td class="nowrap">#2281</td>
+  <td><span class="tag tone-mute">요청</span></td>
+  <td><strong>회원 무료배송 기능</strong></td>
+  <td class="col-content"><details class="cell-content"><summary><span class="ell">종류 &gt; 신규 (🟠) / 서비스 &gt; AM 관리자(-), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢) / 채널 &gt; PC (🟢) MO (🟢) / 우선순위 &gt; 높음 ✨ / 개발 배경 / 팬톡으로 회원에게 무료배송 제공 가능 기능 문의 들어옴. / =&gt; 사장님 요청 사항</span></summary><div>종류 &gt; 신규 (🟠)
+서비스 &gt; AM 관리자(-), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢)
+채널 &gt; PC (🟢) MO (🟢)
+우선순위 &gt; 높음 ✨
+
+개발 배경
+팬톡으로 회원에게 무료배송 제공 가능 기능 문의 들어옴.
+=&gt; 사장님 요청 사항</div></details></td>
+  <td class="nowrap"><a href="https://flow.team/l/QGxSP" target="_blank" rel="noopener noreferrer">플로우</a></td>
+  <td><div class="vbtns"><a class="btn primary" href="https://udid-plan.github.io/blogpay/plans/2701/member-free-shipping.html" target="_blank" rel="noopener noreferrer" title="회원 무료배송 기획 (HTML)">기획서 HTML</a></div></td>
+  <td><span class="tag tone-amber">작업필요</span></td>
+  <td><span class="mute">-</span></td>
+  <td><span class="mute">-</span></td></tr>
+<tr data-status="요청" data-q="2320 블로그페이 옵션 사용 상품 정책 변경 작업 1. 작업명
+- [#2320] 블로그페이 옵션 사용 상품 정책 변경 작업
+
+2. 작업 목적
+-옵션 사용 상품의 주문 불가 상태 저장 방지
+
+3. 내용 설명
+-현재 옵션 설정이 사용인 상품 전체 개별 옵션의 사용 여부를 n으로 저장 가능
+-전체 옵션 사용 여부가 n인 경우 판매 가능한 옵션이 없어 상품 주문이 불가능한 오류 발생(화면에도 선택 불가로 노출됨)
+
+4. 처리 방안
+- 상품 저장 시 개별 옵션의 사용 여부 확인
+- 옵션 사용 상품의 전체 세부 옵션이 사용 안 함인 경우 저장 차단
+- 전체 세부 옵션이 n인 경우 저장 차단
+- 저장 차단 시 안내 알럿 노출
+- 옵션 설정이 사용 안 함인 상품은 검증 대상에서 제외
+
+5. 알럿 문구
+- 옵션 사용 상품은 최소 1개 이상의 옵션을 '사용'으로 설정해 주세요.">
+  <td class="nowrap">#2320</td>
+  <td><span class="tag tone-mute">요청</span></td>
+  <td><strong>블로그페이 옵션 사용 상품 정책 변경 작업</strong></td>
+  <td class="col-content"><details class="cell-content"><summary><span class="ell">1. 작업명 / - [#2320] 블로그페이 옵션 사용 상품 정책 변경 작업 / 2. 작업 목적 / -옵션 사용 상품의 주문 불가 상태 저장 방지 / 3. 내용 설명 / -현재 옵션 설정이 사용인 상품 전체 개별 옵션의 사용 여부를 N으로 저장 가능 / -전체 옵션 사용 여부가 N인 경우 판매 가능한 옵션이 없어 상품 주문이 불가능한 오류 발생(화면에도 선택 불가로 노출됨) / 4. 처리 방안 / - 상품 저장 시 개별 옵션의 사용 여부 확인 / - 옵션 사용 상품의 전체 세부 옵션이 사용 안 함인 경우 저장 차단 / - 전체 세부 옵션이 N인 경우 저장 차단 / - 저장 차단 시 안내 알럿 노출 / - 옵션 설정이 사용 안 함인 상품은 검증 대상에서 제외 / 5. 알럿 문구 / - 옵션 사용 상품은 최소 1개 이상의 옵션을 '사용'으로 설정해 주세요.</span></summary><div>1. 작업명
+- [#2320] 블로그페이 옵션 사용 상품 정책 변경 작업
+
+2. 작업 목적
+-옵션 사용 상품의 주문 불가 상태 저장 방지
+
+3. 내용 설명
+-현재 옵션 설정이 사용인 상품 전체 개별 옵션의 사용 여부를 N으로 저장 가능
+-전체 옵션 사용 여부가 N인 경우 판매 가능한 옵션이 없어 상품 주문이 불가능한 오류 발생(화면에도 선택 불가로 노출됨)
+
+4. 처리 방안
+- 상품 저장 시 개별 옵션의 사용 여부 확인
+- 옵션 사용 상품의 전체 세부 옵션이 사용 안 함인 경우 저장 차단
+- 전체 세부 옵션이 N인 경우 저장 차단
+- 저장 차단 시 안내 알럿 노출
+- 옵션 설정이 사용 안 함인 상품은 검증 대상에서 제외
+
+5. 알럿 문구
+- 옵션 사용 상품은 최소 1개 이상의 옵션을 '사용'으로 설정해 주세요.</div></details></td>
+  <td class="nowrap"><a href="https://flow.team/l/QuupW" target="_blank" rel="noopener noreferrer">플로우</a></td>
+  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1GHaFD3tUPIrLu-Ig-7DT9szpsr4hkTzW/view" target="_blank" rel="noopener noreferrer">옵션사용상품 정책변경 v1.0</a></li></ul></td>
   <td><span class="tag tone-amber">작업필요</span></td>
   <td><span class="mute">-</span></td>
   <td><span class="mute">-</span></td></tr>
@@ -1284,143 +1056,371 @@ Long press(이미지 꾹 누르기) 이벤트 막는 작업은 css 와 javascrip
 
 테스트시 블로그페이에서는 화면 확대가 불가능한 상태로 확인됩니다.</div></details></li></ul></td>
   <td><span class="mute">-</span></td></tr>
-<tr data-status="요청" data-q="2320 블로그페이 옵션 사용 상품 정책 변경 작업 1. 작업명
-- [#2320] 블로그페이 옵션 사용 상품 정책 변경 작업
+<tr data-status="요청" data-q="2256 현금영수증 조회 관련 기능 추가 요청 현금영수증 발급현황에서 기능 추가 건의 사항 전달 드립니다.
+1. 현금영수증 발급현황에 결제 수단별 현금영수증 조회 기능 추가 건의
+2. 현금영수증 발급현황에 엑셀 다운로드 기능 추가 건의
 
-2. 작업 목적
--옵션 사용 상품의 주문 불가 상태 저장 방지
-
-3. 내용 설명
--현재 옵션 설정이 사용인 상품 전체 개별 옵션의 사용 여부를 n으로 저장 가능
--전체 옵션 사용 여부가 n인 경우 판매 가능한 옵션이 없어 상품 주문이 불가능한 오류 발생(화면에도 선택 불가로 노출됨)
-
-4. 처리 방안
-- 상품 저장 시 개별 옵션의 사용 여부 확인
-- 옵션 사용 상품의 전체 세부 옵션이 사용 안 함인 경우 저장 차단
-- 전체 세부 옵션이 n인 경우 저장 차단
-- 저장 차단 시 안내 알럿 노출
-- 옵션 설정이 사용 안 함인 상품은 검증 대상에서 제외
-
-5. 알럿 문구
-- 옵션 사용 상품은 최소 1개 이상의 옵션을 '사용'으로 설정해 주세요.">
-  <td class="nowrap">#2320</td>
+현재 전체 주문관리에서는 발행일 기준 현금영수증 조회가 불가능한데 현금 영수증 발급 현황에 기능 추가가 어렵다면 전체 주문관리에서 발행일 기준 현금영수증 조회가 가능하도록 처리가 되어도 조회가 가능할 것 같아 건의 사항 전달 드립니다.">
+  <td class="nowrap">#2256</td>
   <td><span class="tag tone-mute">요청</span></td>
-  <td><strong>블로그페이 옵션 사용 상품 정책 변경 작업</strong></td>
-  <td class="col-content"><details class="cell-content"><summary><span class="ell">1. 작업명 / - [#2320] 블로그페이 옵션 사용 상품 정책 변경 작업 / 2. 작업 목적 / -옵션 사용 상품의 주문 불가 상태 저장 방지 / 3. 내용 설명 / -현재 옵션 설정이 사용인 상품 전체 개별 옵션의 사용 여부를 N으로 저장 가능 / -전체 옵션 사용 여부가 N인 경우 판매 가능한 옵션이 없어 상품 주문이 불가능한 오류 발생(화면에도 선택 불가로 노출됨) / 4. 처리 방안 / - 상품 저장 시 개별 옵션의 사용 여부 확인 / - 옵션 사용 상품의 전체 세부 옵션이 사용 안 함인 경우 저장 차단 / - 전체 세부 옵션이 N인 경우 저장 차단 / - 저장 차단 시 안내 알럿 노출 / - 옵션 설정이 사용 안 함인 상품은 검증 대상에서 제외 / 5. 알럿 문구 / - 옵션 사용 상품은 최소 1개 이상의 옵션을 '사용'으로 설정해 주세요.</span></summary><div>1. 작업명
-- [#2320] 블로그페이 옵션 사용 상품 정책 변경 작업
+  <td><strong>현금영수증 조회 관련 기능 추가 요청</strong></td>
+  <td class="col-content"><details class="cell-content"><summary><span class="ell">현금영수증 발급현황에서 기능 추가 건의 사항 전달 드립니다. / 1. 현금영수증 발급현황에 결제 수단별 현금영수증 조회 기능 추가 건의 / 2. 현금영수증 발급현황에 엑셀 다운로드 기능 추가 건의 / 현재 전체 주문관리에서는 발행일 기준 현금영수증 조회가 불가능한데 현금 영수증 발급 현황에 기능 추가가 어렵다면 전체 주문관리에서 발행일 기준 현금영수증 조회가 가능하도록 처리가 되어도 조회가 가능할 것 같아 건의 사항 전달 드립니다.</span></summary><div>현금영수증 발급현황에서 기능 추가 건의 사항 전달 드립니다.
+1. 현금영수증 발급현황에 결제 수단별 현금영수증 조회 기능 추가 건의
+2. 현금영수증 발급현황에 엑셀 다운로드 기능 추가 건의
 
-2. 작업 목적
--옵션 사용 상품의 주문 불가 상태 저장 방지
-
-3. 내용 설명
--현재 옵션 설정이 사용인 상품 전체 개별 옵션의 사용 여부를 N으로 저장 가능
--전체 옵션 사용 여부가 N인 경우 판매 가능한 옵션이 없어 상품 주문이 불가능한 오류 발생(화면에도 선택 불가로 노출됨)
-
-4. 처리 방안
-- 상품 저장 시 개별 옵션의 사용 여부 확인
-- 옵션 사용 상품의 전체 세부 옵션이 사용 안 함인 경우 저장 차단
-- 전체 세부 옵션이 N인 경우 저장 차단
-- 저장 차단 시 안내 알럿 노출
-- 옵션 설정이 사용 안 함인 상품은 검증 대상에서 제외
-
-5. 알럿 문구
-- 옵션 사용 상품은 최소 1개 이상의 옵션을 '사용'으로 설정해 주세요.</div></details></td>
-  <td class="nowrap"><a href="https://flow.team/l/QuupW" target="_blank" rel="noopener noreferrer">플로우</a></td>
-  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1GHaFD3tUPIrLu-Ig-7DT9szpsr4hkTzW/view" target="_blank" rel="noopener noreferrer">옵션사용상품 정책변경 v1.0</a></li></ul></td>
+현재 전체 주문관리에서는 발행일 기준 현금영수증 조회가 불가능한데 현금 영수증 발급 현황에 기능 추가가 어렵다면 전체 주문관리에서 발행일 기준 현금영수증 조회가 가능하도록 처리가 되어도 조회가 가능할 것 같아 건의 사항 전달 드립니다.</div></details></td>
+  <td class="nowrap"><a href="https://flow.team/l/QAO36" target="_blank" rel="noopener noreferrer">플로우</a></td>
+  <td><div class="vbtns"><a class="btn primary" href="https://udid-plan.github.io/blogpay/plans/2701/%ED%98%84%EA%B8%88%EC%98%81%EC%88%98%EC%A6%9D_%EB%B0%9C%EA%B8%89%ED%98%84%ED%99%A9_%EA%B8%B0%EB%8A%A5%EA%B0%9C%EC%84%A0.html" target="_blank" rel="noopener noreferrer" title="현금영수증 발급현황 기능개선">기획서 HTML</a></div></td>
   <td><span class="tag tone-amber">작업필요</span></td>
   <td><span class="mute">-</span></td>
   <td><span class="mute">-</span></td></tr>
-<tr data-status="요청" data-q="2281 회원 무료배송 기능 종류 &gt; 신규 (🟠)
-서비스 &gt; am 관리자(-), 판매점 관리자 pro(🟢), 판매점 관리자 basic(🟢), 쇼핑몰(🟢), 주문서(🟢)
-채널 &gt; pc (🟢) mo (🟢)
-우선순위 &gt; 높음 ✨
+<tr data-status="진행" data-q="2264 seo 및 ai 검색 최적화 (aeo/geo) gpt·gemini 검색에서 블로그페이와 판매자 상품을 잘 노출시키는 작업
 
-개발 배경
-팬톡으로 회원에게 무료배송 제공 가능 기능 문의 들어옴.
-=&gt; 사장님 요청 사항">
-  <td class="nowrap">#2281</td>
-  <td><span class="tag tone-mute">요청</span></td>
-  <td><strong>회원 무료배송 기능</strong></td>
-  <td class="col-content"><details class="cell-content"><summary><span class="ell">종류 &gt; 신규 (🟠) / 서비스 &gt; AM 관리자(-), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢) / 채널 &gt; PC (🟢) MO (🟢) / 우선순위 &gt; 높음 ✨ / 개발 배경 / 팬톡으로 회원에게 무료배송 제공 가능 기능 문의 들어옴. / =&gt; 사장님 요청 사항</span></summary><div>종류 &gt; 신규 (🟠)
-서비스 &gt; AM 관리자(-), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢)
-채널 &gt; PC (🟢) MO (🟢)
-우선순위 &gt; 높음 ✨
+핵심 포인트만 말하면:
+목표: gpt·gemini 등 ai 검색에서 블로그페이 솔루션과 판매자 상품이 검색·추천되도록 개선
+개선 대상: 블로그페이 자체 솔루션, 블로그페이 판매자 쇼핑몰 및 상품
+솔루션 개선: 기능·요금제·업종별 소개, 이용 방법, faq, 고객 사례 페이지 강화
+상품 개선: 상품명, 가격, 재고, 이미지, 설명, 브랜드, 카테고리, 배송·교환 정보를 명확하게 구성
+검색 최적화: 페이지 제목·설명, 고유 url, 내부 링크, 구조화 데이터, 검색 수집 환경 개선
+판매자 지원:  원산지,브랜드,제조사 등 필요 시 상품 정보 작성 가이드와 필수 정보 누락 안내 제공
+중요한 요소: ai가 블로그페이의 기능과 판매자 상품 정보를 쉽게 수집하고 정확하게 이해할 수 있어야 함
+주의점: 상품상세뿐 아니라 상품목록, 카테고리, 쇼핑몰 소개, faq 등 공개 페이지도 함께 개선해야 함
 
-개발 배경
-팬톡으로 회원에게 무료배송 제공 가능 기능 문의 들어옴.
-=&gt; 사장님 요청 사항</div></details></td>
-  <td class="nowrap"><a href="https://flow.team/l/QGxSP" target="_blank" rel="noopener noreferrer">플로우</a></td>
-  <td><div class="vbtns"><a class="btn primary" href="https://udid-plan.github.io/blogpay/plans/2701/member-free-shipping.html" target="_blank" rel="noopener noreferrer" title="회원 무료배송 기획 (HTML)">기획서 HTML</a></div></td>
-  <td><span class="tag tone-amber">작업필요</span></td>
+ai 검색 노출 강화는 블로그페이 자체 정보와 판매자 상품 정보를 명확하게 정리해 gpt·gemini 등에서 검색과 추천이 잘되도록 만드는 작업">
+  <td class="nowrap">#2264</td>
+  <td><span class="tag tone-blue">진행</span></td>
+  <td><strong>SEO 및 AI 검색 최적화 (AEO/GEO)</strong></td>
+  <td class="col-content"><details class="cell-content"><summary><span class="ell">GPT·Gemini 검색에서 블로그페이와 판매자 상품을 잘 노출시키는 작업 / 핵심 포인트만 말하면: / 목표: GPT·Gemini 등 AI 검색에서 블로그페이 솔루션과 판매자 상품이 검색·추천되도록 개선 / 개선 대상: 블로그페이 자체 솔루션, 블로그페이 판매자 쇼핑몰 및 상품 / 솔루션 개선: 기능·요금제·업종별 소개, 이용 방법, FAQ, 고객 사례 페이지 강화 / 상품 개선: 상품명, 가격, 재고, 이미지, 설명, 브랜드, 카테고리, 배송·교환 정보를 명확하게 구성 / 검색 최적화: 페이지 제목·설명, 고유 URL, 내부 링크, 구조화 데이터, 검색 수집 환경 개선 / 판매자 지원:  원산지,브랜드,제조사 등 필요 시 상품 정보 작성 가이드와 필수 정보 누락 안내 제공 / 중요한 요소: AI가 블로그페이의 기능과 판매자 상품 정보를 쉽게 수집하고 정확하게 이해할 수 있어야 함 / 주의점: 상품상세뿐 아니라 상품목록, 카테고리, 쇼핑몰 소개, FAQ 등 공개 페이지도 함께 개선해야 함 / AI 검색 노출 강화는 블로그페이 자체 정보와 판매자 상품 정보를 명확하게 정리해 GPT·Gemini 등에서 검색과 추천이 잘되도록 만드는 작업</span></summary><div>GPT·Gemini 검색에서 블로그페이와 판매자 상품을 잘 노출시키는 작업
+
+핵심 포인트만 말하면:
+목표: GPT·Gemini 등 AI 검색에서 블로그페이 솔루션과 판매자 상품이 검색·추천되도록 개선
+개선 대상: 블로그페이 자체 솔루션, 블로그페이 판매자 쇼핑몰 및 상품
+솔루션 개선: 기능·요금제·업종별 소개, 이용 방법, FAQ, 고객 사례 페이지 강화
+상품 개선: 상품명, 가격, 재고, 이미지, 설명, 브랜드, 카테고리, 배송·교환 정보를 명확하게 구성
+검색 최적화: 페이지 제목·설명, 고유 URL, 내부 링크, 구조화 데이터, 검색 수집 환경 개선
+판매자 지원:  원산지,브랜드,제조사 등 필요 시 상품 정보 작성 가이드와 필수 정보 누락 안내 제공
+중요한 요소: AI가 블로그페이의 기능과 판매자 상품 정보를 쉽게 수집하고 정확하게 이해할 수 있어야 함
+주의점: 상품상세뿐 아니라 상품목록, 카테고리, 쇼핑몰 소개, FAQ 등 공개 페이지도 함께 개선해야 함
+
+AI 검색 노출 강화는 블로그페이 자체 정보와 판매자 상품 정보를 명확하게 정리해 GPT·Gemini 등에서 검색과 추천이 잘되도록 만드는 작업</div></details></td>
+  <td class="nowrap"><a href="https://flow.team/l/QBKi1" target="_blank" rel="noopener noreferrer">플로우</a></td>
+  <td><div class="vbtns"><a class="btn primary" href="https://udid-plan.github.io/blogpay/plans/2701/GEO_%EB%B6%84%EC%84%9D_%EB%82%B4%EC%9A%A9.html" target="_blank" rel="noopener noreferrer" title="GEO 분석 내용">기획서 HTML</a></div></td>
+  <td><span class="mute" title="개발단에서만 확인 가능한 건. 기획 QA 대상 아님">-</span></td>
   <td><span class="mute">-</span></td>
   <td><span class="mute">-</span></td></tr>
-<tr data-status="요청" data-q="2323 매거진 게시판 개발 종류 &gt; 신규 (🟠)
-서비스 &gt; am 관리자(-), 판매점 관리자 pro(🟢), 판매점 관리자 basic(🟢), 쇼핑몰(🟢), 주문서(🟢)
+<tr data-status="진행" data-q="2305 글로벌 구매대행 서비스(몰테일) 연동 서비스 &gt; am 관리자(❌), 판매점 관리자(🟢), 쇼핑몰(🟢), 주문서(🟢)
+채널 &gt;  pc (🟢) mo (🟢)
+
+개발 배경
+몰테일(https://post.malltail.com/)에서 블로그페이로 제휴 사업 제안
+제휴 마케팅팀 검토 요청 및 추진 확정
+
+주의 및 고려할 사항
+현재 웹서버에서 접근 제한되어있는 ip 해제 처리 필요 (@최철희 과장님 검토진행) 몰테일 연동 검토 요청 몰테일 연동 검토 요청
+
+1. 작업명
+- 몰테일 연동 검토 요청
+
+2. 작업내용
+- 몰테일 해외 고객 주문 시스템 연동 검토
+
+3. 이슈사항
+- 기존에 검토 요청 진행했다고 문의
+
+4. 확인 요청자
+- 제휴사업팀 윤동근 팀장">
+  <td class="nowrap">#2305</td>
+  <td><span class="tag tone-blue">진행</span></td>
+  <td><strong>글로벌 구매대행 서비스(몰테일) 연동</strong></td>
+  <td class="col-content"><details class="cell-content"><summary><span class="ell">서비스 &gt; AM 관리자(❌), 판매점 관리자(🟢), 쇼핑몰(🟢), 주문서(🟢) / 채널 &gt;  PC (🟢) MO (🟢) / 개발 배경 / 몰테일(https://post.malltail.com/)에서 블로그페이로 제휴 사업 제안 / 제휴 마케팅팀 검토 요청 및 추진 확정 / 주의 및 고려할 사항 / 현재 웹서버에서 접근 제한되어있는 IP 해제 처리 필요 (@최철희 과장님 검토진행)</span></summary><div>서비스 &gt; AM 관리자(❌), 판매점 관리자(🟢), 쇼핑몰(🟢), 주문서(🟢)
+채널 &gt;  PC (🟢) MO (🟢)
+
+개발 배경
+몰테일(<a href="https://post.malltail.com/)에서" target="_blank" rel="noopener noreferrer">https://post.malltail.com/)에서</a> 블로그페이로 제휴 사업 제안
+제휴 마케팅팀 검토 요청 및 추진 확정
+
+주의 및 고려할 사항
+현재 웹서버에서 접근 제한되어있는 IP 해제 처리 필요 (@최철희 과장님 검토진행)</div></details></td>
+  <td class="nowrap"><a href="https://flow.team/l/QwYgN" target="_blank" rel="noopener noreferrer">플로우</a></td>
+  <td><div class="vbtns"><a class="btn primary" href="https://udid-plan.github.io/blogpay/plans/2701/2026-11-11-blogpay-moltail-screen-spec.html" target="_blank" rel="noopener noreferrer" title="몰테일 화면정의서 (2026-11-11)">기획서 HTML</a></div></td>
+  <td><span class="tag tone-amber">작업필요</span></td>
+  <td><ul class="reflist split"><li><a href="https://flow.team/l/Qw33N" target="_blank" rel="noopener noreferrer">몰테일 연동 검토 요청</a><details class="cell-content"><summary><span class="ell">1. 작업명 / - 몰테일 연동 검토 요청 / 2. 작업내용 / - 몰테일 해외 고객 주문 시스템 연동 검토 / 3. 이슈사항 / - 기존에 검토 요청 진행했다고 문의 / 4. 확인 요청자 / - 제휴사업팀 윤동근 팀장</span></summary><div>1. 작업명
+- 몰테일 연동 검토 요청
+
+2. 작업내용
+- 몰테일 해외 고객 주문 시스템 연동 검토
+
+3. 이슈사항
+- 기존에 검토 요청 진행했다고 문의
+
+4. 확인 요청자
+- 제휴사업팀 윤동근 팀장</div></details></li></ul></td>
+  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1rn5sqGiKvHHGiFI77q0gG_M-gU7xh9vX/view" target="_blank" rel="noopener noreferrer">몰테일 서비스 소개서 V0.1</a></li><li><a href="https://drive.google.com/file/d/1f3ytA17yJD3tz4L-IVnQZk-UhRc4nSOy/view" target="_blank" rel="noopener noreferrer">몰테일 연동 건 검토 요청서</a></li></ul></td></tr>
+<tr data-status="진행" data-q="2096 상품 &gt; 쿠폰/적립금 사용 불가 기능 추가 상품 등록/수정 시 쿠폰/적립금 사용 불가 기능 추가 요청 드립니다.
+
+추가 요건 : 
+운영 이슈 - [건의]직접수령 일괄 설정 기능 제공 요청 추가. [건의]직접수령 일괄 설정 기능 제공 요청 [건의]직접수령 일괄 설정 기능 제공 요청
+
+직접수령 일괄 설정 가능하도록 기능 제공 요청주셔서 전달 드립니다.
+
+===
+
+해당 기능 관련해서 상점에서 지속적으로 문의하고 있는 부분으로 가능 여부 확인 부탁드립니다.">
+  <td class="nowrap">#2096</td>
+  <td><span class="tag tone-blue">진행</span></td>
+  <td><strong>상품 &gt; 쿠폰/적립금 사용 불가 기능 추가</strong></td>
+  <td class="col-content"><details class="cell-content"><summary><span class="ell">상품 등록/수정 시 쿠폰/적립금 사용 불가 기능 추가 요청 드립니다. / 추가 요건 : / 운영 이슈 - [건의]직접수령 일괄 설정 기능 제공 요청 추가.</span></summary><div>상품 등록/수정 시 쿠폰/적립금 사용 불가 기능 추가 요청 드립니다.
+
+추가 요건 : 
+운영 이슈 - [건의]직접수령 일괄 설정 기능 제공 요청 추가.</div></details></td>
+  <td class="nowrap"><a href="https://flow.team/l/16Sj5" target="_blank" rel="noopener noreferrer">플로우</a></td>
+  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1uWLk9CyqEliz-kUId9zisnbrTsloD2bY/view" target="_blank" rel="noopener noreferrer">쿠폰, 적립금 사용 불가 기능 추가 v1.7 (261103)</a></li></ul></td>
+  <td><span class="tag tone-amber">작업필요</span></td>
+  <td><ul class="reflist split"><li><a href="https://flow.team/l/QwjUM" target="_blank" rel="noopener noreferrer">[건의]직접수령 일괄 설정 기능 제공 요청</a><details class="cell-content"><summary><span class="ell">직접수령 일괄 설정 가능하도록 기능 제공 요청주셔서 전달 드립니다. / 해당 기능 관련해서 상점에서 지속적으로 문의하고 있는 부분으로 가능 여부 확인 부탁드립니다.</span></summary><div>직접수령 일괄 설정 가능하도록 기능 제공 요청주셔서 전달 드립니다.
+
+===
+
+해당 기능 관련해서 상점에서 지속적으로 문의하고 있는 부분으로 가능 여부 확인 부탁드립니다.</div></details></li></ul></td>
+  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1YTOpEozA8HouYP1D8r0iNA9prkDggmmI/view?usp=drive_link" target="_blank" rel="noopener noreferrer">참고 이미지</a></li></ul></td></tr>
+<tr data-status="피드백" data-q="2032 페이앱 탈퇴회원 처리 종류 &gt; 개선 (🟠)
+서비스 &gt; am 관리자(🟢), 판매점 관리자 pro(🟢), 판매점 관리자 basic(🟢), 쇼핑몰(🟢), 주문서(🟢)
+채널 &gt; pc (🟢) mo (🟢)
+우선순위 &gt; 보통 [#2148] 적립금 자동 소멸 기능 추가 [#2148] 적립금 자동 소멸 기능 추가
+
+적립금 설정에 자동 소멸 기능 설정 기능 추가 요청 드립니다. (적립금 관련 로그 내역 확인 후)
+
+===
+
+현재 tblsavedmoneyhistory 테이블에 create_at 인덱스를 추가해야 하는데, 데이터량이 많아 바로 진행할 경우 db에 무리가 갈 수 있다는 의견이 있었습니다.
+
+작업을 위해 탈퇴 회원과 미사용 상점의 데이터를 먼저 삭제한 후 인덱스를 생성하기로 했습니다.
+
+다만, 미사용 상점 체크는 이사님께 siteid를 전달해 확인을 받아야 하는데, 이사님께서 이번 주 금요일까지 휴가이신 관계로 전체적인 일정은 다음 주로 미뤄지게 되었습니다. 다음 주에 미사용 상점 리스트를 회신받는 대로 데이터 삭제 후 인덱스 작업을 진행할 예정입니다.
+
+===
+
+철희 과장님과 논의한 결과, 이슈가 되었던 인덱스 추가 문제로 인해
+#2032 페이앱 탈퇴회원 처리 선작업 및 데이터 정리가 우선 진행되어야 합니다.
+
+개발 일정 : 기존 일정대로 먼저 진행
+운영 반영 일정 : #2032 작업 완료 및 데이터 정리 이후(1월 이후)로 연기
+
+위 내용에 따라 개발은 선행하되, 운영 배포 일정만 1월 이후로 조정하여 진행.
+
+===
+
+[#2326] 페이앱 api v2 적용 업무 우선순위 문제로, 잠시 홀딩합니다. [#2326] 페이앱 api v2 적용 [#2326] 페이앱 api v2 적용
+
+종류 &gt; 개선 (🟠)
+서비스 &gt;
+am 관리자(-), 판매점 관리자 pro(🟢), 판매점 관리자 basic(🟢), 쇼핑몰(🟢), 주문서(🟢)
 채널 &gt; pc (🟢) mo (🟢)
 우선순위 &gt; 높음 ✨
 
 개발 배경
-팬톡으로 타서비스로 이관 상담 문의 발생
-니즈 중 매거진 게시판 필요">
-  <td class="nowrap">#2323</td>
-  <td><span class="tag tone-mute">요청</span></td>
-  <td><strong>매거진 게시판 개발</strong></td>
-  <td class="col-content"><details class="cell-content"><summary><span class="ell">종류 &gt; 신규 (🟠) / 서비스 &gt; AM 관리자(-), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢) / 채널 &gt; PC (🟢) MO (🟢) / 우선순위 &gt; 높음 ✨ / 개발 배경 / 팬톡으로 타서비스로 이관 상담 문의 발생 / 니즈 중 매거진 게시판 필요</span></summary><div>종류 &gt; 신규 (🟠)
-서비스 &gt; AM 관리자(-), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢)
-채널 &gt; PC (🟢) MO (🟢)
-우선순위 &gt; 높음 ✨
-
-개발 배경
-팬톡으로 타서비스로 이관 상담 문의 발생
-니즈 중 매거진 게시판 필요</div></details></td>
-  <td class="nowrap"><a href="https://flow.team/l/QNJEX" target="_blank" rel="noopener noreferrer">플로우</a></td>
-  <td><div class="vbtns"><a class="btn primary" href="https://udid-plan.github.io/blogpay/plans/2701/magazine-board.html" target="_blank" rel="noopener noreferrer" title="매거진 게시판 기획 (HTML)">기획서 HTML</a></div></td>
-  <td><span class="tag tone-amber">작업필요</span></td>
-  <td><span class="mute">-</span></td>
-  <td><span class="mute">-</span></td></tr>
-<tr data-status="요청" data-q="2319 회원 혜택 표기 관련 확인 요청 종류 &gt; 오류 (🟠)
-서비스 &gt; am 관리자(-), 판매점 관리자 pro(-), 판매점 관리자 basic(-), 쇼핑몰(🟢), 주문서(🟢)
-채널 &gt; pc (🟢) mo (🟢)
-개발 요건 &gt; 이미지 오류 해결">
-  <td class="nowrap">#2319</td>
-  <td><span class="tag tone-mute">요청</span></td>
-  <td><strong>회원 혜택 표기 관련 확인 요청</strong></td>
-  <td class="col-content"><details class="cell-content"><summary><span class="ell">종류 &gt; 오류 (🟠) / 서비스 &gt; AM 관리자(-), 판매점 관리자 PRO(-), 판매점 관리자 BASIC(-), 쇼핑몰(🟢), 주문서(🟢) / 채널 &gt; PC (🟢) MO (🟢) / 개발 요건 &gt; 이미지 오류 해결</span></summary><div>종류 &gt; 오류 (🟠)
-서비스 &gt; AM 관리자(-), 판매점 관리자 PRO(-), 판매점 관리자 BASIC(-), 쇼핑몰(🟢), 주문서(🟢)
-채널 &gt; PC (🟢) MO (🟢)
-개발 요건 &gt; 이미지 오류 해결</div></details></td>
-  <td class="nowrap"><a href="https://flow.team/l/QNZHA" target="_blank" rel="noopener noreferrer">플로우</a></td>
-  <td><span class="mute">-</span></td>
-  <td><span class="tag tone-amber">작업필요</span></td>
-  <td><span class="mute">-</span></td>
-  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1AEbcdAb4437SriUjipYYxEDnVbTdfSpe/view?usp=drive_link" target="_blank" rel="noopener noreferrer">참고 이미지</a></li></ul></td></tr>
-<tr data-status="요청" data-q="2324 구매자 취소요청시 sms 금액오류 종류 &gt; 오류 (🟠)
-서비스 &gt; am 관리자(-), 판매점 관리자 pro(-), 판매점 관리자 basic(-), 쇼핑몰(🟢), 주문서(🟢)
-채널 &gt; pc (🟢) mo (🟢)
-
-개발 배경
-as-is 오류
-개발팀 내부 테스트 중 발견
+최근 보안 이슈로 payapp api 의 개선 필요.
+v2 개발.
+페이앱 docs : https://docs.payapp.kr/dev_center01.html
 
 개발 요건
-sms 발송시 취소금액 0원 표기 오류 수정">
-  <td class="nowrap">#2324</td>
-  <td><span class="tag tone-mute">요청</span></td>
-  <td><strong>구매자 취소요청시 SMS 금액오류</strong></td>
-  <td class="col-content"><details class="cell-content"><summary><span class="ell">종류 &gt; 오류 (🟠) / 서비스 &gt; AM 관리자(-), 판매점 관리자 PRO(-), 판매점 관리자 BASIC(-), 쇼핑몰(🟢), 주문서(🟢) / 채널 &gt; PC (🟢) MO (🟢) / 개발 배경 / as-is 오류 / 개발팀 내부 테스트 중 발견 / 개발 요건 / SMS 발송시 취소금액 0원 표기 오류 수정</span></summary><div>종류 &gt; 오류 (🟠)
-서비스 &gt; AM 관리자(-), 판매점 관리자 PRO(-), 판매점 관리자 BASIC(-), 쇼핑몰(🟢), 주문서(🟢)
+v2 적용.">
+  <td class="nowrap">#2032</td>
+  <td><span class="tag tone-amber">피드백</span></td>
+  <td><strong>페이앱 탈퇴회원 처리</strong></td>
+  <td class="col-content"><details class="cell-content"><summary><span class="ell">종류 &gt; 개선 (🟠) / 서비스 &gt; AM 관리자(🟢), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢) / 채널 &gt; PC (🟢) MO (🟢) / 우선순위 &gt; 보통</span></summary><div>종류 &gt; 개선 (🟠)
+서비스 &gt; AM 관리자(🟢), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢)
 채널 &gt; PC (🟢) MO (🟢)
+우선순위 &gt; 보통</div></details></td>
+  <td class="nowrap"><a href="https://flow.team/l/Qa1Vu" target="_blank" rel="noopener noreferrer">플로우</a></td>
+  <td><span class="mute">-</span></td>
+  <td><span class="tag tone-amber">작업필요</span></td>
+  <td><ul class="reflist split"><li><a href="https://flow.team/l/1maqS" target="_blank" rel="noopener noreferrer">[#2148] 적립금 자동 소멸 기능 추가</a><details class="cell-content"><summary><span class="ell">적립금 설정에 자동 소멸 기능 설정 기능 추가 요청 드립니다. (적립금 관련 로그 내역 확인 후) / 현재 tblSavedMoneyHistory 테이블에 create_at 인덱스를 추가해야 하는데, 데이터량이 많아 바로 진행할 경우 DB에 무리가 갈 수 있다는 의견이 있었습니다. / 작업을 위해 탈퇴 회원과 미사용 상점의 데이터를 먼저 삭제한 후 인덱스를 생성하기로 했습니다. / 다만, 미사용 상점 체크는 이사님께 siteId를 전달해 확인을 받아야 하는데, 이사님께서 이번 주 금요일까지 휴가이신 관계로 전체적인 일정은 다음 주로 미뤄지게 되었습니다. 다음 주에 미사용 상점 리스트를 회신받는 대로 데이터 삭제 후 인덱스 작업을 진행할 예정입니다. / 철희 과장님과 논의한 결과, 이슈가 되었던 인덱스 추가 문제로 인해 / #2032 페이앱 탈퇴회원 처리 선작업 및 데이터 정리가 우선 진행되어야 합니다. / 개발 일정 : 기존 일정대로 먼저 진행 / 운영 반영 일정 : #2032 작업 완료 및 데이터 정리 이후(1월 이후)로 연기 / 위 내용에 따라 개발은 선행하되, 운영 배포 일정만 1월 이후로 조정하여 진행. / [#2326] 페이앱 API v2 적용 업무 우선순위 문제로, 잠시 홀딩합니다.</span></summary><div>적립금 설정에 자동 소멸 기능 설정 기능 추가 요청 드립니다. (적립금 관련 로그 내역 확인 후)
+
+===
+
+현재 tblSavedMoneyHistory 테이블에 create_at 인덱스를 추가해야 하는데, 데이터량이 많아 바로 진행할 경우 DB에 무리가 갈 수 있다는 의견이 있었습니다.
+
+작업을 위해 탈퇴 회원과 미사용 상점의 데이터를 먼저 삭제한 후 인덱스를 생성하기로 했습니다.
+
+다만, 미사용 상점 체크는 이사님께 siteId를 전달해 확인을 받아야 하는데, 이사님께서 이번 주 금요일까지 휴가이신 관계로 전체적인 일정은 다음 주로 미뤄지게 되었습니다. 다음 주에 미사용 상점 리스트를 회신받는 대로 데이터 삭제 후 인덱스 작업을 진행할 예정입니다.
+
+===
+
+철희 과장님과 논의한 결과, 이슈가 되었던 인덱스 추가 문제로 인해
+#2032 페이앱 탈퇴회원 처리 선작업 및 데이터 정리가 우선 진행되어야 합니다.
+
+개발 일정 : 기존 일정대로 먼저 진행
+운영 반영 일정 : #2032 작업 완료 및 데이터 정리 이후(1월 이후)로 연기
+
+위 내용에 따라 개발은 선행하되, 운영 배포 일정만 1월 이후로 조정하여 진행.
+
+===
+
+[#2326] 페이앱 API v2 적용 업무 우선순위 문제로, 잠시 홀딩합니다.</div></details></li><li><a href="https://flow.team/l/QNZZT" target="_blank" rel="noopener noreferrer">[#2326] 페이앱 API v2 적용</a><details class="cell-content"><summary><span class="ell">종류 &gt; 개선 (🟠) / 서비스 &gt; / AM 관리자(-), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢) / 채널 &gt; PC (🟢) MO (🟢) / 우선순위 &gt; 높음 ✨ / 개발 배경 / 최근 보안 이슈로 Payapp api 의 개선 필요. / v2 개발. / 페이앱 docs : https://docs.payapp.kr/dev_center01.html / 개발 요건 / v2 적용.</span></summary><div>종류 &gt; 개선 (🟠)
+서비스 &gt;
+AM 관리자(-), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢)
+채널 &gt; PC (🟢) MO (🟢)
+우선순위 &gt; 높음 ✨
 
 개발 배경
-as-is 오류
-개발팀 내부 테스트 중 발견
+최근 보안 이슈로 Payapp api 의 개선 필요.
+v2 개발.
+페이앱 docs : <a href="https://docs.payapp.kr/dev_center01.html" target="_blank" rel="noopener noreferrer">https://docs.payapp.kr/dev_center01.html</a>
 
 개발 요건
-SMS 발송시 취소금액 0원 표기 오류 수정</div></details></td>
-  <td class="nowrap"><a href="https://flow.team/l/Qya8N" target="_blank" rel="noopener noreferrer">플로우</a></td>
+v2 적용.</div></details></li></ul></td>
+  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1PSA0WuNAjw-Cz8BkqEKeFvBidaY6_0ma/view" target="_blank" rel="noopener noreferrer">적립금 자동 소멸 기능 추가 기획</a></li></ul></td></tr>
+<tr data-status="진행" data-q="2149 am관리자 sms/알림톡 차단 기능 추가 am관리자에서 휴대폰 번호 등록 시 전체 판매점에서 발송하는 sms/알림톡 차단 기능 추가 요청 드립니다.">
+  <td class="nowrap">#2149</td>
+  <td><span class="tag tone-blue">진행</span></td>
+  <td><strong>AM관리자 SMS/알림톡 차단 기능 추가</strong></td>
+  <td class="col-content"><details class="cell-content"><summary><span class="ell">AM관리자에서 휴대폰 번호 등록 시 전체 판매점에서 발송하는 SMS/알림톡 차단 기능 추가 요청 드립니다.</span></summary><div>AM관리자에서 휴대폰 번호 등록 시 전체 판매점에서 발송하는 SMS/알림톡 차단 기능 추가 요청 드립니다.</div></details></td>
+  <td class="nowrap"><a href="https://flow.team/l/1maHy" target="_blank" rel="noopener noreferrer">플로우</a></td>
+  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1dGKS0ELXr0VYUjo-Ar7K_bp4RPc05GtS/view" target="_blank" rel="noopener noreferrer">AM관리자 SMS, 알림톡 차단 기능 추가</a></li></ul></td>
+  <td><span class="tag tone-amber">작업필요</span></td>
+  <td><span class="mute">-</span></td>
+  <td><span class="mute">-</span></td></tr>
+<tr data-status="완료" data-q="2276 상품페이지 배너 view on/off 관련 수정 주문서의 경우 상품 결제 수단에 따라 배너 on / off 가 결정되나
+쇼핑몰의 경우는 상점 결제 수단에 따라 결정되므로
+단품 일때와 쇼핑몰일때의 기준이 동일하도록 작업">
+  <td class="nowrap">#2276</td>
+  <td><span class="tag tone-ink">완료</span></td>
+  <td><strong>상품페이지 배너 view on/off 관련 수정</strong></td>
+  <td class="col-content"><details class="cell-content"><summary><span class="ell">주문서의 경우 상품 결제 수단에 따라 배너 on / off 가 결정되나 / 쇼핑몰의 경우는 상점 결제 수단에 따라 결정되므로 / 단품 일때와 쇼핑몰일때의 기준이 동일하도록 작업</span></summary><div>주문서의 경우 상품 결제 수단에 따라 배너 on / off 가 결정되나
+쇼핑몰의 경우는 상점 결제 수단에 따라 결정되므로
+단품 일때와 쇼핑몰일때의 기준이 동일하도록 작업</div></details></td>
+  <td class="nowrap"><a href="https://flow.team/l/QpFpv" target="_blank" rel="noopener noreferrer">플로우</a></td>
   <td><span class="mute">-</span></td>
   <td><span class="tag tone-amber">작업필요</span></td>
   <td><span class="mute">-</span></td>
+  <td><span class="mute">-</span></td></tr>
+<tr data-status="완료" data-q="2307 [건의] 취소/환불 일괄처리 기능 개발 서비스 &gt; am 관리자(❌), 판매점 관리자 pro(🟢), 판매점 관리자 basic(🟢), 쇼핑몰(🟢), 주문서(🟢)
+채널 &gt; pc(🟢) mo (🟢)
+우선순위 &gt;🚨긴급 - 핫픽스
+
+개발 배경 &gt;
+스룩 이용하던 판매자 블로그페이로 이전.
+기존 스룩에서는 일괄 승인취소 가능했는데 해당 기능이 없어 불편.
+판매가 많을 때 취소건만 하루에 100건이 넘을 때도 있는데 다 개별로 눌러서
+처리하기 어렵다고 전달.
+
+개발 요건 &gt;
+1. 주문관리 &gt; 취소/환불 메뉴 : 일괄로 처리하는 기능 개발 요청. (현재는 개별 취소 처리만 가능)
+2. 카드 결제만 일괄 승인취소 기능으로 요청. [건의] 취소/환불 일괄처리 기능 개발 [건의] 취소/환불 일괄처리 기능 개발
+
+1. 작업명
+- [건의] 취소/환불 일괄처리 기능 개발
+
+2. 작업내용
+- 주문관리 &gt; 취소/환불 메뉴에서 일괄로 처리하는 기능 개발 요청(현재는 개별 취소 처리만 가능)
+
+3. 요청자
+- 제휴사업팀 이수훈 과장
+
+4. 작업배경
+- 스룩 이용하던 판매자 블로그페이로 이전
+- 기존 스룩에서는 일괄 승인취소 가능했는데 해당 기능이 없어 불편해서 개선 요청
+- 판매가 많을 때 취소건만 하루에 100건이 넘을 때도 있는데 다 개별로 눌러서 처리하기 어렵다고 전달
+
+5. 이슈사항
+- 카드결제, 무통장 어떤 수준의 일괄취소 기능인 지 확인중
+
+===
+
+카드결제만, 일괄 승인취소 기능으로 요청">
+  <td class="nowrap">#2307</td>
+  <td><span class="tag tone-ink">완료</span></td>
+  <td><strong>[건의] 취소/환불 일괄처리 기능 개발</strong></td>
+  <td class="col-content"><details class="cell-content"><summary><span class="ell">서비스 &gt; AM 관리자(❌), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢) / 채널 &gt; PC(🟢) MO (🟢) / 우선순위 &gt;🚨긴급 - 핫픽스 / 개발 배경 &gt; / 스룩 이용하던 판매자 블로그페이로 이전. / 기존 스룩에서는 일괄 승인취소 가능했는데 해당 기능이 없어 불편. / 판매가 많을 때 취소건만 하루에 100건이 넘을 때도 있는데 다 개별로 눌러서 / 처리하기 어렵다고 전달. / 개발 요건 &gt; / 1. 주문관리 &gt; 취소/환불 메뉴 : 일괄로 처리하는 기능 개발 요청. (현재는 개별 취소 처리만 가능) / 2. 카드 결제만 일괄 승인취소 기능으로 요청.</span></summary><div>서비스 &gt; AM 관리자(❌), 판매점 관리자 PRO(🟢), 판매점 관리자 BASIC(🟢), 쇼핑몰(🟢), 주문서(🟢)
+채널 &gt; PC(🟢) MO (🟢)
+우선순위 &gt;🚨긴급 - 핫픽스
+
+개발 배경 &gt;
+스룩 이용하던 판매자 블로그페이로 이전.
+기존 스룩에서는 일괄 승인취소 가능했는데 해당 기능이 없어 불편.
+판매가 많을 때 취소건만 하루에 100건이 넘을 때도 있는데 다 개별로 눌러서
+처리하기 어렵다고 전달.
+
+개발 요건 &gt;
+1. 주문관리 &gt; 취소/환불 메뉴 : 일괄로 처리하는 기능 개발 요청. (현재는 개별 취소 처리만 가능)
+2. 카드 결제만 일괄 승인취소 기능으로 요청.</div></details></td>
+  <td class="nowrap"><a href="https://flow.team/l/QwYnq" target="_blank" rel="noopener noreferrer">플로우</a></td>
+  <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1UMzehhC-S4rVOqcp4u2hQl4sihAlR_Xg/view" target="_blank" rel="noopener noreferrer">취소환불일괄처리 V1.1 (261020)</a></li></ul></td>
+  <td><span class="tag tone-amber">작업필요</span></td>
+  <td><ul class="reflist split"><li><a href="https://flow.team/l/Qw8Ya" target="_blank" rel="noopener noreferrer">[건의] 취소/환불 일괄처리 기능 개발</a><details class="cell-content"><summary><span class="ell">1. 작업명 / - [건의] 취소/환불 일괄처리 기능 개발 / 2. 작업내용 / - 주문관리 &gt; 취소/환불 메뉴에서 일괄로 처리하는 기능 개발 요청(현재는 개별 취소 처리만 가능) / 3. 요청자 / - 제휴사업팀 이수훈 과장 / 4. 작업배경 / - 스룩 이용하던 판매자 블로그페이로 이전 / - 기존 스룩에서는 일괄 승인취소 가능했는데 해당 기능이 없어 불편해서 개선 요청 / - 판매가 많을 때 취소건만 하루에 100건이 넘을 때도 있는데 다 개별로 눌러서 처리하기 어렵다고 전달 / 5. 이슈사항 / - 카드결제, 무통장 어떤 수준의 일괄취소 기능인 지 확인중 / 카드결제만, 일괄 승인취소 기능으로 요청</span></summary><div>1. 작업명
+- [건의] 취소/환불 일괄처리 기능 개발
+
+2. 작업내용
+- 주문관리 &gt; 취소/환불 메뉴에서 일괄로 처리하는 기능 개발 요청(현재는 개별 취소 처리만 가능)
+
+3. 요청자
+- 제휴사업팀 이수훈 과장
+
+4. 작업배경
+- 스룩 이용하던 판매자 블로그페이로 이전
+- 기존 스룩에서는 일괄 승인취소 가능했는데 해당 기능이 없어 불편해서 개선 요청
+- 판매가 많을 때 취소건만 하루에 100건이 넘을 때도 있는데 다 개별로 눌러서 처리하기 어렵다고 전달
+
+5. 이슈사항
+- 카드결제, 무통장 어떤 수준의 일괄취소 기능인 지 확인중
+
+===
+
+카드결제만, 일괄 승인취소 기능으로 요청</div></details></li></ul></td>
+  <td><span class="mute">-</span></td></tr>
+<tr data-status="완료" data-q="2265 [통합/셀러 관리자] 주문 관련 구매/취소 버튼 중복 클릭 방지 배경 : 
+옵션 취소를 요청했는데 payapp 에서 3번 취소가 됨
+
+원인 : 
+주문 취소를 요청했음에도 버튼을 여러번 눌러서 payapp 으로 여러건의 취소 요청을 전송하게됨.
+
+업무 요건
+범위 : 통합관리자 (am) 및 셀러 관리자
+내용 : 
+주문과 관련한 버튼 범위 산출
+ex) 결제 승인, 취소 등등
+한번 클릭시, button disabled 로 변경. 동일옵션 취소가 페이앱에서 3번 처리된 현상 확인 요청 동일옵션 취소가 페이앱에서 3번 처리된 현상 확인 요청
+
+블로그페이에서 3900원 옵션 취소를 1회 진행했는데 페이앱에서 3번 취소되어 확인 요청
+블로그페이에서 취소 진행 후 결제가 취소된게 맞는지 확인 및 이유 확인 부탁드립니다.
+
+===
+
+확인결과 요청이 3번 보내진것이 확인 됩니다.
+해당 부분의 경우 딜레이가 존재하는데 딜레이로 인하여 3번 접수가 된것으로 보입니다.
+관련하여 추가 작업이 예정되어 있으므로 작업 후 회신 드리겠습니다.
+
+관련 내용의 패치가 적용되었습니다.
+이후 1회 클릭 이후 통신이 정상적으로 완료될때까지 버튼이 눌리지 않도록 추가 변경되었습니다.">
+  <td class="nowrap">#2265</td>
+  <td><span class="tag tone-ink">완료</span></td>
+  <td><strong>[통합/셀러 관리자] 주문 관련 구매/취소 버튼 중복 클릭 방지</strong></td>
+  <td class="col-content"><details class="cell-content"><summary><span class="ell">배경 : / 옵션 취소를 요청했는데 Payapp 에서 3번 취소가 됨 / 원인 : / 주문 취소를 요청했음에도 버튼을 여러번 눌러서 payapp 으로 여러건의 취소 요청을 전송하게됨. / 업무 요건 / 범위 : 통합관리자 (am) 및 셀러 관리자 / 내용 : / 주문과 관련한 버튼 범위 산출 / ex) 결제 승인, 취소 등등 / 한번 클릭시, button disabled 로 변경.</span></summary><div>배경 : 
+옵션 취소를 요청했는데 Payapp 에서 3번 취소가 됨
+
+원인 : 
+주문 취소를 요청했음에도 버튼을 여러번 눌러서 payapp 으로 여러건의 취소 요청을 전송하게됨.
+
+업무 요건
+범위 : 통합관리자 (am) 및 셀러 관리자
+내용 : 
+주문과 관련한 버튼 범위 산출
+ex) 결제 승인, 취소 등등
+한번 클릭시, button disabled 로 변경.</div></details></td>
+  <td class="nowrap"><a href="https://flow.team/l/QmzQK" target="_blank" rel="noopener noreferrer">플로우</a></td>
+  <td><span class="mute">-</span></td>
+  <td><span class="mute" title="개발단에서만 확인 가능한 건. 기획 QA 대상 아님">-</span></td>
+  <td><ul class="reflist split"><li><a href="https://flow.team/l/QmNKM" target="_blank" rel="noopener noreferrer">동일옵션 취소가 페이앱에서 3번 처리된 현상 확인 요청</a><details class="cell-content"><summary><span class="ell">블로그페이에서 3900원 옵션 취소를 1회 진행했는데 페이앱에서 3번 취소되어 확인 요청 / 블로그페이에서 취소 진행 후 결제가 취소된게 맞는지 확인 및 이유 확인 부탁드립니다. / 확인결과 요청이 3번 보내진것이 확인 됩니다. / 해당 부분의 경우 딜레이가 존재하는데 딜레이로 인하여 3번 접수가 된것으로 보입니다. / 관련하여 추가 작업이 예정되어 있으므로 작업 후 회신 드리겠습니다. / 관련 내용의 패치가 적용되었습니다. / 이후 1회 클릭 이후 통신이 정상적으로 완료될때까지 버튼이 눌리지 않도록 추가 변경되었습니다.</span></summary><div>블로그페이에서 3900원 옵션 취소를 1회 진행했는데 페이앱에서 3번 취소되어 확인 요청
+블로그페이에서 취소 진행 후 결제가 취소된게 맞는지 확인 및 이유 확인 부탁드립니다.
+
+===
+
+확인결과 요청이 3번 보내진것이 확인 됩니다.
+해당 부분의 경우 딜레이가 존재하는데 딜레이로 인하여 3번 접수가 된것으로 보입니다.
+관련하여 추가 작업이 예정되어 있으므로 작업 후 회신 드리겠습니다.
+
+관련 내용의 패치가 적용되었습니다.
+이후 1회 클릭 이후 통신이 정상적으로 완료될때까지 버튼이 눌리지 않도록 추가 변경되었습니다.</div></details></li></ul></td>
   <td><span class="mute">-</span></td></tr><tr class="empty-row" hidden><td colspan="9" class="mute">조건에 맞는 건이 없습니다.</td></tr></tbody></table></div></section>
   </main>
 </div>
