@@ -10,20 +10,32 @@
   "qa": "",
   "references": [
     {
-      "label": "블로그페이-팬톡 CS 연동 API 요청서 (단계별 적용판)",
+      "label": "08.11 CS API 요청서",
       "url": "https://docs.google.com/document/d/1kyKOQE_0Q7yn1X0yENSt4rx-aUSGYqNNLh0oAD25Vog/edit?usp=sharing"
     },
     {
-      "label": "팬톡_AI연동_동의약관요건_에이전트설정기획서_20261204",
-      "url": "https://drive.google.com/file/d/1642N-cCuF-hAmrwcrz6LSlg35AEckD44/view?usp=drive_link"
+      "label": "8월 초기 API 가이드",
+      "url": "https://drive.google.com/file/d/16yl5qPPN9Q-f7tVC2-hujX9PSEiBfPGL/view?usp=drivesdk"
     },
     {
-      "label": "팬톡_에이전트설정_화면정의서_20261203",
+      "label": "8~12월 개발·오픈 협의",
+      "url": "https://drive.google.com/file/d/1W8wUzlP4ob5uZFOQrpRIINc4NmIV0cbd/view?usp=drivesdk"
+    },
+    {
+      "label": "12.03 에이전트 화면정의서",
       "url": "https://drive.google.com/file/d/1XtshcJI_lk4NsL4IOntOfk4AVBoLhsmn/view?usp=drive_link"
     },
     {
-      "label": "팬톡 AI 연동 통합 기획·약관 대시보드 (HTML)",
+      "label": "12.04 연동 동의·설정 요건",
+      "url": "https://drive.google.com/file/d/1642N-cCuF-hAmrwcrz6LSlg35AEckD44/view?usp=drive_link"
+    },
+    {
+      "label": "12.04 연동·약관 검토안",
       "url": "requests/fantalk-rest-api/materials/ai_v1_3.html"
+    },
+    {
+      "label": "12.04 오픈 전 확인사항",
+      "url": "https://drive.google.com/file/d/11MEwW8Yk54yXMnibH_8H6Cwvcee8BboH/view?usp=drivesdk"
     }
   ],
   "materials": [],
