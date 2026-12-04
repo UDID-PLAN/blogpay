@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>블로그페이 × 팬톡 AI 연동 통합 기획·약관 대시보드</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* 커스텀 스크롤바 및 부드러운 전환 효과 */
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .highlight-blank {
+      background-color: #fef3c7;
+      color: #92400e;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== 상단 헤더 영역 ==================== -->
+  <header class="bg-slate-900 text-white sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1">
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+              v1 조회 ~ 3차 직접 처리 전체 포함
+            </span>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
+              ㈜유디아이디 동일 법인 · 상점 CS 챗봇 기준
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold tracking-tight">
+            블로그페이 × 팬톡 AI 연동 통합 기획·약관 대시보드
+          </h1>
+        </div>
+        <div class="flex items-center gap-2 text-xs sm:text-sm">
+          <div class="bg-slate-800 rounded-xl px-3 py-2 border border-slate-700">
+            <span class="text-slate-400 block text-[11px]">체크리스트 진행률</span>
+            <span id="header-progress-text" class="font-bold text-emerald-400">0 / 13 완료 (0%)</span>
+          </div>
+          <button
+            type="button"
+            onclick="switchTab('request')"
+            class="bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-semibold px-3.5 py-2.5 rounded-xl transition shadow-sm cursor-pointer"
+          >
+            팬톡 요청서 복사
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 탭 네비게이션 ==================== -->
+    <div class="bg-slate-800/90 border-t border-slate-700">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <nav class="flex overflow-x-auto no-scrollbar gap-1 sm:gap-2 py-2" aria-label="대시보드 탭">
+          <button type="button" data-tab="overview" onclick="switchTab('overview')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">
+            1. 한눈에 보기 (1~3차 범위)
+          </button>
+          <button type="button" data-tab="request" onclick="switchTab('request')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">
+            2. 팬톡 보완 요청서
+          </button>
+          <button type="button" data-tab="seller-terms" onclick="switchTab('seller-terms')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">
+            3. 3차 통합 약관 (판매자)
+          </button>
+          <button type="button" data-tab="buyer-consent" onclick="switchTab('buyer-consent')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">
+            4. 구매자 웹챗 동의 (2차 방어)
+          </button>
+          <button type="button" data-tab="checklist" onclick="switchTab('checklist')" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-semibold transition cursor-pointer">
+            5. 개발·보안 체크리스트
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 메인 콘텐츠 ==================== -->
+  <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 flex-1">
+
+    <!-- =========================================================
+         TAB 1: 한눈에 보기 (v1~3차 포함 범위 & 3중 안전 방어선)
+         ========================================================= -->
+    <section id="tab-overview" class="tab-panel space-y-6">
+      <!-- 프로젝트 개요 배너 -->
+      <div class="bg-gradient-to-r from-indigo-600 to-slate-900 text-white rounded-2xl p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-2">
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-white/15 text-xs font-bold tracking-wide">
+              블로그페이 판매자 상점 CS 챗봇 통합 연동 기획
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold leading-snug">
+              주문 조회부터 <span class="text-emerald-300">1단계 요청 접수 · 3차 직접 처리(CS API)</span>까지 안전한 통합 연동 설계
+            </h2>
+            <p class="text-sm text-indigo-100 leading-relaxed max-w-3xl">
+              ㈜유디아이디 동일 법인 내 블로그페이와 팬톡의 서비스 연동을 위해 <strong>판매자 통합 약관, 팬톡 웹챗 구매자 개별 동의(국외 이전 포함), CS API 서버 4중 게이트 검증</strong>의 3중 안전 방어선을 기준으로 기획·약관·개발 요건을 정리한 대시보드입니다.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 shrink-0">
+            <div class="bg-white/10 backdrop-blur rounded-xl p-3 border border-white/15 text-center">
+              <div class="text-xs text-indigo-200">연동 설계 범위</div>
+              <div class="text-lg font-bold text-emerald-300 mt-0.5">조회 ~ 3차 직접처리</div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-3 border border-white/15 text-center">
+              <div class="text-xs text-indigo-200">사전 협의·확정 항목</div>
+              <div class="text-lg font-bold text-amber-300 mt-0.5">11개 체크 항목</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 단계별(v1 ~ 3차) 설계 반영 현황 vs 팬톡팀 확정 필요 비교 -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">단계별 연동 현황: 설계 반영 완료 vs 팬톡팀 확정 필요</h3>
+          <span class="text-xs text-slate-500">좌 → 우 확장 순서</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+          <!-- v1 조회 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">현행 v1 (조회 전용)</span>
+                <span class="text-xs font-semibold text-emerald-600">설계 반영 완료</span>
+              </div>
+              <h4 class="font-bold text-slate-900 mb-2">주문·배송 상태 조회</h4>
+              <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                구매자가 웹챗에서 SMS OTP(24시간) 인증 후 주문번호·배송·결제 상태를 AI로 조회 (주문 변경 불가).
+              </p>
+              <div class="space-y-2 text-xs">
+                <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-2.5">
+                  <div class="font-bold text-emerald-900 mb-1">✅ 설계 반영 완료</div>
+                  <ul class="list-disc pl-4 space-y-0.5 text-emerald-800">
+                    <li>조회 허용·제외 항목 명시</li>
+                    <li>해외 AI 5개사 국외 이전 고지</li>
+                    <li>웹챗 구매자 필수 동의 추가</li>
+                  </ul>
+                </div>
+                <div class="bg-amber-50 border border-amber-100 rounded-xl p-2.5">
+                  <div class="font-bold text-amber-900 mb-1">⏳ 팬톡팀 확인 필요</div>
+                  <ul class="list-disc pl-4 space-y-0.5 text-amber-800">
+                    <li>실제 호출 AI 업체·연락처·학습 미사용 보장</li>
+                    <li>계약 유지 중 대화 기록 보관 기간</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1단계 요청 접수 -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 text-xs font-bold">1단계 (요청 접수)</span>
+                <span class="text-xs font-semibold text-blue-600">구조 반영 완료</span>
+              </div>
+              <h4 class="font-bold text-slate-900 mb-2">요청 접수 후 판매자 전달</h4>
+              <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                구매자의 취소·배송지 변경 요청을 접수해 판매자에게 전달만 함 (팬톡의 주문 변경 호출 0건).
+              </p>
+              <div class="space-y-2 text-xs">
+                <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-2.5">
+                  <div class="font-bold text-emerald-900 mb-1">✅ 설계 반영 완료</div>
+                  <ul class="list-disc pl-4 space-y-0.5 text-emerald-800">
+                    <li>1단계 기본 연동 범위(제1조)</li>
+                    <li>직접 처리(3차)와의 명확한 구분</li>
+                    <li>요청 접수 API 스코프(`intake`) 분리</li>
+                  </ul>
+                </div>
+                <div class="bg-amber-50 border border-amber-100 rounded-xl p-2.5">
+                  <div class="font-bold text-amber-900 mb-1">⏳ 팬톡팀 확인 필요</div>
+                  <ul class="list-disc pl-4 space-y-0.5 text-amber-800">
+                    <li>접수 가능한 요청 종류·기한 확정</li>
+                    <li>누락된 기획서 2~4절 전문</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2차 CS API -->
+          <div class="bg-white rounded-2xl border border-rose-200 p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">2차 CS API (정의 누락)</span>
+                <span class="text-xs font-semibold text-rose-600">팬톡 확인 필수</span>
+              </div>
+              <h4 class="font-bold text-slate-900 mb-2">기획서에 이름만 언급됨</h4>
+              <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                팬톡 문서에 "1·2·3차 CS API가 운영에 열리면"이라고 적혀 있으나 2차가 무슨 기능인지 설명이 아예 빠져 있음.
+              </p>
+              <div class="space-y-2 text-xs">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                  <div class="font-bold text-slate-800 mb-1">📌 현재 상태</div>
+                  <p class="text-slate-600">
+                    1단계(접수)와 3차(직접 처리) 사이 중간 스펙인지, API 개발 차수 구분인지 확인 필요.
+                  </p>
+                </div>
+                <div class="bg-rose-50 border border-rose-100 rounded-xl p-2.5">
+                  <div class="font-bold text-rose-900 mb-1">🚨 팬톡팀 확인 필요</div>
+                  <ul class="list-disc pl-4 space-y-0.5 text-rose-800">
+                    <li>2차 CS API의 정확한 기능 정의</li>
+                    <li>1차·3차와의 API/권한 구분표</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3차 직접 처리 -->
+          <div class="bg-white rounded-2xl border-2 border-indigo-500 p-5 shadow-md flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-bold">3차 (직접 처리 · 핵심)</span>
+                <span class="text-xs font-bold text-indigo-600">통합 설계 완료</span>
+              </div>
+              <h4 class="font-bold text-slate-900 mb-2">주문 취소·배송지 직접 변경</h4>
+              <p class="text-xs text-slate-600 mb-3 leading-relaxed">
+                팬톡 AI가 블로그페이 CS API를 직접 호출해 주문 상태를 변경(Write). 오취소·오배송 리스크가 가장 큰 단계.
+              </p>
+              <div class="space-y-2 text-xs">
+                <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-2.5">
+                  <div class="font-bold text-emerald-900 mb-1">✅ 설계 반영 완료</div>
+                  <ul class="list-disc pl-4 space-y-0.5 text-emerald-800">
+                    <li>판매자 <strong>기능별 개별 선택 스위치</strong>(제3조)</li>
+                    <li>변경 배송지 등 신규 개인정보 흐름</li>
+                    <li>비밀번호 전면 폐기 · 스코프 분리</li>
+                    <li>구매자 최종 컨펌 + <strong>4중 게이트 검증</strong></li>
+                  </ul>
+                </div>
+                <div class="bg-amber-50 border border-amber-100 rounded-xl p-2.5">
+                  <div class="font-bold text-amber-900 mb-1">⏳ 팬톡팀 확인 필요</div>
+                  <ul class="list-disc pl-4 space-y-0.5 text-amber-800">
+                    <li>정확한 3차 지원 항목·상태 제한 조건</li>
+                    <li>변경 배송지 DB/AI 저장·파기 기준</li>
+                    <li>비밀번호 폐기 확약 · 최종 컨펌 UI 합의</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3중 안전 방어선 & 팩트체크 요약 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+            최고 안전 설계: 판매자 상점 CS 3중 안전 방어선
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4">
+              <div class="text-xs font-bold text-indigo-700 mb-1">1차 방어선 (방침·판매자)</div>
+              <div class="font-bold text-sm text-slate-900 mb-1.5">방침 개정 + 기능별 스위치</div>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                블로그페이·팬톡 개인정보처리방침에 내부 연계·해외 AI 5개사 국외 이전 공개 + 상점 주문서 동의 점검 + 판매자 3차 기능별 개별 선택 동의.
+              </p>
+            </div>
+            <div class="rounded-xl bg-purple-50 border border-purple-200 p-4">
+              <div class="text-xs font-bold text-purple-700 mb-1">2차 방어선 (구매자 웹챗)</div>
+              <div class="font-bold text-sm text-slate-900 mb-1.5">SMS OTP 화면 원클릭 동의</div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                상점 주문·결제창은 건드리지 않고, 구매자가 웹챗 인증할 때 신규 수집·3차 처리·해외 AI 국외 이전 필수 동의 1회 확보 및 증빙 전달.
+              </p>
+            </div>
+            <div class="rounded-xl bg-emerald-50 border border-emerald-200 p-4">
+              <div class="text-xs font-bold text-emerald-700 mb-1">3차 방어선 (시스템 통제)</div>
+              <div class="font-bold text-sm text-slate-900 mb-1.5">최종 컨펌 + 서버 4중 게이트</div>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                비밀번호 전면 폐기, 3차 호출 직전 구매자 요약 카드 클릭 강제, 블로그페이 서버에서 스코프·OTP·구매자 동의·주문 상태 4중 재검증 및 감사 로그 저장.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 실시간 팩트체크 요약 카드 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+            실시간 팩트체크 확정 사실
+          </h3>
+          <ul class="space-y-2.5 text-xs text-slate-700">
+            <li class="flex items-start gap-2">
+              <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold shrink-0">동일법인</span>
+              <span>블로그페이·팬톡 모두 <strong>㈜유디아이디(113-86-56537)</strong> 운영. 외부 제3자 계약이 아닌 사내 서비스 연계 구조.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-800 font-bold shrink-0">해외AI</span>
+              <span>팬톡 방침상 <strong>Google, OpenAI, Cohere, OpenRouter, Anthropic</strong> 5개사 위탁 및 국외 설비 처리 명시.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="px-1.5 py-0.5 rounded bg-blue-100 text-blue-800 font-bold shrink-0">파기기준</span>
+              <span>팬톡은 계약 종료 후 <strong>30일 이내 파기(백업 37일)</strong>. 블로그페이는 전자상거래법 <strong>분쟁 3년·거래 5년</strong>.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-800 font-bold shrink-0">범위정비</span>
+              <span>PG 결제용 약관은 제외하고 <strong>판매자 상점 주문서·블로그페이·팬톡 방침</strong> 기준으로 정확히 정리 완료.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 2: 팬톡 보완 요청서 (체크리스트 + 복사용 메시지)
+         ========================================================= -->
+    <section id="tab-request" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 좌측: 전달용 메시지 복사 박스 -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">팬톡팀 전달용 메시지</h3>
+                <p class="text-xs text-slate-500">메일용 전문 또는 메신저용 요약본을 선택해 바로 복사하세요.</p>
+              </div>
+              <div class="inline-flex rounded-xl bg-slate-100 p-1 text-xs font-semibold">
+                <button type="button" id="btn-msg-full" onclick="setMessageMode('full')" class="px-2.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm cursor-pointer">메일용 전문</button>
+                <button type="button" id="btn-msg-short" onclick="setMessageMode('short')" class="px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer">메신저 요약</button>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700 whitespace-pre-wrap leading-relaxed max-h-[460px] overflow-y-auto" id="fantalk-message-box"></div>
+
+            <div class="mt-3 flex gap-2">
+              <button
+                type="button"
+                onclick="copyTextFromElement('fantalk-message-box', '팬톡팀 전달 메시지가 복사되었습니다.')"
+                class="flex-1 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white font-semibold py-2.5 px-4 rounded-xl text-sm transition cursor-pointer shadow-sm"
+              >
+                클립보드에 복사하기
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: 팬톡 보완 요청 항목 트래커 (11건) -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-slate-900">팬톡에서 받아야 할 11개 보완·개발 요청 항목</h3>
+                <p class="text-xs text-slate-500">항목별 상태를 클릭해서 회신 진행 현황을 체크할 수 있습니다.</p>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-xs" id="req-filters">
+                <button type="button" onclick="filterRequests('ALL')" class="req-filter-btn px-2.5 py-1.5 rounded-lg font-semibold bg-slate-900 text-white cursor-pointer">전체 (11)</button>
+                <button type="button" onclick="filterRequests('P0')" class="req-filter-btn px-2.5 py-1.5 rounded-lg font-semibold bg-rose-50 text-rose-700 border border-rose-200 cursor-pointer">P0 필수 (8)</button>
+                <button type="button" onclick="filterRequests('DEV3')" class="req-filter-btn px-2.5 py-1.5 rounded-lg font-semibold bg-purple-50 text-purple-700 border border-purple-200 cursor-pointer">3중방어 추가개발 (3)</button>
+              </div>
+            </div>
+
+            <div id="request-list" class="space-y-3">
+              <!-- JS로 렌더링 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 3: 3차 통합 약관 초안 (v3.0 판매자용 + 관리자 UI 시뮬레이터)
+         ========================================================= -->
+    <section id="tab-seller-terms" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 좌측: 약관 본문 전문 (제1조~제7조 + 부칙) -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs font-bold mb-1">판매자 관리자 화면용 · v3.0</span>
+              <h3 class="text-lg font-bold text-slate-900">팬톡 AI 연동 3차 통합 약관 초안</h3>
+              <p class="text-xs text-slate-500 mt-0.5">노란색 음영 표시는 팬톡 회신 및 사내 법무팀 최종 검토 후 채워야 할 부분입니다.</p>
+            </div>
+            <button
+              type="button"
+              onclick="copySellerTerms()"
+              class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl transition cursor-pointer"
+            >
+              약관 전문 복사
+            </button>
+          </div>
+
+          <div id="seller-terms-container" class="space-y-4 text-sm leading-relaxed text-slate-700">
+            <!-- JS로 렌더링 -->
+          </div>
+        </div>
+
+        <!-- 우측: 블로그페이 관리자 동의 화면 라이브 시뮬레이터 -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-white rounded-2xl border-2 border-slate-200 p-5 shadow-sm sticky top-36">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600">UI Preview Simulator</span>
+                <h3 class="text-base font-bold text-slate-900">블로그페이 관리자 연동 설정 화면 예시</h3>
+              </div>
+              <span class="px-2 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-mono">v3.0</span>
+            </div>
+
+            <div class="space-y-3">
+              <!-- 필수: 기본 연동 (조회 + 1단계 접수) -->
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                <label class="flex items-start gap-3 cursor-pointer">
+                  <input type="checkbox" id="sim-required" onchange="updateAdminSim()" class="mt-1 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+                  <div class="text-xs leading-relaxed">
+                    <span class="font-bold text-rose-600">[필수]</span>
+                    <span class="font-bold text-slate-900">팬톡 AI 연동 기본 이용 동의 (조회 + 1단계 요청 접수)</span>
+                    <p class="text-slate-500 mt-1">
+                      상점 구매자 문의 응대를 위해 주문·배송·결제 정보를 조회하고 요청을 접수합니다. (해외 AI 국외 위탁 및 구매자 웹챗 개별 동의 연동 포함)
+                    </p>
+                  </div>
+                </label>
+              </div>
+
+              <!-- 선택: 3차 직접 처리 개별 스위치 -->
+              <div class="p-4 rounded-xl bg-indigo-50/60 border border-indigo-200 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-indigo-900">[선택] 3차 직접 처리 기능별 개별 허용</span>
+                  <span class="text-[11px] text-indigo-600 font-semibold">필요한 기능만 ON</span>
+                </div>
+                <p class="text-[11px] text-slate-600 leading-relaxed">
+                  켜진 항목에 한해 구매자 SMS OTP 일치 + 개별 동의 + 최종 컨펌 + 서버 상태 검증 통과 시 팬톡 AI가 직접 처리합니다.
+                </p>
+
+                <!-- 스위치 1: 주문 취소 -->
+                <div class="flex items-center justify-between bg-white rounded-xl p-3 border border-indigo-100">
+                  <div>
+                    <div class="text-xs font-bold text-slate-800">주문 취소 직접 처리</div>
+                    <div class="text-[11px] text-slate-500">허용 조건: 배송 준비 전 단계</div>
+                  </div>
+                  <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="sim-cancel" onchange="updateAdminSim()" class="sr-only peer" />
+                    <div class="w-10 h-6 bg-slate-200 rounded-full peer peer-checked:bg-indigo-600 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                  </label>
+                </div>
+
+                <!-- 스위치 2: 배송지 변경 -->
+                <div class="flex items-center justify-between bg-white rounded-xl p-3 border border-indigo-100">
+                  <div>
+                    <div class="text-xs font-bold text-slate-800">배송지 변경 직접 처리</div>
+                    <div class="text-[11px] text-slate-500">허용 조건: 송장 등록 전 단계</div>
+                  </div>
+                  <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="sim-address" onchange="updateAdminSim()" class="sr-only peer" />
+                    <div class="w-10 h-6 bg-slate-200 rounded-full peer peer-checked:bg-indigo-600 after:content-[''] after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-full"></div>
+                  </label>
+                </div>
+              </div>
+
+              <!-- 실시간 API 스코프 & DB 저장 프리뷰 -->
+              <div class="bg-slate-900 text-slate-100 rounded-xl p-3.5 text-xs font-mono">
+                <div class="text-[11px] text-slate-400 mb-1.5">// 블로그페이 DB 저장 & 발급될 CS API 권한 스코프</div>
+                <pre id="sim-json-output" class="text-[11px] text-emerald-300 overflow-x-auto leading-relaxed"></pre>
+              </div>
+
+              <button
+                type="button"
+                id="sim-save-btn"
+                onclick="simulateSaveConsent()"
+                class="w-full py-2.5 px-4 rounded-xl text-sm font-bold transition cursor-pointer bg-slate-300 text-slate-500"
+              >
+                필수 동의 체크 후 연동 활성화
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 4: 구매자 웹챗 동의 문구 (2차 방어선 모바일 목업 + 전문)
+         ========================================================= -->
+    <section id="tab-buyer-consent" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 좌측: 팬톡 웹챗 모바일 SMS OTP 화면 목업 -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="w-full max-w-sm bg-white rounded-3xl border-4 border-slate-800 shadow-xl overflow-hidden">
+            <!-- 상단 채팅바 -->
+            <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center font-bold text-xs">AI</div>
+                <div>
+                  <div class="text-sm font-bold">OO상점 팬톡 AI 상담</div>
+                  <div class="text-[11px] text-emerald-300">● 주문 조회·변경 본인인증</div>
+                </div>
+              </div>
+              <span class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-300">2차 방어선</span>
+            </div>
+
+            <!-- 웹챗 본문 -->
+            <div class="p-4 bg-slate-50 space-y-4">
+              <div class="bg-white rounded-2xl rounded-tl-sm p-3.5 border border-slate-200 text-xs text-slate-700 leading-relaxed shadow-xs">
+                안녕하세요! 주문 조회나 취소·배송지 변경을 도와드리려면 <strong>주문자 휴대폰 문자 인증(24시간 유효)</strong>과 <strong>필수 동의</strong>가 필요합니다.
+              </div>
+
+              <!-- SMS OTP 입력 카드 -->
+              <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">주문자 휴대폰 번호</label>
+                  <input type="text" value="010-1234-5678" readonly class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-700" />
+                </div>
+
+                <!-- 1~2줄 요약 동의 체크박스 -->
+                <div class="p-3 rounded-xl bg-purple-50 border border-purple-200">
+                  <label class="flex items-start gap-2.5 cursor-pointer">
+                    <input type="checkbox" id="buyer-sim-check" onchange="updateBuyerSim()" class="mt-0.5 w-4 h-4 rounded text-purple-600 focus:ring-purple-500 cursor-pointer" />
+                    <span class="text-xs text-slate-800 leading-relaxed">
+                      <strong class="text-purple-700">[필수]</strong> AI 주문 조회·처리 상담을 위한 개인정보 수집·이용 및 해외 AI 모델 국외 이전에 동의합니다.
+                      <button type="button" onclick="openBuyerModal()" class="underline font-bold text-indigo-700 hover:text-indigo-900 ml-1 cursor-pointer">[상세 보기]</button>
+                    </span>
+                  </label>
+                </div>
+
+                <button
+                  type="button"
+                  id="buyer-otp-btn"
+                  onclick="triggerBuyerOtpSim()"
+                  class="w-full py-2.5 rounded-xl text-xs font-bold transition bg-slate-200 text-slate-500 cursor-pointer"
+                >
+                  필수 동의 후 인증번호 받기
+                </button>
+              </div>
+
+              <!-- 3차 실행 직전 최종 컨펌 카드 예시 -->
+              <div class="bg-amber-50 rounded-2xl p-3.5 border border-amber-200 space-y-2">
+                <div class="text-[11px] font-bold text-amber-900 flex items-center justify-between">
+                  <span>3차 방어선 예시: 실행 직전 최종 컨펌 카드</span>
+                  <span class="px-1.5 py-0.5 rounded bg-amber-200/70 text-[10px]">강제 적용</span>
+                </div>
+                <div class="bg-white rounded-xl p-2.5 border border-amber-100 text-[11px] text-slate-700 space-y-1">
+                  <div><strong>요청:</strong> 배송지 변경 (주문 #20261204-001)</div>
+                  <div><strong>변경 후:</strong> 서울시 구로구 디지털로 OO길 101호</div>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="showToast('요청이 취소되었습니다.')" class="py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-semibold text-slate-700 cursor-pointer">취소</button>
+                  <button type="button" onclick="showToast('구매자 컨펌 완료 → 블로그페이 서버 4중 게이트로 전송!')" class="py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold cursor-pointer">확인 후 실행</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측: 구매자 법정 고지 상세 본문 & 복사 -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded bg-purple-100 text-purple-800 text-xs font-bold mb-1">팬톡 웹챗 [상세 보기] 팝업용</span>
+              <h3 class="text-lg font-bold text-slate-900">구매자 개인정보 수집·연계 및 국외 이전 고지 초안</h3>
+              <p class="text-xs text-slate-500 mt-0.5">개인정보보호법 제15조 및 제28조의8 제2항 각 호 필수 고지 항목을 모두 반영했습니다.</p>
+            </div>
+            <button
+              type="button"
+              onclick="copyTextFromElement('buyer-notice-copy-source', '구매자 웹챗 동의 전문이 복사되었습니다.')"
+              class="bg-purple-700 hover:bg-purple-600 text-white text-xs font-semibold px-3.5 py-2.5 rounded-xl transition cursor-pointer"
+            >
+              구매자 동의 전문 복사
+            </button>
+          </div>
+
+          <div class="space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+            <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 space-y-2">
+              <h4 class="font-bold text-slate-900 text-sm">1. 개인정보 수집·이용 및 주문 정보 연계 동의 (필수)</h4>
+              <ul class="space-y-1.5 list-disc pl-5">
+                <li><strong>처리 주체:</strong> 주식회사 유디아이디 (블로그페이·팬톡 운영사)</li>
+                <li><strong>이용 목적:</strong> 주문자 본인 확인(SMS OTP), 상점 구매자 AI 주문·배송·결제 문의 응대, 구매자가 요청한 주문 처리(요청 접수 및 취소·배송지 변경 등 직접 처리)</li>
+                <li><strong>신규 수집 항목:</strong> 인증용 휴대폰 번호, 상담 대화 내용, (3차 처리 요청 시) 변경할 수령인 이름·주소·연락처 및 취소·변경 요청 정보</li>
+                <li><strong>주문 연계 조회 항목:</strong> 주문번호, 주문일, 주문·배송·결제 상태, 상품명·수량·금액·배송비, 택배사·송장번호·발송일, 취소 상태, 판매자 무통장 계좌, 회원 혜택 및 상점 정책 <span class="text-slate-500">(※ 조회 시 기존 수령인·주문자 이름·주소·연락처, 배송 요청사항 원문은 AI 답변 문맥에 미포함)</span></li>
+                <li><strong>보유·이용 기간:</strong> 팬톡 이용 계약 종료일로부터 30일 이내 파기(백업본 최대 37일 이내 삭제). 단, 계약 유지 중 상담 대화 기록은 <span class="highlight-blank">[팬톡 확정 보관 기간]</span>까지, 3차 주문 변경·분쟁 관련 기록은 전자상거래법(분쟁 3년, 계약·대금결제 5년)에 따라 보관 후 파기</li>
+                <li><strong>동의 거부권 및 불이익:</strong> 동의를 거부할 수 있으며, 거부 시 팬톡 AI 웹챗을 통한 주문 조회·처리 이용 불가 (상점 판매자 직접 문의 가능)</li>
+              </ul>
+            </div>
+
+            <div class="bg-purple-50/70 rounded-xl p-4 border border-purple-200 space-y-2">
+              <h4 class="font-bold text-purple-950 text-sm">2. 개인정보 국외 이전(해외 AI 모델 처리위탁) 동의 (필수)</h4>
+              <ul class="space-y-1.5 list-disc pl-5">
+                <li><strong>이전되는 항목:</strong> 제1항의 허용 범위 주문 정보 및 상담 내용</li>
+                <li><strong>이전받는 자 (명칭·연락처):</strong> <span class="highlight-blank">[Google, OpenAI, Cohere, OpenRouter, Anthropic 중 실제 호출 업체명 및 각 개인정보 보호 담당 연락처]</span></li>
+                <li><strong>이전되는 국가:</strong> <span class="highlight-blank">[실제 호출 업체의 서버 소재 국가 예: 미국 등]</span></li>
+                <li><strong>이전 일시 및 방법:</strong> 구매자가 AI 상담을 요청하는 시점에 암호화된 네트워크를 통해 실시간 API 전송</li>
+                <li><strong>이용 목적 및 보유 기간:</strong> AI 답변 생성 목적에 한해 이용(<span class="highlight-blank">[AI 모델 학습 미사용 보장 여부]</span>), 답변 생성 완료 후 즉시 파기 또는 <span class="highlight-blank">[업체별 최소 보관 기간]</span></li>
+                <li><strong>거부 방법 및 불이익:</strong> 본 동의를 거부하거나 웹챗을 이용하지 않음으로써 국외 이전 거부 가능 (거부 시 AI 웹챗 주문 상담 이용 제한)</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 복사용 숨김 텍스트 소스 -->
+          <textarea id="buyer-notice-copy-source" class="sr-only" readonly>[화면 노출 요약 문구]
+[필수] AI 주문 조회·처리 상담을 위한 개인정보 수집·이용 및 해외 AI 모델 국외 이전에 동의합니다. [상세 보기]
+
+[1. 개인정보 수집·이용 및 주문 정보 연계 동의 (필수)]
+• 처리 주체: 주식회사 유디아이디 (블로그페이·팬톡 운영사)
+• 이용 목적: 주문자 본인 확인(SMS OTP), 상점 구매자 AI 주문·배송·결제 문의 응대, 구매자가 요청한 주문 처리(요청 접수 및 취소·배송지 변경 등 직접 처리)
+• 수집·연계 항목:
+  - 신규 수집: 인증용 휴대폰 번호, 상담 대화 내용, (3차 처리 요청 시) 변경할 수령인 이름·주소·연락처 및 취소·변경 요청 정보
+  - 주문 연계 조회: 주문번호, 주문일, 주문·배송·결제 상태, 상품명·수량·금액·배송비, 택배사·송장번호·발송일, 취소 상태, 판매자 무통장 계좌, 회원 혜택 및 상점 정책 (※ 조회 시 기존 수령인·주문자 이름·주소·연락처, 배송 요청사항 원문은 AI 답변 문맥에 포함하지 않음)
+• 보유·이용 기간: 팬톡 이용 계약 종료일로부터 30일 이내 파기(백업본 최대 37일 이내 삭제). 단, 계약 유지 중 상담 대화 기록은 [팬톡 확정 보관 기간]까지, 3차 주문 변경·분쟁 관련 기록은 전자상거래법 등 관계 법령(소비자 불만·분쟁 처리 3년, 계약·대금결제 5년)에 따라 보관 후 파기합니다.
+• 동의 거부권 및 불이익: 동의를 거부할 수 있으며, 거부 시 팬톡 AI 웹챗을 통한 주문 조회·처리 기능을 이용할 수 없습니다(상점 판매자 직접 문의 이용 가능).
+
+[2. 개인정보 국외 이전(해외 AI 모델 처리위탁) 동의 (필수)]
+• 이전되는 항목: 제1항의 허용 범위 주문 정보 및 상담 내용
+• 이전받는 자(명칭 및 연락처): [Google, OpenAI, Cohere, OpenRouter, Anthropic 중 실제 블로그페이 연동 호출 업체명 및 각 개인정보 보호 담당 연락처 기재]
+• 이전되는 국가: [실제 호출 업체의 서버 소재 국가 기재 예: 미국 등]
+• 이전 일시 및 방법: 구매자가 AI 상담을 요청하는 시점에 암호화된 네트워크를 통해 실시간 API 전송
+• 이용 목적 및 보유·이용 기간: AI 답변 생성 목적에 한해 이용([AI 모델 학습 미사용 보장 여부 기재]), 답변 생성 완료 후 즉시 파기 또는 [업체별 최소 보관 기간 기재]
+• 거부 방법 및 불이익: 본 동의를 거부하거나 웹챗을 이용하지 않음으로써 국외 이전을 거부할 수 있으며, 거부 시 AI 웹챗 주문 상담 이용이 제한됩니다.</textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAB 5: 3차 개발·보안 체크리스트 & 4중 게이트 검증
+         ========================================================= -->
+    <section id="tab-checklist" class="tab-panel hidden space-y-6">
+      <!-- 블로그페이 서버 측 4중 게이트 시각화 -->
+      <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <div>
+            <span class="text-xs font-bold text-emerald-400">3차 방어선 핵심 아키텍처</span>
+            <h3 class="text-base sm:text-lg font-bold">블로그페이 백엔드 3차 쓰기(Write) API 4중 게이트 검증 흐름</h3>
+          </div>
+          <span class="text-xs text-slate-400">하나라도 실패 시 즉시 403 / 409 거절</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="bg-slate-800 border border-slate-700 rounded-xl p-3.5">
+            <div class="text-xs font-bold text-indigo-300 mb-1">GATE 1 · 판매자 권한</div>
+            <div class="font-bold text-sm mb-1">기능별 스코프 허용 여부</div>
+            <p class="text-xs text-slate-300">CS API 토큰의 `write:cancel` 또는 `write:address` 스코프 및 관리자 스위치 ON 확인</p>
+          </div>
+          <div class="bg-slate-800 border border-slate-700 rounded-xl p-3.5">
+            <div class="text-xs font-bold text-blue-300 mb-1">GATE 2 · 본인 인증</div>
+            <div class="font-bold text-sm mb-1">SMS OTP 일치 · 24시간 유효</div>
+            <p class="text-xs text-slate-300">인증된 구매자 휴대폰 번호가 해당 주문의 주문자 번호와 100% 일치하고 만료 전인지 확인</p>
+          </div>
+          <div class="bg-slate-800 border border-slate-700 rounded-xl p-3.5">
+            <div class="text-xs font-bold text-purple-300 mb-1">GATE 3 · 구매자 동의</div>
+            <div class="font-bold text-sm mb-1">동의 증빙 & 최종 컨펌</div>
+            <p class="text-xs text-slate-300">`buyer_consent_version`, `buyer_consent_at` 및 구매자 최종 실행 클릭 증빙 파라미터 검증</p>
+          </div>
+          <div class="bg-slate-800 border border-slate-700 rounded-xl p-3.5">
+            <div class="text-xs font-bold text-emerald-300 mb-1">GATE 4 · 주문 상태</div>
+            <div class="font-bold text-sm mb-1">변경 가능 상태 재검증 & 로그</div>
+            <p class="text-xs text-slate-300">송장 등록 전·배송 준비 전 등 변경 가능 단계 독립 검증 후 실행 + 변경 전·후 스냅샷 감사 로그 적재</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 실행 체크리스트 (13개 항목) -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">3차 통합 오픈 전 개발·보안·법무 실행 체크리스트 (13건)</h3>
+            <p class="text-xs text-slate-500">체크박스를 눌러 진행 현황을 관리해 보세요.</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            <button type="button" onclick="filterChecklist('ALL')" class="chk-filter-btn px-2.5 py-1.5 rounded-lg font-semibold bg-slate-900 text-white cursor-pointer">전체 (13)</button>
+            <button type="button" onclick="filterChecklist('약관/법무')" class="chk-filter-btn px-2.5 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 cursor-pointer">약관/법무 (3)</button>
+            <button type="button" onclick="filterChecklist('웹챗UI')" class="chk-filter-btn px-2.5 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 cursor-pointer">웹챗UI (2)</button>
+            <button type="button" onclick="filterChecklist('보안/API')" class="chk-filter-btn px-2.5 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 cursor-pointer">보안/API (4)</button>
+            <button type="button" onclick="filterChecklist('DB/로그')" class="chk-filter-btn px-2.5 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 cursor-pointer">DB/로그 (2)</button>
+            <button type="button" onclick="filterChecklist('관리자UI')" class="chk-filter-btn px-2.5 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 cursor-pointer">관리자UI (2)</button>
+          </div>
+        </div>
+
+        <!-- 진행률 바 -->
+        <div class="bg-slate-100 rounded-full h-3 overflow-hidden">
+          <div id="checklist-progress-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+
+        <div id="checklist-items" class="divide-y divide-slate-100">
+          <!-- JS로 렌더링 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 구매자 상세 동의 모달 ==================== -->
+  <div id="buyer-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <h4 class="font-bold text-sm">개인정보 수집·연계 및 국외 이전 상세 고지</h4>
+        <button type="button" onclick="closeBuyerModal()" class="text-slate-300 hover:text-white text-lg font-bold px-2 cursor-pointer">&times;</button>
+      </div>
+      <div class="p-5 overflow-y-auto text-xs text-slate-700 space-y-3 leading-relaxed">
+        <p><strong>1. 개인정보 수집·이용 및 주문 연계 (필수)</strong><br />
+        • 처리 주체: 주식회사 유디아이디 (블로그페이·팬톡)<br />
+        • 목적: 주문자 본인 확인(SMS OTP), 상점 구매자 AI 주문·배송·결제 문의 응대 및 요청 주문 처리(접수·직접 처리)<br />
+        • 항목: 인증용 휴대폰 번호, 상담 대화, (3차 요청 시) 변경 수령인·주소·연락처 및 주문 연계 정보<br />
+        • 보유: 계약 종료 후 30일(백업 37일), 계약 중 [팬톡 확정 보관 기간], 분쟁 기록 3년·거래 기록 5년<br />
+        • 거부권: 동의 거부 시 AI 웹챗 주문 조회·처리 불가</p>
+        <p><strong>2. 개인정보 국외 이전 — 해외 AI 모델 처리위탁 (필수)</strong><br />
+        • 항목: 허용 범위 주문 정보 및 상담 내용<br />
+        • 업체·국가: [Google, OpenAI, Cohere, OpenRouter, Anthropic 중 실제 호출 업체·국가·연락처]<br />
+        • 방법·목적: 상담 요청 시 암호화 실시간 API 전송 / AI 답변 생성(학습 미사용 보장)<br />
+        • 거부 방법: 동의 거부 또는 웹챗 미이용</p>
+      </div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button type="button" onclick="acceptFromModal()" class="bg-purple-700 hover:bg-purple-600 text-white text-xs font-bold px-4 py-2 rounded-xl cursor-pointer">동의하고 닫기</button>
+        <button type="button" onclick="closeBuyerModal()" class="bg-white border border-slate-300 text-slate-700 text-xs font-semibold px-4 py-2 rounded-xl cursor-pointer">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 커스텀 토스트 메시지 (alert 대체) ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-3 rounded-xl shadow-lg border border-slate-700">
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ==================== JavaScript 로직 ==================== -->
+  <script>
+    // ---------- 데이터 정의 ----------
+    const MESSAGES = {
+      full: `안녕하세요, 블로그페이 개발팀입니다.
+전달해 주신 「팬톡 AI 연동 — 동의 약관 요건과 에이전트 설정 화면 기획서(0~1절)」와 당사(㈜유디아이디) 블로그페이·팬톡 개인정보처리방침 및 판매자 상점 주문서 구조를 대조 검토했습니다.
+
+블로그페이 판매자가 상점 구매자를 대상으로 운영하는 AI CS 챗봇(조회 + 1단계 접수 + 3차 직접 처리) 통합 연동을 추진함에 있어, 3차 쓰기 권한 개방과 해외 AI 국외 이전(개인정보보호법 제28조의8), 동일 법인의 직접 배상 리스크를 최소화하기 위해 [1차 방침·상점 주문서·판매자 약관 + 2차 웹챗 구매자 개별 동의 + 3차 시스템·API 4중 게이트 검증]의 ‘3중 안전 방어선’ 구조로 진행하고자 합니다.
+
+약관 확정 및 통합 API 설계를 위해 아래 9가지 사항의 선확정 및 자료 공유를 요청드립니다.
+
+[A. 스펙·보안·개인정보 확인 요청 (6건)]
+1. 1·2·3차 CS API 세부 스펙 확정 및 누락 기획서(2~4절) 공유
+   - 1단계 요청 종류·기한, 기획서에 빠진 2차 CS API의 정확한 정의, 3차 직접 처리 지원 항목(주문 취소·배송지 변경 등)과 상태별 제한 조건을 확정해 주시고, 누락된 2~4절 전문을 공유 부탁드립니다.
+2. 관리자 비밀번호 대리 로그인 전면 폐기 및 CS API 스코프 분리 확약
+   - 3차는 주문 변경(Write) 권한이 포함되므로 비밀번호 보관·대리 로그인 방식은 수용이 불가합니다. CS API 전환 시 비밀번호 수집·보관 전면 폐기 및 기능별(조회/요청접수/취소/배송지변경) 스코프 분리를 확정 부탁드립니다.
+3. 3차 처리 시 신규 개인정보(변경 배송지 등) 처리·파기 기준 확인
+   - 3차 배송지 변경 시 구매자가 입력하는 새 수령인·주소·연락처가 팬톡 DB·대화 로그·외부 AI 모델에 저장/전달되는지 여부와 즉시 파기(또는 마스킹) 기준을 회신해 주세요.
+4. 해외 AI 5개사 국외 이전 고지 세부 정보 및 학습 미사용 확인
+   - 팬톡 방침의 해외 AI 5개사(Google, OpenAI, Cohere, OpenRouter, Anthropic) 중 실제 블로그페이 연동 호출 업체, 이전 국가, 연락처 및 AI 학습 미사용 보장 여부를 회신 부탁드립니다.
+5. 계약 유지 중 대화 기록 및 3차 감사 로그 보관 기간 확정
+   - 계약 종료 후 30일(백업 37일) 외에, 계약 유지 중 구매자 상담 대화 기록과 3차 직접 처리 감사 로그 보관 기간·주체를 확정해 주세요.
+6. 오처리(오취소·오배송) 발생 시 사내 CS·배상 프로토콜 협의
+   - 동일 법인 서비스 특성상 시스템 오작동 발생 시 판매자 안내 및 사내 대응·배상 프로토콜을 법무·운영팀과 함께 정리하고자 합니다.
+
+[B. 3중 안전 방어선을 위한 추가 개발 요건 합의 (3건)]
+7. 웹챗 SMS OTP 화면 구매자 필수 동의 UI 및 동의 증빙 전달
+   - 상점 주문·결제창은 건드리지 않되, 팬톡 웹챗 SMS OTP 인증 화면에 [필수] 개인정보 수집·연계 및 해외 AI 국외 이전 동의 체크박스를 배치하고, CS API 호출 시 buyer_consent_version·buyer_consent_at 증빙 값을 함께 전달해 주세요.
+8. 3차 실행 직전 구매자 최종 컨펌 UI 강제 적용
+   - AI가 채팅 문맥만 보고 쓰기 API를 호출하지 못하도록 변경 요약 카드(주문번호·변경 전/후 내용)와 ‘확인 후 실행’ 버튼 클릭 통과를 강제해 주세요.
+9. 블로그페이 서버 측 4중 게이트 검증 연동 스펙 합의
+   - 블로그페이 백엔드가 ① 판매자 스코프 허용, ② SMS OTP 일치·24시간 유효, ③ 구매자 동의 완료, ④ 변경 가능 주문 상태(송장 등록 전 등)를 독립 재검증할 예정입니다. 실패 시 에러코드·웹챗 안내 문구 스펙을 합의하고자 합니다.
+
+위 사항 확인해 주시는 대로 사내 법무팀과 방침 개정·통합 약관을 확정하고 3차 통합 API·DB 설계를 바로 진행하겠습니다. 감사합니다.`,
+      short: `[블로그페이 개발팀 → 팬톡팀] 1~3차 통합 연동 착수 전 확인 요청 드립니다.
+
+1. 누락된 기획서 2~4절 전문 + 1단계·2차·3차(직접 처리) 확정 기능 목록 및 제한 조건 공유
+2. CS API 전환 시 판매자 관리자 비밀번호 수집 전면 폐기 & 기능별 스코프 분리 확약
+3. 3차 배송지 변경 시 구매자 신규 입력 주소·연락처의 팬톡 DB/AI 저장·파기 기준 확인
+4. 해외 AI 5개사(Google·OpenAI·Cohere·OpenRouter·Anthropic) 중 실제 호출 업체·국가·연락처·학습 미사용 여부 및 계약 중 대화 보관 기간 회신
+5. 3중 방어선 개발 합의: ① 웹챗 SMS OTP 화면 구매자 필수 동의 + 증빙 전달(buyer_consent_version/at), ② 3차 실행 직전 구매자 최종 컨펌 버튼 강제, ③ 블로그페이 서버 4중 게이트 검증 에러코드 합의
+
+확인 회신 주시는 대로 법무 검토 및 3차 통합 API·DB 설계 바로 들어가겠습니다!`
+    };
+
+    const REQUEST_ITEMS = [
+      { id: 1, cat: 'API 스펙', prio: 'P0', title: '1·2·3차 세부 스펙 확정 및 2~4절 기획서 전달', desc: '1단계 요청 종류·기한, 누락된 2차 CS API 정의, 3차 지원 기능·상태 제한 조건 및 2~4절 전문 공유', owner: '팬톡팀', status: '회신대기' },
+      { id: 2, cat: '보안·인증', prio: 'P0', title: '관리자 비밀번호 전면 폐기 및 API 스코프 분리', desc: '3차 쓰기 권한에 비밀번호 대리 로그인 불가. CS API 전용 토큰 및 기능별(read/intake/cancel/address) 스코프 분리 확약', owner: '팬톡/블로그페이', status: '회신대기' },
+      { id: 3, cat: '국외이전', prio: 'P0', title: '해외 AI 5개사 국외 이전 및 학습 미사용 확인', desc: '실제 호출 AI 업체·이전 국가·연락처·AI 모델 학습 미사용 보장 여부 회신 (개인정보보호법 제28조의8 제2항)', owner: '팬톡팀/법무', status: '회신대기' },
+      { id: 4, cat: '3차 개인정보', prio: 'P0', title: '3차 변경 배송지 등 신규 개인정보 처리·파기 기준', desc: '구매자가 웹챗에 새로 입력한 수령인·주소·연락처의 팬톡 DB·로그·AI 전달 여부 및 즉시 파기/마스킹 기준', owner: '팬톡팀', status: '회신대기' },
+      { id: 5, cat: '법적 구조', prio: 'P0', title: '동일 법인 내부 연계 + 상점 CS 기준 방침 개정', desc: '블로그페이·팬톡 개인정보처리방침 개정 + 상점 주문서 수집·이용 동의 점검 + 웹챗 구매자 동의 병행 확정', owner: '법무/블로그페이', status: '회신대기' },
+      { id: 6, cat: '추가개발(3중방어)', prio: 'P0', isDev3: true, title: '[신규1] 웹챗 구매자 필수 동의 UI 및 증빙 전달', desc: 'SMS OTP 화면에 구매자 필수 동의 체크박스 배치 + CS API 호출 시 buyer_consent_version, buyer_consent_at 전달', owner: '팬톡/블로그페이', status: '회신대기' },
+      { id: 7, cat: '추가개발(3중방어)', prio: 'P0', isDev3: true, title: '[신규2] 3차 실행 직전 구매자 최종 컨펌 UI 강제', desc: 'AI 자동 호출 방지. 변경 요약 카드(주문번호·변경 전/후) + ‘확인 후 실행’ 클릭 통과 건만 3차 API 호출', owner: '팬톡팀', status: '회신대기' },
+      { id: 8, cat: '추가개발(3중방어)', prio: 'P0', isDev3: true, title: '[신규3] 블로그페이 서버 4중 게이트 연동 합의', desc: '① 스코프 ② OTP ③ 구매자 동의 ④ 변경 가능 주문 상태 독립 재검증 및 실패 에러코드·안내 문구 합의', owner: '블로그페이/팬톡', status: '회신대기' },
+      { id: 9, cat: '보관·파기', prio: 'P1', title: '계약 유지 중 대화 기록 및 3차 감사 로그 보관 기간', desc: '계약 종료 후 30/37일 외에 계약 중 상담 대화 보관 기간 및 전자상거래법(3년·5년) 연계 감사 로그 보관 주체 확정', owner: '팬톡팀/법무', status: '회신대기' },
+      { id: 10, cat: '오처리 대응', prio: 'P1', title: '오취소·오배송 사내 CS·배상 프로토콜 합의', desc: '동일 법인(㈜유디아이디) 운영 서비스로서 시스템 오류 발생 시 판매자 안내 및 사내 배상 대응 절차 확정', owner: '팬톡/운영/법무', status: '회신대기' },
+      { id: 11, cat: '판본 API', prio: 'P2', title: '약관 판본 마스터 관리 및 기능별 상태 동기화', desc: '블로그페이를 마스터(Single Source of Truth)로 판본·기능별 스위치 허용 상태를 팬톡과 API 동기화', owner: '블로그페이/팬톡', status: '회신대기' },
+    ];
+
+    const SELLER_TERMS = [
+      {
+        num: '제1조', title: '목적 및 단계별 연동 범위', tag: '필수',
+        body: `1. 본 약관은 판매자가 주식회사 유디아이디(이하 '회사')가 운영하는 블로그페이 관리자 화면에서 회사의 AI 고객상담 서비스인 '팬톡 AI 연동'을 활성화하여 판매자 상점 구매자의 문의 응대 및 주문 처리에 활용함에 필요한 이용 조건과 정보 처리 사항을 정합니다.
+2. 연동 기능은 다음 3단계로 구분됩니다.
+  ① 조회: 구매자 문의 답변을 위한 주문·배송·결제 정보 조회
+  ② 1단계(요청 접수): 구매자의 취소·배송지 변경 등 처리 요청을 접수해 판매자에게 전달(주문 상태 미변경)
+  ③ 3차(직접 처리): 판매자가 제3조에 따라 처리 종류별로 별도 허용한 항목에 한해 팬톡이 블로그페이 CS API를 호출하여 주문 상태를 직접 변경`
+      },
+      {
+        num: '제2조', title: '처리·연계 정보 범위 및 이용 목적', tag: '필수',
+        body: `1. 블로그페이 → 팬톡(조회): 주문번호, 주문일, 주문·배송·결제(입금) 상태, 상품명·수량·금액·배송비, 택배사·송장번호·발송일, 취소일·결제 취소 상태, 무통장 입금 계좌(판매자 계좌), 회원 혜택 및 상점 운영 정책 정보를 조회합니다. 단, 조회 단계에서 기존 수령인 이름·주소·우편번호, 주문자 이름·연락처, 배송 요청사항 원문은 AI 답변 문맥과 대화 기록에 포함하지 않습니다.
+2. 팬톡 → 블로그페이(본인 확인 및 3차 처리): 구매자가 팬톡 웹챗에서 문자 인증(SMS OTP, 유효기간 24시간) 및 개별 동의를 완료한 휴대폰 번호를 주문자 번호 대조 용도로 전송하며, 판매자가 제3조의 3차 직접 처리를 허용한 경우 해당 요청 실행에 필수적인 구매자 입력 정보([확정 후 명시: 변경할 수령인 이름·주소·연락처, 취소 사유 등])를 블로그페이로 전송합니다.
+3. 위 정보는 구매자 문의 답변, 주문자 본인 확인 및 구매자 요청 주문 처리(접수·직접 처리) 목적에 한해 이용되며, 광고·마케팅·별도 분석 목적으로 이용되지 않습니다.`
+      },
+      {
+        num: '제3조', title: '3차 직접 처리 기능별 개별 허용 및 4중 검증 조건', tag: '선택(기능별)',
+        body: `1. 판매자는 아래 3차 직접 처리 기능 중 원하는 항목만 개별 스위치로 선택하여 허용할 수 있으며, 허용한 항목에 한해 팬톡이 판매자를 대리하여 블로그페이 CS API를 호출하는 권한을 부여합니다.
+  □ [선택] 주문 취소 직접 처리 (허용 조건: [예: 배송 준비 전 단계])
+  □ [선택] 배송지 변경 직접 처리 (허용 조건: [예: 송장 등록 전 단계])
+  □ [선택] [기타 확정된 3차 처리 항목 기재]
+2. 모든 3차 직접 처리 요청은 다음 4중 안전 검증을 모두 통과한 경우에만 실행됩니다.
+  ① 판매자가 해당 3차 처리 기능 스위치를 허용한 상태일 것
+  ② 구매자가 팬톡 웹챗에서 문자 인증(SMS OTP, 24시간 유효)을 완료하고 주문자 번호와 일치할 것
+  ③ 구매자가 팬톡 웹챗에서 개인정보 수집·연계 및 국외 이전 필수 동의를 완료하고, 변경 내용 요약 카드의 최종 실행 확인 버튼('확인 후 실행')을 명시적으로 클릭했을 것
+  ④ 블로그페이 서버의 주문 상태 재검증(예: 송장 등록 전 여부 등)을 통과할 것`
+      },
+      {
+        num: '제4조', title: '개인정보 처리 구조, 구매자 개별 동의 및 해외 AI 국외 이전', tag: '필수',
+        body: `1. 블로그페이와 팬톡은 모두 회사가 운영하는 서비스로서, 본 연동에 따른 상점 주문·상담 정보 연계는 회사의 개인정보처리방침(블로그페이·팬톡) 및 상점 주문서 개인정보 수집·이용 동의 범위 내에서 처리되며, 이와 별개로 팬톡 웹챗 SMS OTP 인증 단계에서 구매자 본인의 개인정보 수집·연계 및 국외 이전 개별 동의를 추가 확보한 건에 한하여 조회·처리가 실행됩니다.
+2. 팬톡은 AI 답변 생성을 위해 아래 외부 AI 서비스 제공업체에 제2조 제1항의 허용 범위 정보 처리를 위탁하며, 각 업체는 국외 설비에서 데이터를 처리(국외 이전)할 수 있습니다.
+  - 수탁 및 국외 이전 업체: Google, OpenAI, Cohere, OpenRouter, Anthropic ([실제 블로그페이 연동 호출 업체만 최종 확정])
+  - 이전 국가·시기·방법·연락처·거부 절차: 회사 개인정보처리방침 제[X]조(국외 이전) 및 팬톡 웹챗 구매자 동의 화면에 상세 공개
+  - 전달 데이터의 이용 제한: 답변 생성 목적 외 이용 및 [AI 모델 학습 미사용 보장 문구 기재]`
+      },
+      {
+        num: '제5조', title: '연동 인증 방식 및 보안', tag: '필수',
+        body: `1. 본 연동은 블로그페이 CS API 전용 인증 토큰과 기능별 권한 스코프(조회/요청접수/3차 기능별) 방식으로 동작하며, 판매자의 블로그페이 관리자 비밀번호를 수집·보관하지 않습니다.
+2. [※ CS API 완전 전환 전 과도기 조회 전용에 한해 한시 적용 시 포함] CS API 전환 완료 전까지 조회 목적으로 한시 입력된 관리자 비밀번호와 조회용 토큰은 팬톡 서버에 암호화 보관되며, CS API 전환 또는 연동 해제 즉시 지체 없이 파기됩니다.`
+      },
+      {
+        num: '제6조', title: '보관 기간, 동의 철회 및 감사 기록', tag: '필수',
+        body: `1. 판매자는 블로그페이 관리자 화면에서 언제든 전체 연동을 해제하거나 개별 3차 처리 기능 스위치를 끌 수 있으며, 해제 즉시 팬톡의 해당 조회·처리 API 요청은 거절되고 보관 중인 인증 토큰(및 한시 자격 정보)은 지체 없이 파기됩니다.
+2. 팬톡 이용 계약이 종료된 경우 관련 데이터는 팬톡 개인정보처리방침에 따라 종료일로부터 30일 이내에 파기되며, 백업본은 보관 주기에 따라 종료일로부터 최대 37일 이내에 모두 삭제됩니다. 단, 계약 유지 중 구매자 대화 기록 및 3차 처리 이력은 [팬톡 확정 보관 기간] 및 전자상거래법 등 관계 법령(소비자 불만·분쟁 기록 3년, 계약·대금결제 5년)에 따라 보관 후 파기됩니다.
+3. 회사는 분쟁 대비 및 증빙을 위해 판매자 동의 이력(판본·시각·관리자·기능별 허용 여부), 구매자 웹챗 동의 증빙(판본·시각), 연결·해제 이력 및 3차 직접 처리 변경 전·후 스냅샷 감사 로그를 기록·보관합니다.`
+      },
+      {
+        num: '제7조', title: '유의사항 및 AI 오응대·오처리 책임 제한', tag: '필수',
+        body: `1. 본 연동은 상점 구매자 응대 채널에만 적용되며, 관리자 화면의 블로그페이 고객센터 상담창에는 영향을 미치지 않습니다.
+2. 팬톡 AI의 답변은 생성형 AI 특성상 오류가 발생할 수 있으며, 판매자는 제3조의 3차 직접 처리 기능을 활성화할 경우 해당 기능의 허용 범위와 위험을 충분히 인지하고 선택합니다.
+3. 구매자의 부정확한 입력, 판매자의 상점 정책·상품 정보 오기입, 외부 AI 모델 제공업체의 장애, 또는 제3조 제2항의 4중 검증을 정상 통과하여 실행된 처리 결과에 대해서는 회사의 고의 또는 중과실이 없는 한 회사는 책임을 지지 않습니다. [※ 동일 법인(㈜유디아이디)의 고의·과실에 의한 시스템 오작동 배상 한도는 법무팀 최종 문안 확정]`
+      },
+      {
+        num: '부칙', title: '시행일 및 약관 판본 관리', tag: '안내',
+        body: `1. 본 약관(판본 v3.0)은 [2026년 12월 XX일]부터 시행합니다.
+2. 약관 본문(처리 정보 범위, 3차 처리 항목, 해외 AI 업체 등)이 변경되는 경우 회사는 판본을 상향하고 관리자 화면을 통해 사전 고지하며, 권리·의무에 중대한 변경이 있는 경우 판매자 재동의를 받습니다.`
+      }
+    ];
+
+    const DEV_CHECKLIST = [
+      { id: 1, area: '약관/법무', risk: '높음', title: '블로그페이·팬톡 방침 개정 및 상점 주문서 점검', desc: 'blogpay.co.kr 방침에 팬톡 AI 연동 목적·해외 AI 5개사 국외 위탁 등재 및 상점 주문서 수집·이용 동의의 CS 범위 점검', owner: '법무/기획', done: false },
+      { id: 2, area: '약관/법무', risk: '높음', title: '3중 안전 방어선 법무 최종 승인', desc: '1차(방침·상점 주문서·판매자 약관) + 2차(웹챗 구매자 개별 동의) + 3차(4중 게이트) 구조 및 최종 문안 확정', owner: '법무팀', done: false },
+      { id: 3, area: '약관/법무', risk: '높음', title: '3차 오처리 배상 및 사내 CS 프로토콜 수립', desc: '동일 법인 고의·중과실 면책 불가 원칙 준수 문구 확정 및 오취소·오배송 CS 대응·배상 프로세스 마련', owner: '법무/운영', done: false },
+      { id: 4, area: '웹챗UI', risk: '높음', title: '웹챗 구매자 필수 동의 UI 구현 (2차 방어)', desc: 'SMS OTP 인증 화면에 1~2줄 필수 동의 체크박스 + [상세 보기] 팝업 배치 (미동의 시 인증 차단)', owner: '팬톡 프론트', done: false },
+      { id: 5, area: '웹챗UI', risk: '높음', title: '3차 실행 직전 최종 컨펌 UI 강제 (3차 방어)', desc: '변경 요약 카드(주문번호·변경 전/후)와 ‘확인 후 실행’ 클릭 버튼을 통과한 건만 3차 API 호출', owner: '팬톡 프론트/AI', done: false },
+      { id: 6, area: '보안/API', risk: '높음', title: '관리자 비밀번호 폐기 및 CS API 토큰 발급', desc: '판매자 비밀번호 수집·보관 완전 제거. 상점별 CS API 전용 토큰 발급 및 연동 해제 시 즉시 폐기(Revoke)', owner: '블로그페이/팬톡', done: false },
+      { id: 7, area: '보안/API', risk: '높음', title: '기능별 권한 스코프(Scope) 분리', desc: 'read, intake, write:cancel, write:address 등 권한 세분화 및 미허용 기능 호출 시 403 차단', owner: '블로그페이 백엔드', done: false },
+      { id: 8, area: '보안/API', risk: '높음', title: '구매자 동의 증빙 파라미터 연동', desc: 'CS API 호출 시 buyer_consent_version, buyer_consent_at 필수 전달 및 서버 검증·저장', owner: '팬톡/블로그페이', done: false },
+      { id: 9, area: '보안/API', risk: '높음', title: '블로그페이 서버 측 4중 게이트 검증 구현', desc: '① 스코프 ② SMS OTP 일치·24h 유효 ③ 구매자 동의 완료 ④ 변경 가능 주문 상태 독립 재검증', owner: '블로그페이 백엔드', done: false },
+      { id: 10, area: 'DB/로그', risk: '중간', title: '약관 판본 및 기능별 동의 이력 DB 설계', desc: '상점 ID, 판본, 동의 시각, 관리자 ID, 기능별 허용 플래그, 철회 시각을 Append-only 테이블로 저장', owner: '블로그페이 백엔드', done: false },
+      { id: 11, area: 'DB/로그', risk: '높음', title: '3차 쓰기 감사 로그(Audit Log) 적재', desc: '요청자, 구매자 동의 증빙, 변경 전·후 주문 스냅샷, 실행 결과를 3~5년 보관 가능한 감사 로그로 적재', owner: '블로그페이 백엔드', done: false },
+      { id: 12, area: '관리자UI', risk: '중간', title: '필수/선택 분리 관리자 동의 화면 구현', desc: '[필수] 기본 연동(조회·접수)과 [선택] 3차 기능별 개별 토글 스위치를 분리 배치', owner: '블로그페이 프론트', done: false },
+      { id: 13, area: '관리자UI', risk: '낮음', title: '판본 변경 시 재동의 배너/모달 구현', desc: '약관 판본 상향 또는 신규 3차 기능 추가 시 변경 사항 고지 및 재동의 흐름 제공', owner: '블로그페이 프론트', done: false },
+    ];
+
+    // 상태 변수
+    let currentTab = 'overview';
+    let currentReqFilter = 'ALL';
+    let currentChkFilter = 'ALL';
+    let toastTimer = null;
+
+    // ---------- 유틸리티: 토스트 & 안전한 클립보드 복사 ----------
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      toast.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2600);
+    }
+
+    function copyRawText(text, successMsg) {
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.left = '-9999px';
+        document.body.appendChild(temp);
+        temp.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(temp);
+        if (ok) {
+          showToast(successMsg || '클립보드에 복사되었습니다.');
+        } else {
+          showToast('복사에 실패했습니다. 텍스트를 직접 선택해 복사해 주세요.');
+        }
+      } catch (err) {
+        console.error('Copy error:', err);
+        showToast('복사 중 오류가 발생했습니다.');
+      }
+    }
+
+    function copyTextFromElement(elId, successMsg) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const text = el.tagName === 'TEXTAREA' || el.tagName === 'INPUT' ? el.value : el.innerText;
+      copyRawText(text, successMsg);
+    }
+
+    // ---------- 탭 전환 ----------
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.add('hidden');
+      });
+      const target = document.getElementById(`tab-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.getAttribute('data-tab') === tabId;
+        if (isActive) {
+          btn.className = 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-bold bg-indigo-600 text-white shadow-sm transition cursor-pointer';
+        } else {
+          btn.className = 'tab-btn whitespace-nowrap px-3.5 py-2 rounded-lg text-sm font-medium text-slate-300 hover:bg-slate-700/70 hover:text-white transition cursor-pointer';
+        }
+      });
+    }
+
+    // ---------- TAB 2: 메시지 모드 & 요청 리스트 ----------
+    function setMessageMode(mode) {
+      const box = document.getElementById('fantalk-message-box');
+      const btnFull = document.getElementById('btn-msg-full');
+      const btnShort = document.getElementById('btn-msg-short');
+      box.textContent = MESSAGES[mode] || MESSAGES.full;
+
+      if (mode === 'full') {
+        btnFull.className = 'px-2.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm cursor-pointer';
+        btnShort.className = 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer';
+      } else {
+        btnShort.className = 'px-2.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-sm cursor-pointer';
+        btnFull.className = 'px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 cursor-pointer';
+      }
+    }
+
+    function cycleRequestStatus(id) {
+      const order = ['회신대기', '협의중', '확정완료'];
+      const item = REQUEST_ITEMS.find(x => x.id === id);
+      if (!item) return;
+      const nextIdx = (order.indexOf(item.status) + 1) % order.length;
+      item.status = order[nextIdx];
+      renderRequests();
+      showToast(`항목 #${id} 상태가 [${item.status}]로 변경되었습니다.`);
+    }
+
+    function filterRequests(type) {
+      currentReqFilter = type;
+      renderRequests();
+    }
+
+    function renderRequests() {
+      const container = document.getElementById('request-list');
+      const filtered = REQUEST_ITEMS.filter(item => {
+        if (currentReqFilter === 'P0') return item.prio === 'P0';
+        if (currentReqFilter === 'DEV3') return !!item.isDev3;
+        return true;
+      });
+
+      const statusStyle = {
+        '회신대기': 'bg-amber-100 text-amber-800 border-amber-200',
+        '협의중': 'bg-blue-100 text-blue-800 border-blue-200',
+        '확정완료': 'bg-emerald-100 text-emerald-800 border-emerald-200',
+      };
+      const prioStyle = {
+        'P0': 'bg-rose-100 text-rose-800',
+        'P1': 'bg-amber-100 text-amber-800',
+        'P2': 'bg-slate-200 text-slate-700',
+      };
+
+      container.innerHTML = filtered.map(item => `
+        <div class="p-3.5 rounded-xl border ${item.isDev3 ? 'border-purple-200 bg-purple-50/30' : 'border-slate-200 bg-slate-50/50'} flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="font-mono font-bold text-slate-500">#${item.id}</span>
+              <span class="px-2 py-0.5 rounded font-bold ${prioStyle[item.prio]}">${item.prio}</span>
+              <span class="px-2 py-0.5 rounded font-semibold ${item.isDev3 ? 'bg-purple-100 text-purple-800' : 'bg-slate-200/80 text-slate-700'}">${item.cat}</span>
+              <span class="text-slate-400">· 담당: ${item.owner}</span>
+            </div>
+            <div class="font-bold text-sm text-slate-900">${item.title}</div>
+            <p class="text-xs text-slate-600 leading-relaxed">${item.desc}</p>
+          </div>
+          <button
+            type="button"
+            onclick="cycleRequestStatus(${item.id})"
+            title="클릭하여 상태 변경"
+            class="shrink-0 self-start px-3 py-1.5 rounded-lg text-xs font-bold border transition cursor-pointer ${statusStyle[item.status]}"
+          >
+            ${item.status} ↻
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // ---------- TAB 3: 판매자 약관 렌더링 & 관리자 UI 시뮬레이터 ----------
+    function formatBlanks(str) {
+      // [대괄호] 중 확인 필요 항목 강조
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/(\[[^\]]+\])/g, '<span class="highlight-blank">$1</span>')
+        .replace(/\n/g, '<br />');
+    }
+
+    function renderSellerTerms() {
+      const container = document.getElementById('seller-terms-container');
+      container.innerHTML = SELLER_TERMS.map(t => `
+        <article class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-bold text-slate-900">${t.num} (${t.title})</h4>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded ${t.tag.includes('선택') ? 'bg-indigo-100 text-indigo-800' : t.tag === '필수' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}">${t.tag}</span>
+          </div>
+          <div class="text-xs sm:text-[13px] text-slate-700 leading-relaxed">${formatBlanks(t.body)}</div>
+        </article>
+      `).join('');
+    }
+
+    function copySellerTerms() {
+      const plain = `[필수] 팬톡 AI 연동 서비스 이용 및 정보 처리 동의 (통합본 v3.0)\n\n` +
+        SELLER_TERMS.map(t => `${t.num} (${t.title}) [${t.tag}]\n${t.body}`).join('\n\n');
+      copyRawText(plain, '3차 통합 약관(v3.0) 전문이 복사되었습니다.');
+    }
+
+    function updateAdminSim() {
+      const req = document.getElementById('sim-required').checked;
+      const cancelEl = document.getElementById('sim-cancel');
+      const addrEl = document.getElementById('sim-address');
+      const btn = document.getElementById('sim-save-btn');
+      const out = document.getElementById('sim-json-output');
+
+      // 필수 미동의 시 선택 스위치 비활성화
+      if (!req) {
+        cancelEl.checked = false;
+        addrEl.checked = false;
+        cancelEl.disabled = true;
+        addrEl.disabled = true;
+        btn.className = 'w-full py-2.5 px-4 rounded-xl text-sm font-bold transition bg-slate-200 text-slate-500 cursor-not-allowed';
+        btn.textContent = '필수 동의 체크 후 연동 활성화';
+      } else {
+        cancelEl.disabled = false;
+        addrEl.disabled = false;
+        btn.className = 'w-full py-2.5 px-4 rounded-xl text-sm font-bold transition bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm cursor-pointer';
+        btn.textContent = '팬톡 AI 연동 설정 저장 (v3.0)';
+      }
+
+      const scopes = [];
+      if (req) {
+        scopes.push('cs:read', 'cs:intake');
+        if (cancelEl.checked) scopes.push('cs:write:cancel');
+        if (addrEl.checked) scopes.push('cs:write:address');
+      }
+
+      const payload = {
+        terms_version: 'v3.0',
+        seller_agreed: req,
+        auth_method: 'CS_API_TOKEN (비밀번호 수집 폐기)',
+        allowed_scopes: scopes,
+        phase3_switches: {
+          direct_cancel: cancelEl.checked,
+          direct_address_change: addrEl.checked
+        },
+        require_buyer_webchat_consent: true
+      };
+      out.textContent = JSON.stringify(payload, null, 2);
+    }
+
+    function simulateSaveConsent() {
+      const req = document.getElementById('sim-required').checked;
+      if (!req) {
+        showToast('먼저 [필수] 기본 연동 이용 동의에 체크해 주세요.');
+        return;
+      }
+      const c = document.getElementById('sim-cancel').checked;
+      const a = document.getElementById('sim-address').checked;
+      const extra = [c ? '주문 취소' : null, a ? '배송지 변경' : null].filter(Boolean);
+      const summary = extra.length ? `기본 연동 + 3차 직접 처리(${extra.join(', ')})` : '기본 연동(조회 + 1단계 요청 접수만)';
+      showToast(`저장 시뮬레이션 완료: ${summary}`);
+    }
+
+    // ---------- TAB 4: 구매자 웹챗 목업 & 모달 ----------
+    function updateBuyerSim() {
+      const ok = document.getElementById('buyer-sim-check').checked;
+      const btn = document.getElementById('buyer-otp-btn');
+      if (ok) {
+        btn.className = 'w-full py-2.5 rounded-xl text-xs font-bold transition bg-purple-700 hover:bg-purple-600 text-white cursor-pointer shadow-sm';
+        btn.textContent = '인증번호 받기 (SMS OTP)';
+      } else {
+        btn.className = 'w-full py-2.5 rounded-xl text-xs font-bold transition bg-slate-200 text-slate-500 cursor-not-allowed';
+        btn.textContent = '필수 동의 후 인증번호 받기';
+      }
+    }
+
+    function triggerBuyerOtpSim() {
+      const ok = document.getElementById('buyer-sim-check').checked;
+      if (!ok) {
+        showToast('구매자 필수 동의에 체크해야 SMS OTP 인증을 진행할 수 있습니다.');
+        return;
+      }
+      showToast('SMS OTP 발송 + buyer_consent_version(v3.0) 기록 완료!');
+    }
+
+    function openBuyerModal() {
+      document.getElementById('buyer-modal').classList.remove('hidden');
+    }
+    function closeBuyerModal() {
+      document.getElementById('buyer-modal').classList.add('hidden');
+    }
+    function acceptFromModal() {
+      document.getElementById('buyer-sim-check').checked = true;
+      updateBuyerSim();
+      closeBuyerModal();
+      showToast('구매자 필수 동의가 체크되었습니다.');
+    }
+
+    // ---------- TAB 5: 개발·보안 체크리스트 ----------
+    function filterChecklist(area) {
+      currentChkFilter = area;
+      document.querySelectorAll('.chk-filter-btn').forEach(btn => {
+        const isMatch = btn.textContent.startsWith(area) || (area === 'ALL' && btn.textContent.startsWith('전체'));
+        btn.className = isMatch
+          ? 'chk-filter-btn px-2.5 py-1.5 rounded-lg font-semibold bg-slate-900 text-white cursor-pointer'
+          : 'chk-filter-btn px-2.5 py-1.5 rounded-lg font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer';
+      });
+      renderChecklist();
+    }
+
+    function toggleChecklist(id) {
+      const item = DEV_CHECKLIST.find(x => x.id === id);
+      if (!item) return;
+      item.done = !item.done;
+      renderChecklist();
+    }
+
+    function renderChecklist() {
+      const container = document.getElementById('checklist-items');
+      const total = DEV_CHECKLIST.length;
+      const doneCount = DEV_CHECKLIST.filter(x => x.done).length;
+      const pct = Math.round((doneCount / total) * 100);
+
+      document.getElementById('header-progress-text').textContent = `${doneCount} / ${total} 완료 (${pct}%)`;
+      document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
+
+      const filtered = DEV_CHECKLIST.filter(x => currentChkFilter === 'ALL' || x.area === currentChkFilter);
+      const riskBadge = {
+        '높음': 'bg-rose-100 text-rose-800',
+        '중간': 'bg-amber-100 text-amber-800',
+        '낮음': 'bg-emerald-100 text-emerald-800',
+      };
+
+      container.innerHTML = filtered.map(item => `
+        <label class="py-3.5 flex items-start gap-3 cursor-pointer hover:bg-slate-50/80 px-2 rounded-xl transition">
+          <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleChecklist(${item.id})" class="mt-1 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 mb-0.5 text-[11px]">
+              <span class="px-2 py-0.5 rounded font-bold ${item.area === '웹챗UI' ? 'bg-purple-100 text-purple-800' : 'bg-slate-200 text-slate-700'}">${item.area}</span>
+              <span class="px-2 py-0.5 rounded font-bold ${riskBadge[item.risk]}">리스크: ${item.risk}</span>
+              <span class="text-slate-400">· 담당: ${item.owner}</span>
+            </div>
+            <div class="text-sm font-bold ${item.done ? 'line-through text-slate-400' : 'text-slate-900'}">${item.id}. ${item.title}</div>
+            <p class="text-xs ${item.done ? 'text-slate-400' : 'text-slate-600'} mt-0.5 leading-relaxed">${item.desc}</p>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    // ---------- 초기 실행 ----------
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('overview');
+      setMessageMode('full');
+      renderRequests();
+      renderSellerTerms();
+      updateAdminSim();
+      updateBuyerSim();
+      renderChecklist();
+    });
+  </script>
+</body>
+</html>

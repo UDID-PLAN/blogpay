@@ -22,6 +22,7 @@ blogpay/
 │        ├─ <slug>_v1.0.html   # 기획서 (doc 빌드 결과, 덮어씀). CSS는 src/doc.css 링크 → CSS 수정 바로 반영. 인덱스 버전 버튼이 새 탭으로 염
 │        ├─ content.html       # 본문만 작성 (스타일·목차·개정이력은 빌드가 채움)
 │        └─ assets/            # 이 버전에서 쓰는 이미지 (webp 권장)
+│     └─ materials/            # 받은 자료 원본. 바로 아래 .html은 원본 그대로 사이트에 공개 (블로그페이 CSS 미적용)
 └─ tools/
    ├─ build.mjs                # 빌드 (doc · index)
    ├─ spec.mjs                 # spec.json → 화면정의서 렌더러
@@ -122,7 +123,7 @@ Vercel DESIGN.md의 색상 토큰만 사용하며, 규칙은 `src/doc.css` 상�
 
 ### 작업 흐름 (참고 Figma 없이 자료로 바로 작성)
 
-1. **자료 수령·등록** — 자료조사·자료정리·정책정리·관리자 UI HTML을 받으면 `request.json`의 `materials`에 종류(`자료조사`/`자료정리`/`정책정리`/`관리자UI`/`기타`)·이름·링크(또는 경로)를 기록합니다. 로컬 HTML은 `requests/<slug>/materials/`에 보관합니다.
+1. **자료 수령·등록** — 자료조사·자료정리·정책정리·관리자 UI HTML을 받으면 `request.json`의 `materials`에 종류(`자료조사`/`자료정리`/`정책정리`/`관리자UI`/`기타`)·이름·링크(또는 경로)를 기록합니다. 로컬 HTML은 `requests/<slug>/materials/`에 보관합니다. `materials/` 바로 아래 둔 `.html`은 빌드 없이 원본 그대로 배포되어 `https://udid-plan.github.io/blogpay/requests/<slug>/materials/<파일>.html`로 열립니다(블로그페이 CSS 영향 없음). 인덱스에서 보려면 `references`에 이 경로를 링크로 넣습니다. 캡처용 관리자 UI HTML처럼 공개할 필요가 없는 파일은 하위 폴더(예: `materials/admin/`)에 둡니다.
 2. **화면 캡처 준비** — 관리자·쇼핑몰 저장 HTML을 상태별로 가공(개인정보 마스킹, 알림창·모달 상태 주입)한 뒤 `tools/capture/shot.mjs`로 캡처합니다. 가공 예시는 `tools/capture/examples/`.
 3. **마커 좌표 실측** — `tools/capture/measure.mjs`에 `{"마커번호":["선택자"]}`를 주면 `marks`용 좌표(%)가 나옵니다. 라이브 화면은 `getBoundingClientRect`, 이미지는 픽셀 경계로 잽니다. 눈대중으로 좌표를 적지 않습니다.
 4. **spec.json 작성** — 정책정리 내용을 근거로 디스크립션·정책·사용자 흐름을 작성합니다. 근거 자료가 없는 문장은 쓰지 않고 `questions`(확인 필요)로 분리합니다. 참고 Figma가 없으므로 문구는 작성자(AI 포함)가 직접 쓰며, 검토 전에는 확정 문구로 취급하지 않습니다.

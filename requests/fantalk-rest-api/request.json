@@ -1,0 +1,25 @@
+{
+  "no": 6,
+  "title": "[팬톡] Rest API 개발",
+  "requestedAt": "2026.08.11",
+  "issue": "2270",
+  "project": "1본부 개발",
+  "status": "대기",
+  "content": "팬톡 AI 채팅 상담 서비스 대응 Rest API 개발\n \n팬톡 API 요청서 : (링크)",
+  "flow": "https://flow.team/l/Qo1pG",
+  "qa": "",
+  "references": [
+    {
+      "label": "팬톡 API 요청서",
+      "url": "https://docs.google.com/document/d/1kyKOQE_0Q7yn1X0yENSt4rx-aUSGYqNNLh0oAD25Vog/edit?usp=sharing"
+    },
+    {
+      "label": "팬톡 AI 연동 통합 기획·약관 대시보드 (HTML)",
+      "url": "requests/fantalk-rest-api/materials/ai_v1_3.html"
+    }
+  ],
+  "materials": [],
+  "planLinks": [],
+  "note": "",
+  "versions": []
+}
