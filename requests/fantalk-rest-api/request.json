@@ -10,8 +10,16 @@
   "qa": "",
   "references": [
     {
-      "label": "팬톡 API 요청서",
+      "label": "블로그페이-팬톡 CS 연동 API 요청서 (단계별 적용판)",
       "url": "https://docs.google.com/document/d/1kyKOQE_0Q7yn1X0yENSt4rx-aUSGYqNNLh0oAD25Vog/edit?usp=sharing"
+    },
+    {
+      "label": "팬톡_AI연동_동의약관요건_에이전트설정기획서_20261204",
+      "url": "https://drive.google.com/file/d/1642N-cCuF-hAmrwcrz6LSlg35AEckD44/view?usp=drive_link"
+    },
+    {
+      "label": "팬톡_에이전트설정_화면정의서_20261203",
+      "url": "https://drive.google.com/file/d/1XtshcJI_lk4NsL4IOntOfk4AVBoLhsmn/view?usp=drive_link"
     },
     {
       "label": "팬톡 AI 연동 통합 기획·약관 대시보드 (HTML)",
