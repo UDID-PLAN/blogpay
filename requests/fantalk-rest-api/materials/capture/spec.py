@@ -11,16 +11,13 @@ T1='팬톡 AI 연동'
 P9="이 서비스는 ㈜유디아이디(블로그페이·팬톡)에 처리를 맡기며, 답변을 만들기 위해 Google LLC, OpenAI, Cohere, OpenRouter, Anthropic 등 외부 AI 업체에 일부 정보가 국외로 전달될 수 있습니다. 자세한 내용은 아래 [전문 보기]에서 확인할 수 있습니다."
 scr001={"id":"bp-set","tab":T1,"title":T1,"menuPath":"환경설정 > 연동설정 > 팬톡 AI 연동","kind":"new","intro":["팬톡 제공 화면정의서 기준 화면."],
  "devices":{"pc":{"states":[
-  {"id":"default","label":"팬톡 AI 연동","image":S('a-scr001'),"marks":[dict(m,pin='right') for m in mk('a-scr001',{1:'consent'})]},
   {"id":"consent","label":"팬톡 AI 연동 동의","image":S('a-scr002'),"marks":[dict(m,pin='right') for m in mk('a-scr002')],
    "annotations":[
     {"n":1,"title":"9항 위탁·제3자 제공 고지 문구 자리 - 수정 제안","lines":["현행 : «위탁·제3자 제공 고지 문구 자리»(문구 미작성)",cp("제안 문구",P9),"{{수정 제안 : 위탁(㈜유디아이디)과 재위탁·국외 이전(AI 업체)을 이 항목에 고지}}"]},
     {"n":2,"title":"(필수) 정보 공유 동의 문구 - 수정 제안","lines":["현행 : (필수) 팬톡 AI 연동을 위한 정보 공유에 동의합니다.",cp("제안 문구","(필수) 이용약관 및 개인정보 처리 위탁(국외 이전 포함)에 동의합니다."),"{{수정 제안 : 법적 구조(판매자 → ㈜유디아이디 위탁)에 맞춰 «정보 공유» 표현 정리}}"]},
     {"n":3,"title":"전문 보기 (정보 공유 동의)","lines":[GOTO("서비스 이용약관","default")]},
     {"n":4,"title":"전문 보기 (관리자 비밀번호 보관 동의)","lines":[GOTO("관리자 비밀번호 보관 동의","pw")]}]}]},"mobile":None},
- "annotations":[
-  {"n":1,"title":"팬톡 AI 연동 사용","lines":["약관 미동의 상태에서 [사용함] 선택 시 팬톡 AI 연동 동의 팝업 노출"],"opens":"consent"},
-  {"n":2,"title":"버튼 - 동의 내용 보기","lines":[GOTO("동의한 판본의 서비스 이용약관","default")]}],
+ "annotations":[],
  "blocks":{"policyHtml":"policy/admin.html",
   "questions":[Q("내부 결정 · 화면 유지 여부","판매점 관리자 내 설정 화면 제외 방침에 <strong>이 화면</strong>이 포함되는지. 제외 시 판매자 위탁 동의 위치 재검토 필요"),Q("ISMS ① 처리 관계","블로그페이·팬톡(같은 법인) 간 이동을 내부 처리로 보고 <strong>판매자 → ㈜유디아이디 위탁</strong>으로 정리해도 되는지, 제3자 제공으로 보아야 하는지"),Q("ISMS 보조 · 관리자 비밀번호","비밀번호 없이 연결하는 방식(API)으로 <strong>전환하기 전 기간</strong>에 한해 팬톡의 관리자 비밀번호 보관을 허용할 수 있는지. 불가 시 전환 후 오픈"),Q("법무 · 재수탁자 변경","재수탁자 변경 시 <strong>재동의</strong> 또는 <strong>통지 + 해지권</strong>"),Q("팬톡 회신","호출 업체·이전 국가·연락처, AI사 계약의 <strong>학습 미사용 조항</strong>(동의 창 4항에 «AI 학습 미사용» 문구를 추가할지 결정하는 근거)")]}}
 

@@ -56,30 +56,6 @@
       "pc": {
        "states": [
         {
-         "id": "default",
-         "label": "팬톡 AI 연동",
-         "image": "screens/a-scr001.webp",
-         "marks": [
-          {
-           "n": 1,
-           "x": 24.27,
-           "y": 25.19,
-           "w": 8.12,
-           "h": 3.7,
-           "opens": "consent",
-           "pin": "right"
-          },
-          {
-           "n": 2,
-           "x": 42.45,
-           "y": 33.33,
-           "w": 4.79,
-           "h": 3.15,
-           "pin": "right"
-          }
-         ]
-        },
-        {
          "id": "consent",
          "label": "팬톡 AI 연동 동의",
          "image": "screens/a-scr002.webp",
@@ -176,30 +152,7 @@
       },
       "mobile": null
      },
-     "annotations": [
-      {
-       "n": 1,
-       "title": "팬톡 AI 연동 사용",
-       "lines": [
-        "약관 미동의 상태에서 [사용함] 선택 시 팬톡 AI 연동 동의 팝업 노출"
-       ],
-       "opens": "consent"
-      },
-      {
-       "n": 2,
-       "title": "버튼 - 동의 내용 보기",
-       "lines": [
-        {
-         "t": "클릭 시 이동 → ",
-         "go": {
-          "sheet": "bp-terms",
-          "state": "default",
-          "label": "동의한 판본의 서비스 이용약관"
-         }
-        }
-       ]
-      }
-     ],
+     "annotations": [],
      "blocks": {
       "policyHtml": "policy/admin.html",
       "questions": [
