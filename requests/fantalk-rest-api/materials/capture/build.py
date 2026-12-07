@@ -31,7 +31,7 @@ cv=Image.fromarray(np.clip(bg,0,255).astype('uint8'))
 box=A3.crop(MB); mk=Image.new('L',box.size,0)
 ImageDraw.Draw(mk).rounded_rectangle((0,0,box.size[0]-1,box.size[1]-1),radius=12,fill=255)
 cv.paste(box,(MB[0]+X0,MB[1]+dy),mk)
-R2=[(1,(183,272,777,579)),(2,(184,604,474,630)),(3,(714,604,779,630)),(4,(714,645,779,672))]
+R2=[(1,(183,272,777,579)),(2,(714,604,779,630))]
 save('a-scr002', cv, [(n,(a+X0,b+dy,c+X0,d+dy)) for n,(a,b,c,d) in R2])
 # 팬톡 상점 연결 : 원점 x 685.7, 스크롤 0 / 762
 ox=560/ (1568/1920); a,b=O('f1'),O('f2'); cv=Image.new('RGB',(a.width,762+b.height),'white'); cv.paste(a.crop((0,0,a.width,762)),(0,0)); cv.paste(b,(0,762))
