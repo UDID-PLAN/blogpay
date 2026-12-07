@@ -43,7 +43,7 @@ def rr(key,k): return tuple(R[key][k])
 for case in ('a',):
     save(f'f-chat-{case}-confirm', O(f'f-chat-{case}-confirm'), [(1,rr(f'{case}-confirm','k'))])
 R['a-otp']['d']=[32,486,470,725]  # 본인 확인 카드 전체(휴대폰 입력·동의·버튼)
-for nm,key,ks in [('f-chat-a-otp','a-otp',['d','c','m']),('f-chat-a-popup','a-popup',['s1','s2'])]:
+for nm,key,ks in [('f-chat-a-otp','a-otp',['d','c','m']),('f-chat-a-popup','a-popup',['s1','s2','f'])]:
     save(nm, O(nm), [(i+1,(R[key][k][0],R[key][k][1],458,R[key][k][3]) if k=='m' else tuple(R[key][k])) for i,k in enumerate(ks)])
 json.dump(M,open(f'{C}/marks.json','w'),ensure_ascii=False,indent=1)
 for k in M: print(k, Image.open(f'{OUT}/{k}.webp').size)
