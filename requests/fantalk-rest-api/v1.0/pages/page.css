@@ -1,0 +1,16 @@
+/* 팬톡 AI 연동 기획서 — 화면 영역 HTML(약관·고지 전문) 전용 스타일.
+   shadow DOM 안에서만 적용되며 문서 템플릿(doc.css)과 서로 섞이지 않는다. */
+:host { all: initial; display: block; box-sizing: border-box; padding: 32px 64px 40px; background: #fff; color: #4d4d4d; font: 14px/24px "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; }
+h2 { margin: 0 0 16px; font-size: 20px; line-height: 28px; text-align: center; color: #171717; }
+p { margin: 0 0 8px; }
+p.gap { margin-top: 16px; }
+b { font-weight: 700; color: #171717; }
+.toc { margin: 0 0 16px; }
+.doc-tbl { margin: 0 auto 16px; border-collapse: collapse; font-size: 12px; line-height: 16px; }
+.doc-tbl caption, .doc-tbl th { background: #fafafa; }
+.doc-tbl caption { padding: 8px 12px; border: 1px solid #ebebeb; border-bottom: 0; font-weight: 700; color: #171717; }
+.doc-tbl th, .doc-tbl td { padding: 8px 12px; border: 1px solid #ebebeb; text-align: left; vertical-align: top; }
+.skip { margin: 16px 0; padding: 8px 12px; border: 1px dashed #ebebeb; text-align: center; color: #a1a1a1; }
+.clause { margin-bottom: 8px; padding: 8px 12px 12px; }
+.ref { color: #ee0000; font-weight: 700; }
+p.mark.in { margin-bottom: 8px; }

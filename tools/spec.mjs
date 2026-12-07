@@ -11,7 +11,8 @@
 //                                        blocks: { policy[], policyHtml, flow, questions[] } }   // 비어 있으면 해당 탭은 비활성
 //   state                            : { id, label, image, group?, marks[{n,x,y,w,h,opens?}], annotations?[], overlays?[{id,label,image,box:{x,y,w}}] }
 //                                      group = 같은 값끼리 상태 칩 하나(드롭다운)로 묶임 / annotations = 이 상태에서만 보이는 설명
-//                                      html = image 대신 실제 페이지 HTML 파일(버전 폴더 기준 경로). 마크는 파일 안에 class="mark in" data-n="N" + <span class="n">N</span>로 적는다
+//                                      html = image 대신 화면 영역에 넣는 HTML 파일(버전 폴더 기준 경로, 글·표 중심 화면). css? = 그 HTML에만 쓰는 CSS 파일(문자열|배열).
+//                                             내용은 shadow DOM에 격리되어 이 문서의 스타일과 서로 섞이지 않는다. 마크는 파일 안에 class="mark in" data-n="N" + <span class="n">N</span>로 적는다
 //                                      overlays = 상태 전환 없이 화면 위에 띄우는 팝업(box는 캔버스 대비 %)
 //   opens                            : 마크·설명을 누르면 열 상태 id 또는 overlay id (없는 id는 무시되므로 반드시 빌드 검증을 통과시킬 것)
 //   flow[]                           : { label, sheet, state?, n?, open? } 또는 행 배열 — 누르면 해당 시트·상태·번호(·팝업)로 이동
@@ -76,6 +77,10 @@ export function renderSpec(spec, { dir, fail, warn }) {
     return `<section class="spec-sheet${first ? ' on' : ''}" data-sheet="${esc(sh.id)}"><div class="spec-doc">${body}</div></section>`;
   };
 
+  // 화면 HTML은 shadow DOM 안에 둔다: 이 문서(doc.css)의 스타일이 들어가지 않고, 안의 CSS도 밖으로 나가지 않는다.
+  // 안에서는 doc.css의 마커 블록(@mark:begin ~ @mark:end)만 그대로 복사해 쓴다. 토큰(var(--…))은 shadow 경계를 넘어 상속된다.
+  const MARK_CSS = (() => { try { const t = fs.readFileSync(new URL('../src/doc.css', import.meta.url), 'utf8'); const m = /\/\* @mark:begin[^]*?\*\/([^]*?)\/\* @mark:end \*\//.exec(t); return m ? m[1].trim() : ''; } catch { return ''; } })();
+  const cssOf = (st, label) => [].concat(st.css || []).map((c) => { const f = path.resolve(dir, c); if (!fs.existsSync(f)) fail(`화면 CSS 파일이 없습니다: ${c} (${label})`); return fs.readFileSync(f, 'utf8').replace(/url\((['"]?)(?!data:|https?:|\/\/)([^)'"]+)\1\)/g, (m, q, rel) => `url("${imgData(rel, label)}")`); }).join('\n');
   // state.html: 화면 캡처 대신 실제 페이지의 HTML 구조를 그대로 재현해 넣는다(약관·방침처럼 글이 중심인 화면).
   // 마크는 HTML 안에 class="mark in" data-n="N" 요소와 <span class="n">N</span> 배지로 직접 적는다.
   const htmlOf = (st, label) => {
@@ -89,7 +94,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
 
   const ovlHtml = (st, sid, dev) => (st.overlays || []).map((o) => `<div class="ovl" data-ovl="${esc(o.id)}" hidden><img alt="${esc(o.label || o.id)}" style="left:${o.box.x}%;top:${o.box.y}%;width:${o.box.w}%" src="${imgData(o.image, `${sid} ${dev} ${o.id}`)}"><span class="ovl-close">닫기 ✕</span></div>`).join('');
   const view = (sid, dev, st, first) => {
-    if (st.html) return `<div class="spec-view${first ? ' on' : ''}" data-dev="${dev}" data-state="${esc(st.id)}"><div class="canvas is-html"><div class="page-html">${htmlOf(st, `${sid} ${dev} ${st.id}`)}</div>${ovlHtml(st, sid, dev)}</div></div>`;
+    if (st.html) return `<div class="spec-view${first ? ' on' : ''}" data-dev="${dev}" data-state="${esc(st.id)}"><div class="canvas is-html"><div class="page-html"><template shadowrootmode="open"><style>${MARK_CSS}\n${cssOf(st, `${sid} ${dev} ${st.id}`)}</style>${htmlOf(st, `${sid} ${dev} ${st.id}`)}</template></div>${ovlHtml(st, sid, dev)}</div></div>`;
     // 이미지 대체 텍스트: state.alt(없으면 상태 이름)
     const marks = (st.marks || []).map((m) => `<div class="mark${m.pin === 'right' ? ' pin-r' : ''}" data-n="${m.n}"${m.opens ? ` data-opens="${esc(m.opens)}"` : ''} style="left:${m.x}%;top:${m.y}%;width:${m.w}%;height:${m.h}%"><span class="n">${m.n}</span></div>`).join('');
     const ovls = ovlHtml(st, sid, dev);
@@ -219,10 +224,13 @@ var $=function(s,r){return Array.prototype.slice.call((r||document).querySelecto
 var GO={},PANEL=null;
 function pick(btns,on){btns.forEach(function(b){b.classList.toggle('active',b===on);});}
 $('[data-chapter-btn]').forEach(function(b){b.addEventListener('click',function(){pick($('[data-chapter-btn]'),b);$('.spec-chapter').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-chapter')===b.getAttribute('data-chapter-btn'));});});});
+// shadow DOM(선언형)을 지원하지 않는 브라우저용 폴백
+$('.page-html > template').forEach(function(t){var h=t.parentNode;if(!h.shadowRoot){var r=h.attachShadow({mode:'open'});r.appendChild(t.content.cloneNode(true));}});
 $('.spec-chapter').forEach(function(ch){
   $('[data-sheet-btn]',ch).forEach(function(b){b.addEventListener('click',function(){pick($('[data-sheet-btn]',ch),b);$('.spec-sheet',ch).forEach(function(s){s.classList.toggle('on',s.getAttribute('data-sheet')===b.getAttribute('data-sheet-btn'));});});});
   $('.spec-sheet',ch).forEach(function(sh){
     var act=function(sel,attr,def){var e=$(sel+'.active',sh)[0];return e?e.getAttribute(attr):def;};
+    function mk(){var r=$('.mark,.annos > li',sh);$('.page-html',sh).forEach(function(h){if(h.shadowRoot)r=r.concat([].slice.call(h.shadowRoot.querySelectorAll('.mark')));});return r;}
     var dev=act('[data-dev-btn]','data-dev-btn','pc'),st=act('[data-state-btn]','data-state-btn',''),sel=null;
     function show(){$('.spec-view',sh).forEach(function(v){v.classList.toggle('on',v.getAttribute('data-dev')===dev&&v.getAttribute('data-state')===st);});$('.viewport',sh).forEach(function(v){v.setAttribute('data-dev',dev);});$('[data-menu]',sh).forEach(function(m){var a=$('[data-state-btn].active',m)[0],mb=$('.menu-btn',m)[0];mb.classList.toggle('active',!!a);$('.menu-label',mb)[0].textContent=m.getAttribute('data-menu')+(a?' · '+a.getAttribute('data-menu-label'):'')+' ▾';$('.menu-list',m)[0].hidden=true;});$('.ovl',sh).forEach(function(o){o.hidden=true;});$('.mark,.annos > li',sh).forEach(function(e){e.classList.remove('sel','hot');});sel=null;var own=$('.annos[data-for="'+st+'"]',sh)[0];$('.annos',sh).forEach(function(o){o.classList.toggle('on',own?o===own:o.getAttribute('data-for')==='*');});resetCase();}
     var caseN=null,caseNs=[];
@@ -238,14 +246,14 @@ $('.spec-chapter').forEach(function(ch){
     $('.menu-btn',sh).forEach(function(g){g.addEventListener('click',function(e){e.stopPropagation();var l=g.parentNode.querySelector('.menu-list');var h=l.hidden;$('.menu-list').forEach(function(x){x.hidden=true;});l.hidden=!h;});});
     function ovl(id,on){$('.spec-view.on .ovl',sh).forEach(function(o){if(o.getAttribute('data-ovl')===id)o.hidden=!on;});}
     $('.ovl',sh).forEach(function(o){o.addEventListener('click',function(){o.hidden=true;});});
-    function clearSel(){$('.mark,.annos > li',sh).forEach(function(e){e.classList.remove('sel','hot');});sel=null;}
-    function items(n){return $('.mark,.annos > li',sh).filter(function(e){return e.getAttribute('data-n')===n;});}
+    function clearSel(){mk().forEach(function(e){e.classList.remove('sel','hot');});sel=null;}
+    function items(n){return mk().filter(function(e){return e.getAttribute('data-n')===n;});}
     function hot(n,on){items(n).forEach(function(e){e.classList.toggle('hot',on);});}
     var noMarkScroll=false;
-    function focus(n,scrollList){$('.ovl',sh).forEach(function(o){o.hidden=true;});$('.mark,.annos > li',sh).forEach(function(e){e.classList.remove('sel');});sel=n;items(n).forEach(function(e){e.classList.add('sel');});
+    function focus(n,scrollList){$('.ovl',sh).forEach(function(o){o.hidden=true;});mk().forEach(function(e){e.classList.remove('sel');});sel=n;items(n).forEach(function(e){e.classList.add('sel');});
       var m=items(n).filter(function(e){return e.classList.contains('mark')&&e.offsetParent;})[0];if(m&&!noMarkScroll)m.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});
       var li=items(n).filter(function(e){return e.tagName==='LI';})[0];if(li&&scrollList)li.scrollIntoView({block:'nearest',behavior:'smooth'});}
-    $('.mark,.annos > li',sh).forEach(function(e){var n=e.getAttribute('data-n');
+    mk().forEach(function(e){var n=e.getAttribute('data-n');
       e.addEventListener('mouseenter',function(){hot(n,true);});e.addEventListener('mouseleave',function(){hot(n,false);});
       e.addEventListener('click',function(){var sc=e.tagName==='LI'&&e.getAttribute('data-showcase');if(sc){var p=sc.split(':'),cb=$('.cases [data-case-n="'+p[0]+'"]',sh)[+p[1]];if(cb){if(!cb.classList.contains('active')||caseN!==p[0])cb.click();pickN(n,false);return;}}var o=e.tagName==='LI'&&e.getAttribute('data-opens');if(o){var ov=$('.spec-view.on .ovl[data-ovl="'+o+'"]',sh)[0];if(ov){noMarkScroll=true;pickN(n,false);noMarkScroll=false;ovl(o,true);ov.scrollIntoView({block:'start',inline:'nearest',behavior:'smooth'});return;}var ob=$('[data-state-btn="'+o+'"]',sh)[0];if(ob){ob.click();return;}}pickN(n,e.classList.contains('mark'));});});
     $('[data-panel-btn]',sh).forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-panel-btn'),was=b.classList.contains('active');

@@ -253,12 +253,14 @@
         {
          "id": "default",
          "label": "서비스 이용약관",
-         "html": "pages/bp-terms.html"
+         "html": "pages/bp-terms.html",
+         "css": "pages/page.css"
         },
         {
          "id": "pw",
          "label": "관리자 비밀번호 보관 동의",
          "html": "pages/bp-pw.html",
+         "css": "pages/page.css",
          "annotations": [
           {
            "n": 1,
@@ -378,7 +380,8 @@
         {
          "id": "default",
          "label": "이용약관",
-         "html": "pages/shop-terms.html"
+         "html": "pages/shop-terms.html",
+         "css": "pages/page.css"
         }
        ]
       },
@@ -470,7 +473,8 @@
         {
          "id": "default",
          "label": "개인정보처리방침",
-         "html": "pages/shop-privacy.html"
+         "html": "pages/shop-privacy.html",
+         "css": "pages/page.css"
         }
        ]
       },
