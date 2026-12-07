@@ -23,14 +23,14 @@ bp_terms={"id":"bp-terms","tab":"이용약관","title":"팬톡 AI 상담 연동 
  "devices":{"pc":{"states":[
   {"id":"default","label":"서비스 이용약관","html":"pages/bp-terms.html", "css": "pages/page.css"},
   {"id":"pw","label":"관리자 비밀번호 보관 동의 (가안)","html":"pages/bp-pw.html", "css": "pages/page.css",
-   "annotations":[{"n":"※","title":"관리자 비밀번호 보관 동의 [팬톡]","lines":["관리자 비밀번호 보관이 꼭 필요한지 확인 필요"]}]}]},"mobile":None},
+   "annotations":[{"n":"※","title":"관리자 비밀번호 보관 동의 [팬톡]","lines":["관리자 비밀번호 보관이 **꼭 필요한지** 확인 필요"]}]}]},"mobile":None},
  "annotations":[
-  {"n":"※","note":True,"title":"팬톡 연계 구분 [ISMS]","lines":["팬톡과 블로그페이가 같은 법인이라, 현재 약관은 팬톡과 연계·처리하고 구매자에게는 챗봇에서 별도 추가 동의를 받는 구조로 작성함","이 구조가 적절한지, 같은 법인이어도 **처리위탁 또는 제3자 제공** 형태로 작성하는 것이 맞는지 확인 필요"]},
-  {"n":"※","note":True,"title":"국외 이전 [ISMS]","lines":["팬톡이 해외 AI 업체로 정보를 보내므로(국외 이전), 현재 약관은 이전 항목을 표로 공개하고 구매자에게는 챗봇에서 국외 이전 동의를 받는 구조로 작성함","이 구조(**약관 표 공개 + 구매자 챗봇 동의**)로 충분한지 확인 필요",{"t":"참고 : ","go":{"sheet":"buyer-a","state":"popup","n":2,"label":"구매자 챗봇 화면"}}]},
-  {"n":1,"title":"구매자 확인 [팬톡]","lines":["챗봇에서 구매자 동의·처리 내용 확인을 거치는 것을 전제로 약관 작성함",{"t":"참고 : ","go":{"sheet":"buyer-a","label":"구매자 챗봇 화면"}}]},
-  {"n":2,"title":"이전 업체 [팬톡]","lines":["이전 국가, 담당 연락처, 업체별 보관기간, AI 학습 미사용 여부 확인 필요"]},
-  {"n":3,"title":"관리자 비밀번호 [팬톡]","lines":["CS API 전환으로 관리자 비밀번호를 수집하지 않는 것으로 명시함","관리자 비밀번호 보관이 꼭 필요한지 확인 필요"]},
-  {"n":4,"title":"구매자 입력 정보 [팬톡]","lines":["처리 목적 달성 후 파기·마스킹하는 것으로 작성함","변경 배송지·환불 계좌 등 구매자 입력 정보의 저장·파기 기준 확인 필요"]}],
+  {"n":"※","note":True,"title":"팬톡 연계 구분 [ISMS]","lines":["팬톡과 블로그페이가 같은 법인이라, 현재 약관은 **팬톡과 연계·처리**하고 구매자에게는 **챗봇에서 별도 추가 동의**를 받는 구조로 작성함","이 구조가 적절한지, 같은 법인이어도 **처리위탁 또는 제3자 제공** 형태로 작성하는 것이 맞는지 확인 필요"]},
+  {"n":"※","note":True,"title":"국외 이전 [ISMS]","lines":["팬톡이 해외 AI 업체로 정보를 보내므로(국외 이전), 현재 약관은 **이전 항목을 표로 공개**하고 구매자에게는 **챗봇에서 국외 이전 동의**를 받는 구조로 작성함","이 구조(**약관 표 공개 + 구매자 챗봇 동의**)로 충분한지 확인 필요",{"t":"참고 : ","go":{"sheet":"buyer-a","state":"popup","n":2,"label":"구매자 챗봇 화면"}}]},
+  {"n":1,"title":"구매자 확인 [팬톡]","lines":["챗봇에서 **구매자 동의·처리 내용 확인**을 거치는 것을 전제로 약관 작성함",{"t":"참고 : ","go":{"sheet":"buyer-a","label":"구매자 챗봇 화면"}}]},
+  {"n":2,"title":"이전 업체 [팬톡]","lines":["**이전 국가, 담당 연락처, 업체별 보관기간, AI 학습 미사용 여부** 확인 필요"]},
+  {"n":3,"title":"관리자 비밀번호 [팬톡]","lines":["CS API 전환으로 **관리자 비밀번호를 수집하지 않는 것**으로 명시함","관리자 비밀번호 보관이 **꼭 필요한지** 확인 필요"]},
+  {"n":4,"title":"구매자 입력 정보 [팬톡]","lines":["처리 목적 달성 후 **파기·마스킹**하는 것으로 작성함","변경 배송지·환불 계좌 등 구매자 입력 정보의 **저장·파기 기준** 확인 필요"]}],
  "blocks":{}}
 
 bp_priv={"id":"bp-privacy","tab":"개인정보처리방침","title":"블로그페이 개인정보처리방침","menuPath":"블로그페이 > 하단 개인정보처리방침 (blogpay.co.kr/submenu/payapp/member.html?tab=2)","kind":"extend","intro":["추가된 약관 내용은 노란색으로 하이라이트함"],
@@ -69,11 +69,11 @@ scr008a={"id":"buyer-a","tab":"체크 동의","title":T8,"menuPath":MP,"kind":"e
 
 
 shop_terms={"id":"shop-terms","tab":"이용약관","title":"상점 이용약관","menuPath":"쇼핑몰 > 하단 이용약관 (/userpage/agree_detail)","kind":"extend",
- "intro":["제4조 ⑤ 추가"],
+ "intro":["추가된 약관 내용은 노란색으로 하이라이트함"],
  "devices":{"pc":{"states":[{"id":"default","label":"이용약관","html":"pages/shop-terms.html", "css": "pages/page.css"}]},"mobile":None},
  "annotations":[],
  "blocks":{}}
-shop_priv={"id":"shop-privacy","tab":"개인정보처리방침","title":"상점 개인정보처리방침","menuPath":"쇼핑몰 > 하단 개인정보처리방침 (/userpage/agree_detail1)","kind":"extend","intro":[],
+shop_priv={"id":"shop-privacy","tab":"개인정보처리방침","title":"상점 개인정보처리방침","menuPath":"쇼핑몰 > 하단 개인정보처리방침 (/userpage/agree_detail1)","kind":"extend","intro":["추가된 약관 내용은 노란색으로 하이라이트함"],
  "devices":{"pc":{"states":[{"id":"default","label":"개인정보처리방침","html":"pages/shop-privacy.html", "css": "pages/page.css"}]},"mobile":None},
  "annotations":[
   {"n":"※","note":True,"title":"기본 방침 반영 [ISMS]","lines":["쇼핑몰이 AI 상담 사용 여부와 관계없이 위탁표·국외 이전 문구를 기본 방침에 넣는 것으로 작성함"]},
