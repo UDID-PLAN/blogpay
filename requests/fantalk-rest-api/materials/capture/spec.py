@@ -85,7 +85,7 @@ shop_chapter={"id":"ch-shop","title":"블로그페이 쇼핑몰 (구매자 약�
 spec={"title":"팬톡 AI 연동 약관 고지","version":"1.0","date":"2026-12-07",
  "revisions":[{"version":"v1.0","date":"2026-12-07","reason":"-","changes":"최초 작성","author":"최수빈","reviewer":"-"}],
  "chapters":[
-  {"id":"overview","title":"개요","icon":"grid","sheets":[{"id":"overview-doc","type":"document","title":"개요","sections":[{"title":"개정이력","kind":"revisions","open":True},{"title":"공통 정책","kind":"html","htmlFile":"policy/ov-summary.html","open":True}]}]},
+  {"id":"overview","title":"개요","icon":"grid","sheets":[{"id":"overview-doc","type":"document","title":"개요","sections":[{"title":"개정이력","kind":"revisions","open":True},{"title":"공통 정책","kind":"html","htmlFile":"policy/ov-summary.html","open":True},{"title":"ISMS 확인 필요 항목","kind":"html","htmlFile":"policy/ov-isms.html","open":False}]}]},
   {"id":"ch-bp","title":"블로그페이 관리자 (판매자 동의)","icon":"layout","sheets":[scr001,bp_terms]},
   {"id":"ch-bppriv","title":"블로그페이 개인정보처리방침","icon":"shield","sheets":[bp_priv]},
   shop_chapter,

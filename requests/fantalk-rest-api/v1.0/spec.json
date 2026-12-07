@@ -33,6 +33,12 @@
        "kind": "html",
        "htmlFile": "policy/ov-summary.html",
        "open": true
+      },
+      {
+       "title": "ISMS 확인 필요 항목",
+       "kind": "html",
+       "htmlFile": "policy/ov-isms.html",
+       "open": false
       }
      ]
     }
