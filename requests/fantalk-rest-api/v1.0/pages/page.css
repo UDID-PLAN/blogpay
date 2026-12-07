@@ -6,14 +6,14 @@ p { margin: 0 0 8px; }
 p.gap { margin-top: 16px; }
 b { font-weight: 700; color: #171717; }
 .toc { margin: 0 0 16px; }
-.doc-tbl { margin: 0 auto 16px; border-collapse: collapse; font-size: 12px; line-height: 16px; }
+.doc-tbl { width: 100%; margin: 0 0 16px; border-collapse: collapse; font-size: 12px; line-height: 16px; }
 .doc-tbl caption, .doc-tbl th { background: #fafafa; }
 .doc-tbl caption { padding: 8px 12px; border: 1px solid #ebebeb; border-bottom: 0; font-weight: 700; color: #171717; }
 .doc-tbl th, .doc-tbl td { padding: 8px 12px; border: 1px solid #ebebeb; text-align: left; vertical-align: top; }
 .skip { margin: 16px 0; padding: 8px 12px; border: 1px dashed #ebebeb; text-align: center; color: #a1a1a1; }
 .clause { margin-bottom: 8px; padding: 8px 12px 12px; }
 .ref { color: #ee0000; font-weight: 700; }
-.fill { background: var(--warning-soft); font-weight: 700; }
+.add, tr.add td { background: var(--warning-soft); }
 p.mark.in { margin: -2px -8px 6px; padding: 2px 8px; }
 .clause > b { display: block; margin-bottom: 4px; }
 .clause .doc-tbl { width: 100%; margin: 4px 0 8px; }
