@@ -12,7 +12,7 @@
       - 화면정의서의 강조색은 blue(link) 계열 하나다: 번호 핀, 현재 위치(1차·2차 탭), 펼친 하단 칸, 흐름의 현재 단계. 넓은 면은 link-tint까지만 쓴다.
       - 텍스트는 ink 또는 body만 쓴다. (옅은 회색 mute는 흰 배경 대비가 3.2:1이라 AA 4.5:1 미달 → 텍스트에 쓰지 않는다)
       - faint는 비활성(disabled) 표시에만 쓴다.
-      - 태그: soft 배경 + 진한 글자색. red는 soft 톤이 없어 흰 배경 + error 테두리·글자.
+      - 태그: soft 배경 + 진한 글자색. red는 태그에서 soft 톤 없이 흰 배경 + error 테두리·글자(--error-soft는 디스크립션 공통 확인 행 배경 전용).
       - 진행상태: 대기 = 회색 테두리 / 진행 = blue / 보류 = amber / 완료 = ink 채움
       - 상태 의미: blue = 정상·진행 / amber = 주의 / red = 오류·확인 필요 / violet·cyan = 구분용 분류
       - 그라데이션, pink·magenta 계열은 쓰지 않는다. (홍보 페이지용)
@@ -35,6 +35,7 @@
   --error: #ee0000;
   --warning: #f5a623;
   --warning-soft: #ffefcf;
+  --error-soft: #ffe8e8;
   --warning-deep: #ab570a;
   --violet: #7928ca;
   --violet-soft: #d8ccf1;
@@ -430,7 +431,9 @@ body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
 .annos li.sel { background: var(--link-tint); }
 .annos .n { display: inline-flex; align-items: center; justify-content: center; width: var(--w-pin); height: var(--w-pin); border-radius: var(--radius-full); background: var(--link); color: var(--on-primary); font-size: var(--fs-xs); line-height: var(--lh-xs); font-weight: var(--fw-bold); }
 .annos li.sel .n { background: var(--link-deep); }
-.annos strong { display: block; margin-bottom: var(--sp-1); font-size: var(--fs-md); line-height: var(--lh-md); }
+.annos li > div > strong { display: block; margin-bottom: var(--sp-1); font-size: var(--fs-md); line-height: var(--lh-md); }
+.annos li.note { background: var(--error-soft); cursor: default; }
+.annos li.note .n { background: transparent; color: var(--error); font-size: var(--fs-md); line-height: var(--lh-md); }
 .annos ul { margin: 0; padding-left: var(--sp-4); color: var(--body); }
 .annos li li { display: list-item; margin: 0 0 var(--sp-1); padding: 0; border: 0; cursor: inherit; }
 .ref { color: var(--error); font-weight: var(--fw-bold); }
