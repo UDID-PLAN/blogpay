@@ -564,7 +564,6 @@
       }
      ],
      "blocks": {
-      "policyHtml": "policy/buyer-a.html",
       "questions": [
        {
         "k": "팬톡 회신",
@@ -573,27 +572,6 @@
       ]
      }
     }
-   ],
-   "flow": [
-    [
-     {
-      "label": "본인 확인·동의",
-      "sheet": "buyer-a",
-      "state": "default",
-      "n": 1
-     },
-     {
-      "label": "상세 고지 팝업",
-      "sheet": "buyer-a",
-      "state": "popup"
-     },
-     {
-      "label": "실행 전 확인",
-      "sheet": "buyer-a",
-      "state": "confirm",
-      "n": 1
-     }
-    ]
    ]
   }
  ]

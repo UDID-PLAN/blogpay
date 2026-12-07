@@ -64,7 +64,7 @@ scr008a={"id":"buyer-a","tab":"체크 동의","title":T8,"menuPath":MP,"kind":"e
     {"n":1,"title":"본인 확인·동의 카드","lines":["주문 관련 요청 시 본인 확인 카드와 필수 동의 체크박스 노출"]},
     {"n":2,"title":"(필수) 동의 체크","lines":["AI 상담에 인증용 휴대폰 번호와 주문·상담 정보의 수집·이용, 해외 AI 업체로의 국외 이전이 발생하므로, 인증번호 발송 전 이 단계에서 필수 동의를 받는 것으로 작성함"]},
     {"n":3,"title":"링크 - 상세 보기","lines":["클릭 시 상세 고지 팝업 노출"],"opens":"popup"}],
- "blocks":{"policyHtml":"policy/buyer-a.html",
+ "blocks":{
   "questions":[Q("팬톡 회신","동의 문구·상세 고지의 <strong>상점명 치환</strong>, 계약 중 보관 기간(기록별 주체·기산점), 호출 업체·국가·연락처, «학습 미사용 보장» 근거, 주문 관련 요청 시 카드를 노출하는 시점")]}}
 
 
@@ -89,5 +89,5 @@ spec={"title":"팬톡 AI 연동 약관 고지","version":"1.0","date":"2026-12-0
   {"id":"ch-bppriv","title":"블로그페이 개인정보처리방침","icon":"shield","sheets":[bp_priv]},
   shop_chapter,
   {"id":"ch-seller","title":"팬톡 상점 연결 (판매자)","icon":"link","sheets":[scr003]},
-  {"id":"ch-buyer","title":"팬톡 챗봇 (구매자 상담)","icon":"phone","sheets":[scr008a],"flow":[[{"label":"본인 확인·동의","sheet":"buyer-a","state":"default","n":1},{"label":"상세 고지 팝업","sheet":"buyer-a","state":"popup"},{"label":"실행 전 확인","sheet":"buyer-a","state":"confirm","n":1}]]}]}
+  {"id":"ch-buyer","title":"팬톡 챗봇 (구매자 상담)","icon":"phone","sheets":[scr008a]}]}
 json.dump(spec,open('v1.0/spec.json','w'),ensure_ascii=False,indent=1);print('ok')
