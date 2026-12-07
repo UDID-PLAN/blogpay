@@ -18,28 +18,21 @@ def ext(im):
     for y in range(H,PCH):
         for x in range(0,179): px[x,y]=(248,250,252)
         px[179,y]=(226,232,240)
-    # LNB 하단 버튼(쇼핑몰 주소 복사) 잘린 부분 이어 그리기 : 마지막 행 색을 반복 + 아래 모서리 라운드
-    from PIL import ImageDraw
-    row=[px[x,H-2] for x in range(W)]
-    xs=[x for x in range(0,179) if row[x][2]>190 and row[x][0]<40]
-    x0,x1=min(xs),max(xs); y1=H+10
-    m=Image.new('L',(x1-x0+1,y1-H+1),0); ImageDraw.Draw(m).rounded_rectangle((0,-12,x1-x0,y1-H),radius=8,fill=255)
-    for yy in range(H,y1+1):
-        for xx in range(x0,x1+1):
-            if m.getpixel((xx-x0,yy-H))>127: px[xx,yy]=row[xx]
     return cv
 A1=ext(pair('a1L','a1R'))
-save('a-scr001', A1, [(1,(470,276,1056,324)),(2,(819,346,907,378))])
-# 동의 창 : 배경은 어둡게(오버레이), 창은 뷰포트 세로 중앙
+# 블로그페이 관리자(malltest) 실제 화면에 팬톡 문구를 얹어 캡처 (뷰포트 1920x855) → 1920x1080로 확장
+save('a-scr001', A1, [(1,(466,272,622,312)),(2,(815,360,907,394))])
+# 동의 창 : 배경은 어둡게(오버레이), 창은 뷰포트 세로 중앙. a3M = 뷰포트 x 480~1440 캡처 → 창 x 640~1280
 import numpy as np
-A3=pair('a3L','a3R'); MB=(577,31,1335,720); dy=(PCH-(MB[3]-MB[1]))//2-MB[1]
+from PIL import ImageDraw
+A3=O('a3M'); MB=(160,101,800,754); X0=480; dy=(PCH-(MB[3]-MB[1]))//2-MB[1]
 bg=np.array(A1).astype(float)*0.48+3
 cv=Image.fromarray(np.clip(bg,0,255).astype('uint8'))
 box=A3.crop(MB); mk=Image.new('L',box.size,0)
-from PIL import ImageDraw
 ImageDraw.Draw(mk).rounded_rectangle((0,0,box.size[0]-1,box.size[1]-1),radius=12,fill=255)
-cv.paste(box,(MB[0],MB[1]+dy),mk)
-save('a-scr002', cv, [(n,(a,b+dy,c,d+dy)) for n,(a,b,c,d) in [(1,(1252,553,1328,577)),(2,(1252,595,1328,619)),(3,(1276,50,1314,84))]])
+cv.paste(box,(MB[0]+X0,MB[1]+dy),mk)
+R2=[(1,(222,526,406,550)),(2,(184,588,474,610)),(3,(714,589,780,609)),(4,(714,631,780,651))]
+save('a-scr002', cv, [(n,(a+X0,b+dy,c+X0,d+dy)) for n,(a,b,c,d) in R2])
 # 팬톡 상점 연결 : 원점 x 685.7, 스크롤 0 / 762
 ox=560/ (1568/1920); a,b=O('f1'),O('f2'); cv=Image.new('RGB',(a.width,762+b.height),'white'); cv.paste(a.crop((0,0,a.width,762)),(0,0)); cv.paste(b,(0,762))
 f=lambda r:(r[0]-ox,r[1],r[2]-ox,r[3])
