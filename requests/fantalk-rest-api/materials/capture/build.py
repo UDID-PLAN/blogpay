@@ -25,13 +25,13 @@ save('a-scr001', A1, [(1,(466,272,622,312)),(2,(815,360,907,394))])
 # 동의 창 : 배경은 어둡게(오버레이), 창은 뷰포트 세로 중앙. a3M = 뷰포트 x 480~1440 캡처 → 창 x 640~1280
 import numpy as np
 from PIL import ImageDraw
-A3=O('a3M'); MB=(160,101,800,754); X0=480; dy=(PCH-(MB[3]-MB[1]))//2-MB[1]
+A3=O('a3M'); MB=(160,139,800,773); X0=480; dy=(PCH-(MB[3]-MB[1]))//2-MB[1]
 bg=np.array(A1).astype(float)*0.48+3
 cv=Image.fromarray(np.clip(bg,0,255).astype('uint8'))
 box=A3.crop(MB); mk=Image.new('L',box.size,0)
 ImageDraw.Draw(mk).rounded_rectangle((0,0,box.size[0]-1,box.size[1]-1),radius=12,fill=255)
 cv.paste(box,(MB[0]+X0,MB[1]+dy),mk)
-R2=[(1,(222,526,406,550)),(2,(184,588,474,610)),(3,(714,589,780,609)),(4,(714,631,780,651))]
+R2=[(1,(183,272,777,579)),(2,(184,604,474,630)),(3,(714,604,779,630)),(4,(714,645,779,672))]
 save('a-scr002', cv, [(n,(a+X0,b+dy,c+X0,d+dy)) for n,(a,b,c,d) in R2])
 # 팬톡 상점 연결 : 원점 x 685.7, 스크롤 0 / 762
 ox=560/ (1568/1920); a,b=O('f1'),O('f2'); cv=Image.new('RGB',(a.width,762+b.height),'white'); cv.paste(a.crop((0,0,a.width,762)),(0,0)); cv.paste(b,(0,762))
