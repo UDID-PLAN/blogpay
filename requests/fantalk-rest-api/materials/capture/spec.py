@@ -14,7 +14,8 @@ scr001={"id":"bp-set","tab":T1,"title":T1,"menuPath":"환경설정 > 연동설�
   {"id":"consent","label":"팬톡 AI 연동 동의","image":S('a-scr002'),"marks":[dict(m,pin='right') for m in mk('a-scr002')],
    "annotations":[
     {"n":1,"title":"(필수) 이용약관 및 위탁 동의 - [전문보기]","lines":[GOTO("서비스 이용약관","default")]},
-    {"n":2,"title":"(필수) 관리자 비밀번호 보관 동의 - [전문보기]","lines":[GOTO("관리자 비밀번호 보관 동의","pw")]}]}]},"mobile":None},
+    {"n":2,"title":"(필수) 관리자 비밀번호 보관 동의 - [전문보기]","lines":[GOTO("관리자 비밀번호 보관 동의","pw")]},
+    {"n":3,"title":"닫기(×) 아이콘 - 수정 제안","lines":["닫기 아이콘이 겹쳐 표시됨","{{수정 제안 : 아이콘 1개로 정리}}"]}]}]},"mobile":None},
  "annotations":[
   {"n":1,"title":"팬톡 AI 연동 사용 - [사용함]","lines":["약관 미동의 상태에서 [사용함] 선택 시 팬톡 AI 연동 동의 팝업 노출"],"opens":"consent"},
   {"n":2,"title":"버튼 - 동의 내용 보기","lines":[GOTO("동의한 판본의 서비스 이용약관","default")]}],
@@ -23,6 +24,7 @@ scr001={"id":"bp-set","tab":T1,"title":T1,"menuPath":"환경설정 > 연동설�
                Q("위탁 구조","블로그페이·팬톡(같은 법인) 간 이동을 내부 처리로 보고 <strong>판매자 → ㈜유디아이디 위탁</strong>으로 정리해도 되는지"),
                Q("재위탁 변경","재수탁자 변경 시 <strong>재동의</strong> 또는 <strong>통지 + 해지권</strong>"),
                Q("관리자 비밀번호","팬톡의 관리자 비밀번호 보관 허용 여부. 불가 시 <strong>CS API 전환 후 오픈</strong>"),
+               Q("닫기 아이콘","동의 창 <strong>닫기(×) 아이콘이 겹쳐</strong> 표시됨. 실제 화면에서도 같은지, 1개로 정리 가능한지"),
                Q("동의 창 요약 문구","«광고·분석·AI 학습에 쓰지 않습니다» 보장 근거(팬톡 AI사 계약의 <strong>학습 미사용 조항</strong>)")]}}
 
 bp_terms={"id":"bp-terms","tab":"이용약관","title":"팬톡 AI 상담 연동 서비스 이용약관","menuPath":"환경설정 > 연동설정 > 팬톡 AI 연동 > 동의 창 [전문보기]","kind":"new","intro":[],

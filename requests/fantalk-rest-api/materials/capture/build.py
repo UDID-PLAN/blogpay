@@ -39,7 +39,7 @@ box=A3.crop(MB); mk=Image.new('L',box.size,0)
 from PIL import ImageDraw
 ImageDraw.Draw(mk).rounded_rectangle((0,0,box.size[0]-1,box.size[1]-1),radius=12,fill=255)
 cv.paste(box,(MB[0],MB[1]+dy),mk)
-save('a-scr002', cv, [(n,(a,b+dy,c,d+dy)) for n,(a,b,c,d) in [(1,(1252,553,1328,577)),(2,(1252,595,1328,619))]])
+save('a-scr002', cv, [(n,(a,b+dy,c,d+dy)) for n,(a,b,c,d) in [(1,(1252,553,1328,577)),(2,(1252,595,1328,619)),(3,(1276,50,1314,84))]])
 # 팬톡 상점 연결 : 원점 x 685.7, 스크롤 0 / 762
 ox=560/ (1568/1920); a,b=O('f1'),O('f2'); cv=Image.new('RGB',(a.width,762+b.height),'white'); cv.paste(a.crop((0,0,a.width,762)),(0,0)); cv.paste(b,(0,762))
 f=lambda r:(r[0]-ox,r[1],r[2]-ox,r[3])
