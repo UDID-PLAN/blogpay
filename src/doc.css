@@ -432,7 +432,9 @@ body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
 .annos .n { display: inline-flex; align-items: center; justify-content: center; width: var(--w-pin); height: var(--w-pin); border-radius: var(--radius-full); background: var(--link); color: var(--on-primary); font-size: var(--fs-xs); line-height: var(--lh-xs); font-weight: var(--fw-bold); }
 .annos li.sel .n { background: var(--link-deep); }
 .annos li > div > strong { display: block; margin-bottom: var(--sp-1); font-size: var(--fs-md); line-height: var(--lh-md); }
-.annos li.note { background: var(--error-soft); cursor: default; }
+.annos li.note, .annos li.isms, .annos li.isms.hot, .annos li.isms.sel { background: var(--error-soft); }
+.annos li.isms.sel { box-shadow: inset 0 0 0 var(--bw-focus) var(--link); }
+.annos li.note { cursor: default; }
 .annos li.note .n { background: transparent; color: var(--error); font-size: var(--fs-md); line-height: var(--lh-md); }
 .annos ul { margin: 0; padding-left: var(--sp-4); color: var(--body); }
 .annos li li { display: list-item; margin: 0 0 var(--sp-1); padding: 0; border: 0; cursor: inherit; }

@@ -20,3 +20,4 @@ p.mark.in { margin: -2px -8px 6px; padding: 2px 8px; }
 .clause .doc-tbl th:first-child, .clause .doc-tbl td:first-child { width: 28%; }
 div.mark.in { margin: 4px -8px 8px; padding: 0 8px; }
 div.add { margin: 0 -8px 8px; padding: 0 8px; }
+.mark.in.add.hot, .mark.in.add.sel { background: var(--warning-soft); }
