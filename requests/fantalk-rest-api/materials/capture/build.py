@@ -22,5 +22,9 @@ ox,oy=580/(1568/1920),14/(1568/1920); g=lambda r:(r[0]-ox,r[1]-oy,r[2]-ox,r[3]-o
 save('f-scr008', O('w1'), [(1,g((731,816,1189,847))),(2,g((946,832,999,845)))])
 N={1:(739,498,1181,536),2:(739,544,1181,602),3:(739,610,1181,706),4:(739,714,1181,772),5:(739,780,1181,818),6:(739,826,1181,865)}
 save('f-scr008-notice', O('w2'), [(n,g(r)) for n,r in N.items()])
+# 웹챗 본부장 제안안 UI (webchat.py 산출, 502x787) : 마커 = f-chat-rects.json
+R=json.load(open(f'{C}/f-chat-rects.json'))
+for nm,key,ks in [('f-chat-otp','otp',['c','m']),('f-chat-popup','popup',['s1','s2']),('f-chat-confirm','confirm',['k'])]:
+    save(nm, O(nm), [(i+1,(R[key][k][0],R[key][k][1],458,R[key][k][3]) if k=='m' else tuple(R[key][k])) for i,k in enumerate(ks)])
 json.dump(M,open(f'{C}/marks.json','w'),ensure_ascii=False,indent=1)
 for k in M: print(k, Image.open(f'{OUT}/{k}.webp').size)

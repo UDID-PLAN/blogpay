@@ -11,6 +11,7 @@
 //                                        blocks: { policy[], policyHtml, flow, questions[] } }   // 비어 있으면 해당 탭은 비활성
 //   state                            : { id, label, image, group?, marks[{n,x,y,w,h,opens?}], annotations?[], overlays?[{id,label,image,box:{x,y,w}}] }
 //                                      group = 같은 값끼리 상태 칩 하나(드롭다운)로 묶임 / annotations = 이 상태에서만 보이는 설명
+//                                      html = image 대신 실제 페이지 HTML 파일(버전 폴더 기준 경로). 마크는 파일 안에 class="mark in" data-n="N" + <span class="n">N</span>로 적는다
 //                                      overlays = 상태 전환 없이 화면 위에 띄우는 팝업(box는 캔버스 대비 %)
 //   opens                            : 마크·설명을 누르면 열 상태 id 또는 overlay id (없는 id는 무시되므로 반드시 빌드 검증을 통과시킬 것)
 //   flow[]                           : { label, sheet, state?, n?, open? } 또는 행 배열 — 누르면 해당 시트·상태·번호(·팝업)로 이동
@@ -75,7 +76,22 @@ export function renderSpec(spec, { dir, fail, warn }) {
     return `<section class="spec-sheet${first ? ' on' : ''}" data-sheet="${esc(sh.id)}"><div class="spec-doc">${body}</div></section>`;
   };
 
+  // state.html: 화면 캡처 대신 실제 페이지의 HTML 구조를 그대로 재현해 넣는다(약관·방침처럼 글이 중심인 화면).
+  // 마크는 HTML 안에 class="mark in" data-n="N" 요소와 <span class="n">N</span> 배지로 직접 적는다.
+  const htmlOf = (st, label) => {
+    const f = path.resolve(dir, st.html);
+    if (!fs.existsSync(f)) fail(`화면 HTML 파일이 없습니다: ${st.html} (${label})`);
+    return fs.readFileSync(f, 'utf8').replace(/(<img\b[^>]*?\ssrc=")(?!data:|https?:|\/\/)([^"]+)"/g, (m, pre, rel) => `${pre}${imgData(rel, label)}"`);
+  };
+  const stMarks = (st) => (st.html
+    ? [...new Set([...htmlOf(st, st.id).matchAll(/<[^>]*\bclass="[^"]*\bmark\b[^"]*"[^>]*>/g)].map((m) => (/data-n="(\d+)"/.exec(m[0]) || [])[1]).filter(Boolean).map(Number))].map((n) => ({ n }))
+    : (st.marks || []));
+
   const view = (sid, dev, st, first) => {
+    if (st.html) {
+      const ov = (st.overlays || []).map((o) => `<div class="ovl" data-ovl="${esc(o.id)}" hidden><img alt="${esc(o.label || o.id)}" style="left:${o.box.x}%;top:${o.box.y}%;width:${o.box.w}%" src="${imgData(o.image, `${sid} ${dev} ${o.id}`)}"><span class="ovl-close">닫기 ✕</span></div>`).join('');
+      return `<div class="spec-view${first ? ' on' : ''}" data-dev="${dev}" data-state="${esc(st.id)}"><div class="canvas is-html"><div class="page-html">${htmlOf(st, `${sid} ${dev} ${st.id}`)}</div>${ov}</div></div>`;
+    }
     // 이미지 대체 텍스트: state.alt(없으면 상태 이름)
     const marks = (st.marks || []).map((m) => `<div class="mark${m.pin === 'right' ? ' pin-r' : ''}" data-n="${m.n}"${m.opens ? ` data-opens="${esc(m.opens)}"` : ''} style="left:${m.x}%;top:${m.y}%;width:${m.w}%;height:${m.h}%"><span class="n">${m.n}</span></div>`).join('');
     const ovls = (st.overlays || []).map((o) => `<div class="ovl" data-ovl="${esc(o.id)}" hidden><img alt="${esc(o.label || o.id)}" style="left:${o.box.x}%;top:${o.box.y}%;width:${o.box.w}%" src="${imgData(o.image, `${sid} ${dev} ${o.id}`)}"><span class="ovl-close">닫기 ✕</span></div>`).join('');
@@ -115,7 +131,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
     const allStates = keys.filter((k) => devs[k]).flatMap((k) => devs[k].states);
     const targets = new Set(allStates.flatMap((x) => [x.id, ...(x.overlays || []).map((o) => o.id)]));
     [...allStates.flatMap((x) => x.marks || []), ...(sh.annotations || [])].forEach((x) => { if (x.opens && !targets.has(x.opens)) fail(`${sh.id}: opens가 가리키는 상태·팝업이 없습니다: ${x.opens}`); });
-    allStates.forEach((x) => { const own = new Set((x.annotations || sh.annotations || []).map((a) => a.n)); (x.marks || []).forEach((m) => { if (!own.has(m.n)) fail(`${sh.id}/${x.id}: 마크 ${m.n}번에 대응하는 설명이 없습니다`); }); });
+    allStates.forEach((x) => { const own = new Set((x.annotations || sh.annotations || []).map((a) => a.n)); stMarks(x).forEach((m) => { if (!own.has(m.n)) fail(`${sh.id}/${x.id}: 마크 ${m.n}번에 대응하는 설명이 없습니다`); }); });
     const views = keys.filter((k) => devs[k]).flatMap((k) => devs[k].states.map((s, i) => view(sh.id, k, s, k === d0 && i === 0))).join('');
     // intro 항목: 문자열 또는 {t, tryHtml} — tryHtml은 직접 입력해 볼 수 있는 예시 HTML(같은 폴더 파일)을 새 탭으로 연다
     const tryHtml = (x) => { const f = path.resolve(dir, x.tryHtml); if (!fs.existsSync(f)) fail(`예시 HTML 파일이 없습니다: ${x.tryHtml}`); return `<button type="button" class="fchip try-link" data-try-html="${Buffer.from(fs.readFileSync(f)).toString('base64')}">${icon('external')}${esc(String(x.t).replace(/\s*↗\s*$/, ''))}</button>`; };
@@ -152,7 +168,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
         if (x.state && !ok.has(x.state)) fail(`사용자 흐름의 상태가 없습니다: ${x.sheet}/${x.state}`);
         if (x.open && !ok.has(x.open)) fail(`사용자 흐름의 팝업이 없습니다: ${x.sheet}/${x.open}`);
         const st0 = sts.find((y) => y.id === (x.state || sts[0]?.id));
-        if (x.n && st0 && !(st0.marks || []).some((m) => m.n === x.n)) fail(`사용자 흐름의 번호 ${x.n}에 해당하는 마크가 없습니다: ${x.sheet}/${st0.id}`);
+        if (x.n && st0 && !stMarks(st0).some((m) => m.n === x.n)) fail(`사용자 흐름의 번호 ${x.n}에 해당하는 마크가 없습니다: ${x.sheet}/${st0.id}`);
       }
       const go = x.sheet ? ` data-go-sheet="${esc(x.sheet)}"${x.state ? ` data-go-state="${esc(x.state)}"` : ''}${x.n ? ` data-go-n="${x.n}"` : ''}${x.open ? ` data-go-open="${esc(x.open)}"` : ''}` : ' disabled title="화면 시트 추가 예정"';
       return `<button type="button" class="plist-row flow-row"${go} data-flow-key="${esc(x.label)}"><span class="plist-k">${rows.length > 1 ? `흐름 ${gi + 1} · ` : ''}${xi + 1}단계</span><span class="plist-v">${esc(x.label)}</span></button>`;
@@ -167,7 +183,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
     const panels = [['policy', '정책', policyBody, 'policy', count(policyBody, /class="plist-row"/g) || count(policyBody, /<li>/g), '개'], ['flow', '사용자 흐름', flowBody, 'flow', count(flowBody, /class="plist-row/g), '단계'], ['questions', '확인 필요', qBody, 'help', count(qBody, /class="plist-row"/g), '개']];
     const bar = `<div class="tabs bar">${panels.map(([k, l, body, ic, n, u]) => `<button type="button" class="tab" data-panel-btn="${k}" aria-expanded="false"${body ? '' : ' disabled'}>${icon(ic)}<span class="dock-label">${l}</span>${body ? `<span class="dock-count">${n}<span class="dock-unit">${u}</span></span>` : ''}</button>`).join('')}</div>`;
     const drawers = panels.filter(([, , body]) => body).map(([k, , body]) => `<div class="spec-drawer" data-panel="${k}">${body}</div>`).join('');
-    const zoom = zoomTools(true);
+    const zoom = zoomTools(allStates.some((x) => !x.html));
     return `<section class="spec-sheet${first ? ' on' : ''}" data-sheet="${esc(sh.id)}">
 <div class="stage-row"><div class="stage-head"><div class="stage-caption"><h2>${esc(sh.title)}</h2>${kindTag}<span class="stage-info">${info}</span></div>${tools}</div><div class="stage-zoom">${zoom}</div></div>
 <div class="spec-body"><div class="stage"><div class="viewport">${views}</div></div>
