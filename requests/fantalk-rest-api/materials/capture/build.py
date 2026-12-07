@@ -29,7 +29,7 @@ def ext(im):
             if m.getpixel((xx-x0,yy-H))>127: px[xx,yy]=row[xx]
     return cv
 A1=ext(pair('a1L','a1R'))
-save('a-scr001', A1, [(1,(454,334,1888,414)),(2,(910,346,976,378))])
+save('a-scr001', A1, [(1,(470,276,1056,324)),(2,(819,346,907,378))])
 # 동의 창 : 배경은 어둡게(오버레이), 창은 뷰포트 세로 중앙
 import numpy as np
 A3=pair('a3L','a3R'); MB=(577,31,1335,720); dy=(PCH-(MB[3]-MB[1]))//2-MB[1]
@@ -39,7 +39,7 @@ box=A3.crop(MB); mk=Image.new('L',box.size,0)
 from PIL import ImageDraw
 ImageDraw.Draw(mk).rounded_rectangle((0,0,box.size[0]-1,box.size[1]-1),radius=12,fill=255)
 cv.paste(box,(MB[0],MB[1]+dy),mk)
-save('a-scr002', cv, [(n,(a,b+dy,c,d+dy)) for n,(a,b,c,d) in [(1,(601,161,1311,317)),(2,(601,327,1311,528)),(3,(601,543,1311,585)),(4,(601,585,1311,626)),(5,(601,667,676,697))]])
+save('a-scr002', cv, [(n,(a,b+dy,c,d+dy)) for n,(a,b,c,d) in [(1,(1252,553,1328,577)),(2,(1252,595,1328,619))]])
 # 팬톡 상점 연결 : 원점 x 685.7, 스크롤 0 / 762
 ox=560/ (1568/1920); a,b=O('f1'),O('f2'); cv=Image.new('RGB',(a.width,762+b.height),'white'); cv.paste(a.crop((0,0,a.width,762)),(0,0)); cv.paste(b,(0,762))
 f=lambda r:(r[0]-ox,r[1],r[2]-ox,r[3])
