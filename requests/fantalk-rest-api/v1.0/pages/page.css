@@ -13,4 +13,5 @@ b { font-weight: 700; color: #171717; }
 .skip { margin: 16px 0; padding: 8px 12px; border: 1px dashed #ebebeb; text-align: center; color: #a1a1a1; }
 .clause { margin-bottom: 8px; padding: 8px 12px 12px; }
 .ref { color: #ee0000; font-weight: 700; }
+.fill { background: var(--warning-soft); font-weight: 700; }
 p.mark.in { margin-bottom: 8px; }
