@@ -423,6 +423,8 @@ body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
 .page-html .skip { margin: var(--sp-5) 0; padding: var(--sp-2) var(--sp-4); border: var(--bw) dashed var(--hairline); border-radius: var(--radius-sm); color: var(--faint); text-align: center; font-size: var(--fs-xs); line-height: var(--lh-xs); }
 .mark.in { position: relative; border: 0; outline: var(--bw) dashed var(--faint); outline-offset: var(--bw); }
 .mark.in.hot, .mark.in.sel { border: 0; outline: var(--bw-focus) solid var(--link); }
+.canvas.is-html .page-html { aspect-ratio: 16 / 9; }
+.page-html .cl { margin-bottom: var(--sp-2); padding: var(--sp-2) var(--sp-3); }
 .page-html .ref { color: var(--error); }
 .canvas .ovl { position: absolute; inset: 0; background: var(--scrim); cursor: pointer; }
 .canvas .ovl[hidden] { display: none; }

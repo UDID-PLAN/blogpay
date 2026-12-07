@@ -1,46 +1,50 @@
 # spec.json 생성. 실행 위치: requests/fantalk-rest-api
-import json
+import json, re
 M=json.load(open('materials/capture/marks.json'))
 def mk(n, opens=None): return [dict(m, **({'opens':opens[m['n']]} if opens and m['n'] in opens else {})) for m in M[n]]
 S=lambda n: f'screens/{n}.webp'
-Q=lambda k,v: {"k":k,"v":v}
+Q=lambda k,v: {"k":k,"v":re.sub(r"</?strong>","",v)}
 cp=lambda t,c: {"t":t,"copy":c}
-TERMS={"t":"약관 전문","go":{"sheet":"terms","label":"약관 전문 보기"}}
+TERMS={"t":"[전문보기] 클릭 시 이동 → ","go":{"sheet":"bp-terms","state":"default","label":"서비스 이용약관"}}
 
-T1='팬톡AI 연동 설정(SCR-001)'
-scr001={"id":"scr001","tab":T1,"title":T1,"menuPath":"환경설정 > 연동설정 > 팬톡 AI 연동","kind":"new","intro":[],
+T1='팬톡 AI 연동'
+scr001={"id":"bp-set","tab":T1,"title":T1,"menuPath":"환경설정 > 연동설정 > 팬톡 AI 연동","kind":"new","intro":[],
  "devices":{"pc":{"states":[
-  {"id":"default","label":"팬톡 AI 연동","image":S('a-scr001'),"marks":mk('a-scr001',{2:'alert-withdraw'})},
-  {"id":"consent","label":"팬톡 AI 연동 동의(SCR-002)","image":S('a-scr002'),"marks":mk('a-scr002'),
+  {"id":"default","label":"팬톡 AI 연동","image":S('a-scr001'),"marks":mk('a-scr001')},
+  {"id":"consent","label":"팬톡 AI 연동 동의","image":S('a-scr002'),"marks":mk('a-scr002'),
    "annotations":[
     {"n":1,"title":"약관 요약","lines":["약관 주요 내용 6줄 요약","{{확인 필요 : «광고·분석·AI 학습에 쓰지 않습니다» 보장 근거(팬톡 AI사 계약의 학습 미사용 조항)}}"]},
     {"n":2,"title":"개인정보 처리업무 위탁 안내","lines":[cp("안내 문구","구매자 개인정보의 처리자는 판매자(상점)이며, 연동을 사용하면 아래 업무를 ㈜유디아이디(팬톡)에 맡기게 됩니다."),"수탁자 ㈜유디아이디(팬톡), 재수탁자 AI 5개사(국외 이전)","{{확인 필요 : 블로그페이·팬톡(같은 법인) 간 이동을 내부 처리로 보고 판매자 → ㈜유디아이디 위탁으로 정리해도 되는지}}","{{확인 필요 : 이전 국가 팬톡 회신}}"]},
-    {"n":3,"title":"(필수) 이용약관 및 위탁 동의","lines":[cp("동의 문구","(필수) 팬톡 AI 상담 연동 서비스 이용약관 및 개인정보 처리업무 위탁(재위탁·국외 이전 포함)에 동의합니다."),"[전문보기] 클릭 시 약관 전문 노출",TERMS,"{{확인 필요 : 재수탁자 변경 시 통지 + 해지권으로 위탁자 동의 요건을 충족하는지}}"]},
-    {"n":4,"title":"(필수) 관리자 비밀번호 보관 동의","lines":[cp("동의 문구","(필수) 블로그페이 관리자 비밀번호를 팬톡이 암호화해 보관하는 데 동의합니다. (CS API 연동 전까지)"),"팬톡이 관리자 비밀번호를 보관하는 연결 방식을 쓰는 동안만 노출. CS API 연동 전환 후 삭제","{{확인 필요 : 팬톡의 블로그페이 관리자 비밀번호 보관이 ISMS 인증·권한관리 통제상 허용되는지}}"]},
-    {"n":5,"title":"약관 판본","lines":["동의 기록에 판본 저장. 약관 본문 변경 시 판본 상향 후 재동의"]}]},
-  {"id":"alert-withdraw","label":"동의 철회 알림","image":S('a-scr001-alert'),"marks":mk('a-scr001-alert'),
-   "annotations":[{"n":1,"title":"알림 - 동의 철회","lines":[cp("알림 문구","약관 동의를 철회하면 팬톡 AI 연동이 함께 꺼지고, 팬톡의 주문 조회와 처리 요청이 바로 중단됩니다.\n철회하시겠습니까?")]},{"n":2,"title":"버튼 - 동의 철회","lines":["알림이 뜨는 버튼"]}]}]},"mobile":None},
+    {"n":3,"title":"(필수) 이용약관 및 위탁 동의","lines":[cp("동의 문구","(필수) 팬톡 AI 상담 연동 서비스 이용약관 및 개인정보 처리업무 위탁(재위탁·국외 이전 포함)에 동의합니다."),TERMS,"{{확인 필요 : 재수탁자 변경 시 통지 + 해지권으로 위탁자 동의 요건을 충족하는지}}"]},
+    {"n":4,"title":"(필수) 관리자 비밀번호 보관 동의","lines":[cp("동의 문구","(필수) 블로그페이 관리자 비밀번호를 팬톡이 암호화해 보관하는 데 동의합니다. (CS API 연동 전까지)"),"팬톡이 관리자 비밀번호를 보관하는 연결 방식을 쓰는 동안만 노출. CS API 연동 전환 후 삭제",{"t":"[전문보기] 클릭 시 이동 → ","go":{"sheet":"bp-terms","state":"pw","label":"관리자 비밀번호 보관 동의"}},"{{확인 필요 : 팬톡의 블로그페이 관리자 비밀번호 보관이 ISMS 인증·권한관리 통제상 허용되는지}}"]},
+    {"n":5,"title":"약관 판본","lines":["동의 기록에 판본 저장. 약관 본문 변경 시 판본 상향 후 재동의"]}]}]},"mobile":None},
  "annotations":[
   {"n":1,"title":"약관 동의","lines":["동의 여부, 약관 판본, 동의 시각, 동의한 관리자(마스킹) 노출","[동의 내용 보기] 클릭 시 동의한 판본의 약관 전문 노출",TERMS]},
-  {"n":2,"title":"버튼 - 동의 철회","lines":["확인 알림 후 약관 동의와 연동을 함께 끔"],"opens":"alert-withdraw"}],
+  {"n":2,"title":"버튼 - 동의 철회","lines":["알림 확인 후 약관 동의와 연동을 함께 끔",cp("알림 문구","약관 동의를 철회하면 팬톡 AI 연동이 함께 꺼지고, 팬톡의 주문 조회와 처리 요청이 바로 중단됩니다.\n철회하시겠습니까?")]}],
  "blocks":{"policyHtml":"policy/admin.html",
   "questions":[Q("화면 유지 여부","판매점 관리자 내 설정 화면 제외(사장님 오더)에 <strong>이 화면</strong>이 포함되는지. 제외 시 판매자 위탁 동의 위치 재검토 필요"),
                Q("위탁 구조","블로그페이·팬톡(같은 법인) 간 이동을 내부 처리로 보고 <strong>판매자 → ㈜유디아이디 위탁</strong>으로 정리해도 되는지"),
                Q("재위탁 변경","재수탁자 변경 시 <strong>재동의</strong> 또는 <strong>통지 + 해지권</strong>"),
                Q("관리자 비밀번호","팬톡의 관리자 비밀번호 보관 허용 여부. 불가 시 <strong>CS API 전환 후 오픈</strong>")]}}
 
-terms_doc={"id":"terms","type":"document","title":"팬톡 AI 상담 연동 서비스 이용약관","sections":[{"title":"팬톡 AI 상담 연동 서비스 이용약관","kind":"html","htmlFile":"policy/terms-full.html","open":True,"plain":True}]}
+bp_terms={"id":"bp-terms","tab":"이용약관","title":"팬톡 AI 상담 연동 서비스 이용약관","menuPath":"환경설정 > 연동설정 > 팬톡 AI 연동 > 동의 창 [전문보기]","kind":"new","intro":[],
+ "devices":{"pc":{"states":[
+  {"id":"default","label":"서비스 이용약관","html":"pages/bp-terms.html"},
+  {"id":"pw","label":"관리자 비밀번호 보관 동의","html":"pages/bp-pw.html",
+   "annotations":[{"n":1,"title":"제1조 보관 및 이용","lines":["동의 창 (필수) 관리자 비밀번호 보관 동의의 [전문보기] 대상","팬톡 연결 화면 자격 보관 동의와 같은 내용","{{확인 필요 : 팬톡의 블로그페이 관리자 비밀번호 보관이 ISMS 인증·권한관리 통제상 허용되는지}}"]}]}]},"mobile":None},
+ "annotations":[{"n": 1, "title": "제3조 [서비스의 내용]", "lines": ["{{확인 필요 : 직접 처리 범위 - 처리 종류를 판매자가 기능별로 허용할지, 회사가 일괄로 정할지 미정. 제3항은 어느 쪽이든 유지되는 문구}}"]}, {"n": 2, "title": "제5조 [개인정보 처리업무의 위탁]", "lines": ["{{확인 필요 : 위탁 구조 - 같은 법인(블로그페이·팬톡) 간 이동을 내부 처리로 보고 판매자 → ㈜유디아이디 위탁으로 정리해도 되는지}}", "{{확인 필요 : 목적 외 이용 금지(제2항) - 팬톡이 자체 목적(서비스 개선·학습)으로 쓰면 제3자 제공이 됨}}", "{{확인 필요 : 3차 처리 정보(제1항 ③) - 처리 항목 팬톡 회신 필요}}"]}, {"n": 3, "title": "제6조 [재위탁 및 국외 이전]", "lines": ["{{확인 필요 : 재위탁 동의 - 재수탁자 변경 시 통지 + 해지권으로 위탁자 동의 요건을 충족하는지, 재동의가 필요한지}}", "{{확인 필요 : 팬톡 회신 - 사별 이전 국가·연락처, 학습 미사용 계약 여부}}"]}, {"n": 4, "title": "제7조 [구매자 본인 확인 및 처리 조건]", "lines": ["{{확인 필요 : 자동화된 결정(제3항) - 처리 불가 시 사람 연결 경로를 두는 것으로 개인정보 보호법 제37조의2 대상에서 벗어나는지}}"]}, {"n": 5, "title": "제8조 [연동 인증 정보의 관리]", "lines": ["{{확인 필요 : 관리자 비밀번호 보관 - 팬톡이 블로그페이 관리자 비밀번호를 보관하는 것이 ISMS 인증·권한관리 통제상 허용되는지. 불가하면 CS API 전환 후 오픈하고 단서 삭제}}"]}, {"n": 6, "title": "제9조 [개인정보의 보유 및 파기]", "lines": ["{{확인 필요 : 보관 기간 - 팬톡 회신 필요(현행 팬톡 방침 : 웹챗 기록 계약 종료 후 30일, 백업 37일)}}", "{{확인 필요 : 분쟁 기록 3년 - 전자상거래법상 판매자 보존 의무와의 관계, 상담 기록 다운로드 제공 가능 여부}}"]}, {"n": 7, "title": "제10조 [회원의 의무]", "lines": ["{{확인 필요 : 상점 약관·방침 개정(제1항) - 판매자 명의 문서에 블로그페이가 기본 문구를 일괄 추가해도 되는지, 7일 전 공지 주체}}"]}, {"n": 8, "title": "제11조 [손해배상]", "lines": ["{{확인 필요 : 책임 범위 - 수탁자 위반 시 위탁자(판매자)가 구매자에게 책임지는 구조에서 회사·판매자 간 배상 문구가 적정한지 (고의·중과실 면책 불가)}}"]}, {"n": 9, "title": "제14조 [약관 외 준칙]", "lines": ["{{확인 필요 : 약관 체계 - 블로그페이 쇼핑몰 서비스 전반 약관이 공개되어 있지 않아 독립 약관으로 작성. 판매자↔㈜유디아이디 기존 위탁 근거 문서가 있으면 그 부속 약관으로 둘지}}"]}],
+ "blocks":{"policyHtml":"policy/admin.html","questions":[Q("약관 체계","블로그페이 쇼핑몰 서비스 전반 약관이 공개되어 있지 않아 독립 약관으로 작성. 판매자↔㈜유디아이디 기존 위탁 근거 문서가 있으면 그 부속 약관으로 둘지"),Q("시행일","약관 시행일 [ ]")]}}
 
-T3='블로그페이 상점 연결(SCR-003)'
-scr003={"id":"scr003","tab":T3,"title":T3,"menuPath":"팬톡 > 블로그페이 상점 연결 (fantalk.im/start/blogpay)","kind":"extend","intro":[],
+T3='블로그페이 상점 연결'
+scr003={"id":"seller","tab":T3,"title":T3,"menuPath":"팬톡 > 블로그페이 상점 연결 (fantalk.im/start/blogpay)","kind":"extend","intro":[],
  "devices":{"pc":None,"mobile":{"states":[{"id":"default","label":"상점 연결","image":S('f-scr003'),"marks":mk('f-scr003')}]}},
  "annotations":[
   {"n":1,"title":"처리 범위 안내","lines":[cp("변경 문구","주문 조회와 구매자 요청 접수·처리를 합니다. 처리 범위는 블로그페이 관리자에서 동의한 약관을 따릅니다.")]},
   {"n":2,"title":"(필수) 자격 보관 동의","lines":[cp("변경 문구(v2)","(필수) 블로그페이 관리자 비밀번호를 암호화해 보관하고, 구매자 문의 응대를 위한 주문 조회에만 씁니다. 연결을 끊거나 블로그페이 CS API 연동으로 바뀌면 바로 지웁니다."),"CS API 연동 전환 후 항목 삭제","{{확인 필요 : 팬톡 CS API 전환 일정(전환 전 오픈 시 v2 동의 필요)}}"]}],
  "blocks":{"policyHtml":"policy/fantalk.html","questions":[Q("CS API 전환 일정","전환 <strong>전</strong> 오픈 시 자격 보관 동의 v2 필요, <strong>후</strong> 오픈 시 항목 삭제")]}}
 
-T8='고객 대화·본인 확인(SCR-008)'
-scr008={"id":"scr008","tab":T8,"title":T8,"menuPath":"구매자 > 상점 대화 링크 > 팬톡 웹챗","kind":"extend","intro":[],
+T8='고객 대화·본인 확인'
+scr008={"id":"buyer","tab":T8,"title":T8,"menuPath":"구매자 > 상점 대화 링크 > 팬톡 웹챗","kind":"extend","intro":[],
  "devices":{"pc":None,"mobile":{"states":[
   {"id":"default","label":"본인 확인·동의","image":S('f-chat-otp'),"marks":[dict(m,pin='right') if m['n']==2 else m for m in mk('f-chat-otp',{2:'popup'})]},
   {"id":"popup","label":"상세 고지 팝업","image":S('f-chat-popup'),"marks":mk('f-chat-popup'),
@@ -89,15 +93,14 @@ shop_priv={"id":"shop-privacy","tab":"개인정보처리방침","title":"상점 
   {"n":4,"title":"제5조의2 개인정보의 국외 이전 (신설)","lines":[cp("신설 문구","회사는 AI 상담 답변 생성을 위하여 아래와 같이 개인정보 처리업무를 국외에 위탁합니다.\n- 이전받는 자(연락처) : Google LLC, OpenAI, Cohere, OpenRouter, Anthropic [각 사 연락처]\n- 이전 국가 : [ ]\n- 이전 항목 : 상담 내용, 주문 정보(이름·주소·연락처 제외)\n- 이전 시기·방법 : AI 상담 답변 생성 시 네트워크를 통해 전송\n- 이용 목적·보유기간 : AI 답변 생성 / [처리 후 즉시 삭제 또는 ○일]\n국외 이전을 원하지 않는 고객은 AI 상담 대신 상담원 연결 또는 1:1 문의를 이용할 수 있으며, 이 경우 AI 답변은 제공되지 않습니다."),"{{확인 필요 : 동의 없이 처리방침 공개로 처리 가능한지(개인정보 보호법 제28조의8 제1항 제3호 가목, 계약 이행 목적 위탁)}}","{{확인 필요 : 국가·연락처·보유기간 팬톡 회신}}"]},
   {"n":5,"title":"제5조의3 AI 상담에 관한 사항 (신설)","lines":[cp("신설 문구","① AI 상담 내용은 인공지능 모델 학습에 이용되지 않습니다.\n② 상담 기록은 [ ]일간 보관한 후 파기합니다.\n③ AI 상담의 부적절한 답변은 상담 화면의 신고 기능 또는 상담원 연결을 통해 신고할 수 있습니다."),"{{확인 필요 : 상담 기록 보관 기간 팬톡 회신}}"]}],
  "blocks":{"policyHtml":"policy/shop-privacy-rule.html","questions":[Q("국외 이전 근거","동의 없이 <strong>처리방침 공개</strong>로 처리할 수 있는지 (제28조의8 제1항 제3호 가목, 계약 이행 목적 위탁)"),Q("팬톡 회신","이전 국가·연락처·보유기간, 상담 기록 보관 기간"),Q("재위탁 표기","블로그페이 방침의 «(BGF네트웍스를 통한 재위탁)» 표기 방식 적용")]}}
-shop_chapter={"id":"ch-shop","title":"상점 약관·방침","icon":"book","sheets":[shop_terms,shop_priv]}
+shop_chapter={"id":"ch-shop","title":"쇼핑몰","icon":"book","sheets":[shop_terms,shop_priv]}
 
 spec={"title":"팬톡 AI 연동 약관 고지","version":"1.0","date":"2026-12-07",
  "revisions":[{"version":"v1.0","date":"2026-12-07","reason":"-","changes":"최초 작성","author":"최수빈","reviewer":"-"}],
  "chapters":[
   {"id":"overview","title":"개요","icon":"grid","sheets":[{"id":"overview-doc","type":"document","title":"개요","sections":[{"title":"개정이력","kind":"revisions","open":True},{"title":"개요","kind":"html","htmlFile":"policy/ov-summary.html","open":True}]}]},
-  {"id":"ch-scr001","title":T1,"icon":"layout","sheets":[scr001]},
-  {"id":"ch-terms","title":"팬톡 AI 상담 연동 서비스 이용약관","icon":"book","sheets":[terms_doc]},
-  {"id":"ch-scr003","title":T3,"icon":"link","sheets":[scr003]},
-  {"id":"ch-scr008","title":T8,"icon":"phone","sheets":[scr008]},
-  shop_chapter]}
+  {"id":"ch-bp","title":"블로그페이 관리자","icon":"layout","sheets":[scr001,bp_terms]},
+  shop_chapter,
+  {"id":"ch-seller","title":"팬톡 판매자","icon":"link","sheets":[scr003]},
+  {"id":"ch-buyer","title":"팬톡 구매자","icon":"phone","sheets":[scr008]}]}
 json.dump(spec,open('v1.0/spec.json','w'),ensure_ascii=False,indent=1);print('ok')
