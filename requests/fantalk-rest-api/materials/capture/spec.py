@@ -30,16 +30,15 @@ bp_terms={"id":"bp-terms","tab":"이용약관","title":"팬톡 AI 상담 연동 
   {"n":1,"title":"구매자 확인 [팬톡]","lines":["챗봇에서 **구매자 동의·처리 내용 확인**을 거치는 것을 전제로 약관 작성함",{"t":"참고 : ","go":{"sheet":"buyer-a","label":"구매자 챗봇 화면"}}]},
   {"n":2,"title":"이전 업체 [팬톡]","lines":["**이전 국가, 담당 연락처, 업체별 보관기간, AI 학습 미사용 여부** 확인 필요"]},
   {"n":3,"title":"관리자 비밀번호 [팬톡]","lines":["API 연동 이후에는 **관리자 비밀번호를 수집하지 않는 것**으로 명시함","연동 전 비밀번호 보관 동의가 **꼭 필요한지** 확인 필요"]},
-  {"n":4,"title":"상담 기록 보관 [팬톡]","lines":["구매자 상담 기록 보관 기간을 **약관에 직접 정의**하는 것으로 작성함","보관 기간과 파기 기준 시점(연동 해제 / 계약 종료) 확인 필요"]},
+  {"n":4,"title":"상담 기록 보관 [팬톡]","lines":["보관 기간, 파기 기준 시점(연동 해제 / 계약 종료) 확인 필요"]},
   {"n":5,"title":"구매자 입력 정보 [팬톡]","lines":["처리 목적 달성 후 **파기·마스킹**하는 것으로 작성함","변경 배송지·환불 계좌 등 구매자 입력 정보의 **저장·파기 기준** 확인 필요"]}],
  "blocks":{}}
 
 bp_priv={"id":"bp-privacy","tab":"개인정보처리방침","title":"블로그페이 개인정보처리방침","menuPath":"블로그페이 > 하단 개인정보처리방침 (blogpay.co.kr/submenu/payapp/member.html?tab=2)","kind":"extend","intro":["추가된 약관 내용은 노란색으로 하이라이트함"],
  "devices":{"pc":{"states":[{"id":"default","label":"개인정보처리방침","html":"pages/bp-privacy.html","css":"pages/page.css"}]},"mobile":None},
  "annotations":[
-  {"n":1,"title":"상담 기록 보유기간","lines":["구매자 상담 기록 보유기간을 이용약관과 동일하게 작성함",{"t":"참고 : ","go":{"sheet":"bp-terms","n":4,"label":"이용약관 제6조 ②"}}]},
-  {"n":2,"title":"처리 관계 [ISMS]","lines":["팬톡과 블로그페이가 같은 법인이라 재위탁 업체인 AI 모델사만 작성함","같은 법인이어도 팬톡 서비스를 위탁 또는 제3자 제공 형태로 추가 등록하는 것이 안전한지 확인 필요"]},
-  {"n":3,"title":"국외 이전 [팬톡]","lines":["이전 국가, 담당 연락처, 업체별 보관기간 확인 필요"]}],
+  {"n":1,"title":"처리 관계 [ISMS]","lines":["팬톡과 블로그페이가 같은 법인이라 재위탁 업체인 AI 모델사만 작성함","같은 법인이어도 팬톡 서비스를 위탁 또는 제3자 제공 형태로 추가 등록하는 것이 안전한지 확인 필요"]},
+  {"n":2,"title":"국외 이전 [팬톡]","lines":["이전 국가, 담당 연락처, 업체별 보관기간 확인 필요"]}],
  "blocks":{}}
 
 
@@ -53,7 +52,7 @@ scr003={"id":"seller","tab":T3,"title":T3,"menuPath":"팬톡 > 블로그페이 �
 T8='고객 대화·본인 확인'
 MP="블로그페이 판매몰 > 상점 대화 링크 > 팬톡 챗봇"
 CONF_ST=lambda case: {"id":"confirm","label":"실행 전 확인","image":S(f'f-chat-{case}-confirm'),"marks":mk(f'f-chat-{case}-confirm'),
- "annotations":[{"n":1,"title":"실행 전 확인 카드","lines":["구매자가 요청한 처리(주문 취소·배송지 변경 등)는 모두 이 확인을 거침","요청 종류·주문번호, 변경 후 내용 노출","[확인 후 실행] 클릭한 건만 처리, [취소] 클릭 시 처리 안 함"]}]}
+ "annotations":[{"n":1,"title":"실행 전 확인 카드","lines":["처리 전 요청 내용을 확인하는 카드 노출, [확인 후 실행] 클릭 시에만 처리",{"t":"참고 : ","go":{"sheet":"bp-terms","n":1,"label":"이용약관 제3조 ②"}}]}]}
 scr008a={"id":"buyer-a","tab":"체크 동의","title":T8,"menuPath":MP,"kind":"extend","intro":[],
  "devices":{"pc":None,"mobile":{"states":[
   {"id":"default","label":"본인 확인·동의","image":S('f-chat-a-otp'),"marks":[dict(m,pin='right') if m['n']==3 else m for m in mk('f-chat-a-otp',{3:'popup'})]},

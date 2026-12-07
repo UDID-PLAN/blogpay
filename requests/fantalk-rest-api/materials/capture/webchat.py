@@ -82,7 +82,7 @@ OTP_B = CHIP + GREET + ASK + '''<div class="bub" id="g">주문을 확인하려�
 <div class="btn" style="background:#0372b9">인증번호 받기</div></div>'''
 CONF = '''<div class="bub">인증이 완료됐어요. 변경할 배송지를 알려 주세요.</div>''' + BOT_ROW + '''
 <div class="me" style="margin-top:20px"><span>서울시 구로구 디지털로 OO길 101호로 바꿔 주세요</span></div><div class="ts">12. 7. 오후 2:46</div>
-<div class="bub">요청하신 내용이 맞는지 확인해 주세요. 확인하시면 바로 처리해 드려요.</div>''' + BOT_ROW + '''
+<div class="bub">요청하신 내용이 맞는지 확인해 주세요. 확인하시면 바로 처리해 드려요.</div>''' + BOT_ROW.replace('2:45','2:46') + '''
 <div class="conf" id="k"><h4>이렇게 처리해 드릴까요?</h4><div class="row"><b>요청:</b> 배송지 변경 (주문 #20261204-001)<br><b>변경 후:</b> 서울시 구로구 디지털로 OO길 101호</div>
 <div class="btns"><div class="no">취소</div><div class="go">확인 후 실행</div></div></div>'''
 POP = '''<div class="dim"></div><div class="pop"><div class="hd"><span>개인정보 수집·이용 및 국외 이전 상세 고지</span><s>×</s></div>
