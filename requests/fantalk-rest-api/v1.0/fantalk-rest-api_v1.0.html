@@ -67,6 +67,8 @@ p.mark.in { margin-bottom: 8px; padding: 2px 8px; }
 .clause .doc-tbl { width: 100%; margin: 4px 0 8px; }
 .clause .doc-tbl th:first-child, .clause .doc-tbl td:first-child { width: 28%; }
 div.mark.in { margin: 4px 0 8px; }
+div.mark.in > p { padding: 0 8px; }
+td > br + span.mark.in { display: inline-block; margin-top: 8px; padding-left: var(--sp-5); }
 </style><h2>팬톡 AI 상담 연동 서비스 이용약관</h2>
 <div class="clause"><b>제1조 [목적 및 서비스 이용]</b>
 <p>① 이 약관은 주식회사 유디아이디(이하 "회사"라 합니다)가 블로그페이 판매자에게 제공하는 팬톡 AI 상담 연동 서비스(이하 "서비스"라 합니다)의 이용 조건을 정합니다. 판매자는 이 약관에 동의하고 서비스를 이용할 수 있습니다.</p>
@@ -102,9 +104,11 @@ div.mark.in { margin: 4px 0 8px; }
 <p class="mark in" data-n="4"><span class="n">4</span>② 구매자 상담 기록은 팬톡 개인정보처리방침에 정한 기간 동안 보관한 뒤 파기합니다.</p>
 <p>③ 동의 증빙, 주문 처리 이력, 연결·해제 이력은 관계 법령에서 정한 기간 동안 보관한 뒤 파기합니다.</p>
 <p class="mark in" data-n="5"><span class="n">5</span>④ 요청 처리를 위해 입력된 정보는 처리 목적 범위 내에서만 이용하며, 목적 달성 후 관련 방침에 따라 파기 또는 마스킹합니다.</p></div>
-<div class="clause"><b>제7조 [책임]</b>
+<div class="clause"><b>제7조 [유의사항 및 책임 제한]</b>
 <p>① 판매자는 쇼핑몰 운영정책을 정확하게 등록하고 변경 사항을 갱신합니다. 구매자는 처리 전에 대상 주문과 요청 내용을 확인할 수 있습니다.</p>
-<p>② 회사는 회사의 고의 또는 과실로 잘못된 안내나 주문 처리가 발생한 경우 판매자에게 알리고 정정에 필요한 조치를 하며, 그로 인한 손해에 대해 관계 법령에 따라 책임을 집니다.</p></div>
+<div class="mark in" data-n="6"><span class="n">6</span>
+<p>② AI 답변은 생성형 AI의 특성상 오류가 있을 수 있으며, 판매자는 허용한 항목의 처리 범위와 위험을 충분히 인지하고 선택합니다.</p>
+<p>③ 다음 사유로 발생한 손해에 대해서는 회사의 고의 또는 중대한 과실이 없는 한 회사는 책임을 지지 않습니다. 1. 구매자의 부정확한 입력 2. 판매자의 운영정책·상품 정보 오기입 3. 외부 AI 업체의 장애 4. 제3조 ②의 확인 절차를 거쳐 정상 실행된 처리 결과</p></div></div>
 <div class="clause"><b>부칙</b>
 <p>이 약관은 <span class="ref">[ ]년 [ ]월 [ ]일</span>부터 시행합니다. 회사는 약관 변경 시 적용일과 변경 내용을 사전에 안내하며, 판매자의 권리·의무에 중대한 변경이 있는 경우 동의를 다시 받습니다.</p></div>
 </template></div></div></div><div class="spec-view" data-dev="pc" data-state="pw"><div class="canvas is-html"><div class="page-html"><template shadowrootmode="open"><style>.mark { position: absolute; border: var(--bw) dashed var(--faint); border-radius: var(--radius-sm); cursor: pointer; }
@@ -135,11 +139,13 @@ p.mark.in { margin-bottom: 8px; padding: 2px 8px; }
 .clause .doc-tbl { width: 100%; margin: 4px 0 8px; }
 .clause .doc-tbl th:first-child, .clause .doc-tbl td:first-child { width: 28%; }
 div.mark.in { margin: 4px 0 8px; }
+div.mark.in > p { padding: 0 8px; }
+td > br + span.mark.in { display: inline-block; margin-top: 8px; padding-left: var(--sp-5); }
 </style><h2>블로그페이 관리자 비밀번호 보관 동의</h2>
 <div class="clause"><b>제1조 [보관 및 이용]</b><br>1.회사는 회원이 팬톡에 입력한 블로그페이 관리자 비밀번호를 암호화하여 보관합니다.<br>2.보관한 비밀번호는 구매자 문의 응대를 위한 주문 조회에만 이용합니다.</div>
 <div class="clause"><b>제2조 [파기]</b><br>1.비밀번호 없이 주문을 조회하는 연동 방식이 적용되는 즉시 파기합니다.<br>2.서비스를 사용안함으로 설정하거나 연결을 끊으면 즉시 파기합니다.</div>
 </template></div></div></div></div></div>
-<aside class="side" aria-label="화면 설명"><div class="side-head"><span>화면 설명</span></div><div class="side-scroll"><ol class="annos on" data-for="*"><li class="note"><span class="n">※</span><div><strong>팬톡 연계 구분 [ISMS]</strong><ul><li>팬톡과 블로그페이가 같은 법인이라, 현재 약관은 팬톡과 연계·처리하고 구매자에게는 챗봇에서 별도 추가 동의를 받는 구조로 작성함</li><li>이 구조가 적절한지, 같은 법인이어도 <strong>처리위탁 또는 제3자 제공</strong> 형태로 작성하는 것이 맞는지 확인 필요</li></ul></div></li><li class="note"><span class="n">※</span><div><strong>국외 이전 [ISMS]</strong><ul><li>팬톡이 해외 AI 업체로 정보를 보내므로(국외 이전), 현재 약관은 이전 항목을 표로 공개하고 구매자에게도 챗봇에서 국외 이전 동의를 받는 구조로 작성함</li><li>국외 이전은 <strong>구매자 별도 동의</strong>까지 받아야 하는지, <strong>처리위탁으로 방침에 공개</strong>하는 것으로 충분한지 확인 필요</li><li>참고 : <a href="javascript:;" class="go-link" data-no-flow="1" data-go-sheet="buyer-a" data-go-state="popup" data-go-n="2">구매자 챗봇 화면</a></li></ul></div></li><li data-n="1"><span class="n">1</span><div><strong>구매자 확인 [팬톡]</strong><ul><li>챗봇에서 구매자 동의·처리 내용 확인을 거치는 것을 전제로 약관 작성함</li><li>참고 : <a href="javascript:;" class="go-link" data-no-flow="1" data-go-sheet="buyer-a">구매자 챗봇 화면</a></li></ul></div></li><li data-n="2"><span class="n">2</span><div><strong>이전 업체 [팬톡]</strong><ul><li>이전받는 자(업체)는 팬톡에서 공유받은 목록으로 작성함, 이전 국가·연락처·보유기간은 빈칸으로 둠</li><li>AI 학습 미사용 문구는 가안으로 작성함</li><li>이전 국가, 담당 연락처, 업체별 보관기간, AI 학습 미사용 여부 확인 필요</li></ul></div></li><li data-n="3"><span class="n">3</span><div><strong>관리자 비밀번호 [팬톡]</strong><ul><li>CS API 전환으로 관리자 비밀번호를 수집하지 않는 것으로 명시함</li><li>관리자 비밀번호 보관이 꼭 필요한지 확인 필요</li></ul></div></li><li data-n="4"><span class="n">4</span><div><strong>상담 기록 보관기간 [팬톡]</strong><ul><li>팬톡 개인정보처리방침에 정한 기간으로 작성함</li><li>상담 기록 보관기간 확인 필요</li></ul></div></li><li data-n="5"><span class="n">5</span><div><strong>구매자 입력 정보 [팬톡]</strong><ul><li>처리 목적 달성 후 파기·마스킹하는 것으로 작성함</li><li>변경 배송지·환불 계좌 등 구매자 입력 정보의 저장·파기 기준 확인 필요</li></ul></div></li></ol><ol class="annos" data-for="pw"><li data-n="※"><span class="n">※</span><div><strong>관리자 비밀번호 보관 동의 [팬톡]</strong><ul><li>관리자 비밀번호 보관이 꼭 필요한지 확인 필요</li></ul></div></li></ol></div></aside></div>
+<aside class="side" aria-label="화면 설명"><div class="side-head"><span>화면 설명</span></div><div class="side-scroll"><ol class="annos on" data-for="*"><li class="note"><span class="n">※</span><div><strong>팬톡 연계 구분 [ISMS]</strong><ul><li>팬톡과 블로그페이가 같은 법인이라, 현재 약관은 팬톡과 연계·처리하고 구매자에게는 챗봇에서 별도 추가 동의를 받는 구조로 작성함</li><li>이 구조가 적절한지, 같은 법인이어도 <strong>처리위탁 또는 제3자 제공</strong> 형태로 작성하는 것이 맞는지 확인 필요</li></ul></div></li><li class="note"><span class="n">※</span><div><strong>국외 이전 [ISMS]</strong><ul><li>팬톡이 해외 AI 업체로 정보를 보내므로(국외 이전), 현재 약관은 이전 항목을 표로 공개하고 구매자에게도 챗봇에서 국외 이전 동의를 받는 구조로 작성함</li><li>국외 이전은 <strong>구매자 별도 동의</strong>까지 받아야 하는지, <strong>처리위탁으로 방침에 공개</strong>하는 것으로 충분한지 확인 필요</li><li>참고 : <a href="javascript:;" class="go-link" data-no-flow="1" data-go-sheet="buyer-a" data-go-state="popup" data-go-n="2">구매자 챗봇 화면</a></li></ul></div></li><li data-n="1"><span class="n">1</span><div><strong>구매자 확인 [팬톡]</strong><ul><li>챗봇에서 구매자 동의·처리 내용 확인을 거치는 것을 전제로 약관 작성함</li><li>참고 : <a href="javascript:;" class="go-link" data-no-flow="1" data-go-sheet="buyer-a">구매자 챗봇 화면</a></li></ul></div></li><li data-n="2"><span class="n">2</span><div><strong>이전 업체 [팬톡]</strong><ul><li>이전받는 자(업체)는 팬톡에서 공유받은 목록으로 작성함, 이전 국가·연락처·보유기간은 빈칸으로 둠</li><li>AI 학습 미사용 문구는 가안으로 작성함</li><li>이전 국가, 담당 연락처, 업체별 보관기간, AI 학습 미사용 여부 확인 필요</li></ul></div></li><li data-n="3"><span class="n">3</span><div><strong>관리자 비밀번호 [팬톡]</strong><ul><li>CS API 전환으로 관리자 비밀번호를 수집하지 않는 것으로 명시함</li><li>관리자 비밀번호 보관이 꼭 필요한지 확인 필요</li></ul></div></li><li data-n="4"><span class="n">4</span><div><strong>상담 기록 보관기간</strong><ul><li>팬톡 개인정보처리방침에 정한 기간으로 작성함</li></ul></div></li><li data-n="5"><span class="n">5</span><div><strong>구매자 입력 정보 [팬톡]</strong><ul><li>처리 목적 달성 후 파기·마스킹하는 것으로 작성함</li><li>변경 배송지·환불 계좌 등 구매자 입력 정보의 저장·파기 기준 확인 필요</li></ul></div></li><li data-n="6"><span class="n">6</span><div><strong>책임 제한</strong><ul><li>AI 오류 가능성, 판매자의 허용 항목 선택, 회사 면책 사유 4가지를 명시함</li><li>회사의 고의 또는 중대한 과실은 면책에서 제외함</li></ul></div></li></ol><ol class="annos" data-for="pw"><li data-n="※"><span class="n">※</span><div><strong>관리자 비밀번호 보관 동의 [팬톡]</strong><ul><li>관리자 비밀번호 보관이 꼭 필요한지 확인 필요</li></ul></div></li></ol></div></aside></div>
 <div class="tabs bar"><button type="button" class="tab" data-panel-btn="policy" aria-expanded="false" disabled><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7m-7 4h7m-7 4h4"/></svg><span class="dock-label">정책</span></button><button type="button" class="tab" data-panel-btn="flow" aria-expanded="false" disabled><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7.5"/></svg><span class="dock-label">사용자 흐름</span></button><button type="button" class="tab" data-panel-btn="questions" aria-expanded="false" disabled><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.1.7-1.5 1.1-1.5 2.4m0 3h.01"/></svg><span class="dock-label">확인 필요</span></button></div></section></div>
 <div class="spec-chapter" data-chapter="ch-bppriv"><section class="spec-sheet on" data-sheet="bp-privacy">
 <div class="stage-row"><div class="stage-head"><div class="stage-caption"><h2>블로그페이 개인정보처리방침</h2><span class="tag tone-violet">확장</span><span class="stage-info">블로그페이 &gt; 하단 개인정보처리방침 (blogpay.co.kr/submenu/payapp/member.html?tab=2)</span></div><div class="stage-tools">
@@ -173,6 +179,8 @@ p.mark.in { margin-bottom: 8px; padding: 2px 8px; }
 .clause .doc-tbl { width: 100%; margin: 4px 0 8px; }
 .clause .doc-tbl th:first-child, .clause .doc-tbl td:first-child { width: 28%; }
 div.mark.in { margin: 4px 0 8px; }
+div.mark.in > p { padding: 0 8px; }
+td > br + span.mark.in { display: inline-block; margin-top: 8px; padding-left: var(--sp-5); }
 </style><h2>개인정보처리방침</h2>
 <p>㈜유디아이디는 개인정보 보호법 제30조에 따라 정보주체의 개인정보를 보호하고 이와 관련한 고충을 신속하고 원활하게 처리할 수 있도록 하기 위하여 다음과 같이 개인정보 처리방침을 수립․공개합니다.</p>
 <div class="toc">
@@ -181,7 +189,7 @@ div.mark.in { margin: 4px 0 8px; }
 <p>제3조 개인정보의 처리 및 보유 기간</p>
 <p>제4조 개인정보의 제3자 제공에 관한 사항</p>
 <p>제5조 개인정보처리 위탁</p>
-<div class="mark in" data-n="3"><span class="n">3</span>
+<div class="mark in" data-n="5"><span class="n">5</span>
 <p>제5조의2 개인정보의 국외 이전</p>
 </div>
 <p>제6조 ~ 제13조 (변경 없음)</p>
@@ -191,32 +199,43 @@ div.mark.in { margin: 4px 0 8px; }
 <div class="skip">머리말, 1. 홈페이지 회원가입 및 관리 ~ 3. 재화 또는 서비스 제공 (변경 없음)</div>
 <div class="mark in" data-n="1"><span class="n">1</span>
 <p>4.팬톡 AI 상담 연동 서비스 제공</p>
-<p>팬톡 AI 상담 연동을 위한 상점 연결 및 주문 조회, 연동 동의 기록 관리를 목적으로 개인정보를 처리합니다.</p>
+<p>팬톡 AI 상담 연동을 위한 상점 연결, 구매자 문의 응대 및 주문 조회·처리 요청 접수, 연동 동의 기록 관리를 목적으로 개인정보를 처리합니다.</p>
 </div>
 
-<div class="skip">제2조 ~ 제4조 (변경 없음)</div>
+<p class="gap"><b>제2조 수집하는 개인정보 항목 및 수집방법</b></p>
+<div class="skip">기존 수집 항목 (변경 없음)</div>
+<div class="mark in" data-n="2"><span class="n">2</span>
+<p>팬톡 AI 상담 연동 이용 시 : 연동 동의·해제·허용 변경 이력, 구매자 상담 내용, 주문 조회·처리 요청 내역</p>
+</div>
 
-<p><b>제5조 개인정보처리 위탁</b></p>
+<p class="gap"><b>제3조 개인정보의 처리 및 보유 기간</b></p>
+<div class="skip">기존 보유 기간 (변경 없음)</div>
+<div class="mark in" data-n="3"><span class="n">3</span>
+<p>팬톡 AI 상담 연동 관련 기록 : 팬톡 개인정보처리방침 및 관계 법령에서 정한 기간</p>
+</div>
+
+<div class="skip">제4조 (변경 없음)</div>
+
+<p class="gap"><b>제5조 개인정보처리 위탁</b></p>
 <p>1.회사의 개인정보 위탁처리 기관 및 위탁업무 내용은 아래와 같습니다.</p>
 <div class="skip">기존 위탁 행 ㈜아트리즈 ~ (BGF네트웍스를 통한 재위탁) KIS정보통신 (변경 없음)</div>
 <table class="doc-tbl">
 <thead><tr><th>수탁업체</th><th>위탁업무 내용</th></tr></thead>
 <tbody>
-<tr><td class="mark in" data-n="2"><span class="n">2</span>㈜유디아이디(팬톡)</td><td class="mark in" data-n="2">구매자 문의 응대(AI 상담), 주문 조회 및 처리 요청 접수</td></tr>
-<tr><td class="mark in" data-n="2">(㈜유디아이디(팬톡)를 통한 재위탁) Google LLC, OpenAI, Cohere, OpenRouter, Anthropic</td><td class="mark in" data-n="2">AI 답변 생성</td></tr>
+<tr><td class="mark in" data-n="4"><span class="n">4</span>Google LLC, OpenAI, Cohere, OpenRouter, Anthropic</td><td class="mark in" data-n="4">AI 상담 서비스 제공(문의 내용 분석 및 답변 생성)</td></tr>
 </tbody>
 </table>
 <div class="skip">제5조 2항 ~ 3항 (변경 없음)</div>
 
-<div class="mark in" data-n="3"><span class="n">3</span>
+<div class="mark in" data-n="5"><span class="n">5</span>
 <p class="gap"><b>제5조의2 개인정보의 국외 이전</b></p>
 <p>회사는 AI 상담 답변 생성을 위하여 아래와 같이 개인정보 처리업무를 국외에 위탁합니다.</p>
-<p>- 이전받는 자(연락처) : Google LLC, OpenAI, Cohere, OpenRouter, Anthropic <span class="fill mark in" data-n="4">[각 사 연락처]</span></p>
-<p>- 이전 국가 : <span class="fill mark in" data-n="4"><span class="n">4</span>[ ]</span></p>
-<p>- 이전 항목 : 상담 내용, 주문 정보(이름·주소·연락처 제외)</p>
+<p>- 이전받는 자(연락처) : Google LLC, OpenAI, Cohere, OpenRouter, Anthropic <span class="fill mark in" data-n="6">[각 사 연락처]</span></p>
+<p>- 이전 국가 : <span class="fill mark in" data-n="6"><span class="n">6</span>[ ]</span></p>
+<p>- 이전 항목 : 상담 내용, 답변 생성에 필요한 주문·상품·결제·배송 정보(이름·주소·연락처 제외)</p>
 <p>- 이전 시기·방법 : AI 상담 답변 생성 시 네트워크를 통해 전송</p>
-<p>- 이용 목적·보유기간 : AI 답변 생성 / <span class="fill mark in" data-n="4">[처리 후 즉시 삭제 또는 ○일]</span></p>
-<p>국외 이전을 원하지 않는 회원은 블로그페이 관리자에서 팬톡 AI 연동을 사용안함으로 설정할 수 있으며, 이 경우 AI 상담은 제공되지 않습니다.</p>
+<p>- 이용 목적·보유기간 : AI 답변 생성 / <span class="fill mark in" data-n="6">[처리 후 즉시 삭제 또는 ○일]</span></p>
+<p>국외 이전을 원하지 않는 판매자는 블로그페이 관리자에서 팬톡 AI 연동을 사용안함으로 설정할 수 있고, 구매자는 챗봇에서 동의하지 않거나 상담원 연결을 이용할 수 있습니다. 이 경우 AI 상담은 제공되지 않습니다.</p>
 </div>
 
 <div class="skip">제6조 ~ 제12조 (변경 없음)</div>
@@ -227,14 +246,14 @@ div.mark.in { margin: 4px 0 8px; }
 <p>-개인정보 처리방침 변경공고일자 : <span class="ref">[ ]</span></p>
 </template></div></div></div></div></div>
 <aside class="side" aria-label="화면 설명"><div class="side-head"><span>화면 설명</span></div><div class="side-scroll"><div class="side-note">블로그페이 개인정보처리방침에 팬톡 AI 연동 관련 내용을 추가합니다.</div><ol class="annos on" data-for="*"><li data-n="1"><span class="n">1</span><div><strong>제1조 개인정보의 처리 목적 - 4호 추가</strong><ul><li>신설 문구<button type="button" class="fchip copy-btn" data-copy="4.팬톡 AI 상담 연동 서비스 제공
-팬톡 AI 상담 연동을 위한 상점 연결 및 주문 조회, 연동 동의 기록 관리를 목적으로 개인정보를 처리합니다."><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h2"/></svg>복사</button></li><li>판매자 약관 제8조 2항(관리자 비밀번호 한시 보관)을 유지하는 동안 적용. 비밀번호 없는 연동 방식으로 전환하면 목적 재검토</li></ul></div></li><li data-n="2"><span class="n">2</span><div><strong>제5조 개인정보처리 위탁 - 표 행 추가</strong><ul><li>수탁업체 : ㈜유디아이디(팬톡) / 위탁업무 내용 : 구매자 문의 응대(AI 상담), 주문 조회 및 처리 요청 접수</li><li>수탁업체 : (㈜유디아이디(팬톡)를 통한 재위탁) Google LLC, OpenAI, Cohere, OpenRouter, Anthropic / 위탁업무 내용 : AI 답변 생성</li><li>재위탁 표기는 현행 «(BGF네트웍스를 통한 재위탁)» 방식을 따름</li><li><span class="ref">확인 필요(ISMS ①) : 같은 법인(블로그페이·팬톡) 간 이동을 위탁으로 표기하는 것이 적정한지, 본사 방침에 반영하지 않아도 되는지</span></li></ul></div></li><li data-n="3"><span class="n">3</span><div><strong>제5조의2 개인정보의 국외 이전 (신설)</strong><ul><li>신설 문구<button type="button" class="fchip copy-btn" data-copy="회사는 AI 상담 답변 생성을 위하여 아래와 같이 개인정보 처리업무를 국외에 위탁합니다.
+팬톡 AI 상담 연동을 위한 상점 연결, 구매자 문의 응대 및 주문 조회·처리 요청 접수, 연동 동의 기록 관리를 목적으로 개인정보를 처리합니다."><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h2"/></svg>복사</button></li></ul></div></li><li data-n="2"><span class="n">2</span><div><strong>제2조 수집 항목 - 연동 항목 추가</strong><ul><li>구분 : 팬톡 AI 상담 연동 이용 시</li><li>항목 : 연동 동의·해제·허용 변경 이력, 구매자 상담 내용, 주문 조회·처리 요청 내역</li><li><span class="ref">확인 필요(ISMS ③) : 연동 항목을 «동의 없이 처리하는 항목»으로 두었는데, «동의를 받아 처리하는 항목»으로 두는 것이 맞는지</span></li></ul></div></li><li data-n="3"><span class="n">3</span><div><strong>제3조 보유 기간 - 연동 기록 추가</strong><ul><li>팬톡 AI 상담 연동 관련 기록 : 팬톡 개인정보처리방침 및 관계 법령에서 정한 기간</li></ul></div></li><li data-n="4"><span class="n">4</span><div><strong>제5조 개인정보처리 위탁 - 표 행 추가</strong><ul><li>수탁업체 : Google LLC, OpenAI, Cohere, OpenRouter, Anthropic / 위탁업무 내용 : AI 상담 서비스 제공(문의 내용 분석 및 답변 생성)</li><li>팬톡은 같은 법인이라 위탁표에 적지 않고 AI 업체만 기재함</li><li><span class="ref">확인 필요(ISMS ①) : 같은 법인이라 팬톡은 위탁표에 적지 않고 AI 업체만 기재했는데, 이 방식이 맞는지(위탁 또는 제3자 제공으로 표기해야 하는지)</span></li></ul></div></li><li data-n="5"><span class="n">5</span><div><strong>제5조의2 개인정보의 국외 이전 (신설)</strong><ul><li>신설 문구<button type="button" class="fchip copy-btn" data-copy="회사는 AI 상담 답변 생성을 위하여 아래와 같이 개인정보 처리업무를 국외에 위탁합니다.
 - 이전받는 자(연락처) : Google LLC, OpenAI, Cohere, OpenRouter, Anthropic [각 사 연락처]
 - 이전 국가 : [ ]
-- 이전 항목 : 상담 내용, 주문 정보(이름·주소·연락처 제외)
+- 이전 항목 : 상담 내용, 답변 생성에 필요한 주문·상품·결제·배송 정보(이름·주소·연락처 제외)
 - 이전 시기·방법 : AI 상담 답변 생성 시 네트워크를 통해 전송
 - 이용 목적·보유기간 : AI 답변 생성 / [처리 후 즉시 삭제 또는 ○일]
-국외 이전을 원하지 않는 회원은 블로그페이 관리자에서 팬톡 AI 연동을 사용안함으로 설정할 수 있으며, 이 경우 AI 상담은 제공되지 않습니다."><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h2"/></svg>복사</button></li><li><span class="ref">확인 필요(ISMS ②) : 본사 방침에 국외 이전 고지가 필요한지(구매자 동의·고지와 별개)</span></li></ul></div></li><li data-n="4"><span class="n">4</span><div><strong>노란 음영 - 팬톡 회신 후 입력</strong><ul><li>제5조의2 이전받는 자 연락처, 이전 국가, 이용 목적·보유기간</li></ul></div></li></ol></div></aside></div>
-<div class="spec-drawer" data-panel="questions"><div class="plist"><div class="plist-row"><span class="plist-k">ISMS · 반영 여부</span><div class="plist-v">위 변경안(제1조 4호, 제5조 위탁 행, 제5조의2)을 블로그페이 개인정보처리방침에 반영하는 것이 적정한지. 반영하지 않아도 되는 경우 이 변경안 삭제</div></div><div class="plist-row"><span class="plist-k">ISMS ① 처리 관계</span><div class="plist-v">블로그페이→팬톡 이동을 위탁으로 표기할지, 제3자 제공 등 다른 구조로 볼지. 같은 법인 내 이동이라 본사 방침에 수탁업체로 적지 않아도 되는지</div></div><div class="plist-row"><span class="plist-k">ISMS ② 국외 이전 고지</span><div class="plist-v">본사 방침의 국외 이전 고지가 구매자 동의·고지(상점 방침·챗봇)와 별개로 필요한지</div></div><div class="plist-row"><span class="plist-k">팬톡 회신</span><div class="plist-v">이전 국가, 각 사 연락처, 국외 이전 보유기간</div></div><div class="plist-row"><span class="plist-k">내부 결정 · 시행일</span><div class="plist-v">시행일·변경공고일 [ ] (시행 7일 전 공고)</div></div></div></div><div class="tabs bar"><button type="button" class="tab" data-panel-btn="policy" aria-expanded="false" disabled><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7m-7 4h7m-7 4h4"/></svg><span class="dock-label">정책</span></button><button type="button" class="tab" data-panel-btn="flow" aria-expanded="false" disabled><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7.5"/></svg><span class="dock-label">사용자 흐름</span></button><button type="button" class="tab" data-panel-btn="questions" aria-expanded="false"><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.1.7-1.5 1.1-1.5 2.4m0 3h.01"/></svg><span class="dock-label">확인 필요</span><span class="dock-count">5<span class="dock-unit">개</span></span></button></div></section></div>
+국외 이전을 원하지 않는 판매자는 블로그페이 관리자에서 팬톡 AI 연동을 사용안함으로 설정할 수 있고, 구매자는 챗봇에서 동의하지 않거나 상담원 연결을 이용할 수 있습니다. 이 경우 AI 상담은 제공되지 않습니다."><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h2"/></svg>복사</button></li><li><span class="ref">확인 필요(ISMS ②) : 본사 방침에 국외 이전을 고지하는 것으로 작성했는데, 구매자 동의·고지와 별개로 필요한지</span></li></ul></div></li><li data-n="6"><span class="n">6</span><div><strong>노란 음영 - 팬톡 회신 후 입력</strong><ul><li>제5조의2 이전받는 자 연락처, 이전 국가, 이용 목적·보유기간</li></ul></div></li></ol></div></aside></div>
+<div class="spec-drawer" data-panel="questions"><div class="plist"><div class="plist-row"><span class="plist-k">ISMS · 반영 여부</span><div class="plist-v">위 변경안(제1조 4호, 제2조·제3조 추가, 제5조 위탁 행, 제5조의2)을 블로그페이 개인정보처리방침에 반영하는 것이 적정한지. 반영하지 않아도 되는 경우 이 변경안 삭제</div></div><div class="plist-row"><span class="plist-k">ISMS ① 처리 관계</span><div class="plist-v">블로그페이→팬톡 이동은 같은 법인이라 위탁표에 적지 않고 AI 업체만 기재했는데, 이 방식이 맞는지. 위탁 또는 제3자 제공으로 표기해야 하는지</div></div><div class="plist-row"><span class="plist-k">ISMS ② 국외 이전 고지</span><div class="plist-v">본사 방침의 국외 이전 고지가 구매자 동의·고지(상점 방침·챗봇)와 별개로 필요한지</div></div><div class="plist-row"><span class="plist-k">ISMS ③ 수집 구분</span><div class="plist-v">팬톡 AI 연동 항목을 제2조 «동의 없이 처리하는 항목»으로 두었는데, «동의를 받아 처리하는 항목»이 맞는지</div></div><div class="plist-row"><span class="plist-k">팬톡 회신</span><div class="plist-v">이전 국가, 각 사 연락처, AI 업체별 보유기간</div></div></div></div><div class="tabs bar"><button type="button" class="tab" data-panel-btn="policy" aria-expanded="false" disabled><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7m-7 4h7m-7 4h4"/></svg><span class="dock-label">정책</span></button><button type="button" class="tab" data-panel-btn="flow" aria-expanded="false" disabled><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7.5"/></svg><span class="dock-label">사용자 흐름</span></button><button type="button" class="tab" data-panel-btn="questions" aria-expanded="false"><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.1.7-1.5 1.1-1.5 2.4m0 3h.01"/></svg><span class="dock-label">확인 필요</span><span class="dock-count">5<span class="dock-unit">개</span></span></button></div></section></div>
 <div class="spec-chapter" data-chapter="ch-shop"><div class="tabs sub"><button type="button" class="tab active" data-sheet-btn="shop-terms">이용약관</button><button type="button" class="tab" data-sheet-btn="shop-privacy">개인정보처리방침</button></div><section class="spec-sheet on" data-sheet="shop-terms">
 <div class="stage-row"><div class="stage-head"><div class="stage-caption"><h2>상점 이용약관</h2><span class="tag tone-violet">확장</span><span class="stage-info">쇼핑몰 &gt; 하단 이용약관 (/userpage/agree_detail)</span></div><div class="stage-tools">
 <div class="seg" role="group" aria-label="화면 상태"><button type="button" class="fchip active" data-state-btn="default">이용약관</button></div>
@@ -267,6 +286,8 @@ p.mark.in { margin-bottom: 8px; padding: 2px 8px; }
 .clause .doc-tbl { width: 100%; margin: 4px 0 8px; }
 .clause .doc-tbl th:first-child, .clause .doc-tbl td:first-child { width: 28%; }
 div.mark.in { margin: 4px 0 8px; }
+div.mark.in > p { padding: 0 8px; }
+td > br + span.mark.in { display: inline-block; margin-top: 8px; padding-left: var(--sp-5); }
 </style><h2>이용약관</h2>
 <p><b>전자상거래(인터넷사이버몰) 표준약관</b></p>
 <p>(2010. 12. 17. 개정)</p>
@@ -281,18 +302,12 @@ div.mark.in { margin: 4px 0 8px; }
 <p>③ “몰”이 제공하기로 이용자와 계약을 체결한 서비스의 내용을 재화등의 품절 또는 기술적 사양의 변경 등의 사유로 변경할 경우에는 그 사유를 이용자에게 통지 가능한 주소로 즉시 통지합니다.</p>
 <p>④ 전항의 경우 “몰”은 이로 인하여 이용자가 입은 손해를 배상합니다. 다만, “몰”이 고의 또는 과실이 없음을 입증하는 경우에는 그러하지 아니합니다.</p>
 
-<div class="clause mark in" data-n="1"><span class="n">1</span><b>제4조의2(AI 상담 서비스)</b><br>① “몰”은 이용자의 문의에 답변하기 위하여 인공지능(AI)을 이용한 상담 서비스(이하 “AI 상담”이라 함)를 제공할 수 있으며, AI 상담 업무는 ㈜유디아이디(팬톡)에 위탁하여 운영합니다.<br>② AI 상담은 “몰”이 등록한 운영정책과 이용자의 주문 정보를 바탕으로 답변하며, 주문 정보를 안내하기 전에 휴대전화 문자 인증으로 이용자 본인 여부를 확인합니다.<br>③ 이용자가 AI 상담을 통해 주문 취소·반품·교환 등을 요청하는 경우 요청 내용은 접수되어 “몰”에 전달됩니다. “몰”이 직접 처리를 제공하는 처리 종류에 한하여, 처리할 내용을 이용자에게 보여 주고 이용자가 확인한 경우에만 처리합니다.<br>④ AI 상담의 답변이 “몰”의 운영정책 또는 이 약관과 다른 경우에는 운영정책 및 이 약관을 따릅니다. 다만, AI 상담의 잘못된 안내로 이용자에게 손해가 발생한 경우 “몰”은 관계법령에 따라 책임을 집니다.<br>⑤ 이용자는 AI 상담 대신 상담원 연결, 1:1 문의 또는 고객센터를 이용할 수 있습니다.<br>⑥ AI 상담에서 처리하는 개인정보에 관한 사항은 “몰”의 개인정보처리방침에 따릅니다.</div>
+<p class="mark in" data-n="1"><span class="n">1</span>⑤ “몰”은 인공지능(AI) 상담 등 문의 응대 서비스를 제공할 수 있으며, 이 경우 처리되는 개인정보 및 업무 위탁에 관한 사항은 “몰”의 개인정보처리방침에 따릅니다.</p>
 
 <div class="skip">제5조 ~ 제24조 (변경 없음)</div>
 </template></div></div></div></div></div>
-<aside class="side" aria-label="화면 설명"><div class="side-head"><span>화면 설명</span></div><div class="side-scroll"><div class="side-note">상점 이용약관에 AI 상담 서비스 조항을 신설합니다.</div><ol class="annos on" data-for="*"><li data-n="1"><span class="n">1</span><div><strong>제4조의2 AI 상담 서비스 (신설)</strong><ul><li>신설 문구<button type="button" class="fchip copy-btn" data-copy="제4조의2(AI 상담 서비스)
-① “몰”은 이용자의 문의에 답변하기 위하여 인공지능(AI)을 이용한 상담 서비스(이하 “AI 상담”이라 함)를 제공할 수 있으며, AI 상담 업무는 ㈜유디아이디(팬톡)에 위탁하여 운영합니다.
-② AI 상담은 “몰”이 등록한 운영정책과 이용자의 주문 정보를 바탕으로 답변하며, 주문 정보를 안내하기 전에 휴대전화 문자 인증으로 이용자 본인 여부를 확인합니다.
-③ 이용자가 AI 상담을 통해 주문 취소·반품·교환 등을 요청하는 경우 요청 내용은 접수되어 “몰”에 전달됩니다. “몰”이 직접 처리를 제공하는 처리 종류에 한하여, 처리할 내용을 이용자에게 보여 주고 이용자가 확인한 경우에만 처리합니다.
-④ AI 상담의 답변이 “몰”의 운영정책 또는 이 약관과 다른 경우에는 운영정책 및 이 약관을 따릅니다. 다만, AI 상담의 잘못된 안내로 이용자에게 손해가 발생한 경우 “몰”은 관계법령에 따라 책임을 집니다.
-⑤ 이용자는 AI 상담 대신 상담원 연결, 1:1 문의 또는 고객센터를 이용할 수 있습니다.
-⑥ AI 상담에서 처리하는 개인정보에 관한 사항은 “몰”의 개인정보처리방침에 따릅니다."><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h2"/></svg>복사</button></li><li><span class="ref">확인 필요(ISMS ②) : 상점 약관에 수탁자를 밝히는 방식이 적정한지 (①)</span></li><li><span class="ref">확인 필요(법무) : 요청 접수와 직접 처리의 효력 (③) - «이용자가 직접 요청한 것과 같은 효력» 문구는 보류. 추가 여부 법무 확인 후 결정</span></li><li><span class="ref">확인 필요(법무) : 약관규제법상 소비자 불리 조항 여부 (④)</span></li></ul></div></li></ol></div></aside></div>
-<div class="spec-drawer" data-panel="questions"><div class="plist"><div class="plist-row"><span class="plist-k">ISMS ② 수탁자 표기</span><div class="plist-v">상점 약관에 수탁자(㈜유디아이디)를 밝히는 방식이 적정한지</div></div><div class="plist-row"><span class="plist-k">법무 · 요청 접수와 직접 처리의 효력</span><div class="plist-v">«이용자가 직접 요청한 것과 같은 효력» 문구는 보류. 추가 여부와 문구 법무 확인</div></div><div class="plist-row"><span class="plist-k">법무 · 소비자 불리 조항</span><div class="plist-v">제4조의2 ④ 책임 문구가 약관규제법상 문제 소지가 없는지</div></div></div></div><div class="tabs bar"><button type="button" class="tab" data-panel-btn="policy" aria-expanded="false" disabled><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7m-7 4h7m-7 4h4"/></svg><span class="dock-label">정책</span></button><button type="button" class="tab" data-panel-btn="flow" aria-expanded="false" disabled><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7.5"/></svg><span class="dock-label">사용자 흐름</span></button><button type="button" class="tab" data-panel-btn="questions" aria-expanded="false"><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.1.7-1.5 1.1-1.5 2.4m0 3h.01"/></svg><span class="dock-label">확인 필요</span><span class="dock-count">3<span class="dock-unit">개</span></span></button></div></section>
+<aside class="side" aria-label="화면 설명"><div class="side-head"><span>화면 설명</span></div><div class="side-scroll"><div class="side-note">상점 이용약관 제4조에 AI 상담 항을 추가합니다.</div><ol class="annos on" data-for="*"><li data-n="1"><span class="n">1</span><div><strong>제4조 ⑤ AI 상담 (신설)</strong><ul><li>신설 문구<button type="button" class="fchip copy-btn" data-copy="⑤ “몰”은 인공지능(AI) 상담 등 문의 응대 서비스를 제공할 수 있으며, 이 경우 처리되는 개인정보 및 업무 위탁에 관한 사항은 “몰”의 개인정보처리방침에 따릅니다."><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h2"/></svg>복사</button></li><li>본인 확인, 요청 접수·처리 확인 등 세부 내용은 챗봇 화면에서 안내함</li></ul></div></li></ol></div></aside></div>
+<div class="tabs bar"><button type="button" class="tab" data-panel-btn="policy" aria-expanded="false" disabled><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7m-7 4h7m-7 4h4"/></svg><span class="dock-label">정책</span></button><button type="button" class="tab" data-panel-btn="flow" aria-expanded="false" disabled><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7.5"/></svg><span class="dock-label">사용자 흐름</span></button><button type="button" class="tab" data-panel-btn="questions" aria-expanded="false" disabled><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.1.7-1.5 1.1-1.5 2.4m0 3h.01"/></svg><span class="dock-label">확인 필요</span></button></div></section>
 <section class="spec-sheet" data-sheet="shop-privacy">
 <div class="stage-row"><div class="stage-head"><div class="stage-caption"><h2>상점 개인정보처리방침</h2><span class="tag tone-violet">확장</span><span class="stage-info">쇼핑몰 &gt; 하단 개인정보처리방침 (/userpage/agree_detail1)</span></div><div class="stage-tools">
 <div class="seg" role="group" aria-label="화면 상태"><button type="button" class="fchip active" data-state-btn="default">개인정보처리방침</button></div>
@@ -325,6 +340,8 @@ p.mark.in { margin-bottom: 8px; padding: 2px 8px; }
 .clause .doc-tbl { width: 100%; margin: 4px 0 8px; }
 .clause .doc-tbl th:first-child, .clause .doc-tbl td:first-child { width: 28%; }
 div.mark.in { margin: 4px 0 8px; }
+div.mark.in > p { padding: 0 8px; }
+td > br + span.mark.in { display: inline-block; margin-top: 8px; padding-left: var(--sp-5); }
 </style><h2>개인정보 처리방침</h2>
 <p><b>총 칙</b></p>
 <p>공구몰는 고객의 정보를 소중하게 생각하며, ‘정보통신망 이용 촉진 및 정보보호 등에 관한 법률‘, ‘개인정보보호법’ 등 개인정보보호법령을 철저히 준수합니다.</p>
@@ -366,9 +383,9 @@ div.mark.in { margin: 4px 0 8px; }
 <tr><td class="lbl">휴대폰결제</td><td>필수</td><td>주문자 정보(통신사, 휴대전화번호, 생년월일)</td></tr>
 <tr><td class="lbl">카카오페이</td><td>필수</td><td>아이디, 휴대폰번호, 생년월일</td></tr>
 <tr><td class="lbl">페이코</td><td>필수</td><td>아이디, 주문번호</td></tr>
-<tr><td class="lbl mark in" data-n="2" colspan="2"><span class="n">2</span>AI 상담</td><td class="mark in" data-n="2">필수</td><td class="mark in" data-n="2">휴대전화번호(본인 확인), 상담 내용</td><td class="mark in" data-n="2">문의 응대, 주문 조회 및 주문 처리 요청</td></tr>
 </tbody>
 </table>
+<p class="mark in" data-n="2"><span class="n">2</span>※ 회사는 이 외에 고객님이 이용한 서면, 문자, 게시판, 메신저, AI 상담 등 다양한 상담채널별 문의와 이벤트 응모시 수집 항목, 목적, 보유기간에 대한 별도 동의를 받아 개인정보를 수집할 수 있습니다.</p>
 
 <div class="skip">제2조 ~ 제4조 (변경 없음)</div>
 
@@ -378,13 +395,12 @@ div.mark.in { margin: 4px 0 8px; }
 <thead><tr><th>위탁업무내용</th><th>수탁자</th></tr></thead>
 <tbody>
 <tr><td>주문 상품의 배송</td><td></td></tr>
-<tr><td>쇼핑몰 관리 및 DB 운영</td><td>㈜유디아이디</td></tr>
+<tr><td>쇼핑몰 관리 및 DB 운영<br><span class="mark in" data-n="3"><span class="n">3</span>AI 상담 서비스(구매자 문의 응대, 주문 조회 및 처리 요청 접수)</span></td><td>㈜유디아이디</td></tr>
 <tr><td>전자지급 결제대행서비스</td><td>㈜유디아이디, ㈜제이티넷, NHN한국사이버결제㈜, ㈜다날, 나이스정보통신, 세틀뱅크㈜</td></tr>
 <tr><td>간편결제 서비스</td><td>㈜카카오페이, 네이버파이낸셜</td></tr>
 <tr><td>휴대폰결제 서비스</td><td>㈜다날</td></tr>
 <tr><td>카카오 알림톡 서비스</td><td>㈜엠앤와이즈</td></tr>
 <tr><td>문자(SMS/LMS) 발송 서비스</td><td>주식회사 에스엠티엔티</td></tr>
-<tr><td class="mark in" data-n="3"><span class="n">3</span>구매자 문의 응대(AI 상담), 주문 조회 및 처리 요청 접수</td><td class="mark in" data-n="3">㈜유디아이디(팬톡)</td></tr>
 <tr><td class="mark in" data-n="3">(㈜유디아이디를 통한 재위탁) AI 답변 생성</td><td class="mark in" data-n="3">Google LLC, OpenAI, Cohere, OpenRouter, Anthropic</td></tr>
 </tbody>
 </table>
@@ -393,10 +409,10 @@ div.mark.in { margin: 4px 0 8px; }
 
 <div class="mark in" data-n="4"><span class="n">4</span>
 <p class="gap"><b>제5조의2 개인정보의 국외 이전</b></p>
-<p>회사는 AI 상담 답변 생성을 위하여 아래와 같이 개인정보 처리업무를 국외에 위탁합니다.</p>
+<p>AI 상담을 이용하는 경우 회사는 AI 상담 답변 생성을 위하여 아래와 같이 개인정보 처리업무를 국외에 위탁합니다.</p>
 <p>- 이전받는 자(연락처) : Google LLC, OpenAI, Cohere, OpenRouter, Anthropic <span class="fill mark in" data-n="6">[각 사 연락처]</span></p>
 <p>- 이전 국가 : <span class="fill mark in" data-n="6"><span class="n">6</span>[ ]</span></p>
-<p>- 이전 항목 : 상담 내용, 주문 정보(이름·주소·연락처 제외)</p>
+<p>- 이전 항목 : 상담 내용, 답변 생성에 필요한 주문·상품·결제·배송 정보(이름·주소·연락처 제외)</p>
 <p>- 이전 시기·방법 : AI 상담 답변 생성 시 네트워크를 통해 전송</p>
 <p>- 이용 목적·보유기간 : AI 답변 생성 / <span class="fill mark in" data-n="6">[처리 후 즉시 삭제 또는 ○일]</span></p>
 <p>국외 이전을 원하지 않는 고객은 AI 상담 대신 상담원 연결 또는 1:1 문의를 이용할 수 있으며, 이 경우 AI 답변은 제공되지 않습니다.</p>
@@ -405,22 +421,22 @@ div.mark.in { margin: 4px 0 8px; }
 <div class="mark in" data-n="5"><span class="n">5</span>
 <p class="gap"><b>제5조의3 AI 상담에 관한 사항</b></p>
 <p>① AI 상담 내용은 인공지능 모델 학습에 이용되지 않습니다.</p>
-<p>② 상담 기록은 <span class="fill mark in" data-n="6">[ ]일</span>간 보관한 후 파기합니다.</p>
+<p>② 상담 기록은 팬톡 개인정보처리방침에 정한 기간 동안 보관한 후 파기합니다.</p>
 <p>③ AI 상담의 부적절한 답변은 상담 화면의 신고 기능 또는 상담원 연결을 통해 신고할 수 있습니다.</p>
 </div>
 
 <div class="skip">제6조 ~ 제11조 (변경 없음)</div>
 </template></div></div></div></div></div>
-<aside class="side" aria-label="화면 설명"><div class="side-head"><span>화면 설명</span></div><div class="side-scroll"><div class="side-note">상점 개인정보처리방침에 AI 상담 처리 내용을 추가합니다.</div><ol class="annos on" data-for="*"><li data-n="1"><span class="n">1</span><div><strong>목차 추가</strong><ul><li>5-2. 개인정보의 국외 이전</li><li>5-3. AI 상담에 관한 사항</li></ul></div></li><li data-n="2"><span class="n">2</span><div><strong>제1조 수집항목 표 - AI 상담 행 추가</strong><ul><li>구분 : AI 상담 / 필수</li><li>수집항목 : 휴대전화번호(본인 확인), 상담 내용</li><li>이용목적 : 문의 응대, 주문 조회 및 주문 처리 요청</li></ul></div></li><li data-n="3"><span class="n">3</span><div><strong>제5조 위탁 표 - 행 추가</strong><ul><li>구매자 문의 응대(AI 상담), 주문 조회 및 처리 요청 접수 : ㈜유디아이디(팬톡)</li><li>(㈜유디아이디를 통한 재위탁) AI 답변 생성 : Google LLC, OpenAI, Cohere, OpenRouter, Anthropic</li><li>재위탁 표기는 블로그페이 개인정보처리방침의 «(BGF네트웍스를 통한 재위탁)» 방식을 따름</li></ul></div></li><li data-n="4"><span class="n">4</span><div><strong>제5조의2 개인정보의 국외 이전 (신설)</strong><ul><li>신설 문구<button type="button" class="fchip copy-btn" data-copy="회사는 AI 상담 답변 생성을 위하여 아래와 같이 개인정보 처리업무를 국외에 위탁합니다.
+<aside class="side" aria-label="화면 설명"><div class="side-head"><span>화면 설명</span></div><div class="side-scroll"><div class="side-note">상점 개인정보처리방침에 AI 상담 처리 내용을 추가합니다.</div><ol class="annos on" data-for="*"><li data-n="1"><span class="n">1</span><div><strong>목차 추가</strong><ul><li>5-2. 개인정보의 국외 이전</li><li>5-3. AI 상담에 관한 사항</li></ul></div></li><li data-n="2"><span class="n">2</span><div><strong>제1조 ※ 상담채널 - AI 상담 추가</strong><ul><li>기존 ※ 문구의 상담채널에 AI 상담 추가함</li><li>수집항목 표에는 행을 추가하지 않음</li></ul></div></li><li data-n="3"><span class="n">3</span><div><strong>제5조 위탁 표 - 업무·행 추가</strong><ul><li>기존 ㈜유디아이디 행의 위탁업무에 AI 상담 서비스(구매자 문의 응대, 주문 조회 및 처리 요청 접수) 추가함</li><li>(㈜유디아이디를 통한 재위탁) AI 답변 생성 : Google LLC, OpenAI, Cohere, OpenRouter, Anthropic</li><li>재위탁 표기는 블로그페이 개인정보처리방침의 «(BGF네트웍스를 통한 재위탁)» 방식을 따름</li><li>AI 상담 미사용 몰은 기존 ※(서비스 요청에 따라 선택적으로 제공)로 갈음함</li><li><span class="ref">확인 필요(ISMS ③) : AI 상담을 쓰지 않는 몰에도 위탁표·국외 이전 문구를 기본 방침에 넣었는데, 이 방식이 맞는지</span></li></ul></div></li><li data-n="4"><span class="n">4</span><div><strong>제5조의2 개인정보의 국외 이전 (신설)</strong><ul><li>신설 문구<button type="button" class="fchip copy-btn" data-copy="AI 상담을 이용하는 경우 회사는 AI 상담 답변 생성을 위하여 아래와 같이 개인정보 처리업무를 국외에 위탁합니다.
 - 이전받는 자(연락처) : Google LLC, OpenAI, Cohere, OpenRouter, Anthropic [각 사 연락처]
 - 이전 국가 : [ ]
-- 이전 항목 : 상담 내용, 주문 정보(이름·주소·연락처 제외)
+- 이전 항목 : 상담 내용, 답변 생성에 필요한 주문·상품·결제·배송 정보(이름·주소·연락처 제외)
 - 이전 시기·방법 : AI 상담 답변 생성 시 네트워크를 통해 전송
 - 이용 목적·보유기간 : AI 답변 생성 / [처리 후 즉시 삭제 또는 ○일]
 국외 이전을 원하지 않는 고객은 AI 상담 대신 상담원 연결 또는 1:1 문의를 이용할 수 있으며, 이 경우 AI 답변은 제공되지 않습니다."><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h2"/></svg>복사</button></li><li><span class="ref">확인 필요(ISMS ②) : 동의 없이 처리방침 공개로 처리 가능한지(개인정보 보호법 제28조의8 제1항 제3호 가목, 계약 이행 목적 위탁)</span></li></ul></div></li><li data-n="5"><span class="n">5</span><div><strong>제5조의3 AI 상담에 관한 사항 (신설)</strong><ul><li>신설 문구<button type="button" class="fchip copy-btn" data-copy="① AI 상담 내용은 인공지능 모델 학습에 이용되지 않습니다.
-② 상담 기록은 [ ]일간 보관한 후 파기합니다.
-③ AI 상담의 부적절한 답변은 상담 화면의 신고 기능 또는 상담원 연결을 통해 신고할 수 있습니다."><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h2"/></svg>복사</button></li></ul></div></li><li data-n="6"><span class="n">6</span><div><strong>노란 음영 - 팬톡 회신 후 입력</strong><ul><li>제5조의2 이전받는 자 연락처, 이전 국가, 이용 목적·보유기간</li><li>제5조의3 상담 기록 보관 기간(기록별 보관 주체·기산점)</li></ul></div></li></ol></div></aside></div>
-<div class="spec-drawer" data-panel="questions"><div class="plist"><div class="plist-row"><span class="plist-k">ISMS ② 국외 이전 근거</span><div class="plist-v">동의 없이 처리방침 공개로 처리할 수 있는지 (제28조의8 제1항 제3호 가목, 계약 이행 목적 위탁)</div></div><div class="plist-row"><span class="plist-k">팬톡 회신</span><div class="plist-v">이전 국가·연락처·보유기간, 상담 기록 보관 기간</div></div></div></div><div class="tabs bar"><button type="button" class="tab" data-panel-btn="policy" aria-expanded="false" disabled><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7m-7 4h7m-7 4h4"/></svg><span class="dock-label">정책</span></button><button type="button" class="tab" data-panel-btn="flow" aria-expanded="false" disabled><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7.5"/></svg><span class="dock-label">사용자 흐름</span></button><button type="button" class="tab" data-panel-btn="questions" aria-expanded="false"><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.1.7-1.5 1.1-1.5 2.4m0 3h.01"/></svg><span class="dock-label">확인 필요</span><span class="dock-count">2<span class="dock-unit">개</span></span></button></div></section></div>
+② 상담 기록은 팬톡 개인정보처리방침에 정한 기간 동안 보관한 후 파기합니다.
+③ AI 상담의 부적절한 답변은 상담 화면의 신고 기능 또는 상담원 연결을 통해 신고할 수 있습니다."><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H4v13h2"/></svg>복사</button></li></ul></div></li><li data-n="6"><span class="n">6</span><div><strong>노란 음영 - 팬톡 회신 후 입력</strong><ul><li>제5조의2 이전받는 자 연락처, 이전 국가, 이용 목적·보유기간</li></ul></div></li></ol></div></aside></div>
+<div class="spec-drawer" data-panel="questions"><div class="plist"><div class="plist-row"><span class="plist-k">ISMS ② 국외 이전 근거</span><div class="plist-v">동의 없이 처리방침 공개로 처리할 수 있는지 (제28조의8 제1항 제3호 가목, 계약 이행 목적 위탁)</div></div><div class="plist-row"><span class="plist-k">ISMS ③ 기본 방침 반영</span><div class="plist-v">AI 상담을 쓰지 않는 몰에도 위탁표·국외 이전 문구를 기본 방침에 넣는 방식이 맞는지. 현행 방침의 간편결제·휴대폰결제 등 선택 서비스 기재 방식과 같은 처리</div></div><div class="plist-row"><span class="plist-k">팬톡 회신</span><div class="plist-v">이전 국가·각 사 연락처·AI 업체별 보유기간</div></div></div></div><div class="tabs bar"><button type="button" class="tab" data-panel-btn="policy" aria-expanded="false" disabled><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 8h7m-7 4h7m-7 4h4"/></svg><span class="dock-label">정책</span></button><button type="button" class="tab" data-panel-btn="flow" aria-expanded="false" disabled><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.5 6H15a3 3 0 0 1 0 6H9a3 3 0 0 0 0 6h7.5"/></svg><span class="dock-label">사용자 흐름</span></button><button type="button" class="tab" data-panel-btn="questions" aria-expanded="false"><svg class="ico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1.1.7-1.5 1.1-1.5 2.4m0 3h.01"/></svg><span class="dock-label">확인 필요</span><span class="dock-count">3<span class="dock-unit">개</span></span></button></div></section></div>
 <div class="spec-chapter" data-chapter="ch-seller"><section class="spec-sheet on" data-sheet="seller">
 <div class="stage-row"><div class="stage-head"><div class="stage-caption"><h2>블로그페이 상점 연결</h2><span class="tag tone-violet">확장</span><span class="stage-info">팬톡 &gt; 블로그페이 상점 연결 (fantalk.im/start/blogpay)</span></div><div class="stage-tools">
 <div class="seg" role="group" aria-label="화면 상태"><button type="button" class="fchip active" data-state-btn="default">상점 연결</button></div>
