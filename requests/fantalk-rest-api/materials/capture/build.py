@@ -44,7 +44,5 @@ for case in ('a','b'):
     save(f'f-chat-{case}-confirm', O(f'f-chat-{case}-confirm'), [(1,rr(f'{case}-confirm','k'))])
 for nm,key,ks in [('f-chat-a-otp','a-otp',['c','m']),('f-chat-a-popup','a-popup',['s1','s2'])]:
     save(nm, O(nm), [(i+1,(R[key][k][0],R[key][k][1],458,R[key][k][3]) if k=='m' else tuple(R[key][k])) for i,k in enumerate(ks)])
-save('f-chat-b-otp', O('f-chat-b-otp'), [(1,rr('b-otp','n1')),(2,rr('b-otp','n2'))])
-save('f-chat-b-popup', O('f-chat-b-popup'), [(int(n),tuple(r)) for n,r in R['b-popup']['items'].items()])
 json.dump(M,open(f'{C}/marks.json','w'),ensure_ascii=False,indent=1)
 for k in M: print(k, Image.open(f'{OUT}/{k}.webp').size)
