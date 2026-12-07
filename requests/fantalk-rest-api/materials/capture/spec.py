@@ -42,11 +42,10 @@ bp_priv={"id":"bp-privacy","tab":"개인정보처리방침","title":"블로그�
 
 
 T3='블로그페이 상점 연결'
-scr003={"id":"seller","tab":T3,"title":T3,"menuPath":"팬톡 > 블로그페이 상점 연결 (fantalk.im/start/blogpay)","kind":"extend","intro":["처리 범위 안내 문구 변경, 관리자 비밀번호 보관 동의 항목 삭제 필요"],
+scr003={"id":"seller","tab":T3,"title":T3,"menuPath":"팬톡 > 블로그페이 상점 연결 (fantalk.im/start/blogpay)","kind":"extend","intro":["관리자 비밀번호 보관 동의 항목 삭제 필요"],
  "devices":{"pc":None,"mobile":{"states":[{"id":"default","label":"상점 연결","image":S('f-scr003'),"marks":mk('f-scr003')}]}},
  "annotations":[
-  {"n":1,"title":"처리 범위 안내 [팬톡]","lines":["블로그페이 API 오픈으로 조회 외 요청 접수·처리까지 기능이 확장되어, 주문 조회만 안내하던 현행 문구 변경 필요",cp("변경 문구","주문 조회와 구매자 요청 접수·처리를 합니다. 처리 범위는 블로그페이 관리자에서 동의한 약관을 따릅니다.")]},
-  {"n":2,"title":"관리자 비밀번호 보관 동의 [팬톡]","lines":["API 연동 이후에는 관리자 비밀번호를 수집하지 않도록 약관에 정의함",{"t":"참고 : ","go":{"sheet":"bp-terms","n":3,"label":"이용약관 3번"}},"연동 이후 이 동의 항목 삭제 필요"]}],
+  {"n":1,"title":"관리자 비밀번호 보관 동의 [팬톡]","lines":["API 연동 이후에는 관리자 비밀번호를 수집하지 않도록 약관에 정의함",{"t":"참고 : ","go":{"sheet":"bp-terms","n":3,"label":"이용약관 3번"}},"연동 이후 이 동의 항목 삭제 필요"]}],
  "blocks":{}}
 
 T8='고객 대화·본인 확인'

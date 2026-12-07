@@ -36,11 +36,11 @@ save('a-scr002', cv, [(n,(a+X0,b+dy,c+X0,d+dy)) for n,(a,b,c,d) in R2])
 # 팬톡 상점 연결 : 원점 x 685.7, 스크롤 0 / 762
 ox=560/ (1568/1920); a,b=O('f1'),O('f2'); cv=Image.new('RGB',(a.width,762+b.height),'white'); cv.paste(a.crop((0,0,a.width,762)),(0,0)); cv.paste(b,(0,762))
 f=lambda r:(r[0]-ox,r[1],r[2]-ox,r[3])
-save('f-scr003', cv, [(1,f((717,480,1189,520))),(2,f((717,1413,1189,1497)))])
+save('f-scr003', cv, [(1,f((717,1413,1189,1475)))])
 # 웹챗 (실제 팬톡 웹챗 틀 + 본부장 제안안 UI) : webchat.py 산출, 마커 = f-chat-rects.json
 R=json.load(open(f'{C}/f-chat-rects.json'))
 def rr(key,k): return tuple(R[key][k])
-for case in ('a','b'):
+for case in ('a',):
     save(f'f-chat-{case}-confirm', O(f'f-chat-{case}-confirm'), [(1,rr(f'{case}-confirm','k'))])
 for nm,key,ks in [('f-chat-a-otp','a-otp',['c','m']),('f-chat-a-popup','a-popup',['s1','s2'])]:
     save(nm, O(nm), [(i+1,(R[key][k][0],R[key][k][1],458,R[key][k][3]) if k=='m' else tuple(R[key][k])) for i,k in enumerate(ks)])
