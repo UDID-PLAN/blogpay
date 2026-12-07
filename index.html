@@ -418,7 +418,7 @@ body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
 .canvas.case-on .mark:not(.cm) { display: none; }
 /* 화면 영역에 HTML로 재현한 페이지(약관·방침): state.html. 배율은 zoom으로 적용한다 */
 .canvas.is-html { width: 100%; }
-.page-html { zoom: var(--zoom, 1); padding: var(--sp-6) var(--sp-8) var(--sp-7); background: var(--surface); color: var(--body); font-size: var(--fs-sm); line-height: var(--lh-md); }
+.page-html { aspect-ratio: 16 / 9; zoom: var(--zoom, 1); padding: var(--sp-6) var(--sp-8) var(--sp-7); background: var(--surface); color: var(--body); font-size: var(--fs-sm); line-height: var(--lh-md); }
 .page-html h2 { margin: 0 0 var(--sp-6); padding: 0; border: 0; font-size: var(--fs-lg); line-height: var(--lh-lg); font-weight: var(--fw-medium); color: var(--ink); text-align: center; }
 .page-html p { margin: 0 0 var(--sp-1); }
 .page-html p.gap { margin-top: var(--sp-5); }
@@ -429,14 +429,11 @@ body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
 .page-html .doc-tbl { width: 100%; margin: var(--sp-3) 0; border-collapse: collapse; text-align: center; font-size: var(--fs-xs); line-height: var(--lh-xs); }
 .page-html .doc-tbl caption { padding: var(--sp-2); border: var(--bw) solid var(--hairline); background: var(--canvas); color: var(--ink); font-weight: var(--fw-bold); }
 .page-html .doc-tbl th, .page-html .doc-tbl td { padding: var(--sp-2) var(--sp-3); border: var(--bw) solid var(--hairline); }
-.page-html .doc-tbl th { background: var(--canvas); color: var(--ink); font-weight: var(--fw-medium); }
-.page-html .doc-tbl td.lbl { background: var(--canvas); }
+.page-html .doc-tbl th, .page-html .doc-tbl th { color: var(--ink); font-weight: var(--fw-medium); }
 .page-html .skip { margin: var(--sp-5) 0; padding: var(--sp-2) var(--sp-4); border: var(--bw) dashed var(--hairline); border-radius: var(--radius-sm); color: var(--faint); text-align: center; font-size: var(--fs-xs); line-height: var(--lh-xs); }
 .mark.in { position: relative; border: 0; outline: var(--bw) dashed var(--faint); outline-offset: var(--bw); }
 .mark.in.hot, .mark.in.sel { border: 0; outline: var(--bw-focus) solid var(--link); }
-.canvas.is-html .page-html { aspect-ratio: 16 / 9; }
-.page-html .cl { margin-bottom: var(--sp-2); padding: var(--sp-2) var(--sp-3); }
-.page-html .ref { color: var(--error); }
+.page-html .clause { margin-bottom: var(--sp-2); padding: var(--sp-2) var(--sp-3); }
 .canvas .ovl { position: absolute; inset: 0; background: var(--scrim); cursor: pointer; }
 .canvas .ovl[hidden] { display: none; }
 .canvas .ovl img { position: absolute; height: auto; }
