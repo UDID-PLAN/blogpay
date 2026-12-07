@@ -14,10 +14,8 @@ b { font-weight: 700; color: #171717; }
 .clause { margin-bottom: 8px; padding: 8px 12px 12px; }
 .ref { color: #ee0000; font-weight: 700; }
 .fill { background: var(--warning-soft); font-weight: 700; }
-p.mark.in { margin-bottom: 8px; padding: 2px 8px; }
+p.mark.in { margin: -2px -8px 6px; padding: 2px 8px; }
 .clause > b { display: block; margin-bottom: 4px; }
 .clause .doc-tbl { width: 100%; margin: 4px 0 8px; }
 .clause .doc-tbl th:first-child, .clause .doc-tbl td:first-child { width: 28%; }
-div.mark.in { margin: 4px 0 8px; }
-div.mark.in > p { padding: 0 8px; }
-td > br + span.mark.in { display: inline-block; margin-top: 8px; padding-left: var(--sp-5); }
+div.mark.in { margin: 4px -8px 8px; padding: 0 8px; }
