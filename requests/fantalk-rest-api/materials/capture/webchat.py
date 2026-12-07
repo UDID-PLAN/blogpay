@@ -1,20 +1,25 @@
-# 구매자 웹챗 화면 3종 생성 — 실제 웹챗 캡처(w1.png)의 헤더·입력창·하단을 그대로 쓰고,
-# 가운데 본문에 본부장 제안안(materials/ai_v1_3.html)의 UI(본인 확인 카드의 필수 동의, 상세 보기 팝업, 실행 전 확인 카드)를 넣는다.
-# 실행 위치: requests/fantalk-rest-api  →  materials/capture/f-chat-{otp,popup,confirm}.png + f-chat-marks.json
+# 구매자 웹챗 화면 생성 — 실제 팬톡 웹챗(fantalk.im/chat/…) 캡처 w3.png(현행 화면)의 헤더·입력창·하단을 그대로 쓰고,
+# 가운데 본문에 본부장 제안안(materials/ai_v1_3.html)의 UI(필수 동의 카드, 상세 보기 팝업, 실행 전 확인 카드)를 넣는다.
+# 케이스 A·B는 같은 틀(헤더·대화·입력창)이며 하단 안내 줄만 다르다: A = 현행 안내(w3), B = 고지 문구 수정 제안(w1)
+# 실행 위치: requests/fantalk-rest-api  →  materials/capture/f-chat-{a,b}-{otp,popup,confirm}.png + f-chat-rects.json
 import base64, io, json, os, subprocess
 from PIL import Image
 
 C = 'materials/capture'
-src = Image.open(f'{C}/w1.png').convert('RGB')
+cur = Image.open(f'{C}/w3.png').convert('RGB')   # 현행 웹챗
+prop = Image.open(f'{C}/w1.png').convert('RGB')  # 하단 고지 수정 제안이 들어간 웹챗
+sheet = Image.open(f'{C}/w2.png').convert('RGB') # AI 상담 안내 팝업(바텀시트)
 def b64(im):
     b = io.BytesIO(); im.save(b, 'PNG'); return 'data:image/png;base64,' + base64.b64encode(b.getvalue()).decode()
 
-TOP = src.crop((0, 0, 502, 94))          # 헤더(파란 영역)
-INP = src.crop((0, 740, 502, 796))       # 입력창
-BOT = src.crop((0, 840, 502, 877))       # Powered by FanTalk
-EDGE = src.crop((0, 650, 502, 651))      # 본문 좌우 가장자리(그림자·테두리) 1px 행
-BODY_H = 600
-
+TOP = cur.crop((0, 0, 502, 94))
+INP = cur.crop((0, 740, 502, 796))
+NOTE = {'a': cur.crop((0, 796, 502, 840)), 'b': prop.crop((0, 796, 502, 840))}
+BOT = cur.crop((0, 840, 502, 878))
+EDGE = cur.crop((0, 650, 502, 651))
+SHEET = sheet.crop((11, 430, 490, 877))   # 팝업 흰 영역(바텀시트)
+BODY_H = 640
+H = 94 + BODY_H + 56 + 44 + 38
 CSS = '''
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#e4ebef;font-family:"Pretendard","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic",sans-serif;color:#1e293b;-webkit-font-smoothing:antialiased}
@@ -45,7 +50,7 @@ html,body{background:#e4ebef;font-family:"Pretendard","Noto Sans CJK KR","Noto S
 .btns .no{border:1px solid #cbd5e1;background:#fff;color:#334155}
 .btns .go{background:#0372b9;color:#fff}
 .dim{position:absolute;inset:0;background:rgba(15,23,42,.45)}
-.pop{position:absolute;left:31px;right:31px;top:96px;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 10px 30px rgba(15,23,42,.25)}
+.pop{position:absolute;left:31px;right:31px;top:110px;border-radius:16px;background:#fff;overflow:hidden;box-shadow:0 10px 30px rgba(15,23,42,.25)}
 .pop .hd{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#0372b9;color:#fff;font-size:14px;font-weight:700}
 .pop .hd s{text-decoration:none;font-size:20px;line-height:1}
 .pop .bd{padding:18px;font-size:12.5px;line-height:1.75;color:#334155}
@@ -57,15 +62,28 @@ html,body{background:#e4ebef;font-family:"Pretendard","Noto Sans CJK KR","Noto S
 .pop .ft .a{background:#0372b9;color:#fff}.pop .ft .b{background:#fff;border:1px solid #cbd5e1;color:#334155}
 .ref{color:#d11a2a;font-weight:700}
 ''' % (BODY_H, b64(EDGE))
-
-BOT_ROW = '<div class="meta"><i></i><span>UDID 기업부설연구소 · 오전 11:25</span></div>'
-OTP = '''<div class="bub" id="g">안녕하세요! 주문 조회나 취소·배송지 변경을 도와드리려면 <b>주문자 휴대폰 문자 인증(24시간 유효)</b>과 <b>필수 동의</b>가 필요합니다.</div>''' + BOT_ROW + '''
+CSS += '''
+.hd-name{position:absolute;left:66px;top:28px;width:140px;height:28px;background:#0372b9;color:#fff;font-size:16px;font-weight:700;line-height:28px}
+.hd-logo{position:absolute;left:27px;top:26px;width:31px;height:31px;border-radius:50%;background:#fff;color:#0372b9;font-size:12px;font-weight:700;line-height:31px;text-align:center}
+.chip{width:56px;margin:0 auto 24px;padding:4px 0;border-radius:12px;background:#eef2f6;text-align:center;font-size:12px;color:#475569}
+.me span{max-width:330px;display:inline-block;text-align:left}
+'''
+HD = '<div class="hd-logo">OO</div><div class="hd-name">OO상점</div>'
+BOT_ROW = '<div class="meta"><i></i><span>OO상점 · 12. 7. 오후 2:45</span></div>'
+CHIP = '<div class="chip">오늘</div>'
+GREET = '<div class="bub">안녕하세요. OO상점 이용과 관련해 무엇을 도와드릴까요?</div>' + BOT_ROW
+ASK = '<div class="me" style="margin-top:20px"><span>배송지를 변경하고 싶어요</span></div><div class="ts">12. 7. 오후 2:45</div>'
+OTP_A = CHIP + GREET + ASK + '''<div class="bub" id="g">주문을 확인하려면 <b>주문자 휴대폰 문자 인증(24시간 유효)</b>과 <b>필수 동의</b>가 필요해요.</div>''' + BOT_ROW + '''
 <div class="card"><div class="lbl">주문자 휴대폰 번호</div><div class="inp">010-0000-0000</div>
 <div class="consent" id="c"><span class="cb"></span><span><span class="req">[필수]</span> AI 주문 조회·처리 상담을 위한 개인정보 수집·이용 및 해외 AI 모델 국외 이전에 동의합니다. <span class="more" id="m">[상세 보기]</span></span></div>
 <div class="btn">필수 동의 후 인증번호 받기</div></div>'''
-CONF = '''<div class="me"><span>배송지를 변경하고 싶어요</span></div><div class="ts">오전 11:31</div>
-<div class="bub">아래 내용으로 처리할까요? 확인하시면 바로 처리됩니다.</div>''' + BOT_ROW + '''
-<div class="conf" id="k"><h4>실행 전 확인</h4><div class="row"><b>요청:</b> 배송지 변경 (주문 #20261204-001)<br><b>변경 후:</b> 서울시 구로구 디지털로 OO길 101호</div>
+OTP_B = CHIP + GREET + ASK + '''<div class="bub" id="g">주문을 확인하려면 <b>주문자 휴대폰 문자 인증(24시간 유효)</b>이 필요해요.</div>''' + BOT_ROW + '''
+<div class="card"><div class="lbl">주문자 휴대폰 번호</div><div class="inp">010-0000-0000</div>
+<div class="btn" style="background:#0372b9">인증번호 받기</div></div>'''
+CONF = '''<div class="bub">인증이 완료됐어요. 변경할 배송지를 알려 주세요.</div>''' + BOT_ROW + '''
+<div class="me" style="margin-top:20px"><span>서울시 구로구 디지털로 OO길 101호로 바꿔 주세요</span></div><div class="ts">12. 7. 오후 2:46</div>
+<div class="bub">요청하신 내용이 맞는지 확인해 주세요. 확인하시면 바로 처리해 드려요.</div>''' + BOT_ROW + '''
+<div class="conf" id="k"><h4>이렇게 처리해 드릴까요?</h4><div class="row"><b>요청:</b> 배송지 변경 (주문 #20261204-001)<br><b>변경 후:</b> 서울시 구로구 디지털로 OO길 101호</div>
 <div class="btns"><div class="no">취소</div><div class="go">확인 후 실행</div></div></div>'''
 POP = '''<div class="dim"></div><div class="pop"><div class="hd"><span>개인정보 수집·연계 및 국외 이전 상세 고지</span><s>×</s></div>
 <div class="bd"><div class="sec" id="s1"><strong>1. 개인정보 수집·이용 및 주문 연계 (필수)</strong>
@@ -74,23 +92,34 @@ POP = '''<div class="dim"></div><div class="pop"><div class="hd"><span>개인정
 • 항목: 허용 범위 주문 정보 및 상담 내용<br>• 업체·국가: <span class="ref">[Google, OpenAI, Cohere, OpenRouter, Anthropic 중 실제 호출 업체·국가·연락처]</span><br>• 방법·목적: 상담 요청 시 암호화 실시간 API 전송 / AI 답변 생성(학습 미사용 보장)<br>• 거부 방법: 동의 거부 또는 웹챗 미이용</div></div>
 <div class="ft"><div class="a">동의하고 닫기</div><div class="b">닫기</div></div></div>'''
 
-def page(inner, overlay='', body_h=BODY_H):
+
+SHEET_TOP = H - 447
+def page(inner, case, overlay=''):
     return f'''<!doctype html><meta charset="utf-8"><style>{CSS}</style><div class="w" id="w">
-<img src="{b64(TOP)}"><div class="body">{inner}</div><img src="{b64(INP)}"><img src="{b64(BOT)}">{overlay}</div>
+<div style="position:relative"><img src="{b64(TOP)}">{HD}</div><div class="body">{inner}</div><img src="{b64(INP)}"><img src="{b64(NOTE[case])}"><img src="{b64(BOT)}">{overlay}</div>
 <script>
 var R=function(id){{var e=document.getElementById(id);if(!e)return null;var r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]}};
 document.title=JSON.stringify({{g:R('g'),c:R('c'),m:R('m'),k:R('k'),s1:R('s1'),s2:R('s2'),h:document.getElementById('w').getBoundingClientRect().height}});
 </script>'''
 
-H = 94 + BODY_H + 56 + 37
+SHEET_OVL = '<div style="position:absolute;inset:0;background:rgba(15,23,42,.45)"></div><img src="%s" style="position:absolute;left:11px;top:%dpx;width:479px;height:447px">' % (b64(SHEET), SHEET_TOP)
 os.makedirs('/tmp/wc', exist_ok=True)
+jobs = {'a-otp': page(OTP_A, 'a'), 'a-popup': page(OTP_A, 'a', POP), 'a-confirm': page(CONF, 'a'),
+        'b-otp': page(OTP_B, 'b'), 'b-popup': page(OTP_B, 'b', SHEET_OVL), 'b-confirm': page(CONF, 'b')}
 out = {}
-for name, html in {'otp': page(OTP), 'confirm': page(CONF), 'popup': page(OTP, POP)}.items():
+for name, html in jobs.items():
     f = f'/tmp/wc/{name}.html'; open(f, 'w', encoding='utf8').write(html)
     png = f'{C}/f-chat-{name}.png'
     subprocess.run(['google-chrome', '--headless=new', '--no-sandbox', '--disable-gpu', '--hide-scrollbars', f'--window-size=502,{H}', '--virtual-time-budget=2000', f'--screenshot={png}', 'file://' + f], check=True, capture_output=True)
     dom = subprocess.run(['google-chrome', '--headless=new', '--no-sandbox', '--disable-gpu', f'--window-size=502,{H}', '--virtual-time-budget=2000', '--dump-dom', 'file://' + f], capture_output=True, text=True).stdout
     t = dom.split('<title>')[1].split('</title>')[0].replace('&quot;', '"') if '<title>' in dom else '{}'
     out[name] = json.loads(t)
-    print(name, Image.open(png).size, out[name])
+# 케이스 B 하단 고지(w1 캡처 좌표 → 이 틀의 좌표) / AI 상담 안내 팝업 항목(w2 캡처 좌표 → 바텀시트 위치)
+dy = 94 + BODY_H + 56 - 796
+out['b-otp']['n1'] = [20.8, 798.9 + dy, 478.8, 829.9 + dy]
+out['b-otp']['n2'] = [235.8, 814.9 + dy, 288.8, 827.9 + dy]
+ox, oy = 580 / (1568 / 1920), 14 / (1568 / 1920)
+NR = {1: (739, 498, 1181, 536), 2: (739, 544, 1181, 602), 3: (739, 610, 1181, 706), 4: (739, 714, 1181, 772), 5: (739, 780, 1181, 818), 6: (739, 826, 1181, 865)}
+out['b-popup']['items'] = {n: [r[0] - ox, r[1] - oy - 430 + SHEET_TOP, r[2] - ox, r[3] - oy - 430 + SHEET_TOP] for n, r in NR.items()}
+for k, v in out.items(): print(k, Image.open(f'{C}/f-chat-{k}.png').size)
 json.dump(out, open(f'{C}/f-chat-rects.json', 'w'), indent=1)

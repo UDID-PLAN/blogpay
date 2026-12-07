@@ -37,14 +37,14 @@ save('a-scr002', cv, [(n,(a+X0,b+dy,c+X0,d+dy)) for n,(a,b,c,d) in R2])
 ox=560/ (1568/1920); a,b=O('f1'),O('f2'); cv=Image.new('RGB',(a.width,762+b.height),'white'); cv.paste(a.crop((0,0,a.width,762)),(0,0)); cv.paste(b,(0,762))
 f=lambda r:(r[0]-ox,r[1],r[2]-ox,r[3])
 save('f-scr003', cv, [(1,f((717,480,1189,520))),(2,f((717,1413,1189,1497)))])
-# 웹챗 : 원점 (710.2, 17.1)
-ox,oy=580/(1568/1920),14/(1568/1920); g=lambda r:(r[0]-ox,r[1]-oy,r[2]-ox,r[3]-oy)
-save('f-scr008', O('w1'), [(1,g((731,816,1189,847))),(2,g((946,832,999,845)))])
-N={1:(739,498,1181,536),2:(739,544,1181,602),3:(739,610,1181,706),4:(739,714,1181,772),5:(739,780,1181,818),6:(739,826,1181,865)}
-save('f-scr008-notice', O('w2'), [(n,g(r)) for n,r in N.items()])
-# 웹챗 본부장 제안안 UI (webchat.py 산출, 502x787) : 마커 = f-chat-rects.json
+# 웹챗 (실제 팬톡 웹챗 틀 + 본부장 제안안 UI) : webchat.py 산출, 마커 = f-chat-rects.json
 R=json.load(open(f'{C}/f-chat-rects.json'))
-for nm,key,ks in [('f-chat-otp','otp',['c','m']),('f-chat-popup','popup',['s1','s2']),('f-chat-confirm','confirm',['k'])]:
+def rr(key,k): return tuple(R[key][k])
+for case in ('a','b'):
+    save(f'f-chat-{case}-confirm', O(f'f-chat-{case}-confirm'), [(1,rr(f'{case}-confirm','k'))])
+for nm,key,ks in [('f-chat-a-otp','a-otp',['c','m']),('f-chat-a-popup','a-popup',['s1','s2'])]:
     save(nm, O(nm), [(i+1,(R[key][k][0],R[key][k][1],458,R[key][k][3]) if k=='m' else tuple(R[key][k])) for i,k in enumerate(ks)])
+save('f-chat-b-otp', O('f-chat-b-otp'), [(1,rr('b-otp','n1')),(2,rr('b-otp','n2'))])
+save('f-chat-b-popup', O('f-chat-b-popup'), [(int(n),tuple(r)) for n,r in R['b-popup']['items'].items()])
 json.dump(M,open(f'{C}/marks.json','w'),ensure_ascii=False,indent=1)
 for k in M: print(k, Image.open(f'{OUT}/{k}.webp').size)
