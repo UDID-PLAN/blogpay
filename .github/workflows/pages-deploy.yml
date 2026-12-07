@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy Pages
 
 # main에 푸시하면 인덱스·정기배포 HTML 기획서(plans/)·기획서(requests/<slug>/<버전>/<slug>_<버전>.html)·원본 HTML 자료(requests/<slug>/materials/*.html, 바로 아래 파일만)·공통 CSS(src/doc.css)를 배포한다. (spec.json·이미지 등 작업 원본과 tools/ 는 배포하지 않음)
 on:
@@ -12,7 +12,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: github-pages
+  group: pages-deploy
   cancel-in-progress: true
 
 jobs:
