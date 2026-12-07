@@ -40,7 +40,7 @@
   },
   {
    "id": "ch-bp",
-   "title": "블로그페이 관리자",
+   "title": "블로그페이 관리자 (판매자 동의)",
    "icon": "layout",
    "sheets": [
     {
@@ -362,7 +362,7 @@
   },
   {
    "id": "ch-shop",
-   "title": "쇼핑몰",
+   "title": "블로그페이 쇼핑몰 (구매자 약관)",
    "icon": "book",
    "sheets": [
     {
@@ -549,7 +549,7 @@
   },
   {
    "id": "ch-seller",
-   "title": "팬톡 판매자",
+   "title": "팬톡 상점 연결 (판매자)",
    "icon": "link",
    "sheets": [
     {
@@ -625,7 +625,7 @@
   },
   {
    "id": "ch-buyer",
-   "title": "팬톡 구매자",
+   "title": "팬톡 웹챗 (구매자 상담)",
    "icon": "phone",
    "sheets": [
     {

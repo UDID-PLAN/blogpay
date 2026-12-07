@@ -93,14 +93,14 @@ shop_priv={"id":"shop-privacy","tab":"개인정보처리방침","title":"상점 
   {"n":4,"title":"제5조의2 개인정보의 국외 이전 (신설)","lines":[cp("신설 문구","회사는 AI 상담 답변 생성을 위하여 아래와 같이 개인정보 처리업무를 국외에 위탁합니다.\n- 이전받는 자(연락처) : Google LLC, OpenAI, Cohere, OpenRouter, Anthropic [각 사 연락처]\n- 이전 국가 : [ ]\n- 이전 항목 : 상담 내용, 주문 정보(이름·주소·연락처 제외)\n- 이전 시기·방법 : AI 상담 답변 생성 시 네트워크를 통해 전송\n- 이용 목적·보유기간 : AI 답변 생성 / [처리 후 즉시 삭제 또는 ○일]\n국외 이전을 원하지 않는 고객은 AI 상담 대신 상담원 연결 또는 1:1 문의를 이용할 수 있으며, 이 경우 AI 답변은 제공되지 않습니다."),"{{확인 필요 : 동의 없이 처리방침 공개로 처리 가능한지(개인정보 보호법 제28조의8 제1항 제3호 가목, 계약 이행 목적 위탁)}}","{{확인 필요 : 국가·연락처·보유기간 팬톡 회신}}"]},
   {"n":5,"title":"제5조의3 AI 상담에 관한 사항 (신설)","lines":[cp("신설 문구","① AI 상담 내용은 인공지능 모델 학습에 이용되지 않습니다.\n② 상담 기록은 [ ]일간 보관한 후 파기합니다.\n③ AI 상담의 부적절한 답변은 상담 화면의 신고 기능 또는 상담원 연결을 통해 신고할 수 있습니다."),"{{확인 필요 : 상담 기록 보관 기간 팬톡 회신}}"]}],
  "blocks":{"policyHtml":"policy/shop-privacy-rule.html","questions":[Q("국외 이전 근거","동의 없이 <strong>처리방침 공개</strong>로 처리할 수 있는지 (제28조의8 제1항 제3호 가목, 계약 이행 목적 위탁)"),Q("팬톡 회신","이전 국가·연락처·보유기간, 상담 기록 보관 기간"),Q("재위탁 표기","블로그페이 방침의 «(BGF네트웍스를 통한 재위탁)» 표기 방식 적용")]}}
-shop_chapter={"id":"ch-shop","title":"쇼핑몰","icon":"book","sheets":[shop_terms,shop_priv]}
+shop_chapter={"id":"ch-shop","title":"블로그페이 쇼핑몰 (구매자 약관)","icon":"book","sheets":[shop_terms,shop_priv]}
 
 spec={"title":"팬톡 AI 연동 약관 고지","version":"1.0","date":"2026-12-07",
  "revisions":[{"version":"v1.0","date":"2026-12-07","reason":"-","changes":"최초 작성","author":"최수빈","reviewer":"-"}],
  "chapters":[
   {"id":"overview","title":"개요","icon":"grid","sheets":[{"id":"overview-doc","type":"document","title":"개요","sections":[{"title":"개정이력","kind":"revisions","open":True},{"title":"개요","kind":"html","htmlFile":"policy/ov-summary.html","open":True}]}]},
-  {"id":"ch-bp","title":"블로그페이 관리자","icon":"layout","sheets":[scr001,bp_terms]},
+  {"id":"ch-bp","title":"블로그페이 관리자 (판매자 동의)","icon":"layout","sheets":[scr001,bp_terms]},
   shop_chapter,
-  {"id":"ch-seller","title":"팬톡 판매자","icon":"link","sheets":[scr003]},
-  {"id":"ch-buyer","title":"팬톡 구매자","icon":"phone","sheets":[scr008]}]}
+  {"id":"ch-seller","title":"팬톡 상점 연결 (판매자)","icon":"link","sheets":[scr003]},
+  {"id":"ch-buyer","title":"팬톡 웹챗 (구매자 상담)","icon":"phone","sheets":[scr008]}]}
 json.dump(spec,open('v1.0/spec.json','w'),ensure_ascii=False,indent=1);print('ok')
