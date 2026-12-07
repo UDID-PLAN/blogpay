@@ -29,7 +29,7 @@
        "open": true
       },
       {
-       "title": "개요",
+       "title": "공통 정책",
        "kind": "html",
        "htmlFile": "policy/ov-summary.html",
        "open": true
@@ -50,7 +50,7 @@
      "menuPath": "환경설정 > 연동설정 > 팬톡 AI 연동",
      "kind": "new",
      "intro": [
-      "팬톡 제공 화면정의서 기준 화면."
+      "판매자가 팬톡 AI 연동을 켤 때 뜨는 동의 창입니다. 안내 문구와 (필수) 동의 문구를 변경합니다."
      ],
      "devices": {
       "pc": {
@@ -186,7 +186,9 @@
      "title": "팬톡 AI 상담 연동 서비스 이용약관",
      "menuPath": "환경설정 > 연동설정 > 팬톡 AI 연동 > 동의 창 [전문보기]",
      "kind": "new",
-     "intro": [],
+     "intro": [
+      "동의 창 [전문 보기]로 열리는 판매자용 이용약관과 관리자 비밀번호 보관 동의 전문입니다."
+     ],
      "devices": {
       "pc": {
        "states": [
@@ -338,6 +340,24 @@
       ]
      }
     }
+   ],
+   "flow": [
+    {
+     "label": "연동 동의 창",
+     "sheet": "bp-set",
+     "state": "consent",
+     "n": 1
+    },
+    {
+     "label": "서비스 이용약관 전문",
+     "sheet": "bp-terms",
+     "state": "default"
+    },
+    {
+     "label": "관리자 비밀번호 보관 동의 전문",
+     "sheet": "bp-terms",
+     "state": "pw"
+    }
    ]
   },
   {
@@ -351,7 +371,9 @@
      "title": "블로그페이 개인정보처리방침",
      "menuPath": "블로그페이 > 하단 개인정보처리방침 (blogpay.co.kr/submenu/payapp/member.html?tab=2)",
      "kind": "extend",
-     "intro": [],
+     "intro": [
+      "블로그페이 개인정보처리방침에 팬톡 AI 연동 관련 내용을 추가합니다."
+     ],
      "devices": {
       "pc": {
        "states": [
@@ -444,7 +466,9 @@
      "title": "상점 이용약관",
      "menuPath": "쇼핑몰 > 하단 이용약관 (/userpage/agree_detail)",
      "kind": "extend",
-     "intro": [],
+     "intro": [
+      "상점 이용약관에 AI 상담 서비스 조항을 신설합니다."
+     ],
      "devices": {
       "pc": {
        "states": [
@@ -496,7 +520,9 @@
      "title": "상점 개인정보처리방침",
      "menuPath": "쇼핑몰 > 하단 개인정보처리방침 (/userpage/agree_detail1)",
      "kind": "extend",
-     "intro": [],
+     "intro": [
+      "상점 개인정보처리방침에 AI 상담 처리 내용을 추가합니다."
+     ],
      "devices": {
       "pc": {
        "states": [
@@ -593,7 +619,9 @@
      "title": "블로그페이 상점 연결",
      "menuPath": "팬톡 > 블로그페이 상점 연결 (fantalk.im/start/blogpay)",
      "kind": "extend",
-     "intro": [],
+     "intro": [
+      "팬톡의 블로그페이 상점 연결 화면에 처리 범위 안내와 자격 보관 동의 문구를 추가합니다."
+     ],
      "devices": {
       "pc": null,
       "mobile": {
@@ -670,7 +698,7 @@
      "menuPath": "블로그페이 판매몰 > 상점 대화 링크 > 팬톡 웹챗",
      "kind": "extend",
      "intro": [
-      "실제 팬톡 웹챗 화면 기준. 구매자가 주문 관련 요청을 하면 안내와 함께 본인 확인·동의 카드 노출."
+      "구매자가 주문 관련 요청을 하면 본인 확인·동의 카드가 노출됩니다."
      ],
      "devices": {
       "pc": null,
@@ -817,7 +845,7 @@
      "menuPath": "블로그페이 판매몰 > 상점 대화 링크 > 팬톡 웹챗",
      "kind": "extend",
      "intro": [
-      "실제 팬톡 웹챗 화면 기준. 체크 동의 없이 하단 고지로 처리하는 방식(케이스 A와 같은 화면, 하단 안내 줄만 다름)."
+      "체크 동의 없이 하단 고지로 처리하는 방식입니다. 화면은 케이스 A와 같고 하단 안내 줄만 다릅니다."
      ],
      "devices": {
       "pc": null,
@@ -1021,6 +1049,46 @@
       ]
      }
     }
+   ],
+   "flow": [
+    [
+     {
+      "label": "본인 확인·동의 (케이스 A)",
+      "sheet": "buyer-a",
+      "state": "default",
+      "n": 1
+     },
+     {
+      "label": "상세 고지 팝업",
+      "sheet": "buyer-a",
+      "state": "popup"
+     },
+     {
+      "label": "실행 전 확인",
+      "sheet": "buyer-a",
+      "state": "confirm",
+      "n": 1
+     }
+    ],
+    [
+     {
+      "label": "하단 고지 (케이스 B)",
+      "sheet": "buyer-b",
+      "state": "default",
+      "n": 1
+     },
+     {
+      "label": "AI 상담 안내 팝업",
+      "sheet": "buyer-b",
+      "state": "notice"
+     },
+     {
+      "label": "실행 전 확인",
+      "sheet": "buyer-b",
+      "state": "confirm",
+      "n": 1
+     }
+    ]
    ]
   }
  ]

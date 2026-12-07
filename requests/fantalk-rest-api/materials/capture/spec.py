@@ -10,7 +10,7 @@ GOTO=lambda label,state: {"t":"클릭 시 이동 → ","go":{"sheet":"bp-terms",
 T1='팬톡 AI 연동'
 P9="이 서비스는 ㈜유디아이디(블로그페이·팬톡)에 처리를 맡기며, 답변을 만들기 위해 Google LLC, OpenAI, Cohere, OpenRouter, Anthropic 등 외부 AI 업체에 일부 정보가 국외로 전달될 수 있습니다. 자세한 내용은 아래 [전문 보기]에서 확인할 수 있습니다."
 P_ALL="- 연동을 켜면 상점 구매자의 문의에 팬톡 AI가 답합니다. 답하려고 주문 정보를 조회합니다.\n- 조회하는 정보: 주문·배송·결제(입금) 상태, 상품 정보, 회원 혜택, 상점 운영 정책. 받는 사람 주소·연락처는 AI 답변에 쓰이지 않습니다.\n- 구매자가 문자로 인증한 휴대폰 번호는 주문자 번호와 대조하는 데만 씁니다.\n- 문의 답변, 주문자 본인 확인, 구매자 요청 접수에만 씁니다. 광고·분석에 쓰지 않습니다.\n- 처음에는 구매자 요청을 접수해 판매자에게 전달만 합니다. 팬톡이 직접 처리하려면 처리 종류마다 따로 허용해야 합니다.\n- 답변을 만들 때 외부 AI 모델을 씁니다. 모델에는 위 조회 정보 범위만 넘깁니다.\n- 연동을 끄면 팬톡은 조회를 멈추고 맡긴 자격 정보를 지웁니다. 언제든 끌 수 있으며, 끄는 즉시 팬톡의 조회·처리 요청이 거절됩니다.\n- "+P9
-scr001={"id":"bp-set","tab":T1,"title":T1,"menuPath":"환경설정 > 연동설정 > 팬톡 AI 연동","kind":"new","intro":["팬톡 제공 화면정의서 기준 화면."],
+scr001={"id":"bp-set","tab":T1,"title":T1,"menuPath":"환경설정 > 연동설정 > 팬톡 AI 연동","kind":"new","intro":["판매자가 팬톡 AI 연동을 켤 때 뜨는 동의 창입니다. 안내 문구와 (필수) 동의 문구를 변경합니다."],
  "devices":{"pc":{"states":[
   {"id":"consent","label":"팬톡 AI 연동 동의","image":S('a-scr002'),"marks":[dict(m,pin='right') for m in mk('a-scr002')],
    "annotations":[
@@ -22,7 +22,7 @@ scr001={"id":"bp-set","tab":T1,"title":T1,"menuPath":"환경설정 > 연동설�
  "blocks":{"policyHtml":"policy/admin.html",
   "questions":[Q("내부 결정 · 화면 유지 여부","판매점 관리자 내 설정 화면 제외 방침에 <strong>이 화면</strong>이 포함되는지. 제외 시 판매자 위탁 동의 위치 재검토 필요"),Q("ISMS ① 처리 관계","블로그페이·팬톡(같은 법인) 간 이동을 내부 처리로 보고 <strong>판매자 → ㈜유디아이디 위탁</strong>으로 정리해도 되는지, 제3자 제공으로 보아야 하는지"),Q("ISMS 보조 · 관리자 비밀번호","비밀번호 없이 연결하는 방식(API)으로 <strong>전환하기 전 기간</strong>에 한해 팬톡의 관리자 비밀번호 보관을 허용할 수 있는지. 불가 시 전환 후 오픈"),Q("법무 · 재수탁자 변경","재수탁자 변경 시 <strong>재동의</strong> 또는 <strong>통지 + 해지권</strong>"),Q("팬톡 회신","호출 업체·이전 국가·연락처, AI사 계약의 <strong>학습 미사용 조항</strong>(동의 창 4항에 «AI 학습 미사용» 문구를 추가할지 결정하는 근거)")]}}
 
-bp_terms={"id":"bp-terms","tab":"이용약관","title":"팬톡 AI 상담 연동 서비스 이용약관","menuPath":"환경설정 > 연동설정 > 팬톡 AI 연동 > 동의 창 [전문보기]","kind":"new","intro":[],
+bp_terms={"id":"bp-terms","tab":"이용약관","title":"팬톡 AI 상담 연동 서비스 이용약관","menuPath":"환경설정 > 연동설정 > 팬톡 AI 연동 > 동의 창 [전문보기]","kind":"new","intro":["동의 창 [전문 보기]로 열리는 판매자용 이용약관과 관리자 비밀번호 보관 동의 전문입니다."],
  "devices":{"pc":{"states":[
   {"id":"default","label":"서비스 이용약관","html":"pages/bp-terms.html", "css": "pages/page.css"},
   {"id":"pw","label":"관리자 비밀번호 보관 동의","html":"pages/bp-pw.html", "css": "pages/page.css",
@@ -47,7 +47,7 @@ bp_terms={"id":"bp-terms","tab":"이용약관","title":"팬톡 AI 상담 연동 
   Q("팬톡 회신 · 보관 기간","기록별(상담 기록·처리 이력·분쟁 기록·거래 기록) <strong>보관 주체·기산점·기간</strong>. 현행 팬톡 방침은 웹챗 기록 계약 종료 후 30일·백업 37일, 블로그페이 방침은 소비자 분쟁 기록 3년·거래 기록 5년"),
   Q("팬톡 회신 · 이전·처리 항목","제5조 1항 ③ <strong>3차 처리 항목</strong>, 제6조 사별 <strong>이전 국가·연락처</strong>, AI사 <strong>학습 미사용 계약</strong> 여부")]}}
 
-bp_priv={"id":"bp-privacy","tab":"개인정보처리방침","title":"블로그페이 개인정보처리방침","menuPath":"블로그페이 > 하단 개인정보처리방침 (blogpay.co.kr/submenu/payapp/member.html?tab=2)","kind":"extend","intro":[],
+bp_priv={"id":"bp-privacy","tab":"개인정보처리방침","title":"블로그페이 개인정보처리방침","menuPath":"블로그페이 > 하단 개인정보처리방침 (blogpay.co.kr/submenu/payapp/member.html?tab=2)","kind":"extend","intro":["블로그페이 개인정보처리방침에 팬톡 AI 연동 관련 내용을 추가합니다."],
  "devices":{"pc":{"states":[{"id":"default","label":"개인정보처리방침","html":"pages/bp-privacy.html","css":"pages/page.css"}]},"mobile":None},
  "annotations":[
   {"n":1,"title":"제1조 개인정보의 처리 목적 - 4호 추가","lines":[cp("신설 문구","4.팬톡 AI 상담 연동 서비스 제공\n팬톡 AI 상담 연동을 위한 상점 연결 및 주문 조회, 연동 동의 기록 관리를 목적으로 개인정보를 처리합니다."),"판매자 약관 제8조 2항(관리자 비밀번호 한시 보관)을 유지하는 동안 적용. 비밀번호 없는 연동 방식으로 전환하면 목적 재검토"]},
@@ -62,7 +62,7 @@ bp_priv={"id":"bp-privacy","tab":"개인정보처리방침","title":"블로그�
   Q("내부 결정 · 시행일","시행일·변경공고일 [ ] (시행 7일 전 공고)")]}}
 
 T3='블로그페이 상점 연결'
-scr003={"id":"seller","tab":T3,"title":T3,"menuPath":"팬톡 > 블로그페이 상점 연결 (fantalk.im/start/blogpay)","kind":"extend","intro":[],
+scr003={"id":"seller","tab":T3,"title":T3,"menuPath":"팬톡 > 블로그페이 상점 연결 (fantalk.im/start/blogpay)","kind":"extend","intro":["팬톡의 블로그페이 상점 연결 화면에 처리 범위 안내와 자격 보관 동의 문구를 추가합니다."],
  "devices":{"pc":None,"mobile":{"states":[{"id":"default","label":"상점 연결","image":S('f-scr003'),"marks":mk('f-scr003')}]}},
  "annotations":[
   {"n":1,"title":"처리 범위 안내","lines":[cp("변경 문구","주문 조회와 구매자 요청 접수·처리를 합니다. 처리 범위는 블로그페이 관리자에서 동의한 약관을 따릅니다.")]},
@@ -73,7 +73,7 @@ T8='고객 대화·본인 확인'
 MP="블로그페이 판매몰 > 상점 대화 링크 > 팬톡 웹챗"
 CONF_ST=lambda case: {"id":"confirm","label":"실행 전 확인","image":S(f'f-chat-{case}-confirm'),"marks":mk(f'f-chat-{case}-confirm'),
  "annotations":[{"n":1,"title":"실행 전 확인 카드","lines":["구매자가 요청한 처리(주문 취소·배송지 변경 등)는 모두 이 확인을 거침","요청 종류·주문번호, 변경 후 내용 노출","[확인 후 실행] 클릭한 건만 처리, [취소] 클릭 시 처리 안 함"]}]}
-scr008a={"id":"buyer-a","tab":"케이스 A. 체크 동의","title":T8+" (케이스 A. 체크 동의)","menuPath":MP,"kind":"extend","intro":["실제 팬톡 웹챗 화면 기준. 구매자가 주문 관련 요청을 하면 안내와 함께 본인 확인·동의 카드 노출."],
+scr008a={"id":"buyer-a","tab":"케이스 A. 체크 동의","title":T8+" (케이스 A. 체크 동의)","menuPath":MP,"kind":"extend","intro":["구매자가 주문 관련 요청을 하면 본인 확인·동의 카드가 노출됩니다."],
  "devices":{"pc":None,"mobile":{"states":[
   {"id":"default","label":"본인 확인·동의","image":S('f-chat-a-otp'),"marks":[dict(m,pin='right') if m['n']==2 else m for m in mk('f-chat-a-otp',{2:'popup'})]},
   {"id":"popup","label":"상세 고지 팝업","image":S('f-chat-a-popup'),"marks":mk('f-chat-a-popup'),
@@ -88,7 +88,7 @@ scr008a={"id":"buyer-a","tab":"케이스 A. 체크 동의","title":T8+" (케이�
   "questions":[Q("ISMS ② 구매자 동의·고지","웹챗 본인 확인 단계에서 <strong>체크 동의</strong>를 받을지, 상점 약관·방침 <strong>고지</strong>로 처리할지. 국외 이전에 <strong>계약 이행 목적 위탁 + 처리방침 공개</strong> 경로 적용 가능 여부"),
                Q("팬톡 회신","동의 문구·상세 고지의 <strong>상점명 치환</strong>, 계약 중 보관 기간(기록별 주체·기산점), 호출 업체·국가·연락처, «학습 미사용 보장» 근거, 주문 관련 요청 시 카드를 노출하는 시점")]}}
 
-scr008b={"id":"buyer-b","tab":"케이스 B. 고지","title":T8+" (케이스 B. 고지)","menuPath":MP,"kind":"extend","intro":["실제 팬톡 웹챗 화면 기준. 체크 동의 없이 하단 고지로 처리하는 방식(케이스 A와 같은 화면, 하단 안내 줄만 다름)."],
+scr008b={"id":"buyer-b","tab":"케이스 B. 고지","title":T8+" (케이스 B. 고지)","menuPath":MP,"kind":"extend","intro":["체크 동의 없이 하단 고지로 처리하는 방식입니다. 화면은 케이스 A와 같고 하단 안내 줄만 다릅니다."],
  "devices":{"pc":None,"mobile":{"states":[
   {"id":"default","label":"하단 고지","image":S('f-chat-b-otp'),"marks":[dict(m,pin='right') if m['n']==2 else m for m in mk('f-chat-b-otp',{2:'notice'})]},
   {"id":"notice","label":"AI 상담 안내","image":S('f-chat-b-popup'),"marks":mk('f-chat-b-popup'),
@@ -108,13 +108,13 @@ scr008b={"id":"buyer-b","tab":"케이스 B. 고지","title":T8+" (케이스 B. �
                Q("팬톡 회신","고지 문구의 <strong>상점명 치환</strong>, 보관 기간, 호출 업체·국가·연락처")]}}
 
 shop_terms={"id":"shop-terms","tab":"이용약관","title":"상점 이용약관","menuPath":"쇼핑몰 > 하단 이용약관 (/userpage/agree_detail)","kind":"extend",
- "intro":[],
+ "intro":["상점 이용약관에 AI 상담 서비스 조항을 신설합니다."],
  "devices":{"pc":{"states":[{"id":"default","label":"이용약관","html":"pages/shop-terms.html", "css": "pages/page.css"}]},"mobile":None},
  "annotations":[
   {"n":1,"title":"제4조의2 AI 상담 서비스 (신설)","lines":[cp("신설 문구","제4조의2(AI 상담 서비스)\n① “몰”은 이용자의 문의에 답변하기 위하여 인공지능(AI)을 이용한 상담 서비스(이하 “AI 상담”이라 함)를 제공할 수 있으며, AI 상담 업무는 ㈜유디아이디(팬톡)에 위탁하여 운영합니다.\n② AI 상담은 “몰”이 등록한 운영정책과 이용자의 주문 정보를 바탕으로 답변하며, 주문 정보를 안내하기 전에 휴대전화 문자 인증으로 이용자 본인 여부를 확인합니다.\n③ 이용자가 AI 상담을 통해 주문 취소·반품·교환 등을 요청하는 경우 요청 내용은 접수되어 “몰”에 전달됩니다. “몰”이 직접 처리를 제공하는 처리 종류에 한하여, 처리할 내용을 이용자에게 보여 주고 이용자가 확인한 경우에만 처리합니다.\n④ AI 상담의 답변이 “몰”의 운영정책 또는 이 약관과 다른 경우에는 운영정책 및 이 약관을 따릅니다. 다만, AI 상담의 잘못된 안내로 이용자에게 손해가 발생한 경우 “몰”은 관계법령에 따라 책임을 집니다.\n⑤ 이용자는 AI 상담 대신 상담원 연결, 1:1 문의 또는 고객센터를 이용할 수 있습니다.\n⑥ AI 상담에서 처리하는 개인정보에 관한 사항은 “몰”의 개인정보처리방침에 따릅니다."),"{{확인 필요(ISMS ②) : 상점 약관에 수탁자를 밝히는 방식이 적정한지 (①)}}","{{확인 필요(법무) : 요청 접수와 직접 처리의 효력 (③) - «이용자가 직접 요청한 것과 같은 효력» 문구는 보류. 추가 여부 법무 확인 후 결정}}","{{확인 필요(법무) : 약관규제법상 소비자 불리 조항 여부 (④)}}"]}],
  "blocks":{"questions":[Q("ISMS ② 수탁자 표기","상점 약관에 수탁자(㈜유디아이디)를 밝히는 방식이 적정한지"),Q("법무 · 요청 접수와 직접 처리의 효력","«이용자가 직접 요청한 것과 같은 효력» 문구는 보류. 추가 여부와 문구 법무 확인"),Q("법무 · 소비자 불리 조항","제4조의2 ④ 책임 문구가 약관규제법상 문제 소지가 없는지")]}}
 shop_priv={"id":"shop-privacy","tab":"개인정보처리방침","title":"상점 개인정보처리방침","menuPath":"쇼핑몰 > 하단 개인정보처리방침 (/userpage/agree_detail1)","kind":"extend",
- "intro":[],
+ "intro":["상점 개인정보처리방침에 AI 상담 처리 내용을 추가합니다."],
  "devices":{"pc":{"states":[{"id":"default","label":"개인정보처리방침","html":"pages/shop-privacy.html", "css": "pages/page.css"}]},"mobile":None},
  "annotations":[
   {"n":1,"title":"목차 추가","lines":["5-2. 개인정보의 국외 이전","5-3. AI 상담에 관한 사항"]},
@@ -129,10 +129,10 @@ shop_chapter={"id":"ch-shop","title":"블로그페이 쇼핑몰 (구매자 약�
 spec={"title":"팬톡 AI 연동 약관 고지","version":"1.0","date":"2026-12-07",
  "revisions":[{"version":"v1.0","date":"2026-12-07","reason":"-","changes":"최초 작성","author":"최수빈","reviewer":"-"}],
  "chapters":[
-  {"id":"overview","title":"개요","icon":"grid","sheets":[{"id":"overview-doc","type":"document","title":"개요","sections":[{"title":"개정이력","kind":"revisions","open":True},{"title":"개요","kind":"html","htmlFile":"policy/ov-summary.html","open":True}]}]},
-  {"id":"ch-bp","title":"블로그페이 관리자 (판매자 동의)","icon":"layout","sheets":[scr001,bp_terms]},
+  {"id":"overview","title":"개요","icon":"grid","sheets":[{"id":"overview-doc","type":"document","title":"개요","sections":[{"title":"개정이력","kind":"revisions","open":True},{"title":"공통 정책","kind":"html","htmlFile":"policy/ov-summary.html","open":True}]}]},
+  {"id":"ch-bp","title":"블로그페이 관리자 (판매자 동의)","icon":"layout","sheets":[scr001,bp_terms],"flow":[{"label":"연동 동의 창","sheet":"bp-set","state":"consent","n":1},{"label":"서비스 이용약관 전문","sheet":"bp-terms","state":"default"},{"label":"관리자 비밀번호 보관 동의 전문","sheet":"bp-terms","state":"pw"}]},
   {"id":"ch-bppriv","title":"블로그페이 개인정보처리방침","icon":"shield","sheets":[bp_priv]},
   shop_chapter,
   {"id":"ch-seller","title":"팬톡 상점 연결 (판매자)","icon":"link","sheets":[scr003]},
-  {"id":"ch-buyer","title":"팬톡 웹챗 (구매자 상담)","icon":"phone","sheets":[scr008a,scr008b]}]}
+  {"id":"ch-buyer","title":"팬톡 웹챗 (구매자 상담)","icon":"phone","sheets":[scr008a,scr008b],"flow":[[{"label":"본인 확인·동의 (케이스 A)","sheet":"buyer-a","state":"default","n":1},{"label":"상세 고지 팝업","sheet":"buyer-a","state":"popup"},{"label":"실행 전 확인","sheet":"buyer-a","state":"confirm","n":1}],[{"label":"하단 고지 (케이스 B)","sheet":"buyer-b","state":"default","n":1},{"label":"AI 상담 안내 팝업","sheet":"buyer-b","state":"notice"},{"label":"실행 전 확인","sheet":"buyer-b","state":"confirm","n":1}]]}]}
 json.dump(spec,open('v1.0/spec.json','w'),ensure_ascii=False,indent=1);print('ok')

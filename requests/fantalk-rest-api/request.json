@@ -30,7 +30,48 @@
       "url": "requests/fantalk-rest-api/materials/ai_v1_3.html"
     }
   ],
-  "materials": [],
+  "materials": [
+    {
+      "kind": "정책정리",
+      "label": "본부장 제안안 · AI 연동·약관 검토안 (동의 UI·약관 초안)",
+      "path": "requests/fantalk-rest-api/materials/ai_v1_3.html"
+    },
+    {
+      "kind": "정책정리",
+      "label": "팬톡 AI 연동 동의·에이전트 설정 기획서 (동의 약관 요건 13개 항목)",
+      "url": "https://drive.google.com/file/d/1642N-cCuF-hAmrwcrz6LSlg35AEckD44/view?usp=drive_link"
+    },
+    {
+      "kind": "정책정리",
+      "label": "팬톡 에이전트 설정 화면정의서 (SCR-001·002 동의 창)",
+      "url": "https://drive.google.com/file/d/1XtshcJI_lk4NsL4IOntOfk4AVBoLhsmn/view?usp=drive_link"
+    },
+    {
+      "kind": "자료조사",
+      "label": "팬톡 이용약관",
+      "url": "https://fantalk.im/terms"
+    },
+    {
+      "kind": "자료조사",
+      "label": "팬톡 개인정보처리방침",
+      "url": "https://fantalk.im/privacy"
+    },
+    {
+      "kind": "자료조사",
+      "label": "팬톡 API 연동 가이드",
+      "url": "https://docs.google.com/document/d/1TU15anQZnxseBaJHMj8QOWfSS8GMWV8L/edit?usp=drive_link"
+    },
+    {
+      "kind": "관리자UI",
+      "label": "블로그페이 관리자 팬톡 AI 연동 동의 창 (샘플 데이터 화면에 문구 주입해 캡처)",
+      "path": "requests/fantalk-rest-api/materials/capture/"
+    },
+    {
+      "kind": "기타",
+      "label": "팬톡 웹챗 현행 화면 (구매자 웹챗 캡처 기준)",
+      "url": "https://fantalk.im/chat/cccdd7eb07fb1db04645dbe6068464c2f21e724f126fb954788d72dc173c9f12"
+    }
+  ],
   "planLinks": [],
   "note": "",
   "versions": [
