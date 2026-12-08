@@ -54,7 +54,7 @@ scr003={"id":"seller","tab":"상점 연결","title":T3,"menuPath":"팬톡 > 블�
   {"n":1,"title":"관리자 비밀번호 보관 동의 [팬톡]","lines":["API 연동 이후에는 관리자 비밀번호를 수집하지 않도록 약관에 정의함",{"t":"참고 : ","go":{"sheet":"bp-terms","n":3,"label":"이용약관 3번"}},"연동 이후 이 동의 항목 삭제 필요"]}],
  "blocks":{}}
 
-T8='고객 대화·본인 확인'
+T8='구매자 대화·본인 확인'
 MP="블로그페이 판매몰 > 상점 대화 링크 > 팬톡 챗봇"
 CONF_ST=lambda case: {"id":"confirm","label":"실행 전 확인","image":S(f'f-chat-{case}-confirm'),"marks":mk(f'f-chat-{case}-confirm'),
  "annotations":[{"n":1,"title":"실행 전 확인 카드","lines":["처리 전 요청 내용을 확인하는 카드 노출, [확인 후 실행] 클릭 시에만 처리",{"t":"참고 : ","go":{"sheet":"bp-terms","n":1,"label":"이용약관 제3조 ②"}}]}]}
