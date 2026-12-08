@@ -30,27 +30,19 @@
       "url": "requests/fantalk-rest-api/materials/ai_v1_3.html"
     },
     {
-      "label": "ISMS 검토 회의록 (12/08)",
-      "url": "https://drive.google.com/file/d/1tWGFh1A76Gd1sJZpkublepk3M-4egrlo/view?usp=drive_link"
-    },
-    {
-      "label": "라이트페이-팬톡 폴더 (방침 초안 이미지)",
-      "url": "https://drive.google.com/drive/folders/1YeBmX_OKJSFFMBSwVMRP0HooL106SLKL?usp=sharing"
-    },
-    {
-      "label": "라이트페이 방침 초안 - 제2조 수집항목",
+      "label": "라이트페이 방침 (수집항목)",
       "url": "https://drive.google.com/file/d/1eF3p3R70Y3mua2jM-D4PnWxobiltzVqT/view?usp=drivesdk"
     },
     {
-      "label": "라이트페이 방침 초안 - 제5조 위탁",
+      "label": "라이트페이 방침 (위탁)",
       "url": "https://drive.google.com/file/d/1baF--yhHv_YDOLsu2Pi-7ygiSdTCqIK6/view?usp=drivesdk"
     },
     {
-      "label": "라이트페이 방침 초안 - 제5조의2 국외 이전",
+      "label": "라이트페이 방침 (국외 이전)",
       "url": "https://drive.google.com/file/d/1daaDF4fMyS695n_L8GdzTtEct3qUOWCO/view?usp=drivesdk"
     },
     {
-      "label": "레퍼런스 개인정보처리방침 (verish)",
+      "label": "verish 방침",
       "url": "https://verish.me/member/privacy.html"
     },
     {
@@ -58,7 +50,7 @@
       "url": "https://fantalk.im/terms"
     },
     {
-      "label": "팬톡 개인정보처리방침",
+      "label": "팬톡 방침",
       "url": "https://fantalk.im/privacy"
     }
   ],
