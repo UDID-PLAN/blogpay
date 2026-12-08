@@ -270,6 +270,14 @@ details > summary { cursor: pointer; margin-top: var(--sp-2); color: var(--body)
 .reflist.split li { margin: 0; }
 .reflist.split li + li { margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: var(--bw) solid var(--hairline); }
 .reflist li .cell-content { margin-top: var(--sp-1); }
+.refgroup { margin: 0 0 var(--sp-1); }
+.refgroup > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--sp-1); }
+.refgroup > summary::-webkit-details-marker { display: none; }
+.refgroup > summary::before { content: "▶"; flex: none; font-size: var(--fs-xs); color: var(--faint); }
+.refgroup[open] > summary::before { content: "▼"; }
+.refgroup .count { color: var(--faint); font-size: var(--fs-xs); }
+.refgroup > .reflist { margin: var(--sp-1) 0 0 var(--sp-4); }
+.reflist + .refgroup { margin-top: var(--sp-2); }
 
 /* 필터 */
 .filters { display: flex; flex-direction: column; gap: var(--sp-3); margin-bottom: var(--sp-4); }

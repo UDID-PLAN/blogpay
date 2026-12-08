@@ -295,10 +295,18 @@ function cmdIndex() {
     if (!btns) parts.push('<span class="mute">작성 전</span>');
     const planCell = parts.join('');
 
-    const extra = [];
-    if (r.qa) extra.push(aLink({ label: 'QA', url: r.qa }));
-    for (const l of r.references || []) extra.push(aLink(l));
-    const refList = extra.length ? `<ul class="reflist">${extra.map((x) => `<li>${x}</li>`).join('')}</ul>` : '';
+    // group이 있는 참고자료는 유형별 토글로 묶고, group이 없으면 그대로 나열한다
+    const ul = (arr) => `<ul class="reflist">${arr.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    const groups = new Map();
+    const flat = [];
+    if (r.qa) flat.push(aLink({ label: 'QA', url: r.qa }));
+    for (const l of r.references || []) {
+      if (!l.group) { flat.push(aLink(l)); continue; }
+      if (!groups.has(l.group)) groups.set(l.group, []);
+      groups.get(l.group).push(aLink(l));
+    }
+    const refList = [flat.length ? ul(flat) : '',
+      ...[...groups].map(([g, arr]) => `<details class="refgroup"><summary>${esc(g)} <span class="count">${arr.length}</span></summary>${ul(arr)}</details>`)].filter(Boolean).join('');
     const noteCell = [r.note ? `<div>${esc(r.note)}</div>` : '', refList].filter(Boolean).join('');
 
     const q = esc([r.title, r.content, r.issue, r.requestedAt, r.project].join(' ')).toLowerCase();

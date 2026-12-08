@@ -11,47 +11,93 @@
   "references": [
     {
       "label": "CS API 요청서",
-      "url": "https://docs.google.com/document/d/1kyKOQE_0Q7yn1X0yENSt4rx-aUSGYqNNLh0oAD25Vog/edit?usp=sharing"
+      "url": "https://docs.google.com/document/d/1kyKOQE_0Q7yn1X0yENSt4rx-aUSGYqNNLh0oAD25Vog/edit?usp=sharing",
+      "group": "요청·가이드"
     },
     {
       "label": "API 연동 가이드",
-      "url": "https://docs.google.com/document/d/1TU15anQZnxseBaJHMj8QOWfSS8GMWV8L/edit?usp=drive_link&ouid=107355833966066135700&rtpof=true&sd=true"
+      "url": "https://docs.google.com/document/d/1TU15anQZnxseBaJHMj8QOWfSS8GMWV8L/edit?usp=drive_link&ouid=107355833966066135700&rtpof=true&sd=true",
+      "group": "요청·가이드"
     },
     {
       "label": "에이전트 설정 화면정의서",
-      "url": "https://drive.google.com/file/d/1XtshcJI_lk4NsL4IOntOfk4AVBoLhsmn/view?usp=drive_link"
+      "url": "https://drive.google.com/file/d/1XtshcJI_lk4NsL4IOntOfk4AVBoLhsmn/view?usp=drive_link",
+      "group": "기획 자료"
     },
     {
       "label": "AI 연동 동의·에이전트 설정 기획서",
-      "url": "https://drive.google.com/file/d/1642N-cCuF-hAmrwcrz6LSlg35AEckD44/view?usp=drive_link"
+      "url": "https://drive.google.com/file/d/1642N-cCuF-hAmrwcrz6LSlg35AEckD44/view?usp=drive_link",
+      "group": "기획 자료"
     },
     {
       "label": "AI 연동·약관 검토안",
-      "url": "requests/fantalk-rest-api/materials/ai_v1_3.html"
+      "url": "requests/fantalk-rest-api/materials/ai_v1_3.html",
+      "group": "기획 자료"
+    },
+    {
+      "label": "1차 API 명세서",
+      "url": "https://drive.google.com/file/d/1rtm1k6SxdfQpIQJceWyF_1WU6-RlMayI/view?usp=drivesdk",
+      "group": "API 명세·Postman"
+    },
+    {
+      "label": "2차 API 명세서",
+      "url": "https://drive.google.com/file/d/14KpVYzrWsXTjsp4sTS027Olw2Ztlj_5t/view?usp=drivesdk",
+      "group": "API 명세·Postman"
+    },
+    {
+      "label": "3차 API 명세서",
+      "url": "https://drive.google.com/file/d/1ZQ1dKjbxxgHry0Fr_z3f9-ugrmUHzdDk/view?usp=drivesdk",
+      "group": "API 명세·Postman"
+    },
+    {
+      "label": "Postman 1차",
+      "url": "https://drive.google.com/file/d/1DHkqfw_b8VFwrJHKrK9kW4zGrCT1MJRi/view?usp=drivesdk",
+      "group": "API 명세·Postman"
+    },
+    {
+      "label": "Postman 2차",
+      "url": "https://drive.google.com/file/d/1CuR1BUm7L-fuo0pp_3LfYpTjd65ZETj6/view?usp=drivesdk",
+      "group": "API 명세·Postman"
+    },
+    {
+      "label": "Postman 3차",
+      "url": "https://drive.google.com/file/d/105N834Lbmp3LMpm5UpgM-qs2ZEoDvWyR/view?usp=drivesdk",
+      "group": "API 명세·Postman"
+    },
+    {
+      "label": "Postman 환경",
+      "url": "https://drive.google.com/file/d/1kIoZnV1BjtVZkI0597DUmRqdtE1eG_mp/view?usp=drivesdk",
+      "group": "API 명세·Postman"
     },
     {
       "label": "라이트페이 방침 (수집항목)",
-      "url": "https://drive.google.com/file/d/1eF3p3R70Y3mua2jM-D4PnWxobiltzVqT/view?usp=drivesdk"
+      "url": "https://drive.google.com/file/d/1eF3p3R70Y3mua2jM-D4PnWxobiltzVqT/view?usp=drivesdk",
+      "group": "방침·약관"
     },
     {
       "label": "라이트페이 방침 (위탁)",
-      "url": "https://drive.google.com/file/d/1baF--yhHv_YDOLsu2Pi-7ygiSdTCqIK6/view?usp=drivesdk"
+      "url": "https://drive.google.com/file/d/1baF--yhHv_YDOLsu2Pi-7ygiSdTCqIK6/view?usp=drivesdk",
+      "group": "방침·약관"
     },
     {
       "label": "라이트페이 방침 (국외 이전)",
-      "url": "https://drive.google.com/file/d/1daaDF4fMyS695n_L8GdzTtEct3qUOWCO/view?usp=drivesdk"
+      "url": "https://drive.google.com/file/d/1daaDF4fMyS695n_L8GdzTtEct3qUOWCO/view?usp=drivesdk",
+      "group": "방침·약관"
     },
     {
       "label": "verish 방침",
-      "url": "https://verish.me/member/privacy.html"
+      "url": "https://verish.me/member/privacy.html",
+      "group": "방침·약관"
     },
     {
       "label": "팬톡 이용약관",
-      "url": "https://fantalk.im/terms"
+      "url": "https://fantalk.im/terms",
+      "group": "방침·약관"
     },
     {
       "label": "팬톡 방침",
-      "url": "https://fantalk.im/privacy"
+      "url": "https://fantalk.im/privacy",
+      "group": "방침·약관"
     }
   ],
   "materials": [
