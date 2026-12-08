@@ -9,27 +9,27 @@ GOTO=lambda label,state: {"t":"클릭 시 이동 → ","go":{"sheet":"bp-terms",
 
 T1='팬톡 AI 연동'
 P_NEW="- 연동을 켜면 구매자 문의에 팬톡 AI가 답하며, 이를 위해 주문 정보를 조회합니다.\n- 답변 생성을 위해 외부 AI 서비스에 일부 정보가 국외로 전달될 수 있습니다.\n- 연동을 끄면 조회·처리가 즉시 중단됩니다."
-scr001={"id":"bp-set","tab":T1,"title":T1,"menuPath":"환경설정 > 연동설정 > 팬톡 AI 연동","kind":"new","intro":["판매자가 팬톡 AI 연동을 켤 때 뜨는 동의 창"],
+scr001={"id":"bp-set","tab":T1,"title":T1,"menuPath":"환경설정 > 연동설정 > 팬톡 AI 연동","kind":"new","intro":["판매자가 팬톡 AI 연동을 켤 때 뜨는 동의 창",{"t":"직전 회의에서 블로그페이 판매자 사이트 내 설정 화면 제외가 요청되었으나, 현재는 블로그페이와 팬톡 양쪽에 설정 화면이 있음. 현재 구조로 진행해도 되는지 확인 필요함","warn":True}],
  "devices":{"pc":{"states":[
   {"id":"consent","label":"팬톡 AI 연동 동의","image":S('a-scr002'),"marks":[dict(m,pin='right') for m in mk('a-scr002')],
    "annotations":[
     {"n":1,"title":"안내 문구","lines":[cp("안내 문구",P_NEW)]},
-    {"n":2,"title":"전문 보기","lines":[GOTO("서비스 이용약관","default")]}]}]},"mobile":None},
+    {"n":2,"title":"전문 보기","lines":[GOTO("서비스 이용약관","default")]},
+    {"n":3,"title":"관리자 비밀번호 보관 동의 [팬톡]","lines":["현행 로그인 방식에서만 필요한 동의로, 관리자 비밀번호 보관을 **전면 폐기하는 시점**(CS API 전환 후) 확정 필요",{"t":"참고 : ","go":{"sheet":"bp-terms","n":3,"label":"이용약관 3번"}}]}]}]},"mobile":None},
  "annotations":[],
  "blocks":{
-  "questions":[Q("내부 결정 · 화면 유지 여부","판매점 관리자 내 설정 화면 제외 방침에 <strong>이 화면</strong>이 포함되는지. 제외 시 판매자 위탁 동의 위치 재검토 필요"),Q("ISMS ① 처리 관계","블로그페이·팬톡(같은 법인) 간 이동을 내부 처리로 보고 <strong>판매자 → ㈜유디아이디 위탁</strong>으로 정리해도 되는지, 제3자 제공으로 보아야 하는지"),Q("ISMS 보조 · 관리자 비밀번호","비밀번호 없이 연결하는 방식(API)으로 <strong>전환하기 전 기간</strong>에 한해 팬톡의 관리자 비밀번호 보관을 허용할 수 있는지. 불가 시 전환 후 오픈"),Q("법무 · 재수탁자 변경","재수탁자 변경 시 <strong>재동의</strong> 또는 <strong>통지 + 해지권</strong>"),Q("팬톡 회신","호출 업체·이전 국가·연락처, AI사 계약의 <strong>학습 미사용 조항</strong>(동의 창 4항에 «AI 학습 미사용» 문구를 추가할지 결정하는 근거)")]}}
+  }}
 
 bp_terms={"id":"bp-terms","tab":"이용약관","title":"팬톡 AI 상담 연동 서비스 이용약관","menuPath":"환경설정 > 연동설정 > 팬톡 AI 연동 > 동의 창 [전문보기]","kind":"new","intro":[],
  "devices":{"pc":{"states":[
-  {"id":"default","label":"서비스 이용약관","html":"pages/bp-terms.html", "css": "pages/page.css"},
-  {"id":"pw","label":"관리자 비밀번호 보관 동의 (가안)","html":"pages/bp-pw.html", "css": "pages/page.css",
-   "annotations":[{"n":"※","title":"관리자 비밀번호 보관 동의 [팬톡]","lines":["API 연동 전까지만 쓰는 동의라 **꼭 필요한지** 확인 필요"]}]}]},"mobile":None},
+  {"id":"default","label":"서비스 이용약관","html":"pages/bp-terms.html", "css": "pages/page.css"}
+  ]},"mobile":None},  # 관리자 비밀번호 보관 동의(가안, pages/bp-pw.html)는 기획서에서 숨김
  "annotations":[
   {"n":"※","note":True,"title":"팬톡 연계 구분 [ISMS]","lines":["팬톡과 블로그페이가 같은 법인이라, 현재 약관은 **팬톡과 연계·처리**하고 구매자에게는 **챗봇에서 별도 추가 동의**를 받는 구조로 작성함","이 구조가 적절한지, 같은 법인이어도 **처리위탁 또는 제3자 제공** 형태로 작성하는 것이 맞는지 확인 필요"]},
   {"n":"※","note":True,"title":"국외 이전 [ISMS]","lines":["팬톡이 해외 AI 업체로 정보를 보내므로(국외 이전), 현재 약관은 **이전 항목을 표로 공개**하고 구매자에게는 **챗봇에서 국외 이전 동의**를 받는 구조로 작성함","이 구조(**약관 표 공개 + 구매자 챗봇 동의**)로 충분한지 확인 필요",{"t":"참고 : ","go":{"sheet":"buyer-a","state":"popup","n":2,"label":"구매자 챗봇 화면"}}]},
   {"n":1,"title":"구매자 확인 [팬톡]","lines":["챗봇에서 **구매자 동의·처리 내용 확인**을 거치는 것을 전제로 약관 작성함",{"t":"참고 : ","go":{"sheet":"buyer-a","label":"구매자 챗봇 화면"}}]},
   {"n":2,"title":"이전 업체 [팬톡]","lines":["**이전 국가, 담당 연락처, 업체별 보관기간, AI 학습 미사용 여부** 확인 필요"]},
-  {"n":3,"title":"관리자 비밀번호 [팬톡]","lines":["API 연동 이후에는 **관리자 비밀번호를 수집하지 않는 것**으로 명시함","연동 전 비밀번호 보관 동의가 **꼭 필요한지** 확인 필요"]},
+  {"n":3,"title":"관리자 비밀번호 [팬톡]","lines":["API 연동 이후에는 **관리자 비밀번호를 수집하지 않는 것**으로 명시함","관리자 비밀번호 보관을 **전면 폐기하는 시점**(CS API 전환 후) 확정 필요"]},
   {"n":4,"title":"상담 기록 보관 [팬톡]","lines":["보관 기간, 파기 기준 시점(연동 해제 / 계약 종료) 확인 필요"]},
   {"n":5,"title":"구매자 입력 정보 [팬톡]","lines":["처리 목적 달성 후 **파기·마스킹**하는 것으로 작성함","변경 배송지·환불 계좌 등 구매자 입력 정보의 **저장·파기 기준** 확인 필요"]}],
  "blocks":{}}
@@ -85,7 +85,7 @@ shop_chapter={"id":"ch-shop","title":"블로그페이 쇼핑몰 (구매자 약�
 spec={"title":"팬톡 AI 연동 약관 고지","version":"1.0","date":"2026-12-07",
  "revisions":[{"version":"v1.0","date":"2026-12-07","reason":"-","changes":"최초 작성","author":"최수빈","reviewer":"-"}],
  "chapters":[
-  {"id":"overview","title":"개요","icon":"grid","sheets":[{"id":"overview-doc","type":"document","title":"개요","sections":[{"title":"개정이력","kind":"revisions","open":True},{"title":"공통 정책","kind":"html","htmlFile":"policy/ov-summary.html","open":True},{"title":"ISMS 확인 필요 항목","kind":"html","htmlFile":"policy/ov-isms.html","open":False}]}]},
+  {"id":"overview","title":"개요","icon":"grid","sheets":[{"id":"overview-doc","type":"document","title":"개요","sections":[{"title":"개정이력","kind":"revisions","open":True},{"title":"적용 기준","kind":"html","htmlFile":"policy/ov-summary.html","open":False},{"title":"ISMS 확인 필요 항목","kind":"html","htmlFile":"policy/ov-isms.html","open":True}]}]},
   {"id":"ch-bp","title":"블로그페이 관리자 (판매자 동의)","icon":"layout","sheets":[scr001,bp_terms]},
   {"id":"ch-bppriv","title":"블로그페이 개인정보처리방침","icon":"shield","sheets":[bp_priv]},
   shop_chapter,
