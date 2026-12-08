@@ -87,7 +87,7 @@ CONF = '''<div class="bub">인증이 완료됐어요. 변경할 배송지를 알
 <div class="btns"><div class="no">취소</div><div class="go">확인 후 실행</div></div></div>'''
 POP = '''<div class="dim"></div><div class="pop"><div class="hd"><span>개인정보 수집·이용 및 국외 이전 상세 고지</span><s>×</s></div>
 <div class="bd"><div class="sec" id="s1"><strong>1. 개인정보 수집·이용 (필수)</strong>
-• 처리자: [상점명] (수탁자: ㈜유디아이디(블로그페이·팬톡))<br>• 목적: 본인 확인, 문의 응대, 주문 관련 요청 접수·처리<br>• 항목: 인증용 휴대폰 번호, 상담 내용, 주문 정보(주문번호·상품·결제·배송·취소 상태 등), 요청 처리에 필요한 입력 정보(변경 배송지, 환불 계좌 등)<br>• 보유기간: 상담 기록은 <span class="ref">[OO]</span>까지, 상점의 AI 상담 연동 해제 후 <span class="ref">[30일]</span> 이내 파기. 분쟁·거래 기록은 관계 법령에서 정한 기간<br>• 동의 거부 시: AI 상담의 주문 조회·처리를 이용할 수 없음</div>
+• 처리자: [상점명] (수탁자: ㈜유디아이디(블로그페이·팬톡))<br>• 목적: 본인 확인, 문의 응대, 주문 관련 요청 접수·처리<br>• 항목: 인증용 휴대폰 번호, 상담 내용, 주문 정보(주문번호·상품·결제·배송·취소 상태 등), 요청 처리에 필요한 입력 정보(변경 배송지, 환불 계좌 등)<br>• 보유기간: 상담 기록은 <span class="ref">[OO]</span>까지, 상점의 팬톡 이용 계약 종료 후 30일 이내 파기(백업 최대 37일). 분쟁·거래 기록은 관계 법령에서 정한 기간<br>• 동의 거부 시: AI 상담의 주문 조회·처리를 이용할 수 없음</div>
 <div class="sec" id="s2"><strong>2. 개인정보 국외 이전 (필수)</strong>
 • 이전받는 자: Google, OpenAI, Cohere, OpenRouter, Anthropic (연락처 <span class="ref">[OO]</span>)<br>• 이전 국가: <span class="ref">[OO]</span><br>• 이전 항목: 상담 내용, 답변 생성에 필요한 주문·상품·결제·배송 정보(이름·주소·연락처 제외)<br>• 이전 목적·시기·방법: AI 답변 생성 요청 시 네트워크를 통해 전송<br>• 이용 제한·보유기간: 답변 생성 목적 범위 내에서만 이용, AI 학습에 이용하지 않음 / 보유기간 <span class="ref">[OO]</span><br>• 거부 방법 및 영향: 동의하지 않으면 AI 상담을 이용할 수 없으며, 상담원 연결 또는 1:1 문의를 이용할 수 있음</div></div>
 <div class="ft" id="ft"><div class="a">동의하고 닫기</div><div class="b">닫기</div></div></div>'''
