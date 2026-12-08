@@ -45,6 +45,10 @@
     {
       "name": "1본부 개발",
       "tone": "violet"
+    },
+    {
+      "name": "기획팀 업무 관리",
+      "tone": "cyan"
     }
   ],
   "statuses": [
