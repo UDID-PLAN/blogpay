@@ -11,12 +11,12 @@ T1='팬톡 AI 연동'
 P_NEW="- 연동을 켜면 구매자 문의에 팬톡 AI가 답하며, 이를 위해 주문 정보를 조회합니다.\n- 답변 생성을 위해 외부 AI 서비스에 일부 정보가 국외로 전달될 수 있습니다.\n- 연동을 끄면 조회·처리가 즉시 중단됩니다."
 scr001={"id":"bp-set","tab":T1,"title":T1,"menuPath":"환경설정 > 연동설정 > 팬톡 AI 연동","kind":"new","intro":["판매자가 팬톡 AI 연동을 켜는 화면과, [사용함] 선택 시 뜨는 동의 창",{"t":"블로그페이 설정 화면 제외 요청이 있었으나 현재 양쪽에 있음. 이 구조로 진행해도 되는지 확인 필요함","warn":True}],
  "devices":{"pc":{"states":[
-  {"id":"default","label":"팬톡 AI 연동","image":S('a-scr001'),"marks":[dict(m,pin='right') for m in mk('a-scr001',{1:'consent'})],
+  {"id":"default","label":"기본 화면","image":S('a-scr001'),"marks":[dict(m,pin='right') for m in mk('a-scr001',{1:'consent'})],
    "annotations":[
     {"n":1,"title":"팬톡 AI 연동 사용","lines":["약관 미동의 상태에서 [사용함] 선택 시 팬톡 AI 연동 동의 팝업 노출"],"opens":"consent"},
     {"n":2,"title":"버튼 - 동의 내용 보기","lines":[GOTO("동의한 판본의 서비스 이용약관","default")]},
     {"n":3,"title":"버튼 - 팬톡 설정 열기","lines":["클릭 시 팬톡에서 블로그페이 상점 연결 화면 노출",{"t":"클릭 시 이동 → ","go":{"sheet":"seller","state":"default","label":"블로그페이 상점 연결"}}]}]},
-  {"id":"consent","label":"팬톡 AI 연동 동의","image":S('a-scr002'),"marks":[dict(m,pin='right') for m in mk('a-scr002')],
+  {"id":"consent","label":"동의 창","image":S('a-scr002'),"marks":[dict(m,pin='right') for m in mk('a-scr002')],
    "annotations":[
     {"n":1,"title":"안내 문구","lines":[cp("안내 문구",P_NEW)]},
     {"n":2,"title":"전문 보기","lines":[GOTO("서비스 이용약관","default")]},
@@ -25,7 +25,7 @@ scr001={"id":"bp-set","tab":T1,"title":T1,"menuPath":"환경설정 > 연동설�
  "blocks":{
   }}
 
-bp_terms={"id":"bp-terms","tab":"이용약관","title":"팬톡 AI 상담 연동 서비스 이용약관","menuPath":"환경설정 > 연동설정 > 팬톡 AI 연동 > 동의 창 [전문보기]","kind":"new","intro":[],
+bp_terms={"id":"bp-terms","tab":"서비스 이용약관","title":"팬톡 AI 상담 연동 서비스 이용약관","menuPath":"환경설정 > 연동설정 > 팬톡 AI 연동 > 동의 창 [전문보기]","kind":"new","intro":[],
  "devices":{"pc":{"states":[
   {"id":"default","label":"서비스 이용약관","html":"pages/bp-terms.html", "css": "pages/page.css"}
   ]},"mobile":None},  # 관리자 비밀번호 보관 동의(가안, pages/bp-pw.html)는 기획서에서 숨김
@@ -48,7 +48,7 @@ bp_priv={"id":"bp-privacy","tab":"개인정보처리방침","title":"블로그�
 
 
 T3='블로그페이 상점 연결'
-scr003={"id":"seller","tab":T3,"title":T3,"menuPath":"팬톡 > 블로그페이 상점 연결 (fantalk.im/start/blogpay)","kind":"extend","intro":["관리자 비밀번호 보관 동의 항목 삭제 필요"],
+scr003={"id":"seller","tab":"상점 연결","title":T3,"menuPath":"팬톡 > 블로그페이 상점 연결 (fantalk.im/start/blogpay)","kind":"extend","intro":["관리자 비밀번호 보관 동의 항목 삭제 필요"],
  "devices":{"pc":None,"mobile":{"states":[{"id":"default","label":"상점 연결","image":S('f-scr003'),"marks":mk('f-scr003')}]}},
  "annotations":[
   {"n":1,"title":"관리자 비밀번호 보관 동의 [팬톡]","lines":["API 연동 이후에는 관리자 비밀번호를 수집하지 않도록 약관에 정의함",{"t":"참고 : ","go":{"sheet":"bp-terms","n":3,"label":"이용약관 3번"}},"연동 이후 이 동의 항목 삭제 필요"]}],
@@ -58,7 +58,7 @@ T8='고객 대화·본인 확인'
 MP="블로그페이 판매몰 > 상점 대화 링크 > 팬톡 챗봇"
 CONF_ST=lambda case: {"id":"confirm","label":"실행 전 확인","image":S(f'f-chat-{case}-confirm'),"marks":mk(f'f-chat-{case}-confirm'),
  "annotations":[{"n":1,"title":"실행 전 확인 카드","lines":["처리 전 요청 내용을 확인하는 카드 노출, [확인 후 실행] 클릭 시에만 처리",{"t":"참고 : ","go":{"sheet":"bp-terms","n":1,"label":"이용약관 제3조 ②"}}]}]}
-scr008a={"id":"buyer-a","tab":"체크 동의","title":T8,"menuPath":MP,"kind":"extend","intro":[],
+scr008a={"id":"buyer-a","tab":T8,"title":T8,"menuPath":MP,"kind":"extend","intro":[],
  "devices":{"pc":None,"mobile":{"states":[
   {"id":"default","label":"본인 확인·동의","image":S('f-chat-a-otp'),"marks":[dict(m,pin='right') if m['n']==3 else m for m in mk('f-chat-a-otp',{3:'popup'})]},
   {"id":"popup","label":"상세 고지 팝업","image":S('f-chat-a-popup'),"marks":mk('f-chat-a-popup'),
@@ -74,26 +74,26 @@ scr008a={"id":"buyer-a","tab":"체크 동의","title":T8,"menuPath":MP,"kind":"e
  "blocks":{}}
 
 
-shop_terms={"id":"shop-terms","tab":"이용약관","title":"상점 이용약관","menuPath":"쇼핑몰 > 하단 이용약관 (/userpage/agree_detail)","kind":"extend",
+shop_terms={"id":"shop-terms","tab":"상점 이용약관","title":"상점 이용약관","menuPath":"쇼핑몰 > 하단 이용약관 (/userpage/agree_detail)","kind":"extend",
  "intro":["추가된 약관 내용은 노란색으로 하이라이트함"],
- "devices":{"pc":{"states":[{"id":"default","label":"이용약관","html":"pages/shop-terms.html", "css": "pages/page.css"}]},"mobile":None},
+ "devices":{"pc":{"states":[{"id":"default","label":"상점 이용약관","html":"pages/shop-terms.html", "css": "pages/page.css"}]},"mobile":None},
  "annotations":[],
  "blocks":{}}
-shop_priv={"id":"shop-privacy","tab":"개인정보처리방침","title":"상점 개인정보처리방침","menuPath":"쇼핑몰 > 하단 개인정보처리방침 (/userpage/agree_detail1)","kind":"extend","intro":["추가된 약관 내용은 노란색으로 하이라이트함"],
- "devices":{"pc":{"states":[{"id":"default","label":"개인정보처리방침","html":"pages/shop-privacy.html", "css": "pages/page.css"}]},"mobile":None},
+shop_priv={"id":"shop-privacy","tab":"상점 개인정보처리방침","title":"상점 개인정보처리방침","menuPath":"쇼핑몰 > 하단 개인정보처리방침 (/userpage/agree_detail1)","kind":"extend","intro":["추가된 약관 내용은 노란색으로 하이라이트함"],
+ "devices":{"pc":{"states":[{"id":"default","label":"상점 개인정보처리방침","html":"pages/shop-privacy.html", "css": "pages/page.css"}]},"mobile":None},
  "annotations":[
   {"n":"※","note":True,"title":"기본 방침 반영 [ISMS]","lines":["상점이 개인정보처리자이고 ㈜유디아이디가 수탁자라, AI 상담 사용 여부와 관계없이 위탁표·국외 이전 문구를 상점 기본 방침에 넣는 것으로 작성함","AI 상담을 쓰지 않는 상점 방침에도 위탁·국외 이전 문구가 노출되는 것이 문제없는지 확인 필요","국외 이전을 상점이 자기 방침에 공개하는 것이 맞는지 확인 필요"]},
   {"n":1,"title":"국외 이전 [팬톡]","lines":["이전 국가, 업체별 보관기간 확인 필요"]}],
  "blocks":{}}
-shop_chapter={"id":"ch-shop","title":"블로그페이 쇼핑몰 (구매자 약관)","icon":"book","sheets":[shop_terms,shop_priv]}
+shop_chapter={"id":"ch-shop","title":"블로그페이 쇼핑몰 (구매자)","icon":"book","sheets":[shop_terms,shop_priv]}
 
 spec={"title":"팬톡 AI 연동 약관 고지","version":"1.0","date":"2026-12-07",
  "revisions":[{"version":"v1.0","date":"2026-12-07","reason":"-","changes":"최초 작성","author":"최수빈","reviewer":"-"}],
  "chapters":[
   {"id":"overview","title":"개요","icon":"grid","sheets":[{"id":"overview-doc","type":"document","title":"개요","sections":[{"title":"개정이력","kind":"revisions","open":True},{"title":"적용 기준","kind":"html","htmlFile":"policy/ov-summary.html","open":False},{"title":"ISMS 확인 필요 항목","kind":"html","htmlFile":"policy/ov-isms.html","open":True}]}]},
-  {"id":"ch-bp","title":"블로그페이 관리자 (판매자 동의)","icon":"layout","sheets":[scr001,bp_terms]},
-  {"id":"ch-bppriv","title":"블로그페이 개인정보처리방침","icon":"shield","sheets":[bp_priv]},
+  {"id":"ch-bp","title":"블로그페이 관리자 (판매자)","icon":"layout","sheets":[scr001,bp_terms]},
+  {"id":"ch-bppriv","title":"블로그페이 개인정보처리방침 (판매자)","icon":"shield","sheets":[bp_priv]},
   shop_chapter,
   {"id":"ch-seller","title":"팬톡 상점 연결 (판매자)","icon":"link","sheets":[scr003]},
-  {"id":"ch-buyer","title":"팬톡 챗봇 (구매자 상담)","icon":"phone","sheets":[scr008a]}]}
+  {"id":"ch-buyer","title":"팬톡 챗봇 (구매자)","icon":"phone","sheets":[scr008a]}]}
 json.dump(spec,open('v1.0/spec.json','w'),ensure_ascii=False,indent=1);print('ok')

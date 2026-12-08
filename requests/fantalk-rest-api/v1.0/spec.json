@@ -46,7 +46,7 @@
   },
   {
    "id": "ch-bp",
-   "title": "블로그페이 관리자 (판매자 동의)",
+   "title": "블로그페이 관리자 (판매자)",
    "icon": "layout",
    "sheets": [
     {
@@ -67,7 +67,7 @@
        "states": [
         {
          "id": "default",
-         "label": "팬톡 AI 연동",
+         "label": "기본 화면",
          "image": "screens/a-scr001.webp",
          "marks": [
           {
@@ -138,7 +138,7 @@
         },
         {
          "id": "consent",
-         "label": "팬톡 AI 연동 동의",
+         "label": "동의 창",
          "image": "screens/a-scr002.webp",
          "marks": [
           {
@@ -217,7 +217,7 @@
     },
     {
      "id": "bp-terms",
-     "tab": "이용약관",
+     "tab": "서비스 이용약관",
      "title": "팬톡 AI 상담 연동 서비스 이용약관",
      "menuPath": "환경설정 > 연동설정 > 팬톡 AI 연동 > 동의 창 [전문보기]",
      "kind": "new",
@@ -315,7 +315,7 @@
   },
   {
    "id": "ch-bppriv",
-   "title": "블로그페이 개인정보처리방침",
+   "title": "블로그페이 개인정보처리방침 (판매자)",
    "icon": "shield",
    "sheets": [
     {
@@ -363,12 +363,12 @@
   },
   {
    "id": "ch-shop",
-   "title": "블로그페이 쇼핑몰 (구매자 약관)",
+   "title": "블로그페이 쇼핑몰 (구매자)",
    "icon": "book",
    "sheets": [
     {
      "id": "shop-terms",
-     "tab": "이용약관",
+     "tab": "상점 이용약관",
      "title": "상점 이용약관",
      "menuPath": "쇼핑몰 > 하단 이용약관 (/userpage/agree_detail)",
      "kind": "extend",
@@ -380,7 +380,7 @@
        "states": [
         {
          "id": "default",
-         "label": "이용약관",
+         "label": "상점 이용약관",
          "html": "pages/shop-terms.html",
          "css": "pages/page.css"
         }
@@ -393,7 +393,7 @@
     },
     {
      "id": "shop-privacy",
-     "tab": "개인정보처리방침",
+     "tab": "상점 개인정보처리방침",
      "title": "상점 개인정보처리방침",
      "menuPath": "쇼핑몰 > 하단 개인정보처리방침 (/userpage/agree_detail1)",
      "kind": "extend",
@@ -405,7 +405,7 @@
        "states": [
         {
          "id": "default",
-         "label": "개인정보처리방침",
+         "label": "상점 개인정보처리방침",
          "html": "pages/shop-privacy.html",
          "css": "pages/page.css"
         }
@@ -443,7 +443,7 @@
    "sheets": [
     {
      "id": "seller",
-     "tab": "블로그페이 상점 연결",
+     "tab": "상점 연결",
      "title": "블로그페이 상점 연결",
      "menuPath": "팬톡 > 블로그페이 상점 연결 (fantalk.im/start/blogpay)",
      "kind": "extend",
@@ -495,12 +495,12 @@
   },
   {
    "id": "ch-buyer",
-   "title": "팬톡 챗봇 (구매자 상담)",
+   "title": "팬톡 챗봇 (구매자)",
    "icon": "phone",
    "sheets": [
     {
      "id": "buyer-a",
-     "tab": "체크 동의",
+     "tab": "고객 대화·본인 확인",
      "title": "고객 대화·본인 확인",
      "menuPath": "블로그페이 판매몰 > 상점 대화 링크 > 팬톡 챗봇",
      "kind": "extend",
