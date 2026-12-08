@@ -82,7 +82,7 @@ shop_terms={"id":"shop-terms","tab":"상점 이용약관","title":"상점 이용
 shop_priv={"id":"shop-privacy","tab":"상점 개인정보처리방침","title":"상점 개인정보처리방침","menuPath":"쇼핑몰 > 하단 개인정보처리방침 (/userpage/agree_detail1)","kind":"extend","intro":["추가된 약관 내용은 노란색으로 하이라이트함"],
  "devices":{"pc":{"states":[{"id":"default","label":"상점 개인정보처리방침","html":"pages/shop-privacy.html", "css": "pages/page.css"}]},"mobile":None},
  "annotations":[
-  {"n":1,"title":"기본 방침 반영 [ISMS]","lines":["상점이 개인정보처리자이고 ㈜유디아이디가 수탁자라, AI 상담 사용 여부와 관계없이 위탁표·국외 이전 문구를 상점 기본 방침에 넣는 것으로 작성함","AI 상담을 쓰지 않는 상점 방침에도 위탁·국외 이전 문구가 노출되는 것이 문제없는지 확인 필요","국외 이전을 상점이 자기 방침에 공개하는 것이 맞는지 확인 필요"]},
+  {"n":1,"title":"기본 방침 반영 [ISMS]","lines":["상점이 개인정보처리자이고 ㈜유디아이디가 수탁자라, AI 상담 사용 여부와 관계없이 **제5조 위탁표의 AI 상담·AI 답변 생성 행**과 **제5조의2 국외 이전 문구**를 상점 기본 방침에 넣는 것으로 작성함","AI 상담을 쓰지 않는 상점 방침에도 이 위탁·국외 이전 문구가 노출되는 것이 문제없는지 확인 필요","국외 이전을 상점이 자기 방침에 공개하는 것이 맞는지 확인 필요"]},
   {"n":2,"title":"국외 이전 [팬톡]","lines":["이전 국가, 업체별 보관기간 확인 필요"]}],
  "blocks":{}}
 shop_chapter={"id":"ch-shop","title":"블로그페이 쇼핑몰 (구매자)","icon":"book","sheets":[shop_terms,shop_priv]}
