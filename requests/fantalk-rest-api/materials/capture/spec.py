@@ -9,8 +9,12 @@ GOTO=lambda label,state: {"t":"클릭 시 이동 → ","go":{"sheet":"bp-terms",
 
 T1='팬톡 AI 연동'
 P_NEW="- 연동을 켜면 구매자 문의에 팬톡 AI가 답하며, 이를 위해 주문 정보를 조회합니다.\n- 답변 생성을 위해 외부 AI 서비스에 일부 정보가 국외로 전달될 수 있습니다.\n- 연동을 끄면 조회·처리가 즉시 중단됩니다."
-scr001={"id":"bp-set","tab":T1,"title":T1,"menuPath":"환경설정 > 연동설정 > 팬톡 AI 연동","kind":"new","intro":["판매자가 팬톡 AI 연동을 켤 때 뜨는 동의 창",{"t":"블로그페이 설정 화면 제외 요청이 있었으나 현재 양쪽에 있음. 이 구조로 진행해도 되는지 확인 필요함","warn":True}],
+scr001={"id":"bp-set","tab":T1,"title":T1,"menuPath":"환경설정 > 연동설정 > 팬톡 AI 연동","kind":"new","intro":["판매자가 팬톡 AI 연동을 켜는 화면과, [사용함] 선택 시 뜨는 동의 창",{"t":"블로그페이 설정 화면 제외 요청이 있었으나 현재 양쪽에 있음. 이 구조로 진행해도 되는지 확인 필요함","warn":True}],
  "devices":{"pc":{"states":[
+  {"id":"default","label":"팬톡 AI 연동","image":S('a-scr001'),"marks":[dict(m,pin='right') for m in mk('a-scr001',{1:'consent'})],
+   "annotations":[
+    {"n":1,"title":"팬톡 AI 연동 사용","lines":["약관 미동의 상태에서 [사용함] 선택 시 팬톡 AI 연동 동의 팝업 노출"],"opens":"consent"},
+    {"n":2,"title":"버튼 - 동의 내용 보기","lines":[GOTO("동의한 판본의 서비스 이용약관","default")]}]},
   {"id":"consent","label":"팬톡 AI 연동 동의","image":S('a-scr002'),"marks":[dict(m,pin='right') for m in mk('a-scr002')],
    "annotations":[
     {"n":1,"title":"안내 문구","lines":[cp("안내 문구",P_NEW)]},
