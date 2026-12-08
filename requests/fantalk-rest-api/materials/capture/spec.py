@@ -14,7 +14,8 @@ scr001={"id":"bp-set","tab":T1,"title":T1,"menuPath":"환경설정 > 연동설�
   {"id":"default","label":"팬톡 AI 연동","image":S('a-scr001'),"marks":[dict(m,pin='right') for m in mk('a-scr001',{1:'consent'})],
    "annotations":[
     {"n":1,"title":"팬톡 AI 연동 사용","lines":["약관 미동의 상태에서 [사용함] 선택 시 팬톡 AI 연동 동의 팝업 노출"],"opens":"consent"},
-    {"n":2,"title":"버튼 - 동의 내용 보기","lines":[GOTO("동의한 판본의 서비스 이용약관","default")]}]},
+    {"n":2,"title":"버튼 - 동의 내용 보기","lines":[GOTO("동의한 판본의 서비스 이용약관","default")]},
+    {"n":3,"title":"버튼 - 팬톡 설정 열기","lines":["클릭 시 팬톡에서 블로그페이 상점 연결 화면 노출",{"t":"클릭 시 이동 → ","go":{"sheet":"seller","state":"default","label":"블로그페이 상점 연결"}}]}]},
   {"id":"consent","label":"팬톡 AI 연동 동의","image":S('a-scr002'),"marks":[dict(m,pin='right') for m in mk('a-scr002')],
    "annotations":[
     {"n":1,"title":"안내 문구","lines":[cp("안내 문구",P_NEW)]},
