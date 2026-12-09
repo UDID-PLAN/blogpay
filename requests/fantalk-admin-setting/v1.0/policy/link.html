@@ -1,17 +1,18 @@
 <div class="plist">
 <div class="plist-row"><span class="plist-k">연동 흐름</span><div class="plist-v">[연동하기] → 이용약관 동의 → 팬톡 쇼핑몰 연결(계정 생성 또는 로그인) → 연동완료 순으로 진행함</div></div>
-<div class="plist-row"><span class="plist-k">연동 상태 노출</span><div class="plist-v"><strong>미연동</strong>은 연동 상태 행만 노출하고, <strong>연동완료</strong> 후 웹챗 주소·AI응대 설정·주문 문의 기본 설정·주문 문의 처리 방식 설정을 노출함</div></div>
+<div class="plist-row"><span class="plist-k">연동 상태 노출</span><div class="plist-v"><strong>미연동</strong>은 연동 상태 행만 노출하고, <strong>연동완료</strong> 후 웹챗 주소·AI응대 설정·주문 문의 설정을 노출함</div></div>
 <div class="plist-row"><span class="plist-k">연동 이력 노출</span><div class="plist-v">연동 일시만 노출하고 동의 판본·동의 일시·동의자·수정자는 노출하지 않음</div></div>
 <div class="plist-row"><span class="plist-k">웹챗 주소</span><div class="plist-v">쇼핑몰당 1개이며 수정 불가함. 구매자에게 전달하는 용도로 [링크 복사]만 제공함</div></div>
 <div class="plist-row"><span class="plist-k">AI응대 설정</span><div class="plist-v">챗봇 응대 방식, 상담원 연결, 챗봇 화면 설정은 <strong>팬톡 설정을 따르고</strong> 변경은 팬톡 대시보드에서만 함. 모든 문의는 팬톡 응대 대시보드에서 확인하고, 팬톡AI가 응답하지 못하는 문의는 상담원이 직접 답변함</div></div>
-<div class="plist-row"><span class="plist-k">승인·거절 기한</span><div class="plist-v">판매자 확인 후 처리로 접수된 요청을 승인 또는 거절해야 하는 시간이며 시간 단위로 입력함. 운영시간 기준으로 계산함(우선 제안)</div></div>
-<div class="plist-row"><span class="plist-k">연동 해제</span><div class="plist-v">확인 알림에서 [확인] 시 구매자 응대와 주문 조회·처리가 중단되고 이용약관 동의가 철회됨. <strong>설정된 모든 설정값(승인·거절 기한, 유형별 처리 방식)은 초기화</strong>됨. 진행 중인 요청은 API가 종료되므로 <strong>일반 상담 유형으로 전환</strong>되며, 해제 후 <strong>신규 요청은 접수할 수 없음</strong>. 재연동 시 동의와 쇼핑몰 연결을 다시 진행하고 설정은 기본값에서 시작함</div></div>
+<div class="plist-row"><span class="plist-k">처리 방식</span><div class="plist-v">스위치로 <strong>개별 수동 처리</strong>와 <strong>AI 자동 처리</strong> 중 1개를 선택함(기본값 개별 수동 처리). AI 자동 처리를 선택하면 <strong>모든 API 요청이 판매자 확인 없이 AI에 의해 자동 처리</strong>되며, 처리기간과 유형별 처리 방식 설정은 노출하지 않음</div></div>
+<div class="plist-row"><span class="plist-k">처리기간</span><div class="plist-v">개별 수동 처리에서 접수된 요청을 승인 또는 거절해야 하는 시간이며 10분·20분·30분·1시간·2시간·3시간·4시간 중 선택함(기본값 30분). 운영시간 기준으로 계산함(우선 제안)</div></div>
+<div class="plist-row"><span class="plist-k">연동 해제</span><div class="plist-v">확인 알림에서 [확인] 시 구매자 응대와 주문 조회·처리가 중단되고 이용약관 동의가 철회됨. <strong>설정된 모든 설정값(처리 방식, 처리기간, 유형별 처리 방식)은 초기화</strong>됨. 진행 중인 요청은 API가 종료되므로 <strong>일반 상담 유형으로 전환</strong>되며, 해제 후 <strong>신규 요청은 접수할 수 없음</strong>. 재연동 시 동의와 쇼핑몰 연결을 다시 진행하고 설정은 기본값에서 시작함</div></div>
 </div>
 <div class="table-wrap"><table class="ptable">
 <colgroup><col class="c-k"><col><col></colgroup>
 <thead><tr><th>구분</th><th>내용</th><th>비고</th></tr></thead>
 <tbody>
-<tr><th>처리 방식</th>
+<tr><th>유형별 처리 방식</th>
 <td><ul>
 <li><strong>처리 안 함</strong>: 팬톡AI상담이 해당 구매자 요청을 처리하지 않음</li>
 <li><strong>판매자 확인 후 처리</strong>: 구매자 요청을 접수해 [요청처리] 탭에 등록하고, 판매자가 승인 또는 거절함</li>
