@@ -115,8 +115,8 @@ export function renderSpec(spec, { dir, fail, warn }) {
     const KIND = { new: { label: '신설', tone: 'blue' }, extend: { label: '확장', tone: 'violet' } };
     if (sh.kind && !KIND[sh.kind]) fail(`sheet.kind는 new(신설) 또는 extend(확장)만 가능합니다: ${sh.kind}`);
     const kindTag = sh.kind ? badge(KIND[sh.kind]) : '';
-    const stateChips = (states) => {
-      const chip = (x, i) => `<button type="button" class="fchip${i === 0 ? ' active' : ''}" data-state-btn="${esc(x.id)}">${icon(x.icon)}${esc(x.label)}</button>`;
+    const stateChips = (states, dv) => {
+      const chip = (x, i) => `<button type="button" class="fchip${i === 0 ? ' active' : ''}" data-state-btn="${esc(x.id)}" data-state-dev="${dv}">${icon(x.icon)}${esc(x.label)}</button>`;
       const out = [];
       for (let i = 0; i < states.length; i++) {
         const g = states[i].group;
@@ -124,12 +124,12 @@ export function renderSpec(spec, { dir, fail, warn }) {
         const idx = [];
         while (i < states.length && states[i].group === g) { idx.push(i); i++; }
         i--;
-        out.push(`<span class="menu" data-menu="${esc(g)}"><button type="button" class="fchip menu-btn" data-menu-btn="${esc(g)}" aria-haspopup="true">${icon('bell')}<span class="menu-label">${esc(g)} ▾</span></button><span class="menu-list" hidden>${idx.map((k) => `<button type="button" class="fchip" data-state-btn="${esc(states[k].id)}" data-menu-label="${esc(states[k].label)}">${esc(states[k].label)}</button>`).join('')}</span></span>`);
+        out.push(`<span class="menu" data-menu="${esc(g)}"><button type="button" class="fchip menu-btn" data-menu-btn="${esc(g)}" aria-haspopup="true">${icon('bell')}<span class="menu-label">${esc(g)} ▾</span></button><span class="menu-list" hidden>${idx.map((k) => `<button type="button" class="fchip" data-state-btn="${esc(states[k].id)}" data-state-dev="${dv}" data-menu-label="${esc(states[k].label)}">${esc(states[k].label)}</button>`).join('')}</span></span>`);
       }
       return out.join('');
     };
     const tools = `<div class="stage-tools">
-<div class="seg" role="group" aria-label="화면 상태">${stateChips(devs[d0]?.states || [])}</div>
+${keys.filter((k) => devs[k]).map((k) => `<div class="seg" role="group" aria-label="화면 상태" data-seg-dev="${k}"${k === d0 ? '' : ' hidden'}>${stateChips(devs[k].states || [], k)}</div>`).join('')}
 <div class="seg dev" role="group" aria-label="디바이스">${keys.map((k) => `<button type="button" class="fchip${k === d0 ? ' active' : ''}" data-dev-btn="${k}"${devs[k] ? '' : ` disabled title="${k === 'pc' ? 'PC' : '모바일'} 화면 없음"`}>${icon(k === 'pc' ? 'monitor' : 'phone')}${k === 'pc' ? 'PC 화면' : '모바일 화면'}</button>`).join('')}</div></div>`;
     const allStates = keys.filter((k) => devs[k]).flatMap((k) => devs[k].states);
     const targets = new Set(allStates.flatMap((x) => [x.id, ...(x.overlays || []).map((o) => o.id)]));
@@ -233,7 +233,7 @@ $('.spec-chapter').forEach(function(ch){
     var act=function(sel,attr,def){var e=$(sel+'.active',sh)[0];return e?e.getAttribute(attr):def;};
     function mk(){var r=$('.mark,.annos > li:not(.note)',sh);$('.page-html',sh).forEach(function(h){if(h.shadowRoot)r=r.concat([].slice.call(h.shadowRoot.querySelectorAll('.mark')));});return r;}
     var dev=act('[data-dev-btn]','data-dev-btn','pc'),st=act('[data-state-btn]','data-state-btn',''),sel=null;
-    function show(){$('.spec-view',sh).forEach(function(v){v.classList.toggle('on',v.getAttribute('data-dev')===dev&&v.getAttribute('data-state')===st);});$('.viewport',sh).forEach(function(v){v.setAttribute('data-dev',dev);});$('[data-menu]',sh).forEach(function(m){var a=$('[data-state-btn].active',m)[0],mb=$('.menu-btn',m)[0];mb.classList.toggle('active',!!a);$('.menu-label',mb)[0].textContent=m.getAttribute('data-menu')+(a?' · '+a.getAttribute('data-menu-label'):'')+' ▾';$('.menu-list',m)[0].hidden=true;});$('.ovl',sh).forEach(function(o){o.hidden=true;});$('.mark,.annos > li:not(.note)',sh).forEach(function(e){e.classList.remove('sel','hot');});sel=null;var own=$('.annos[data-for="'+st+'"]',sh)[0];$('.annos',sh).forEach(function(o){o.classList.toggle('on',own?o===own:o.getAttribute('data-for')==='*');});resetCase();}
+    function show(){$('[data-seg-dev]',sh).forEach(function(g){g.hidden=g.getAttribute('data-seg-dev')!==dev;});$('.spec-view',sh).forEach(function(v){v.classList.toggle('on',v.getAttribute('data-dev')===dev&&v.getAttribute('data-state')===st);});$('.viewport',sh).forEach(function(v){v.setAttribute('data-dev',dev);});$('[data-menu]',sh).forEach(function(m){var a=$('[data-state-btn].active',m)[0],mb=$('.menu-btn',m)[0];mb.classList.toggle('active',!!a);$('.menu-label',mb)[0].textContent=m.getAttribute('data-menu')+(a?' · '+a.getAttribute('data-menu-label'):'')+' ▾';$('.menu-list',m)[0].hidden=true;});$('.ovl',sh).forEach(function(o){o.hidden=true;});$('.mark,.annos > li:not(.note)',sh).forEach(function(e){e.classList.remove('sel','hot');});sel=null;var own=$('.annos[data-for="'+st+'"]',sh)[0];$('.annos',sh).forEach(function(o){o.classList.toggle('on',own?o===own:o.getAttribute('data-for')==='*');});resetCase();}
     var caseN=null,caseNs=[];
     function resetCase(){caseN=null;caseNs=[];$('.canvas img[data-orig]',sh).forEach(function(i){i.src=i.getAttribute('data-orig');});$('.canvas .cm',sh).forEach(function(m){m.remove();});$('.canvas',sh).forEach(function(c){c.classList.remove('case-on');});$('.cases',sh).forEach(function(g){$('[data-case]',g).forEach(function(b,i){b.classList.toggle('active',i===0);});});}
     $('[data-case]',sh).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var v=$('.spec-view.on',sh)[0];if(!v)return;var n=b.getAttribute('data-case-n');resetCase();var im=$('.canvas > img',v)[0],cv=$('.canvas',v)[0];if(!im.getAttribute('data-orig'))im.setAttribute('data-orig',im.src);var mob=v.getAttribute('data-dev')==='mobile',src=(mob&&b.getAttribute('data-case-m'))||b.getAttribute('data-case');
@@ -242,8 +242,9 @@ $('.spec-chapter').forEach(function(ch){
     // 케이스 전환 중 다른 번호를 누르면 기본 화면으로 돌아간 뒤 해당 번호로 이동
     function pickN(n,fromMark){if(caseN&&n!==caseN&&caseNs.indexOf(n)<0)resetCase();focus(n,fromMark);}
     show();
-    $('[data-dev-btn]',sh).forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;dev=b.getAttribute('data-dev-btn');pick($('[data-dev-btn]',sh),b);show();});});
-    $('[data-state-btn]',sh).forEach(function(b){b.addEventListener('click',function(){st=b.getAttribute('data-state-btn');pick($('[data-state-btn]',sh),b);show();});});
+    function setDev(d){dev=d;$('[data-dev-btn]',sh).forEach(function(x){x.classList.toggle('active',x.getAttribute('data-dev-btn')===d);});}
+    $('[data-dev-btn]',sh).forEach(function(b){b.addEventListener('click',function(){if(b.disabled)return;setDev(b.getAttribute('data-dev-btn'));var sg=$('[data-seg-dev="'+dev+'"]',sh)[0];if(sg){var same=$('[data-state-btn="'+st+'"]',sg)[0];if(same){pick($('[data-state-btn]',sg),same);}st=($('[data-state-btn].active',sg)[0]||same||{getAttribute:function(){return st;}}).getAttribute('data-state-btn');}show();});});
+    $('[data-state-btn]',sh).forEach(function(b){b.addEventListener('click',function(){var bd=b.getAttribute('data-state-dev');if(bd&&bd!==dev)setDev(bd);st=b.getAttribute('data-state-btn');pick($('[data-state-btn]',b.closest('.seg')||sh),b);show();});});
     $('.menu-btn',sh).forEach(function(g){g.addEventListener('click',function(e){e.stopPropagation();var l=g.parentNode.querySelector('.menu-list');var h=l.hidden;$('.menu-list').forEach(function(x){x.hidden=true;});l.hidden=!h;});});
     function ovl(id,on){$('.spec-view.on .ovl',sh).forEach(function(o){if(o.getAttribute('data-ovl')===id)o.hidden=!on;});}
     $('.ovl',sh).forEach(function(o){o.addEventListener('click',function(){o.hidden=true;});});
@@ -260,7 +261,7 @@ $('.spec-chapter').forEach(function(ch){
     $('[data-panel-btn]',sh).forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-panel-btn'),was=b.classList.contains('active');
       $('[data-panel-btn]',sh).forEach(function(x){x.classList.remove('active');x.setAttribute('aria-expanded','false');});$('.spec-drawer',sh).forEach(function(d){d.classList.remove('on');});
       if(!was){b.classList.add('active');b.setAttribute('aria-expanded','true');$('.spec-drawer[data-panel="'+k+'"]',sh).forEach(function(d){d.classList.add('on');});}PANEL=was?null:k;});});
-    GO[sh.getAttribute('data-sheet')]=function(state,n,open,noflow){if(state){var sb=$('[data-state-btn="'+state+'"]',sh)[0];if(sb)sb.click();}clearSel();if(n)focus(String(n),true);if(open)ovl(open,true);var fb=noflow?null:$('[data-panel-btn="flow"]',sh)[0];if(fb&&!fb.disabled&&!fb.classList.contains('active'))fb.click();};
+    GO[sh.getAttribute('data-sheet')]=function(state,n,open,noflow){if(state){var sbs=$('[data-state-btn="'+state+'"]',sh),sb=sbs.filter(function(x){return x.getAttribute('data-state-dev')===dev;})[0]||sbs[0];if(sb)sb.click();}clearSel();if(n)focus(String(n),true);if(open)ovl(open,true);var fb=noflow?null:$('[data-panel-btn="flow"]',sh)[0];if(fb&&!fb.disabled&&!fb.classList.contains('active'))fb.click();};
   });
 });
 document.addEventListener('click',function(){$('.menu-list').forEach(function(x){x.hidden=true;});});

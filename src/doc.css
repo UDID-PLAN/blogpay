@@ -382,6 +382,7 @@ body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
 .stage-zoom { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
 .step-row { padding-bottom: 0; }
 .seg { display: inline-flex; align-items: center; gap: var(--sp-1); }
+.seg[hidden] { display: none; }
 .seg .fchip[disabled] { color: var(--faint); background: var(--hairline-soft); cursor: not-allowed; }
 .stage-tools .fchip, .menu-btn { gap: var(--sp-1); }
 .seg.dev { gap: 0; padding: var(--sp-1); border: var(--bw) solid var(--hairline); border-radius: var(--radius-full); background: var(--hairline-soft); }

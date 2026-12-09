@@ -1552,19 +1552,86 @@
     },
     {
      "id": "buyer-chat",
-     "tab": "구매자 웹챗",
-     "title": "구매자 웹챗 개인정보 동의 및 본인 확인",
-     "menuPath": "팬톡 > 구매자 웹챗 · fantalk.im/embed/chat-widget",
+     "tab": "쇼핑몰 챗봇",
+     "title": "쇼핑몰 구매자 챗봇",
+     "menuPath": "쇼핑몰 > 쇼핑몰 챗봇 · fantalk.im/embed/chat-widget",
      "kind": "extend",
      "intro": [
-      "블로그페이 팬톡 연동 쇼핑몰의 구매자가 웹챗에 진입하면 개인정보 수집·이용에 동의하고, 주문 문의 시 주문자 본인 확인을 거치는 화면"
+      "팬톡이 연동된 쇼핑몰에서 구매자가 챗봇에 진입해 개인정보 수집·이용에 동의하고, 주문 문의 시 주문자 본인 확인을 거치는 화면"
      ],
      "devices": {
-      "pc": null,
+      "pc": {
+       "states": [
+        {
+         "id": "shop",
+         "label": "팬톡 연동완료",
+         "image": "screens/f-shop-p.webp",
+         "marks": [
+          {
+           "n": 1,
+           "x": 85.76,
+           "y": 75.38,
+           "w": 3.71,
+           "h": 6.47
+          }
+         ],
+         "annotations": [
+          {
+           "n": 1,
+           "title": "버튼 - 팬톡 챗봇",
+           "lines": [
+            "팬톡 연동완료 시 쇼핑몰 화면에 노출",
+            "클릭 시 쇼핑몰 챗봇 노출",
+            {
+             "t": "노출 화면 → ",
+             "go": {
+              "sheet": "buyer-chat",
+              "state": "consent",
+              "label": "개인정보 수집·이용 동의"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
       "mobile": {
        "states": [
         {
-         "id": "default",
+         "id": "shop",
+         "label": "팬톡 연동완료",
+         "image": "screens/f-shop-m.webp",
+         "marks": [
+          {
+           "n": 1,
+           "x": 81.95,
+           "y": 81.17,
+           "w": 10.73,
+           "h": 5.15
+          }
+         ],
+         "annotations": [
+          {
+           "n": 1,
+           "title": "버튼 - 팬톡 챗봇",
+           "lines": [
+            "팬톡 연동완료 시 쇼핑몰 화면에 노출",
+            "클릭 시 쇼핑몰 챗봇 노출",
+            {
+             "t": "노출 화면 → ",
+             "go": {
+              "sheet": "buyer-chat",
+              "state": "consent",
+              "label": "개인정보 수집·이용 동의"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "consent",
          "label": "개인정보 수집·이용 동의",
          "image": "screens/f-chat-consent.webp",
          "marks": [
@@ -1581,14 +1648,14 @@
            "n": 1,
            "title": "버튼 - 동의하고 시작",
            "lines": [
-            "블로그페이 팬톡 연동 쇼핑몰의 최초 화면(기본 화면)",
+            "블로그페이 팬톡 연동 쇼핑몰 챗봇의 최초 화면(기본 화면)",
             "클릭 시 개인정보 수집·이용 동의 처리 후 대화 시작",
             {
              "t": "시작 화면 → ",
              "go": {
               "sheet": "buyer-chat",
               "state": "verify",
-              "label": "구매자 대화 · 본인 확인"
+              "label": "구매자 대화"
              }
             }
            ]
@@ -1597,7 +1664,7 @@
         },
         {
          "id": "verify",
-         "label": "구매자 대화 · 본인 확인",
+         "label": "구매자 대화",
          "image": "screens/f-chat-verify.webp",
          "marks": [],
          "annotations": []
@@ -1610,9 +1677,15 @@
       "policyHtml": "policy/buyer.html",
       "flow": [
        {
+        "label": "팬톡 버튼 클릭",
+        "sheet": "buyer-chat",
+        "state": "shop",
+        "n": 1
+       },
+       {
         "label": "동의하고 시작",
         "sheet": "buyer-chat",
-        "state": "default",
+        "state": "consent",
         "n": 1
        }
       ],
