@@ -246,7 +246,6 @@ function cmdIndex() {
   const reqs = slugs.map((slug) => ({ slug, ...loadRequest(slug) }))
     .sort((a, b) => String(b.requestedAt).localeCompare(String(a.requestedAt)) || (b.no ?? 0) - (a.no ?? 0)); // 신규 요청이 위: 요청일 내림차순, 같은 날이면 번호(no)가 큰 순
 
-  const dayLabel = (d) => { const m = String(d || '').match(/^(\d{4})\.(\d{2})\.(\d{2})$/); if (!m) return d || '-'; return `${d} (${'일월화수목금토'[new Date(+m[1], +m[2] - 1, +m[3]).getDay()]})`; }; // 요청일 옆 요일
   const aLink = (l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`;
   const linkify = (t) => esc(t).replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>');
   const contentCell = (text) => {
@@ -312,7 +311,7 @@ function cmdIndex() {
 
     const q = esc([r.title, r.content, r.issue, r.requestedAt, r.project].join(' ')).toLowerCase();
     return `<tr data-status="${esc(r.status)}" data-project="${esc(r.project || '')}" data-q="${q}">
-  <td class="nowrap">${esc(dayLabel(r.requestedAt))}</td>
+  <td class="nowrap">${esc(r.requestedAt || '-')}</td>
   <td class="nowrap">${esc(r.issue || '-')}</td>
   <td>${projectTag(r.project)}</td>
   <td>${statusTag(r.status)}</td>
