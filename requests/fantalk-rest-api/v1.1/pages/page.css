@@ -21,3 +21,6 @@ p.mark.in { margin: -2px -8px 6px; padding: 2px 8px; }
 div.mark.in { margin: 4px -8px 8px; padding: 0 8px; }
 div.add { margin: 0 -8px 8px; padding: 0 8px; }
 .mark.in.add.hot, .mark.in.add.sel { background: var(--warning-soft); }
+.clause .doc-tbl.api-tbl td:first-child { width: 16%; }
+.doc-tbl.api-tbl th[colspan] { text-align: left; }
+.clause .doc-tbl.api-tbl td:last-child, .doc-tbl.api-tbl td:last-child { width: 14%; }
