@@ -20,6 +20,10 @@
     {
       "label": "팬톡 AI 대메뉴·3차수 처리 화면명세서",
       "url": "requests/fantalk-admin-setting/materials/blogpay-fantalk-ai.html"
+    },
+    {
+      "label": "관련 기획서: 팬톡 메뉴 구조 개편안 v1.0",
+      "url": "https://udid-plan.github.io/udid/requests/fantalk-menu-restructure/v1.0/fantalk-menu-restructure_v1.0.html"
     }
   ],
   "materials": [
