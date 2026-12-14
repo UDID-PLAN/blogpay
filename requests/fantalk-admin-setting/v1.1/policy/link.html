@@ -1,0 +1,31 @@
+<div class="plist">
+<div class="plist-row"><span class="plist-k">연동 사용</span><div class="plist-v">사용안함이면 팬톡의 조회·처리 API 요청을 즉시 403 (2203)으로 거절함</div></div>
+<div class="plist-row"><span class="plist-k">동의 위치</span><div class="plist-v">정보 공유 동의는 <strong>팬톡 에이전트의 약관 동의 화면에서만</strong> 받음. 블로그페이는 동의 상태를 표시하고 철회만 제공함</div></div>
+<div class="plist-row"><span class="plist-k">첫 연동</span><div class="plist-v">처음 진입한 상점은 <strong>동의 안 함 · 사용안함</strong>으로 시작함. [팬톡 AI 연동 시작]으로 에이전트를 열고, 에이전트에서 동의와 연동을 마치면 <strong>동의함 · 사용함</strong>으로 반영됨</div></div>
+<div class="plist-row"><span class="plist-k">동의 철회</span><div class="plist-v">동의를 철회하면 연동 사용도 자동으로 사용안함이 됨. 재연동은 에이전트의 약관 동의부터 다시 진행함</div></div>
+<div class="plist-row"><span class="plist-k">허용 범위 편집</span><div class="plist-v">3차 기능 9종의 허용 범위와 자동 한도는 <strong>팬톡 에이전트에서만</strong> 바꿈. 이 화면은 읽기 전용이며 연동 직후에는 모든 항목이 사용 안함임</div></div>
+<div class="plist-row"><span class="plist-k">상담창</span><div class="plist-v">관리자 우측 하단 블로그페이 고객센터 상담창은 이 설정과 관계없이 유지함</div></div>
+</div>
+<div class="table-wrap"><table class="ptable">
+<colgroup><col class="c-k"><col></colgroup>
+<thead><tr><th>처리 방식(API mode)</th><th>화면 표기</th></tr></thead>
+<tbody>
+<tr><th>OFF</th><td>사용 안함</td></tr>
+<tr><th>REQUEST_ONLY</th><td>요청 접수만</td></tr>
+<tr><th>APPROVE_THEN_EXECUTE</th><td>승인 후 실행</td></tr>
+<tr><th>AUTO</th><td>자동 실행</td></tr>
+</tbody></table></div>
+<div class="table-wrap"><table class="ptable">
+<colgroup><col class="c-k"><col></colgroup>
+<thead><tr><th>3차 기능(API action)</th><th>화면 표기</th></tr></thead>
+<tbody>
+<tr><th>ORDER_INFO_UPDATE</th><td>배송지·주문 정보 변경</td></tr>
+<tr><th>ORDER_CANCEL_FULL</th><td>주문 취소 (전체)</td></tr>
+<tr><th>ORDER_CANCEL_PARTIAL</th><td>주문 취소 접수 (부분)</td></tr>
+<tr><th>ORDER_CANCEL_WITHDRAW</th><td>주문 취소 철회</td></tr>
+<tr><th>EXCHANGE_RETURN_REQUEST</th><td>교환/반품 신청 접수</td></tr>
+<tr><th>REFUND_ACCOUNT_UPDATE</th><td>환불 계좌 입력</td></tr>
+<tr><th>CASH_RECEIPT_ISSUE</th><td>현금영수증 발급 신청</td></tr>
+<tr><th>CASH_RECEIPT_CANCEL</th><td>현금영수증 취소</td></tr>
+<tr><th>SUBSCRIPTION_CANCEL</th><td>정기결제 구독 취소</td></tr>
+</tbody></table></div>
