@@ -87,15 +87,15 @@ const HL = 'b-hist-';
 const hc = (n) => `#h5 td:nth-child(${n})`;
 const histStates = [
   mk('default', '목록', HL + 'list', 1400, [
-    { sel: '#search', title: '검색 조건', lines: ['요청 기간(기본 최근 1개월), 처리자, 개인정보 열람, 주문번호 · 접수번호 · 변경 항목으로 조회', '[검색] 클릭 시 조건에 맞는 이력만 노출'],
-      cases: [{ label: '전체' }, { label: '열람 이력 있음', name: HL + 'read', sel: '#search', h: 1000 }] },
+    { sel: '#search', title: '검색 조건', lines: ['요청 기간(기본 최근 1개월), 처리자, 열람 여부, 주문번호 · 접수번호 · 변경 항목으로 조회', '[검색] 클릭 시 조건에 맞는 이력만 노출'],
+      cases: [{ label: '전체' }, { label: '열람', name: HL + 'read', sel: '#search', h: 1000 }] },
     { sel: '#btnExcel', title: '버튼 - 엑셀 다운로드', lines: ['클릭 시 처리 이력을 엑셀 파일로 내려받음', '연락처 · 상세주소 · 환불 계좌번호는 가림 처리 상태로 저장'] },
     { sel: '#h1 td:nth-child(7)', title: '처리자', lines: ['요청을 처리한 주체를 노출', '승인 대기 · 직접 처리 필요 건은 {{미처리}}로 노출', '시스템이 판단해 처리 불가로 종료한 건은 {{시스템}}으로 노출'],
       cases: [{ label: '미처리' }, { label: 'AI 자동', sel: '#h5 td:nth-child(7)' }, { label: '관리자', sel: '#h7 td:nth-child(7)' }] },
     { sel: '#h1 td:nth-child(8)', title: '결과전송', lines: ['팬톡에 처리 결과를 보냈는지 노출'],
       cases: [{ label: '전송 대기' }, { label: '전송 완료', sel: hc(8) }] },
-    { sel: hc(9), title: '개인정보열람', lines: ['개인정보가 포함된 요청에 노출', '관리자가 가림 해제를 한 건은 {{열람 이력 있음}}으로 노출'],
-      cases: [{ label: '가림 처리' }, { label: '열람 이력 있음', sel: '#h6 td:nth-child(9)' }] },
+    { sel: hc(9), title: '개인정보 열람', lines: ['개인정보가 포함된 요청에 노출', '관리자가 요청 상세에서 [개인정보 보기]를 누른 건은 {{열람}}, 누르지 않은 건은 {{미열람}}으로 노출'],
+      cases: [{ label: '미열람' }, { label: '열람', sel: '#h6 td:nth-child(9)' }] },
     { sel: '#tblList', title: '이력 목록', lines: ['접수 건별 최근 처리 결과를 처리일시 최신순으로 노출'],
       cases: [{ label: '이력 있음' }, { label: '검색 결과 없음', name: HL + 'empty', sel: '#emptyMsg', h: 1000 }, { label: '이력 없음', name: HL + 'none', sel: '#emptyMsg', h: 1000 }] },
     { sel: '#bDh1', title: '버튼 - 상세보기', lines: ['클릭 시 요청 상세 화면으로 이동', go('이동 화면 → ', { sheet: 'req-detail', state: 'default', label: '요청 상세' })] },
@@ -106,7 +106,7 @@ const histStates = [
 const DL = 'b-det-';
 const typeCases = [
   { label: '주문 정보 변경' },
-  ...[['주문 전체취소 접수', 'wait-cancel'], ['주문 부분취소 접수', 'wait-part'], ['주문 부분취소 접수철회', 'wait-withdraw'], ['교환/반품 접수', 'wait-exch'],
+  ...[['주문 전체취소', 'wait-cancel'], ['주문 부분취소 접수', 'wait-part'], ['주문 부분취소 접수철회', 'wait-withdraw'], ['교환/반품 접수', 'wait-exch'],
     ['환불 계좌 입력', 'wait-acct'], ['현금영수증 발급', 'wait-rcpt'], ['현금영수증 취소', 'wait-rcptc'], ['정기결제 구독 취소', 'wait-sub']].map(([label, k]) => ({ label, name: DL + k, sel: '#cChg' })),
 ];
 // 페이지 높이: #btnBack 하단 + 여백 (이미지 크기 = 화면 길이)
@@ -170,7 +170,6 @@ const NEWFLOWS = [
 const FLOW_ALL = null; // 아래에서 v1.1 의 사용자 흐름에 NEWFLOWS 를 덧붙여 채움
 
 const listQ = [
-  { k: '업무 명칭', v: 'API 명세서 v3.9의 "주문 취소 (전체 취소)"는 취소를 바로 처리하는 기능(응답에 취소된 주문번호 반환)이고 "주문 취소 접수 (부분 취소)"는 접수 기능임. v1.1 명칭 "주문 전체취소 접수"는 접수로 읽힘. **제안** : "주문 전체취소"로 변경 / **대안** : v1.1 명칭 유지 (이 문서는 v1.1 명칭을 그대로 사용)' },
   { k: '권한 · 동시 처리', v: '관리자 계정별 승인 · 반려 · [개인정보 보기] 권한과, 두 관리자가 같은 요청을 동시에 처리할 때의 안내 방식 확인 필요' },
   { k: '처리 불가 사유 선택지', v: '반려 사유 선택지(4가지)는 기획안에 정의되어 있으나 처리 불가 사유 선택지는 기획안 · API 명세서 모두 정의되어 있지 않음. **제안** : 반려와 같은 사유 목록 사용 / **대안** : 처리 불가 전용 사유 목록 정의' },
 ];

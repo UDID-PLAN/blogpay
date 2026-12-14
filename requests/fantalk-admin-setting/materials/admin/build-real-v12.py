@@ -49,7 +49,7 @@ CSS2 = """<style id="mockfix2">
 .fr .mt3{margin-top:3px}
 .fr .no{font-family:Menlo,Consolas,monospace;font-size:12px;font-weight:700}.fr a.ord{color:#2563eb;font-weight:600}
 .fb{display:inline-block;min-width:66px;text-align:center;padding:3px 8px;border-radius:3px;font-size:12px;font-weight:700;color:#fff}
-.fb.wait{background:#ef4444}.fb.man{background:#f59e0b}.fb.done{background:#16a34a}.fb.rej{background:#64748b}.fb.fail{background:#334155}
+.fb.wait0{background:#94a3b8}.fb.view{background:#2563eb}.fb.wait{background:#ef4444}.fb.man{background:#f59e0b}.fb.done{background:#16a34a}.fb.rej{background:#64748b}.fb.fail{background:#334155}
 .tag{display:inline-block;padding:1px 7px;border-radius:3px;font-size:11.5px;margin:1px 2px 1px 0}
 .tag.y{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}.tag.g{background:#eef2f7;color:#475569;border:1px solid #d5dbe3}.tag.v{background:#7c3aed;color:#fff}.tag.c{background:#e0edff;color:#1d4ed8;border:1px solid #b9d3ff}
 .fr .ab{display:inline-block;min-width:74px;height:28px;line-height:26px;border-radius:3px;text-align:center;font-size:12px;font-weight:700;border:1px solid #cbd5e1;background:#fff;color:#334155;margin:1px 0}
@@ -66,7 +66,7 @@ CSS2 = """<style id="mockfix2">
 .fr table.nest{width:100%;border-collapse:collapse;background:#fff}
 .fr table.nest th{background:#f8fafc;color:#334155;font-size:12px;font-weight:600;padding:8px 12px;border:1px solid #e2e8f0;text-align:center;vertical-align:middle}
 .fr table.nest td{color:#475569;font-size:12px;padding:8px 12px;border:1px solid #e2e8f0;vertical-align:middle;text-align:center}
-.fr table.nest td.l{text-align:left}.fr table.nest.ky th{width:120px}.fr .thumb.sm{width:50px;height:50px;margin:0 auto}
+.fr table.nest td.l{text-align:left}.fr table.nest.ky th{width:120px}.fr table.nest.ky td{text-align:left}.fr .thumb.sm{width:50px;height:50px;margin:0 auto}
 .fr #stVal .tag{margin-left:10px}
 .fr table.tbw{width:100%;background:#fff;border-collapse:collapse;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .fr table.tbw td.sec{padding:12px 16px;border:1px solid #e2e8f0;font-size:14px;font-weight:700;color:#334155}.fr table.tbw td.sec .sr{float:right;font-weight:400}
@@ -90,11 +90,11 @@ LIMIT = '50,000원'
 ROWS = [
   dict(k='r1', no='FT-20261214-005', at='2026-12-14 14:20', ord='20261214-00841', prod='캐시미어 블렌드 니트 외 1건', code='GD-10231', type='주문 정보 변경', mode='승인후 처리',
        summ='배송지 변경 · 서울 강남구 → 서울 구로구', q='"집이 아니라 회사로 받고 싶어요. 배송지랑 메모 바꿔주세요."', st='wait', who=''),
-  dict(k='r2', no='FT-20261214-004', at='2026-12-14 13:52', ord='20261214-00799', prod='울 더블 롱코트', code='GD-10388', type='주문 전체취소 접수', mode='자동 처리', over=True,
+  dict(k='r2', no='FT-20261214-004', at='2026-12-14 13:52', ord='20261214-00799', prod='울 더블 롱코트', code='GD-10388', type='주문 전체취소', mode='자동 처리', over=True,
        summ='전체 취소 189,000원 (자동 처리 한도 50,000원 초과)', q='"사이즈를 잘못 주문해서 전체 취소 부탁드려요."', st='wait', who=''),
   dict(k='r3', no='FT-20261214-003', at='2026-12-14 12:07', ord='20261214-00612', prod='코튼 셔츠 외 2건 (부분 1건)', code='GD-10074', type='주문 부분취소 접수', mode='요청 접수만',
        summ='부분 취소 접수 · 1건 (32,000원)', q='"같이 시킨 양말 1개만 빼고 보내주세요."', st='man', who=''),
-  dict(k='r4', no='FT-20261214-002', at='2026-12-14 10:12', ord='20261213-09122', prod='레더 미니 크로스백', code='GD-10412', type='주문 전체취소 접수', mode='승인후 처리',
+  dict(k='r4', no='FT-20261214-002', at='2026-12-14 10:12', ord='20261213-09122', prod='레더 미니 크로스백', code='GD-10412', type='주문 전체취소', mode='승인후 처리',
        summ='전체 취소 65,000원', q='"취소하고 싶어요."', st='wait', who=''),
   dict(k='r5', no='FT-20261214-001', at='2026-12-14 09:41', ord='20261213-08810', prod='린넨 와이드 팬츠', code='GD-10156', type='환불 계좌 입력', mode='자동 처리',
        summ='환불 계좌 입력 (신한은행 / 박*수)', q='"무통장 환불 계좌 등록해주세요."', st='done', who='AI 자동'),
@@ -102,11 +102,11 @@ ROWS = [
        summ='현금영수증 소득공제 신청 (48,000원)', q='"현금영수증 휴대폰 번호로 발급해주세요."', st='done', who='AI 자동'),
   dict(k='r7', no='FT-20261213-008', at='2026-12-13 15:04', ord='20261211-02215', prod='이니셜 각인 실버 반지', code='GD-10520', type='교환/반품 접수', mode='승인후 처리',
        summ='반품 접수', q='"단순 변심으로 반품하고 싶어요."', st='rej', who='sam***'),
-  dict(k='r8', no='FT-20261213-007', at='2026-12-13 11:30', ord='20261212-03317', prod='플리츠 롱스커트', code='GD-10261', type='주문 전체취소 접수', mode='승인후 처리',
+  dict(k='r8', no='FT-20261213-007', at='2026-12-13 11:30', ord='20261212-03317', prod='플리츠 롱스커트', code='GD-10261', type='주문 전체취소', mode='승인후 처리',
        summ='전체 취소 54,000원', q='"색상이 마음에 안 들어서 취소할게요."', st='done', who='sam***'),
   dict(k='r9', no='FT-20261213-006', at='2026-12-13 10:02', ord='20261212-03001', prod='모직 머플러 외 1건 (부분 1건)', code='GD-10333', type='주문 부분취소 접수', mode='요청 접수만',
        summ='부분 취소 접수 · 1건 (18,000원)', q='"머플러는 빼고 장갑만 받고 싶어요."', st='done', who='sam***'),
-  dict(k='r10', no='FT-20261212-004', at='2026-12-12 17:45', ord='20261212-02988', prod='스웨이드 로퍼', code='GD-10479', type='주문 전체취소 접수', mode='승인후 처리',
+  dict(k='r10', no='FT-20261212-004', at='2026-12-12 17:45', ord='20261212-02988', prod='스웨이드 로퍼', code='GD-10479', type='주문 전체취소', mode='승인후 처리',
        summ='전체 취소 79,000원', q='"주문 취소해 주세요."', st='fail', who='시스템'),
   dict(k='r11', no='FT-20261212-003', at='2026-12-12 15:20', ord='20261212-02731', prod='주문제작 캔버스 액자', code='GD-10688', type='주문 부분취소 접수', mode='요청 접수만',
        summ='부분 취소 접수 · 1건 (45,000원)', q='"액자 1개만 취소해 주세요."', st='fail', who='sam***'),
@@ -221,7 +221,7 @@ def request_list(rows, badge=None, modal_html='', alert_html=''):
 def chg_rows(task, acct=True):
     T = {
       '주문 정보 변경': [('수령인 주소', '서울시 강남구 테헤란로 123, ***호', '서울시 구로구 디지털로 300, ***호'), ('배송 요청사항', '문 앞에 놓아주세요', '1층 안내데스크에 맡겨주세요')],
-      '주문 전체취소 접수': [('주문 상태', '결제완료', '전체 취소')] + ([('환불 계좌', '-', '신한은행 / 박*수 / 110-***-***')] if acct else []),
+      '주문 전체취소': [('주문 상태', '결제완료', '전체 취소')] + ([('환불 계좌', '-', '신한은행 / 박*수 / 110-***-***')] if acct else []),
       '주문 부분취소 접수': [('주문 상태', '결제완료', '부분 취소 접수'), ('취소 사유', '-', '같이 시킨 양말 1개만 빼고 보내주세요.')],
       '주문 부분취소 접수철회': [('주문 상태', '부분 취소 접수', '접수 철회 (정상 주문)')],
       '교환/반품 접수': [('교환·반품 구분', '-', '반품'), ('신청 사유', '-', '단순 변심')],
@@ -270,11 +270,11 @@ STATES['b-req-blocked-alert'] = lambda: request_list(ROWS, alert_html=alert('이
 HIST = [
   dict(k='h1', no='FT-20261214-005', at='2026-12-14 14:20', ord='20261214-00841', prod='캐시미어 블렌드 니트 외 1건', type='주문 정보 변경',
        summ='서울 강남구 → 서울 구로구', st='wait', who='미처리', sent=False, pii='mask'),
-  dict(k='h2', no='FT-20261214-004', at='2026-12-14 13:52', ord='20261214-00799', prod='울 더블 롱코트 (차콜/L)', type='주문 전체취소 접수',
+  dict(k='h2', no='FT-20261214-004', at='2026-12-14 13:52', ord='20261214-00799', prod='울 더블 롱코트 (차콜/L)', type='주문 전체취소',
        summ='전체 취소 189,000원 (자동 처리 한도 초과)', st='wait', who='미처리', sent=False, pii=None),
   dict(k='h3', no='FT-20261214-003', at='2026-12-14 12:07', ord='20261214-00612', prod='코튼 셔츠 외 2건 (부분 1건)', type='주문 부분취소 접수',
        summ='부분 취소 접수 · 1건 (32,000원)', st='man', who='미처리', sent=False, pii=None),
-  dict(k='h4', no='FT-20261214-002', at='2026-12-14 10:12', ord='20261213-09122', prod='레더 미니 크로스백 (블랙)', type='주문 전체취소 접수',
+  dict(k='h4', no='FT-20261214-002', at='2026-12-14 10:12', ord='20261213-09122', prod='레더 미니 크로스백 (블랙)', type='주문 전체취소',
        summ='전체 취소 65,000원', st='wait', who='미처리', sent=False, pii=None),
   dict(k='h5', no='FT-20261214-001', at='2026-12-14 09:41', ord='20261213-08810', prod='린넨 와이드 팬츠 (네이비)', type='환불 계좌 입력',
        summ='환불 계좌 입력 (신한은행 / 박*수)', st='done', who='AI 자동', sent=True, pii='mask'),
@@ -286,8 +286,8 @@ HIST = [
 
 def hist_row(r, n):
     lab, cls = ST[r['st']]
-    sent = ('<span class="dot"></span><b style="color:#16a34a">전송 완료</b>' if r['sent'] else '<span class="dot w"></span><span style="color:#94a3b8">전송 대기</span>')
-    pii = {'mask': '<span class="tag g">가림 처리</span>', 'read': '<span class="tag v">열람 이력 있음</span>', None: '-'}[r['pii']]
+    sent = '<span class="fb done">전송 완료</span>' if r['sent'] else '<span class="fb wait0">전송 대기</span>'
+    pii = {'mask': '<span class="fb wait0">미열람</span>', 'read': '<span class="fb view">열람</span>', None: '-'}[r['pii']]
     return (f'<tr id="{r["k"]}"><td>{n}</td><td><span class="no">{r["no"]}</span><div class="sub">{r["at"]}</div></td>'
             f'<td><a class="ord">{r["ord"]}</a></td><td>{r["type"]}</td><td class="pc">{r["summ"]}</td>'
             f'<td><span class="fb {cls}">{lab}</span></td><td>{r["who"]}</td><td>{sent}</td><td>{pii}</td>'
@@ -303,14 +303,13 @@ def history(show_read=False, empty=False, none=False):
     sch = ('<table class="sch" id="search"><tr id="period"><th>요청 기간</th><td><span class="inp">2026-11-14</span> ~ <span class="inp">2026-12-14</span> '
            '<span class="pbtn">당일</span><span class="pbtn">3일</span><span class="pbtn">일주일</span><span class="pbtn on">1개월</span></td>'
            '<td class="go" rowspan="2"><span class="bgo" id="btnSearch">검색</span></td></tr>'
-           '<tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:130px">처리자 전체</span><span class="inp sel" id="selPii" style="width:'
-           + ('190' if show_read else '160') + 'px">개인정보 열람 ' + ('열람 이력 있음' if show_read else '전체') + '</span>'
+           '<tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:130px">처리자 전체</span><span class="inp sel" id="selPii" style="width:140px">' + ('열람' if show_read else '열람 여부 전체') + '</span>'
            '<span class="inp ph" style="width:300px">주문번호, 접수번호, 변경 항목</span></td></tr></table>')
     tools = (f'<div class="total" id="total">총 <b>{len(rows)}</b>건</div>'
              '<div class="tableheadbt clearfix table-action" id="tbAct"><div class="r"><a class="btn btn-default btn-sm" id="btnExcel">엑셀 다운로드</a>'
              '<span class="inp sel" style="width:100px;margin:0 0 0 4px">50개씩</span></div></div>')
     head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="12%"><col width="11%"><col width="11%"><col width="20%"><col width="9%"><col width="8%"><col width="8%"><col width="9%"><col width="7%"></colgroup>'
-            '<thead><tr><th>번호</th><th>접수번호<br>처리일시</th><th>주문번호</th><th>요청유형</th><th>변경내용</th><th>요청상태</th><th>처리자</th><th>결과전송</th><th>개인정보열람</th><th>관리</th></tr></thead><tbody>')
+            '<thead><tr><th>번호</th><th>접수번호<br>처리일시</th><th>주문번호</th><th>요청유형</th><th>변경내용</th><th>요청상태</th><th>처리자</th><th>결과전송</th><th>개인정보<br>열람</th><th>관리</th></tr></thead><tbody>')
     if rows:
         tbl = head + ''.join(hist_row(r, len(rows) - i) for i, r in enumerate(rows)) + '</tbody></table><div class="pg"><span class="on">1</span></div>'
     else:
@@ -345,8 +344,8 @@ T0 = '2026-12-14 14:20:11'
 DET = {
   'wait-info': D('주문 정보 변경', 'FT-20261214-005', '20261214-00841', '캐시미어 블렌드 니트 외 1건 (74,000원)', '승인후 처리', 'wait', 'pre', T0, '2026-12-14 14:18:19',
         [(T0, '팬톡 AI', '요청 접수 : 본인인증 후 주문 정보 변경 요청이 접수됨'), (T0, '시스템', '승인 대기 등록 : 설정(승인후 처리)에 따라 승인 대기로 등록됨')], q=Q, pii=True),
-  'wait-over': D('주문 전체취소 접수', 'FT-20261214-004', '20261214-00799', '울 더블 롱코트 (차콜/L) (189,000원)', '자동 처리', 'wait', 'pre', '2026-12-14 13:52:30', '2026-12-14 13:50:41',
-        [('2026-12-14 13:52:30', '팬톡 AI', '요청 접수 : 주문 전체취소 접수 요청이 접수됨'), ('2026-12-14 13:52:30', '시스템', '승인 대기 등록 : 요청 금액 189,000원이 자동 처리 한도 50,000원을 넘어 승인 대기로 전환됨')],
+  'wait-over': D('주문 전체취소', 'FT-20261214-004', '20261214-00799', '울 더블 롱코트 (차콜/L) (189,000원)', '자동 처리', 'wait', 'pre', '2026-12-14 13:52:30', '2026-12-14 13:50:41',
+        [('2026-12-14 13:52:30', '팬톡 AI', '요청 접수 : 주문 전체취소 요청이 접수됨'), ('2026-12-14 13:52:30', '시스템', '승인 대기 등록 : 요청 금액 189,000원이 자동 처리 한도 50,000원을 넘어 승인 대기로 전환됨')],
         q='"사이즈를 잘못 주문해서 전체 취소 부탁드려요."', over=True, acct=False),
   'man-part': D('주문 부분취소 접수', 'FT-20261214-003', '20261214-00612', '코튼 셔츠 외 2건 (부분 1건) (32,000원)', '요청 접수만', 'man', 'nochg', '2026-12-14 12:07:45', '2026-12-14 12:05:27',
         [('2026-12-14 12:07:45', '팬톡 AI', '요청 접수 : 주문 부분취소 접수 요청이 접수됨'), ('2026-12-14 12:07:45', '시스템', '직접 처리 대기 : 설정(요청 접수만)에 따라 판매자가 직접 처리하도록 대기함')],
@@ -358,13 +357,13 @@ DET = {
         [(T0, '팬톡 AI', '요청 접수 : 본인인증 후 주문 정보 변경 요청이 접수됨'), (T0, '시스템', '승인 대기 등록 : 설정(승인후 처리)에 따라 승인 대기로 등록됨'),
          ('2026-12-14 14:35:40', 'sam***', '반려 : 변경 주소 오류로 반려함. 주문은 변경되지 않음'), ('2026-12-14 14:35:41', '시스템', '결과 전송 : 반려 사유를 팬톡에 전송함 (전송 완료)')],
         q=Q, pii=True, rsn='변경하려는 주소가 정확하지 않아 반려되었습니다. 주소를 확인해 다시 요청해 주세요.'),
-  'fail-ship': D('주문 전체취소 접수', 'FT-20261214-002', '20261213-09122', '레더 미니 크로스백 (블랙) (65,000원)', '승인후 처리', 'fail', 'nochg', '2026-12-14 10:12:05', '2026-12-14 10:11:18',
+  'fail-ship': D('주문 전체취소', 'FT-20261214-002', '20261213-09122', '레더 미니 크로스백 (블랙) (65,000원)', '승인후 처리', 'fail', 'nochg', '2026-12-14 10:12:05', '2026-12-14 10:11:18',
         [('2026-12-14 10:12:05', '팬톡 AI', '요청 접수 : 접수 당시 배송준비중 상태로 정상 접수됨'), ('2026-12-14 10:12:05', '시스템', '승인 대기 등록 : 설정(승인후 처리)에 따라 승인 대기로 등록됨'),
          ('2026-12-14 15:02:11', '시스템', '처리 불가 : 승인 직전 주문 상태 확인에서 이미 송장이 등록되어 취소하지 않음'), ('2026-12-14 15:02:11', '시스템', '결과 전송 : 처리 불가 안내를 팬톡에 전송함 (전송 완료)')],
         q='"취소하고 싶어요."', acct=False, rsn='승인 직전에 송장이 등록되어 취소할 수 없습니다. 주문자에게 출고 완료로 안내되었습니다.'),
 }
 # 요청 유형별 승인 대기 상세 — 변경 내용만 달라진다
-for key, task, pr, qq in [('wait-cancel', '주문 전체취소 접수', '레더 미니 크로스백 (블랙) (65,000원)', '"취소하고 싶어요."'), ('wait-part', '주문 부분취소 접수', '코튼 셔츠 외 2건 (부분 1건) (32,000원)', '"같이 시킨 양말 1개만 빼고 보내주세요."'),
+for key, task, pr, qq in [('wait-cancel', '주문 전체취소', '레더 미니 크로스백 (블랙) (65,000원)', '"취소하고 싶어요."'), ('wait-part', '주문 부분취소 접수', '코튼 셔츠 외 2건 (부분 1건) (32,000원)', '"같이 시킨 양말 1개만 빼고 보내주세요."'),
                           ('wait-withdraw', '주문 부분취소 접수철회', '코튼 셔츠 외 2건 (부분 1건) (32,000원)', '"부분 취소 접수한 것을 철회할게요."'), ('wait-exch', '교환/반품 접수', '이니셜 각인 실버 반지 (주문제작) (39,000원)', '"단순 변심으로 반품하고 싶어요."'),
                           ('wait-acct', '환불 계좌 입력', '린넨 와이드 팬츠 (네이비) (59,000원)', '"무통장 환불 계좌 등록해주세요."'), ('wait-rcpt', '현금영수증 발급', '데님 자켓 (인디고) (48,000원)', '"현금영수증 휴대폰 번호로 발급해주세요."'),
                           ('wait-rcptc', '현금영수증 취소', '데님 자켓 (인디고) (48,000원)', '"발급받은 현금영수증을 취소해주세요."'), ('wait-sub', '정기결제 구독 취소', '프리미엄 구독 박스 (월 29,000원)', '"구독을 해지하고 싶어요."')]:
@@ -392,17 +391,19 @@ def detail(key, unmask=False):
     ptab = ('<table class="nest"><tr><th>이미지</th><th>상품명</th><th>수량</th><th>가격</th><th>주문금액</th><th>주문상태</th><th>배송정보</th></tr>' + prow + '</table>')
     stv = f'<span class="fb {cls}">{lab}</span>' + ('<span class="tag y">자동 처리 한도 초과</span>' if d.get('over') else '')
     rsn = d.get('rsn') or '-'
+    rq = ('<table class="nest ky">'
+          f'<tr><th>주문번호</th><td><a class="ord" id="ordNo">{d["ord"]}</a></td></tr>'
+          f'<tr><th>요청유형</th><td>{d["task"]}</td></tr>'
+          f'<tr><th>요청상태</th><td id="stVal">{stv}</td></tr>'
+          f'<tr><th>요청내용</th><td>{d["q"].strip(chr(34))}</td></tr>'
+          f'<tr><th>처리사유</th><td id="rsn">{rsn}</td></tr></table>')
     info = ('<div class="table-wrap"><table class="tbw" id="cInfo"><colgroup><col width="14%"><col width="86%"></colgroup><tr><td class="sec" colspan="2">요청 정보</td></tr>'
             f'<tr><th>접수번호</th><td>{d["no"]}</td></tr>'
-            f'<tr><th>주문번호</th><td><a class="ord" id="ordNo">{d["ord"]}</a></td></tr>'
+            f'<tr><th>요청정보</th><td>{rq}</td></tr>'
             f'<tr><th>상품정보</th><td>{ptab}</td></tr>'
-            f'<tr><th>요청유형</th><td>{d["task"]}</td></tr>'
-            f'<tr><th>요청상태</th><td id="stVal">{stv}</td></tr>'
             f'<tr><th>처리방식</th><td>{d["mode"]}</td></tr>'
             f'<tr><th>본인인증일시</th><td>{d["otp"]}</td></tr>'
-            f'<tr><th>접수일시</th><td>{d["at"]}</td></tr>'
-            f'<tr><th>요청내용</th><td>{d["q"].strip(chr(34))}</td></tr>'
-            f'<tr><th>처리사유</th><td id="rsn">{rsn}</td></tr></table></div>')
+            f'<tr><th>접수일시</th><td>{d["at"]}</td></tr></table></div>')
     pii = ''
     if d.get('pii'):
         pii = '<a class="btn btn-default btn-sm" id="btnPii" style="float:none">' + ('개인정보 숨기기' if unmask else '개인정보 보기') + '</a>'

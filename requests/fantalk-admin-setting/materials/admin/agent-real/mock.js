@@ -61,7 +61,7 @@ const SHOP=`<div class="shp" data-m="3"><div class="ic">샘</div><div><b>샘플�
 const EYE=`<svg viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
 const GB=`<div class="gb" data-m="4"><i>G</i>구글로 계속하기</div><div class="dv">또는 이메일로 계속하기</div>`;
 const F=(l,p,e)=>`<div class="lb">${l}</div><div class="in"><span>${p}</span>${e?EYE:''}</div>`;
-const TASKS=['주문 정보 변경','주문 전체취소 접수','주문 부분취소 접수','주문 부분취소 접수철회','교환/반품 접수','환불 계좌 입력','현금영수증 발급','현금영수증 취소','정기결제 구독 취소'];
+const TASKS=['주문 정보 변경','주문 전체취소','주문 부분취소 접수','주문 부분취소 접수철회','교환/반품 접수','환불 계좌 입력','현금영수증 발급','현금영수증 취소','정기결제 구독 취소'];
 const MODES=['사용 안함','요청 접수만','승인후 처리','자동 처리'];
 const SEL1=[2,2,1,0,1,3,3,0,0];
 const LEG=`<div class="lg" data-m="LG">${[['사용 안함','AI의 해당 업무 처리 제한'],['요청 접수만','고객 요청 접수까지만 수행'],['승인후 처리','판매자 승인 후 처리'],['자동 처리','판매자 승인 없이 처리']].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}</div>`;
