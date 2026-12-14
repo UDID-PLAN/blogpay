@@ -9,13 +9,20 @@ const V = path.join(REQ, 'v1.2');
 const V11 = path.join(REQ, 'v1.1');
 const sh = (c, a) => spawnSync(c, a, { encoding: 'utf8', cwd: ROOT, maxBuffer: 1 << 26, env: { ...process.env, SHOW_SCROLLBARS: '1' } });
 const html = (name) => `requests/fantalk-admin-setting/materials/admin/real/${name}.html`;
-const shot = (name, h) => {
+// 캡처 기준: 관리자 페이지 맨 아래(푸터 Copyright 하단)까지 — 모든 화면이 같은 기준으로 잘린다
+const _fh = {};
+const fullH = (name) => _fh[name] ??= (() => {
+  const r = sh('node', ['tools/capture/measure.mjs', html(name), JSON.stringify({ 1: ['#footerArea'] }), '', '4000']);
+  const m = /(\[\{.*\}\])\s*$/s.exec(r.stdout || ''); if (!m) throw new Error('footer ' + name + r.stderr);
+  const f = JSON.parse(m[1])[0]; return Math.ceil((f.y + f.h) / 100 * 4000);
+})();
+const shot = (name, h0) => { const h = fullH(name);
   const out = `/tmp/${name}.png`; fs.rmSync(out, { force: true });
   const r = sh('node', ['tools/capture/shot.mjs', html(name), out, 'pc', String(h)]);
   if (!fs.existsSync(out)) throw new Error('shot ' + name + r.stderr);
   sh('python3', ['-c', `from PIL import Image;Image.open('${out}').convert('RGB').save('${V}/screens/${name}.webp','WEBP',quality=68,method=6)`]);
 };
-const measure = (name, map, h) => {
+const measure = (name, map, h0) => { const h = fullH(name);
   const r = sh('node', ['tools/capture/measure.mjs', html(name), JSON.stringify(map), '', String(h)]);
   const m = /(\[\{.*\}\])\s*$/s.exec(r.stdout || ''); if (!m) throw new Error('measure ' + name + ' ' + r.stdout + r.stderr); return JSON.parse(m[1]);
 };
@@ -182,13 +189,9 @@ const NEWFLOWS = [
 ];
 const FLOW_ALL = null; // 아래에서 v1.1 의 사용자 흐름에 NEWFLOWS 를 덧붙여 채움
 
-const listQ = [
-  { k: '권한 · 동시 처리', v: '1) 권한 : 승인 · 반려 · 처리 완료 · 처리 불가 · 개인정보 보기를 모든 관리자가 쓸 수 있는지, 계정별로 나눌지 확인 필요. 2) 동시 처리 : 두 명의 관리자가 같은 요청을 동시에 처리하려 할 때의 처리 기준 확인 필요. **제안** : 권한은 나누지 않고, 동시 처리는 먼저 처리한 건을 우선하며 나중에 처리하려는 관리자에게는 이미 처리된 요청이라고 안내 / **대안** : 권한을 계정별로 나눔' },
-];
+const listQ = [];
 const histQ = [];
-const detQ = [
-  { k: '부분 취소 · 교환/반품 대상', v: '부분 취소 접수 · 교환/반품 접수 요청에는 주문번호와 사유 글만 전달되고, 어느 옵션 · 금액을 취소 · 교환하려는지 구분하는 값이 없음. 그래서 상품정보에는 주문의 전체 상품을 노출하고 대상은 요청내용(주문자가 쓴 글)으로 확인함. 대상 옵션 · 금액을 별도로 전달받을 수 있는지 개발 확인 필요' },
-];
+const detQ = [];
 
 const reqList = sheet({ id: 'req-list', tab: '요청 관리', icon: 'layout', title: '요청 관리', menuPath: '팬톡 AI > 요청 관리 · /controller/fantalk/actionRequests', policy: 'policy/req-list.html',
   intro: ['팬톡 AI가 접수한 주문 관련 요청을 판매자가 확인하고 승인 · 반려 · 직접 처리하는 화면'], questions: listQ }, arrange(listStates, listPlan));

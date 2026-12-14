@@ -7,8 +7,15 @@ const REQ = path.resolve('../..');
 const V = path.join(REQ, 'v1.1');
 const AH = 1250, GH = 1000;
 const sh = (c, a) => { const r = spawnSync(c, a, { encoding: 'utf8', cwd: ROOT, maxBuffer: 1 << 26, env: { ...process.env, SHOW_SCROLLBARS: '1' } }); return r; };
-const shot = (name, h) => { const out = `/tmp/${name}.png`; const r = sh('node', ['tools/capture/shot.mjs', `requests/fantalk-admin-setting/materials/admin/${name.startsWith('a-') ? 'real/' : ''}${name}.html`, out, 'pc', String(h)]); if (!fs.existsSync(out)) throw new Error('shot ' + name + r.stderr); sh('python3', ['-c', `from PIL import Image;Image.open('${out}').convert('RGB').save('${V}/screens/${name}.webp','WEBP',quality=88,method=6)`]); };
-const measure = (name, map, h) => { const r = sh('node', ['tools/capture/measure.mjs', `requests/fantalk-admin-setting/materials/admin/${name.startsWith('a-') ? 'real/' : ''}${name}.html`, JSON.stringify(map), '', String(h)]); const m = /(\[\{.*\}\])\s*$/s.exec(r.stdout || ''); if (!m) throw new Error('measure ' + name + ' ' + r.stdout + r.stderr); return JSON.parse(m[1]); };
+// 캡처 기준: 관리자 페이지 맨 아래(푸터 Copyright 하단)까지 — 모든 화면이 같은 기준으로 잘린다
+const _fh = {};
+const fullH = (name) => _fh[name] ??= (() => {
+  const r = sh('node', ['tools/capture/measure.mjs', `requests/fantalk-admin-setting/materials/admin/real/${name}.html`, JSON.stringify({ 1: ['#footerArea'] }), '', '4000']);
+  const m = /(\[\{.*\}\])\s*$/s.exec(r.stdout || ''); if (!m) throw new Error('footer ' + name + r.stderr);
+  const f = JSON.parse(m[1])[0]; return Math.ceil((f.y + f.h) / 100 * 4000);
+})();
+const shot = (name, h0) => { const h = fullH(name); const out = `/tmp/${name}.png`; const r = sh('node', ['tools/capture/shot.mjs', `requests/fantalk-admin-setting/materials/admin/${name.startsWith('a-') ? 'real/' : ''}${name}.html`, out, 'pc', String(h)]); if (!fs.existsSync(out)) throw new Error('shot ' + name + r.stderr); sh('python3', ['-c', `from PIL import Image;Image.open('${out}').convert('RGB').save('${V}/screens/${name}.webp','WEBP',quality=88,method=6)`]); };
+const measure = (name, map, h0) => { const h = fullH(name); const r = sh('node', ['tools/capture/measure.mjs', `requests/fantalk-admin-setting/materials/admin/${name.startsWith('a-') ? 'real/' : ''}${name}.html`, JSON.stringify(map), '', String(h)]); const m = /(\[\{.*\}\])\s*$/s.exec(r.stdout || ''); if (!m) throw new Error('measure ' + name + ' ' + r.stdout + r.stderr); return JSON.parse(m[1]); };
 const S = (name, h, sel, extra = {}) => { // 상태 이미지·마커 생성
   shot(name, h);
   const marks = measure(name, Object.fromEntries(Object.entries(sel).map(([n, v]) => [n, Array.isArray(v) ? v : [v]])), h);

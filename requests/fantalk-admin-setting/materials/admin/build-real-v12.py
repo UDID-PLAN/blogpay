@@ -73,7 +73,7 @@ CSS2 = """<style id="mockfix2">
 .fr table.tbw th{background:#f8fafc;color:#334155;font-size:13px;font-weight:600;padding:12px 16px;border:1px solid #e2e8f0;text-align:center;vertical-align:middle}
 .fr table.tbw td{color:#475569;font-size:13px;padding:12px 16px;border:1px solid #e2e8f0;vertical-align:middle}.fr table.tbw td.c{text-align:center}
 .fr .foot{text-align:center;margin:0 0 30px}.fr .foot .btn{min-width:64px;height:40px;line-height:26px}
-.mdl .modal-body{padding:22px 28px 8px;min-height:490px}
+.mdl .modal-body{padding:22px 28px 8px}
 .mdl .sec-tit{margin:0 0 10px;font-size:15px;font-weight:700;color:#334155}.mdl .sec-tit:before{content:"✔";margin-right:8px;font-size:13px;color:#ef4444}
 .mdl table.kvm{width:100%;margin:0 0 22px;border-collapse:collapse}
 .mdl table.kvm th{width:120px;padding:12px 16px;border:1px solid #e2e8f0;background:#f8fafc;color:#334155;font-size:13px;font-weight:600;text-align:center;vertical-align:middle}
