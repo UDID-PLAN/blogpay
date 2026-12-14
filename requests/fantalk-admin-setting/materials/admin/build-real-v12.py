@@ -269,13 +269,13 @@ STATES['b-req-blocked-alert'] = lambda: request_list(ROWS, alert_html=alert('이
 # ───────── 처리 이력 ─────────
 HIST = [
   dict(k='h1', no='FT-20261214-005', at='2026-12-14 14:20', ord='20261214-00841', prod='캐시미어 블렌드 니트 외 1건', type='주문 정보 변경',
-       summ='서울 강남구 → 서울 구로구', st='wait', who='미처리', sent=False, pii='mask'),
+       summ='서울 강남구 → 서울 구로구', st='wait', who='-', sent=False, pii='mask'),
   dict(k='h2', no='FT-20261214-004', at='2026-12-14 13:52', ord='20261214-00799', prod='울 더블 롱코트 (차콜/L)', type='주문 전체취소',
-       summ='전체 취소 189,000원 (자동 처리 한도 초과)', st='wait', who='미처리', sent=False, pii=None),
+       summ='전체 취소 189,000원 (자동 처리 한도 초과)', st='wait', who='-', sent=False, pii=None),
   dict(k='h3', no='FT-20261214-003', at='2026-12-14 12:07', ord='20261214-00612', prod='울 양말 세트 (그레이)', type='주문 부분취소',
-       summ='부분 취소 (32,000원)', st='man', who='미처리', sent=False, pii=None),
+       summ='부분 취소 (32,000원)', st='man', who='-', sent=False, pii=None),
   dict(k='h4', no='FT-20261214-002', at='2026-12-14 10:12', ord='20261213-09122', prod='레더 미니 크로스백 (블랙)', type='주문 전체취소',
-       summ='전체 취소 65,000원', st='wait', who='미처리', sent=False, pii=None),
+       summ='전체 취소 65,000원', st='wait', who='-', sent=False, pii=None),
   dict(k='h5', no='FT-20261214-001', at='2026-12-14 09:41', ord='20261213-08810', prod='린넨 와이드 팬츠 (네이비)', type='환불 계좌 입력',
        summ='환불 계좌 입력 (신한은행 / 박*수)', st='done', who='AI 자동', sent=True, pii='mask'),
   dict(k='h6', no='FT-20261213-009', at='2026-12-13 18:11', ord='20261212-04120', prod='데님 자켓 (인디고)', type='현금영수증 발급',
