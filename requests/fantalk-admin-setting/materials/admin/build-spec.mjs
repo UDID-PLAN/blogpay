@@ -24,7 +24,8 @@ const admSel = (extra) => ({ 1: '#btnDash', 2: '#uState', 4: '#cState', 5: '#btn
 const T = (n, rest) => ({ n, ...rest });
 const stDefault = S('a-link-before', AH, admSel({ 3: '#btnLink' }));
 stDefault.marks = opens(stDefault.marks, { 3: 'consent' });
-const stDone = S('a-link-done', AH, admSel({ 3: '#btnUnlink', 4: ['#cState', '#cRec'] }));
+const stDone = S('a-link-done', AH, admSel({ 3: '#btnUnlink', 4: ['#cState', '#cRec', '#btnTerms'] }));
+const stTerms = S('a-link-terms', AH, { 1: '#tbox', 2: '#tCloseBtn' });
 const csRevoked = S('a-link-revoked', AH, { 4: ['#cState', '#cRec'] });
 const stConsent = S('a-link-consent', AH, { 1: '#tbox', 2: '#ckGroup', 3: '#mCancelBtn', 4: '#mOkBtn', 5: '#mClose' });
 const stConsentOn = S('a-link-consent-on', AH, { 2: '#ckGroup', 4: '#mOkBtn' });
@@ -43,22 +44,26 @@ const linkStates = [
     ALLOW('미연동에서는 모든 업무가 {{사용 안함}}, 자동 처리 한도는 {{미설정}}으로 노출'),
     HISTORY,
   ] },
-  { id: 'done', label: '연동완료', ...stDone, marks: opens(stDone.marks, { 3: 'revoke' }), annotations: [
+  { id: 'done', label: '연동완료', ...stDone, marks: opens(stDone.marks, { 3: 'revoke', 4: 'terms' }), annotations: [
     T(1, { title: '버튼 - 팬톡 대시보드', lines: ['클릭 시 팬톡 대시보드로 이동'] }),
     T(2, { title: '팬톡 AI 사용 여부', lines: ['{{연동완료}} 상태 노출'] }),
     T(3, { title: '버튼 - 팬톡AI 연동해제', lines: ['클릭 시 연동해제 확인 알림 노출'], opens: 'revoke' }),
-    T(4, { title: '연동 약관', lines: ['{{동의완료}}와 약관 버전·동의 시각 노출 (예 : v3.0 2026-12-14 14:20 동의)', '연동해제 시 동의도 함께 철회되어 {{미동의}}로 전환'] }),
+    T(4, { title: '연동 약관', lines: ['{{동의완료}}와 약관 버전·동의 시각 노출 (예 : v3.0 2026-12-14 14:20 동의)', '[약관 보기] 클릭 시 동의한 약관 팝업 노출', '연동해제 시 동의도 함께 철회되어 {{미동의}}로 전환'], opens: 'terms' }),
     T(5, { title: '버튼 - 설정 변경', lines: ['클릭 시 팬톡 에이전트 팝업에서 AI 업무 설정 화면만 노출', go('이동 화면 → ', { sheet: 'ag-task', state: 'change', label: 'AI 업무 설정 (설정 변경)' })] }),
     ALLOW('연동할 때 저장한 값을 그대로 노출'),
     HISTORY,
   ] },
   { id: 'consent', label: '팬톡 AI 연동 동의', ...stConsent, annotations: [
-    T(1, { title: '약관 본문', lines: ['약관 전문을 팝업 안 스크롤 영역에 노출 (전문 보기 링크 없음)'] }),
+    T(1, { title: '약관 본문', lines: ['약관 전문을 팝업 안 스크롤 영역에 노출'] }),
     T(2, { title: '체크박스 - 동의 (필수)', lines: ['[전체 동의합니다]와 필수 3종(팬톡 AI 연동 이용약관 / 구매자 개인정보의 처리 위탁 / 구매자 개인정보의 국외 이전) 노출', '전체 동의 체크 시 3종 모두 체크, 3종을 모두 체크하면 전체 동의도 체크, 하나라도 해제하면 전체 동의도 해제'],
       cases: [{ label: '미체크' }, { label: '전체 체크', image: stConsentOn.image, marks: stConsentOn.marks.filter(m => m.n === 2 || m.n === 4) }] }),
     T(3, { title: '버튼 - 취소', lines: ['클릭 시 팝업 닫힘, 미연동 유지'] }),
     T(4, { title: '버튼 - 동의하고 연동하기', lines: ['3종을 모두 체크해야 활성', '클릭 시 팝업을 닫고 팬톡 에이전트 노출', go('이동 화면 → ', { sheet: 'ag-login', state: 'default', label: '계정 연결' })] }),
     T(5, { title: '버튼 - 닫기(×)', lines: ['클릭 시 [취소]와 동일'] }),
+  ] },
+  { id: 'terms', label: '약관 보기', ...stTerms, annotations: [
+    T(1, { title: '약관 본문', lines: ['동의한 약관 전문을 팝업 안 스크롤 영역에 노출 (읽기 전용)'] }),
+    T(2, { title: '버튼 - 닫기', lines: ['클릭 시 팝업 닫힘 ([×]도 동일)'] }),
   ] },
   { id: 'revoke', label: '연동해제 확인', ...stRevoke, group: '알림', annotations: [
     T(1, { title: '알림 문구', lines: [copy('팬톡 AI 연동을 해제하시겠습니까?\n해제하면 AI의 고객 응대와 주문 처리가 중단되고 연동 약관 동의도 철회됩니다.')] }),
@@ -109,7 +114,7 @@ const agentSheets = [
       { id: 'default', label: '선택', ...ws, marks: opens(ws.marks, { 5: 'new' }), annotations: [STEPS, HD(2, ...TT[2]),
         T(3, { title: '워크스페이스 - 연결됨', lines: ['이 상점과 이미 연결된 워크스페이스는 [이 쇼핑몰에 연결됨] 태그 노출', '클릭 시 저장된 설정을 불러오고 자료 준비 · 답변 테스트를 건너뛰어 연동 완료 화면으로 이동', go('이동 화면 → ', { sheet: 'ag-done', label: '팬톡 AI 연동 완료' })] }),
         T(4, { title: '워크스페이스 - 미연결', lines: ['팬톡 계정의 다른 워크스페이스 노출 (다른 상점이 연결된 워크스페이스도 선택 가능)', '클릭 시 이 상점을 연결하고 AI 업무 설정 화면으로 이동', go('이동 화면 → ', { sheet: 'ag-task', state: 'first', label: 'AI 업무 설정' })] }),
-        T(5, { title: '행 - 새 워크스페이스 만들기', lines: ['클릭 시 새 워크스페이스 만들기 창 노출', '만들 수 있는 최대 개수에 도달하면 이 행 대신 안내 문구와 [팬톡 바로가기] 링크 노출 (아래 버튼으로 전환)'], opens: 'new',
+        T(5, { title: '행 - 새 워크스페이스 만들기', lines: ['클릭 시 새 워크스페이스 만들기 창 노출', '만들 수 있는 최대 개수에 도달하면 이 행 대신 안내 문구와 [팬톡 바로가기] 링크 노출'], opens: 'new',
           cases: [{ label: '기본' }, { label: '개수 한도 도달', image: wsMax.image, marks: wsMax.marks.filter(m => m.n === 5) }] }),
       ] },
       { id: 'new', label: '새로 만들기', ...wsNew, annotations: [
@@ -122,17 +127,17 @@ const agentSheets = [
     flow: [{ label: '워크스페이스 선택', sheet: 'ag-ws', state: 'default', n: 3 }, { label: '새 워크스페이스', sheet: 'ag-ws', state: 'default', n: 5 }, { label: '만들고 연결하기', sheet: 'ag-ws', state: 'new', n: 3 }],
     questions: [] },
   { id: 'ag-task', tab: '업무 설정', icon: 'layout', title: 'AI 업무 설정', menuPath: '팬톡 에이전트 > AI 업무 설정 (팝업)', kind: 'new',
-    intro: ['AI가 처리할 업무의 처리 방식과 자동 처리 한도를 정하는 화면', '최초 연동 때는 3단계로, 연동 후에는 블로그페이 [설정 변경]에서 이 화면만 열어 변경'],
+    intro: ['AI가 처리할 업무의 처리 방식과 자동 처리 한도를 정하는 화면', '연동 완료 후 블로그페이 [설정 변경]을 눌러도 이 화면이 열림'],
     states: [
       { id: 'first', label: '최초 연동', ...task0, annotations: [STEPS, HD(2, ...TT[3]), LEGEND(3),
-        T(4, { title: 'AI 업무 · 처리 방식 표', lines: ['AI 업무마다 처리 방식을 1개씩 선택 (기본값 모두 {{사용 안함}})'] }),
-        T(5, { title: '자동 처리 한도', lines: ['자동 처리를 선택한 업무가 있을 때만 입력 가능', '입력한 금액 이하의 건만 자동 처리'] }),
+        T(4, { title: 'AI 업무 · 처리 방식 표', lines: ['AI 업무마다 처리 방식 4가지 중 1개를 스위치 버튼으로 선택', '기본값은 모두 {{사용 안함}}'] }),
+        T(5, { title: '자동 처리 한도', lines: ['자동 처리를 선택한 업무가 있을 때만 입력 가능', '입력란 아래에 한도 안내 문구 노출'] }),
         T(6, { title: '버튼 - 다음', lines: ['클릭 시 설정을 저장하고 AI 답변 자료 준비 화면으로 이동', '모두 {{사용 안함}}이어도 이동 가능', go('이동 화면 → ', { sheet: 'ag-prep', state: 'run', label: 'AI 답변 자료 준비' })] }),
       ] },
       { id: 'set', label: '선택 입력', ...task1, annotations: [STEPS, HD(2, ...TT[3]), LEGEND(3),
-        T(4, { title: 'AI 업무 · 처리 방식 표', lines: ['선택한 처리 방식을 강조하며 업무마다 따로 선택'] }),
+        T(4, { title: 'AI 업무 · 처리 방식 표', lines: ['업무마다 스위치 버튼으로 처리 방식을 따로 선택'] }),
         WARN(5),
-        T(6, { title: '자동 처리 한도', lines: ['자동 처리를 선택한 업무가 있어 입력 가능 (예 : 50,000원)', '입력한 금액을 넘는 건은 판매자 승인 대기로 전환', '비워 두면 자동 처리되는 건이 없고 {{0원}}이면 환불 금액이 0원인 건만 자동 처리'] }),
+        T(6, { title: '자동 처리 한도', lines: ['자동 처리를 선택한 업무가 있어 입력 가능 (예 : 50,000원)', '입력란 아래 안내 문구로 한도 규칙을 노출 (초과 건은 판매자 승인 대기 / 비움 : 자동 처리 없음 / 0원 : 환불 금액이 0원인 건만 자동 처리)'] }),
         T(7, { title: '버튼 - 다음', lines: ['클릭 시 설정을 저장하고 AI 답변 자료 준비 화면으로 이동'] }),
       ] },
       { id: 'change', label: '설정 변경', ...taskChg, annotations: [
@@ -199,7 +204,7 @@ const agentSheets = [
     states: [
       { id: 'default', label: '연동 완료', ...done, annotations: [
         HD(1, ...TT[6]),
-        T(2, { title: '연동 결과', lines: ['연동한 워크스페이스명과 동의한 약관 버전을 노출'] }),
+        T(2, { title: '연동 결과', lines: ['연동한 워크스페이스명, 연동 약관의 동의완료 상태와 약관 버전을 노출'] }),
         T(3, { title: '버튼 - 확인', lines: ['클릭 시 팝업이 닫히고 블로그페이 연동 설정에서 {{연동완료}} 확인', go('복귀 화면 → ', { sheet: 'link-main', state: 'done', n: 2, label: '연동완료' })] }),
       ] },
     ],
@@ -220,13 +225,7 @@ const linkSheet = { id: 'link-main', tab: '연동 설정', icon: 'link', title: 
       { label: '팬톡 에이전트에서 연동 진행 (팬톡 에이전트 장 참고)', sheet: 'link-main', state: 'consent', n: 4 }, { label: '연동완료 확인', sheet: 'link-main', state: 'done', n: 2 },
       { label: 'AI 업무 설정 변경 (설정 변경)', sheet: 'link-main', state: 'done', n: 5 }, { label: '팬톡AI 연동해제', sheet: 'link-main', state: 'done', n: 3 }, { label: '해제 확인', sheet: 'link-main', state: 'revoke', n: 3 },
     ],
-    questions: [
-      { k: '동의 기록 시점', v: '동의 일시·약관 버전·관리자를 **언제 기록할지**(약관 팝업에서 동의한 즉시 / AI 업무 설정 저장 직전 / 연동 완료 시) 확인 필요. AI 업무 설정을 처음 저장하려면 동의 기록이 먼저 있어야 하고, 팝업에서 바로 기록하면 연동을 마치지 못해도 동의 기록이 남아 상태 표시와 맞지 않을 수 있음' },
-      { k: '약관 구성 법무 확인', v: '약관 전문은 초안이며 **위탁·제3자 제공 구분, 국외 이전 고지 방식, 보유기간**은 법무 확인 필요. 동의 항목 3종 구성과 동의를 받는 화면(팝업 / 약관·처리방침 공개)도 법무 판단 필요' },
-      { k: '약관 재확인', v: '연동완료 후 동의한 약관을 **다시 볼 경로**가 필요한지 확인 필요. 현재 화면은 약관 버전·동의 기록만 노출함' },
-      { k: '연동해제 후 설정 유지', v: '연동해제 후에도 **팬톡의 워크스페이스 연결과 저장된 AI 업무 설정을 유지**해 재연동 때 이어서 쓸지 확인 필요' },
-      { k: '팬톡 대시보드 이동', v: '[팬톡 대시보드]가 열 **팬톡 화면**(워크스페이스 첫 화면 등)과 새 창 여부, 팬톡에 로그인되어 있지 않을 때의 처리 확인 필요' },
-    ] } };
+    questions: [] } };
 
 // ───────── 쇼핑몰 화면 (구매자 챗봇) — v1.0 반영 ─────────
 const shopBtn = (n, x, y, w, h) => ({ n, x, y, w, h });
@@ -234,9 +233,9 @@ const shopAnn = T(1, { title: '버튼 - 팬톡 챗봇', lines: ['팬톡 연동�
 const buyerSheet = { id: 'buyer-chat', tab: '쇼핑몰 챗봇', icon: 'bag', title: '쇼핑몰 구매자 챗봇', menuPath: '쇼핑몰 > 쇼핑몰 챗봇 · fantalk.im/embed/chat-widget', kind: 'extend',
   intro: ['팬톡이 연동된 쇼핑몰에서 구매자가 챗봇에 진입해 개인정보 수집·이용에 동의하고, 주문 문의 시 주문자 본인 확인을 거치는 화면'],
   devices: {
-    pc: { states: [{ id: 'shop', label: '팬톡 연동완료', image: 'screens/f-shop-p.webp', marks: [shopBtn(1, 83.18, 66.74, 3.02, 6.37)], annotations: [shopAnn] }] },
+    pc: { states: [{ id: 'shop', label: '쇼핑몰 연동완료', image: 'screens/f-shop-p.webp', marks: [shopBtn(1, 83.18, 67.95, 3.02, 6.37)], annotations: [shopAnn] }] },
     mobile: { states: [
-      { id: 'shop', label: '팬톡 연동완료', image: 'screens/f-shop-m.webp', marks: [shopBtn(1, 86.67, 81.99, 11.28, 5.21)], annotations: [shopAnn] },
+      { id: 'shop', label: '쇼핑몰 연동완료', image: 'screens/f-shop-m.webp', marks: [shopBtn(1, 86.67, 81.99, 11.28, 5.21)], annotations: [shopAnn] },
       { id: 'consent', label: '개인정보 수집·이용 동의', image: 'screens/f-chat-consent.webp', marks: [shopBtn(1, 6.45, 86.01, 88.67, 5.98)], annotations: [
         T(1, { title: '버튼 - 동의하고 시작', lines: ['블로그페이 팬톡 연동 쇼핑몰 챗봇의 최초 화면(기본 화면)', '클릭 시 개인정보 수집·이용 동의 처리 후 대화 시작', go('시작 화면 → ', { sheet: 'buyer-chat', state: 'verify', label: '구매자 대화' })] })] },
       { id: 'verify', label: '구매자 대화', image: 'screens/f-chat-verify.webp', marks: [], annotations: [] },
@@ -244,12 +243,7 @@ const buyerSheet = { id: 'buyer-chat', tab: '쇼핑몰 챗봇', icon: 'bag', tit
   annotations: [],
   blocks: { policyHtml: 'policy/buyer.html',
     flow: [{ label: '팬톡 버튼 클릭', sheet: 'buyer-chat', state: 'shop', n: 1 }, { label: '동의하고 시작', sheet: 'buyer-chat', state: 'consent', n: 1 }],
-    questions: [
-      { k: '동의 수집 위치', v: '팬톡 AI 연동 약관 기획서의 본인 확인 카드에는 **필수 동의 체크박스가 카드 안에 포함**되어 있어 이 화면의 동의 선행 화면과 중복됨. 카드 안 체크박스를 제거하고 **동의를 받는 위치**를 확정 필요' },
-      { k: '재방문 시 동의', v: '같은 구매자가 다시 방문하거나 새 대화를 열 때 **동의를 다시 받을지**(브라우저 저장 / 매번 동의)와 동의 유효 기간 확인 필요' },
-      { k: '동의 기록 보관', v: '구매자 동의 이력의 **보관 위치(팬톡) · 보관 기간 · 조회 방법** 확인 필요. 블로그페이 관리자에는 동의 이력을 노출하지 않음(우선 제안)' },
-      { k: '동의 거부 · 철회', v: '동의하지 않은 구매자의 **이용 방법**(상담원 연결 / 1:1 문의)과 동의 후 **철회 방식** 확인 필요' },
-    ] } };
+    questions: [] } };
 
 const spec = {
   title: '팬톡AI 연동 설정', version: '1.1', date: '2026-12-14',

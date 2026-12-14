@@ -49,7 +49,7 @@ def sec(id_, title, right, body):
             f'<div class="down-wrap active"><span class="sec-tit">{title}</span><div class="float_r">{right}</div></div>'
             f'</td></tr><tr><td class="table-pt10 table-pb10">{body}</td></tr></tbody></table></div>')
 
-def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=None, limit=True):
+def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=None, limit=True, terms_modal=False):
     """consent: 동의완료 여부 / linked: 연동완료 여부 / ver_txt: 연동 약관 행 우측 기록 문구"""
     s = BeautifulSoup(SRC.read_text(encoding='utf-8'), 'html.parser')
     for t in s.find_all('script'):
@@ -89,7 +89,7 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
         use = ('<span class="stt off" id="uState">미연동</span>'
                '<a href="javascript:;" class="btn btn-primary btn-sm" id="btnLink">팬톡AI 연동하기</a>')
     if consent:
-        cons = '<span class="stt on" id="cState">동의완료</span><span class="muted" id="cRec">' + (ver_txt or 'v3.0 2026-12-14 14:20 동의') + '</span>'
+        cons = '<span class="stt on" id="cState">동의완료</span><span class="muted" id="cRec">' + (ver_txt or 'v3.0 2026-12-14 14:20 동의') + '</span><a href="javascript:;" class="btn btn-default btn-sm" id="btnTerms" style="margin-left:8px">약관 보기</a>'
     else:
         cons = '<span class="stt off" id="cState">미동의</span>' + (f'<span class="muted" id="cRec">{ver_txt}</span>' if ver_txt else '')
     card1_body = ('<table class="table table-bordered al" style="margin:0"><colgroup><col width="15%"><col width=""></colgroup><tbody>'
@@ -143,6 +143,12 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
             '<div class="modal-footer"><button type="button" class="btn btn-default" id="mCancelBtn">취소</button> '
             f'<button type="button" class="btn btn-primary{"" if allon else " disabled"}" id="mOkBtn">동의하고 연동하기</button></div></div></div></div>'))
         s.body['class'] = (s.body.get('class') or []) + ['modal-open']
+    if terms_modal:
+        s.body.append(H('<div class="modal-backdrop fade in"></div><div class="modal fade in" style="display:block" id="mTerms"><div class="modal-dialog"><div class="modal-content">'
+            '<div class="modal-header"><button type="button" class="close" id="tClose"><span>×</span></button><h4 class="modal-title">팬톡 AI 연동 약관</h4></div>'
+            f'<div class="modal-body"><div id="tbox" style="height:300px;overflow-y:scroll;border:1px solid #cbd5e1;background:#fff;padding:12px 14px;font-size:12px;line-height:1.6">{TERMS}</div></div>'
+            '<div class="modal-footer"><button type="button" class="btn btn-default" id="tCloseBtn">닫기</button></div></div></div></div>'))
+        s.body['class'] = (s.body.get('class') or []) + ['modal-open']
     if revoke_alert:
         s.body.append(H('<div id="nAlert"><h4>sample.shop.blogpay.co.kr 내용:</h4><p id="nMsg">팬톡 AI 연동을 해제하시겠습니까?<br>해제하면 AI의 고객 응대와 주문 처리가 중단되고 연동 약관 동의도 철회됩니다.</p>'
                         '<div class="b"><span id="mOk">확인</span><span class="c" id="mCancel">취소</span></div></div>'))
@@ -155,6 +161,7 @@ STATES = {
   'a-link-revoked':    dict(consent=False, linked=False, ver_txt='v3.0 2026-12-14 16:02 동의철회', hist=[('2026-12-14 16:02:11', '연동해제', 'label-danger', '관리자가 연동 해제, 약관 동의 철회')] + HIST_DONE),
   'a-link-consent':    dict(consent=False, linked=False, hist=[], consent_modal=0),
   'a-link-consent-on': dict(consent=False, linked=False, hist=[], consent_modal=4),
+  'a-link-terms':      dict(consent=True, linked=True, hist=HIST_DONE, terms_modal=True),
   'a-link-revoke':     dict(consent=True, linked=True, hist=HIST_DONE, revoke_alert=True),
 }
 for f in OUT.glob('a-link-*.html'):
