@@ -35,6 +35,12 @@
        "title": "개정이력",
        "kind": "revisions",
        "open": true
+      },
+      {
+       "title": "공통 정책",
+       "kind": "html",
+       "htmlFile": "policy/common.html",
+       "open": false
       }
      ]
     }
@@ -561,52 +567,174 @@
       "policyHtml": "policy/link.html",
       "flow": [
        {
-        "label": "연동 설정 진입",
-        "sheet": "link-main",
-        "state": "default",
-        "n": 2
+        "name": "최초 연동",
+        "steps": [
+         {
+          "label": "블로그페이 [팬톡AI > 연동 설정] 진입",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 2
+         },
+         {
+          "label": "[팬톡AI 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "연동 약관 동의 후 [동의하고 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "consent",
+          "n": 4
+         },
+         {
+          "label": "팬톡 로그인 (로그인되어 있으면 생략)",
+          "sheet": "ag-login",
+          "state": "default",
+          "n": 6
+         },
+         {
+          "label": "계정이 없으면 회원가입",
+          "sheet": "ag-login",
+          "state": "signup",
+          "n": 7
+         },
+         {
+          "label": "워크스페이스 선택",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "새 워크스페이스 만들고 연결",
+          "sheet": "ag-ws",
+          "state": "new",
+          "n": 3
+         },
+         {
+          "label": "AI 업무별 처리 방식 선택",
+          "sheet": "ag-task",
+          "state": "first",
+          "n": 4
+         },
+         {
+          "label": "자동 처리 한도 입력 후 [다음] 클릭",
+          "sheet": "ag-task",
+          "state": "set",
+          "n": 7
+         },
+         {
+          "label": "자료 생성",
+          "sheet": "ag-prep",
+          "state": "run",
+          "n": 3
+         },
+         {
+          "label": "생성 결과 확인 후 [답변 테스트하기] 클릭",
+          "sheet": "ag-prep",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "질문을 골라 답변 확인",
+          "sheet": "ag-test",
+          "state": "q1",
+          "n": 4
+         },
+         {
+          "label": "[적용하기] 클릭",
+          "sheet": "ag-test",
+          "state": "q2",
+          "n": 6
+         },
+         {
+          "label": "팬톡 AI 연동 완료 확인 후 [확인] 클릭",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "블로그페이 연동설정 연동완료 표시",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 2
+         },
+         {
+          "label": "쇼핑몰에 팬톡 챗봇 버튼 노출",
+          "sheet": "buyer-chat",
+          "state": "shop",
+          "n": 1
+         },
+         {
+          "label": "구매자가 개인정보 수집·이용에 동의하고 상담 시작",
+          "sheet": "buyer-chat",
+          "state": "consent",
+          "n": 1
+         }
+        ]
        },
        {
-        "label": "팬톡AI 연동하기",
-        "sheet": "link-main",
-        "state": "default",
-        "n": 3
+        "name": "연결된 워크스페이스",
+        "steps": [
+         {
+          "label": "이미 연결된 워크스페이스 선택 (자료 준비·답변 테스트 생략)",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "저장된 설정으로 연동 완료",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 2
+         }
+        ]
        },
        {
-        "label": "동의하고 연동하기",
-        "sheet": "link-main",
-        "state": "consent",
-        "n": 4
+        "name": "업무 설정 변경",
+        "steps": [
+         {
+          "label": "연동 설정에서 [설정 변경] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "AI 업무별 처리 방식 변경",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 3
+         },
+         {
+          "label": "[저장] 클릭",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 7
+         },
+         {
+          "label": "다른 곳에서 설정이 먼저 바뀐 경우 충돌 안내",
+          "sheet": "ag-task",
+          "state": "conflict",
+          "n": 1
+         }
+        ]
        },
        {
-        "label": "팬톡 에이전트에서 연동 진행 (팬톡 에이전트 장 참고)",
-        "sheet": "link-main",
-        "state": "consent",
-        "n": 4
-       },
-       {
-        "label": "연동완료 확인",
-        "sheet": "link-main",
-        "state": "done",
-        "n": 2
-       },
-       {
-        "label": "AI 업무 설정 변경 (설정 변경)",
-        "sheet": "link-main",
-        "state": "done",
-        "n": 5
-       },
-       {
-        "label": "팬톡AI 연동해제",
-        "sheet": "link-main",
-        "state": "done",
-        "n": 3
-       },
-       {
-        "label": "해제 확인",
-        "sheet": "link-main",
-        "state": "revoke",
-        "n": 3
+        "name": "연동 해제",
+        "steps": [
+         {
+          "label": "[팬톡AI 연동해제] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 3
+         },
+         {
+          "label": "연동해제 확인 후 해제",
+          "sheet": "link-main",
+          "state": "revoke",
+          "n": 3
+         }
+        ]
        }
       ],
       "questions": []
@@ -640,51 +768,51 @@
           {
            "n": 1,
            "x": 29.3,
-           "y": 7.1,
+           "y": 7.2,
            "w": 41.5,
-           "h": 3.8
+           "h": 3.9
           },
           {
            "n": 2,
            "x": 29.3,
-           "y": 13.6,
+           "y": 13.8,
            "w": 41.5,
-           "h": 7.9
+           "h": 8
           },
           {
            "n": 3,
            "x": 29.3,
-           "y": 23.6,
+           "y": 24.1,
            "w": 41.5,
-           "h": 8.1
+           "h": 8.3
           },
           {
            "n": 4,
            "x": 31.1,
-           "y": 44,
+           "y": 42.9,
            "w": 37.8,
-           "h": 5
+           "h": 5.1
           },
           {
            "n": 5,
            "x": 31.1,
-           "y": 54.1,
+           "y": 53.3,
            "w": 37.8,
-           "h": 24.4
+           "h": 24.9
           },
           {
            "n": 6,
            "x": 31.1,
-           "y": 79.9,
+           "y": 79.5,
            "w": 37.8,
-           "h": 5.7
+           "h": 5.8
           },
           {
            "n": 7,
            "x": 50.8,
-           "y": 87.1,
+           "y": 86.9,
            "w": 6.3,
-           "h": 2
+           "h": 2.1
           }
          ],
          "annotations": [
@@ -767,56 +895,56 @@
           {
            "n": 1,
            "x": 29.3,
-           "y": 5.1,
+           "y": 5.2,
            "w": 41.5,
            "h": 2.8
           },
           {
            "n": 2,
            "x": 29.3,
-           "y": 9.8,
+           "y": 10,
            "w": 41.5,
-           "h": 5.7
+           "h": 5.8
           },
           {
            "n": 3,
            "x": 29.3,
-           "y": 17.1,
+           "y": 17.4,
            "w": 41.5,
-           "h": 5.9
+           "h": 6
           },
           {
            "n": 4,
            "x": 31.1,
-           "y": 31.9,
+           "y": 30.9,
            "w": 37.8,
-           "h": 3.6
+           "h": 3.7
           },
           {
            "n": 5,
            "x": 31.1,
-           "y": 39.3,
+           "y": 38.4,
            "w": 37.8,
-           "h": 27.8
+           "h": 28.1
           },
           {
            "n": 6,
            "x": 31.1,
-           "y": 68.4,
+           "y": 68,
            "w": 37.8,
-           "h": 15.8
+           "h": 16.1
           },
           {
            "n": 7,
            "x": 31.1,
-           "y": 85.4,
+           "y": 85.2,
            "w": 37.8,
-           "h": 4.1
+           "h": 4.2
           },
           {
            "n": 8,
            "x": 53.7,
-           "y": 90.6,
+           "y": 90.5,
            "w": 2.6,
            "h": 1.5
           }
@@ -911,16 +1039,174 @@
       "policyHtml": "policy/agent-login.html",
       "flow": [
        {
-        "label": "로그인 (이미 로그인되어 있으면 생략)",
-        "sheet": "ag-login",
-        "state": "default",
-        "n": 6
+        "name": "최초 연동",
+        "steps": [
+         {
+          "label": "블로그페이 [팬톡AI > 연동 설정] 진입",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 2
+         },
+         {
+          "label": "[팬톡AI 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "연동 약관 동의 후 [동의하고 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "consent",
+          "n": 4
+         },
+         {
+          "label": "팬톡 로그인 (로그인되어 있으면 생략)",
+          "sheet": "ag-login",
+          "state": "default",
+          "n": 6
+         },
+         {
+          "label": "계정이 없으면 회원가입",
+          "sheet": "ag-login",
+          "state": "signup",
+          "n": 7
+         },
+         {
+          "label": "워크스페이스 선택",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "새 워크스페이스 만들고 연결",
+          "sheet": "ag-ws",
+          "state": "new",
+          "n": 3
+         },
+         {
+          "label": "AI 업무별 처리 방식 선택",
+          "sheet": "ag-task",
+          "state": "first",
+          "n": 4
+         },
+         {
+          "label": "자동 처리 한도 입력 후 [다음] 클릭",
+          "sheet": "ag-task",
+          "state": "set",
+          "n": 7
+         },
+         {
+          "label": "자료 생성",
+          "sheet": "ag-prep",
+          "state": "run",
+          "n": 3
+         },
+         {
+          "label": "생성 결과 확인 후 [답변 테스트하기] 클릭",
+          "sheet": "ag-prep",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "질문을 골라 답변 확인",
+          "sheet": "ag-test",
+          "state": "q1",
+          "n": 4
+         },
+         {
+          "label": "[적용하기] 클릭",
+          "sheet": "ag-test",
+          "state": "q2",
+          "n": 6
+         },
+         {
+          "label": "팬톡 AI 연동 완료 확인 후 [확인] 클릭",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "블로그페이 연동설정 연동완료 표시",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 2
+         },
+         {
+          "label": "쇼핑몰에 팬톡 챗봇 버튼 노출",
+          "sheet": "buyer-chat",
+          "state": "shop",
+          "n": 1
+         },
+         {
+          "label": "구매자가 개인정보 수집·이용에 동의하고 상담 시작",
+          "sheet": "buyer-chat",
+          "state": "consent",
+          "n": 1
+         }
+        ]
        },
        {
-        "label": "회원가입",
-        "sheet": "ag-login",
-        "state": "signup",
-        "n": 7
+        "name": "연결된 워크스페이스",
+        "steps": [
+         {
+          "label": "이미 연결된 워크스페이스 선택 (자료 준비·답변 테스트 생략)",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "저장된 설정으로 연동 완료",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 2
+         }
+        ]
+       },
+       {
+        "name": "업무 설정 변경",
+        "steps": [
+         {
+          "label": "연동 설정에서 [설정 변경] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "AI 업무별 처리 방식 변경",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 3
+         },
+         {
+          "label": "[저장] 클릭",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 7
+         },
+         {
+          "label": "다른 곳에서 설정이 먼저 바뀐 경우 충돌 안내",
+          "sheet": "ag-task",
+          "state": "conflict",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "name": "연동 해제",
+        "steps": [
+         {
+          "label": "[팬톡AI 연동해제] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 3
+         },
+         {
+          "label": "연동해제 확인 후 해제",
+          "sheet": "link-main",
+          "state": "revoke",
+          "n": 3
+         }
+        ]
        }
       ],
       "questions": []
@@ -1018,7 +1304,7 @@
            "n": 4,
            "title": "워크스페이스 - 미연결",
            "lines": [
-            "팬톡 계정의 다른 워크스페이스 노출 (다른 상점이 연결된 워크스페이스도 선택 가능)",
+            "팬톡 계정의 다른 워크스페이스 노출",
             "클릭 시 이 상점을 연결하고 AI 업무 설정 화면으로 이동",
             {
              "t": "이동 화면 → ",
@@ -1119,22 +1405,174 @@
       "policyHtml": "policy/agent-ws.html",
       "flow": [
        {
-        "label": "워크스페이스 선택",
-        "sheet": "ag-ws",
-        "state": "default",
-        "n": 3
+        "name": "최초 연동",
+        "steps": [
+         {
+          "label": "블로그페이 [팬톡AI > 연동 설정] 진입",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 2
+         },
+         {
+          "label": "[팬톡AI 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "연동 약관 동의 후 [동의하고 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "consent",
+          "n": 4
+         },
+         {
+          "label": "팬톡 로그인 (로그인되어 있으면 생략)",
+          "sheet": "ag-login",
+          "state": "default",
+          "n": 6
+         },
+         {
+          "label": "계정이 없으면 회원가입",
+          "sheet": "ag-login",
+          "state": "signup",
+          "n": 7
+         },
+         {
+          "label": "워크스페이스 선택",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "새 워크스페이스 만들고 연결",
+          "sheet": "ag-ws",
+          "state": "new",
+          "n": 3
+         },
+         {
+          "label": "AI 업무별 처리 방식 선택",
+          "sheet": "ag-task",
+          "state": "first",
+          "n": 4
+         },
+         {
+          "label": "자동 처리 한도 입력 후 [다음] 클릭",
+          "sheet": "ag-task",
+          "state": "set",
+          "n": 7
+         },
+         {
+          "label": "자료 생성",
+          "sheet": "ag-prep",
+          "state": "run",
+          "n": 3
+         },
+         {
+          "label": "생성 결과 확인 후 [답변 테스트하기] 클릭",
+          "sheet": "ag-prep",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "질문을 골라 답변 확인",
+          "sheet": "ag-test",
+          "state": "q1",
+          "n": 4
+         },
+         {
+          "label": "[적용하기] 클릭",
+          "sheet": "ag-test",
+          "state": "q2",
+          "n": 6
+         },
+         {
+          "label": "팬톡 AI 연동 완료 확인 후 [확인] 클릭",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "블로그페이 연동설정 연동완료 표시",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 2
+         },
+         {
+          "label": "쇼핑몰에 팬톡 챗봇 버튼 노출",
+          "sheet": "buyer-chat",
+          "state": "shop",
+          "n": 1
+         },
+         {
+          "label": "구매자가 개인정보 수집·이용에 동의하고 상담 시작",
+          "sheet": "buyer-chat",
+          "state": "consent",
+          "n": 1
+         }
+        ]
        },
        {
-        "label": "새 워크스페이스",
-        "sheet": "ag-ws",
-        "state": "default",
-        "n": 5
+        "name": "연결된 워크스페이스",
+        "steps": [
+         {
+          "label": "이미 연결된 워크스페이스 선택 (자료 준비·답변 테스트 생략)",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "저장된 설정으로 연동 완료",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 2
+         }
+        ]
        },
        {
-        "label": "만들고 연결하기",
-        "sheet": "ag-ws",
-        "state": "new",
-        "n": 3
+        "name": "업무 설정 변경",
+        "steps": [
+         {
+          "label": "연동 설정에서 [설정 변경] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "AI 업무별 처리 방식 변경",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 3
+         },
+         {
+          "label": "[저장] 클릭",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 7
+         },
+         {
+          "label": "다른 곳에서 설정이 먼저 바뀐 경우 충돌 안내",
+          "sheet": "ag-task",
+          "state": "conflict",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "name": "연동 해제",
+        "steps": [
+         {
+          "label": "[팬톡AI 연동해제] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 3
+         },
+         {
+          "label": "연동해제 확인 후 해제",
+          "sheet": "link-main",
+          "state": "revoke",
+          "n": 3
+         }
+        ]
        }
       ],
       "questions": []
@@ -1239,8 +1677,7 @@
            "n": 5,
            "title": "자동 처리 한도",
            "lines": [
-            "자동 처리를 선택한 업무가 있을 때만 입력 가능",
-            "입력란 아래에 한도 안내 문구 노출"
+            "자동 처리를 선택한 업무가 있을 때만 입력 가능"
            ]
           },
           {
@@ -1363,8 +1800,7 @@
            "n": 6,
            "title": "자동 처리 한도",
            "lines": [
-            "자동 처리를 선택한 업무가 있어 입력 가능 (예 : 50,000원)",
-            "입력란 아래 안내 문구로 한도 규칙을 노출 (초과 건은 판매자 승인 대기 / 비움 : 자동 처리 없음 / 0원 : 환불 금액이 0원인 건만 자동 처리)"
+            "자동 처리를 선택한 업무가 있어 입력 가능 (예 : 50,000원)"
            ]
           },
           {
@@ -1550,34 +1986,174 @@
       "policyHtml": "policy/agent-task.html",
       "flow": [
        {
-        "label": "업무 처리 방식 선택",
-        "sheet": "ag-task",
-        "state": "first",
-        "n": 4
+        "name": "최초 연동",
+        "steps": [
+         {
+          "label": "블로그페이 [팬톡AI > 연동 설정] 진입",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 2
+         },
+         {
+          "label": "[팬톡AI 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "연동 약관 동의 후 [동의하고 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "consent",
+          "n": 4
+         },
+         {
+          "label": "팬톡 로그인 (로그인되어 있으면 생략)",
+          "sheet": "ag-login",
+          "state": "default",
+          "n": 6
+         },
+         {
+          "label": "계정이 없으면 회원가입",
+          "sheet": "ag-login",
+          "state": "signup",
+          "n": 7
+         },
+         {
+          "label": "워크스페이스 선택",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "새 워크스페이스 만들고 연결",
+          "sheet": "ag-ws",
+          "state": "new",
+          "n": 3
+         },
+         {
+          "label": "AI 업무별 처리 방식 선택",
+          "sheet": "ag-task",
+          "state": "first",
+          "n": 4
+         },
+         {
+          "label": "자동 처리 한도 입력 후 [다음] 클릭",
+          "sheet": "ag-task",
+          "state": "set",
+          "n": 7
+         },
+         {
+          "label": "자료 생성",
+          "sheet": "ag-prep",
+          "state": "run",
+          "n": 3
+         },
+         {
+          "label": "생성 결과 확인 후 [답변 테스트하기] 클릭",
+          "sheet": "ag-prep",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "질문을 골라 답변 확인",
+          "sheet": "ag-test",
+          "state": "q1",
+          "n": 4
+         },
+         {
+          "label": "[적용하기] 클릭",
+          "sheet": "ag-test",
+          "state": "q2",
+          "n": 6
+         },
+         {
+          "label": "팬톡 AI 연동 완료 확인 후 [확인] 클릭",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "블로그페이 연동설정 연동완료 표시",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 2
+         },
+         {
+          "label": "쇼핑몰에 팬톡 챗봇 버튼 노출",
+          "sheet": "buyer-chat",
+          "state": "shop",
+          "n": 1
+         },
+         {
+          "label": "구매자가 개인정보 수집·이용에 동의하고 상담 시작",
+          "sheet": "buyer-chat",
+          "state": "consent",
+          "n": 1
+         }
+        ]
        },
        {
-        "label": "자동 처리 한도 입력",
-        "sheet": "ag-task",
-        "state": "set",
-        "n": 6
+        "name": "연결된 워크스페이스",
+        "steps": [
+         {
+          "label": "이미 연결된 워크스페이스 선택 (자료 준비·답변 테스트 생략)",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "저장된 설정으로 연동 완료",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 2
+         }
+        ]
        },
        {
-        "label": "다음",
-        "sheet": "ag-task",
-        "state": "set",
-        "n": 7
+        "name": "업무 설정 변경",
+        "steps": [
+         {
+          "label": "연동 설정에서 [설정 변경] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "AI 업무별 처리 방식 변경",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 3
+         },
+         {
+          "label": "[저장] 클릭",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 7
+         },
+         {
+          "label": "다른 곳에서 설정이 먼저 바뀐 경우 충돌 안내",
+          "sheet": "ag-task",
+          "state": "conflict",
+          "n": 1
+         }
+        ]
        },
        {
-        "label": "설정 변경 진입",
-        "sheet": "ag-task",
-        "state": "change",
-        "n": 3
-       },
-       {
-        "label": "저장",
-        "sheet": "ag-task",
-        "state": "change",
-        "n": 7
+        "name": "연동 해제",
+        "steps": [
+         {
+          "label": "[팬톡AI 연동해제] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 3
+         },
+         {
+          "label": "연동해제 확인 후 해제",
+          "sheet": "link-main",
+          "state": "revoke",
+          "n": 3
+         }
+        ]
        }
       ],
       "questions": []
@@ -1736,10 +2312,7 @@
            "n": 4,
            "title": "안내 - 나머지 자료 승인",
            "lines": [
-            {
-             "t": "문구",
-             "copy": "나머지 자료는 팬톡 지식 센터에서 확인하고 승인해 주세요."
-            },
+            "나머지 자료는 팬톡 지식 센터에서 확인하고 승인해 주세요.",
             "[지식 센터 바로가기] 클릭 시 팬톡 지식 센터로 이동",
             "자동 승인되지 않은 자료는 승인 전까지 AI 답변에 쓰이지 않음"
            ]
@@ -1770,22 +2343,174 @@
       "policyHtml": "policy/agent-prep.html",
       "flow": [
        {
-        "label": "자료 생성",
-        "sheet": "ag-prep",
-        "state": "run",
-        "n": 3
+        "name": "최초 연동",
+        "steps": [
+         {
+          "label": "블로그페이 [팬톡AI > 연동 설정] 진입",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 2
+         },
+         {
+          "label": "[팬톡AI 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "연동 약관 동의 후 [동의하고 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "consent",
+          "n": 4
+         },
+         {
+          "label": "팬톡 로그인 (로그인되어 있으면 생략)",
+          "sheet": "ag-login",
+          "state": "default",
+          "n": 6
+         },
+         {
+          "label": "계정이 없으면 회원가입",
+          "sheet": "ag-login",
+          "state": "signup",
+          "n": 7
+         },
+         {
+          "label": "워크스페이스 선택",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "새 워크스페이스 만들고 연결",
+          "sheet": "ag-ws",
+          "state": "new",
+          "n": 3
+         },
+         {
+          "label": "AI 업무별 처리 방식 선택",
+          "sheet": "ag-task",
+          "state": "first",
+          "n": 4
+         },
+         {
+          "label": "자동 처리 한도 입력 후 [다음] 클릭",
+          "sheet": "ag-task",
+          "state": "set",
+          "n": 7
+         },
+         {
+          "label": "자료 생성",
+          "sheet": "ag-prep",
+          "state": "run",
+          "n": 3
+         },
+         {
+          "label": "생성 결과 확인 후 [답변 테스트하기] 클릭",
+          "sheet": "ag-prep",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "질문을 골라 답변 확인",
+          "sheet": "ag-test",
+          "state": "q1",
+          "n": 4
+         },
+         {
+          "label": "[적용하기] 클릭",
+          "sheet": "ag-test",
+          "state": "q2",
+          "n": 6
+         },
+         {
+          "label": "팬톡 AI 연동 완료 확인 후 [확인] 클릭",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "블로그페이 연동설정 연동완료 표시",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 2
+         },
+         {
+          "label": "쇼핑몰에 팬톡 챗봇 버튼 노출",
+          "sheet": "buyer-chat",
+          "state": "shop",
+          "n": 1
+         },
+         {
+          "label": "구매자가 개인정보 수집·이용에 동의하고 상담 시작",
+          "sheet": "buyer-chat",
+          "state": "consent",
+          "n": 1
+         }
+        ]
        },
        {
-        "label": "생성 결과 확인",
-        "sheet": "ag-prep",
-        "state": "done",
-        "n": 3
+        "name": "연결된 워크스페이스",
+        "steps": [
+         {
+          "label": "이미 연결된 워크스페이스 선택 (자료 준비·답변 테스트 생략)",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "저장된 설정으로 연동 완료",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 2
+         }
+        ]
        },
        {
-        "label": "답변 테스트하기",
-        "sheet": "ag-prep",
-        "state": "done",
-        "n": 5
+        "name": "업무 설정 변경",
+        "steps": [
+         {
+          "label": "연동 설정에서 [설정 변경] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "AI 업무별 처리 방식 변경",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 3
+         },
+         {
+          "label": "[저장] 클릭",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 7
+         },
+         {
+          "label": "다른 곳에서 설정이 먼저 바뀐 경우 충돌 안내",
+          "sheet": "ag-task",
+          "state": "conflict",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "name": "연동 해제",
+        "steps": [
+         {
+          "label": "[팬톡AI 연동해제] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 3
+         },
+         {
+          "label": "연동해제 확인 후 해제",
+          "sheet": "link-main",
+          "state": "revoke",
+          "n": 3
+         }
+        ]
        }
       ],
       "questions": [
@@ -2102,28 +2827,174 @@
       "policyHtml": "policy/agent-test.html",
       "flow": [
        {
-        "label": "질문 선택",
-        "sheet": "ag-test",
-        "state": "default",
-        "n": 3
+        "name": "최초 연동",
+        "steps": [
+         {
+          "label": "블로그페이 [팬톡AI > 연동 설정] 진입",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 2
+         },
+         {
+          "label": "[팬톡AI 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "연동 약관 동의 후 [동의하고 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "consent",
+          "n": 4
+         },
+         {
+          "label": "팬톡 로그인 (로그인되어 있으면 생략)",
+          "sheet": "ag-login",
+          "state": "default",
+          "n": 6
+         },
+         {
+          "label": "계정이 없으면 회원가입",
+          "sheet": "ag-login",
+          "state": "signup",
+          "n": 7
+         },
+         {
+          "label": "워크스페이스 선택",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "새 워크스페이스 만들고 연결",
+          "sheet": "ag-ws",
+          "state": "new",
+          "n": 3
+         },
+         {
+          "label": "AI 업무별 처리 방식 선택",
+          "sheet": "ag-task",
+          "state": "first",
+          "n": 4
+         },
+         {
+          "label": "자동 처리 한도 입력 후 [다음] 클릭",
+          "sheet": "ag-task",
+          "state": "set",
+          "n": 7
+         },
+         {
+          "label": "자료 생성",
+          "sheet": "ag-prep",
+          "state": "run",
+          "n": 3
+         },
+         {
+          "label": "생성 결과 확인 후 [답변 테스트하기] 클릭",
+          "sheet": "ag-prep",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "질문을 골라 답변 확인",
+          "sheet": "ag-test",
+          "state": "q1",
+          "n": 4
+         },
+         {
+          "label": "[적용하기] 클릭",
+          "sheet": "ag-test",
+          "state": "q2",
+          "n": 6
+         },
+         {
+          "label": "팬톡 AI 연동 완료 확인 후 [확인] 클릭",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "블로그페이 연동설정 연동완료 표시",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 2
+         },
+         {
+          "label": "쇼핑몰에 팬톡 챗봇 버튼 노출",
+          "sheet": "buyer-chat",
+          "state": "shop",
+          "n": 1
+         },
+         {
+          "label": "구매자가 개인정보 수집·이용에 동의하고 상담 시작",
+          "sheet": "buyer-chat",
+          "state": "consent",
+          "n": 1
+         }
+        ]
        },
        {
-        "label": "답변 확인",
-        "sheet": "ag-test",
-        "state": "q1",
-        "n": 4
+        "name": "연결된 워크스페이스",
+        "steps": [
+         {
+          "label": "이미 연결된 워크스페이스 선택 (자료 준비·답변 테스트 생략)",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "저장된 설정으로 연동 완료",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 2
+         }
+        ]
        },
        {
-        "label": "교환·환불 테스트",
-        "sheet": "ag-test",
-        "state": "q2",
-        "n": 4
+        "name": "업무 설정 변경",
+        "steps": [
+         {
+          "label": "연동 설정에서 [설정 변경] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "AI 업무별 처리 방식 변경",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 3
+         },
+         {
+          "label": "[저장] 클릭",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 7
+         },
+         {
+          "label": "다른 곳에서 설정이 먼저 바뀐 경우 충돌 안내",
+          "sheet": "ag-task",
+          "state": "conflict",
+          "n": 1
+         }
+        ]
        },
        {
-        "label": "적용하기",
-        "sheet": "ag-test",
-        "state": "q2",
-        "n": 6
+        "name": "연동 해제",
+        "steps": [
+         {
+          "label": "[팬톡AI 연동해제] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 3
+         },
+         {
+          "label": "연동해제 확인 후 해제",
+          "sheet": "link-main",
+          "state": "revoke",
+          "n": 3
+         }
+        ]
        }
       ],
       "questions": []
@@ -2184,7 +3055,7 @@
            "n": 2,
            "title": "연동 결과",
            "lines": [
-            "연동한 워크스페이스명, 연동 약관의 동의완료 상태와 약관 버전을 노출"
+            "연동한 쇼핑몰과 워크스페이스를 노출"
            ]
           },
           {
@@ -2211,19 +3082,176 @@
      },
      "annotations": [],
      "blocks": {
-      "policyHtml": "policy/agent-done.html",
       "flow": [
        {
-        "label": "연동 완료",
-        "sheet": "ag-done",
-        "state": "default",
-        "n": 2
+        "name": "최초 연동",
+        "steps": [
+         {
+          "label": "블로그페이 [팬톡AI > 연동 설정] 진입",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 2
+         },
+         {
+          "label": "[팬톡AI 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "연동 약관 동의 후 [동의하고 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "consent",
+          "n": 4
+         },
+         {
+          "label": "팬톡 로그인 (로그인되어 있으면 생략)",
+          "sheet": "ag-login",
+          "state": "default",
+          "n": 6
+         },
+         {
+          "label": "계정이 없으면 회원가입",
+          "sheet": "ag-login",
+          "state": "signup",
+          "n": 7
+         },
+         {
+          "label": "워크스페이스 선택",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "새 워크스페이스 만들고 연결",
+          "sheet": "ag-ws",
+          "state": "new",
+          "n": 3
+         },
+         {
+          "label": "AI 업무별 처리 방식 선택",
+          "sheet": "ag-task",
+          "state": "first",
+          "n": 4
+         },
+         {
+          "label": "자동 처리 한도 입력 후 [다음] 클릭",
+          "sheet": "ag-task",
+          "state": "set",
+          "n": 7
+         },
+         {
+          "label": "자료 생성",
+          "sheet": "ag-prep",
+          "state": "run",
+          "n": 3
+         },
+         {
+          "label": "생성 결과 확인 후 [답변 테스트하기] 클릭",
+          "sheet": "ag-prep",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "질문을 골라 답변 확인",
+          "sheet": "ag-test",
+          "state": "q1",
+          "n": 4
+         },
+         {
+          "label": "[적용하기] 클릭",
+          "sheet": "ag-test",
+          "state": "q2",
+          "n": 6
+         },
+         {
+          "label": "팬톡 AI 연동 완료 확인 후 [확인] 클릭",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "블로그페이 연동설정 연동완료 표시",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 2
+         },
+         {
+          "label": "쇼핑몰에 팬톡 챗봇 버튼 노출",
+          "sheet": "buyer-chat",
+          "state": "shop",
+          "n": 1
+         },
+         {
+          "label": "구매자가 개인정보 수집·이용에 동의하고 상담 시작",
+          "sheet": "buyer-chat",
+          "state": "consent",
+          "n": 1
+         }
+        ]
        },
        {
-        "label": "확인",
-        "sheet": "ag-done",
-        "state": "default",
-        "n": 3
+        "name": "연결된 워크스페이스",
+        "steps": [
+         {
+          "label": "이미 연결된 워크스페이스 선택 (자료 준비·답변 테스트 생략)",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "저장된 설정으로 연동 완료",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 2
+         }
+        ]
+       },
+       {
+        "name": "업무 설정 변경",
+        "steps": [
+         {
+          "label": "연동 설정에서 [설정 변경] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "AI 업무별 처리 방식 변경",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 3
+         },
+         {
+          "label": "[저장] 클릭",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 7
+         },
+         {
+          "label": "다른 곳에서 설정이 먼저 바뀐 경우 충돌 안내",
+          "sheet": "ag-task",
+          "state": "conflict",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "name": "연동 해제",
+        "steps": [
+         {
+          "label": "[팬톡AI 연동해제] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 3
+         },
+         {
+          "label": "연동해제 확인 후 해제",
+          "sheet": "link-main",
+          "state": "revoke",
+          "n": 3
+         }
+        ]
        }
       ],
       "questions": []
@@ -2238,9 +3266,9 @@
    "sheets": [
     {
      "id": "buyer-chat",
-     "tab": "쇼핑몰 챗봇",
+     "tab": "쇼핑몰 적용 화면",
      "icon": "bag",
-     "title": "쇼핑몰 구매자 챗봇",
+     "title": "쇼핑몰 적용 화면",
      "menuPath": "쇼핑몰 > 쇼핑몰 챗봇 · fantalk.im/embed/chat-widget",
      "kind": "extend",
      "intro": [
@@ -2364,16 +3392,174 @@
       "policyHtml": "policy/buyer.html",
       "flow": [
        {
-        "label": "팬톡 버튼 클릭",
-        "sheet": "buyer-chat",
-        "state": "shop",
-        "n": 1
+        "name": "최초 연동",
+        "steps": [
+         {
+          "label": "블로그페이 [팬톡AI > 연동 설정] 진입",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 2
+         },
+         {
+          "label": "[팬톡AI 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "연동 약관 동의 후 [동의하고 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "consent",
+          "n": 4
+         },
+         {
+          "label": "팬톡 로그인 (로그인되어 있으면 생략)",
+          "sheet": "ag-login",
+          "state": "default",
+          "n": 6
+         },
+         {
+          "label": "계정이 없으면 회원가입",
+          "sheet": "ag-login",
+          "state": "signup",
+          "n": 7
+         },
+         {
+          "label": "워크스페이스 선택",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "새 워크스페이스 만들고 연결",
+          "sheet": "ag-ws",
+          "state": "new",
+          "n": 3
+         },
+         {
+          "label": "AI 업무별 처리 방식 선택",
+          "sheet": "ag-task",
+          "state": "first",
+          "n": 4
+         },
+         {
+          "label": "자동 처리 한도 입력 후 [다음] 클릭",
+          "sheet": "ag-task",
+          "state": "set",
+          "n": 7
+         },
+         {
+          "label": "자료 생성",
+          "sheet": "ag-prep",
+          "state": "run",
+          "n": 3
+         },
+         {
+          "label": "생성 결과 확인 후 [답변 테스트하기] 클릭",
+          "sheet": "ag-prep",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "질문을 골라 답변 확인",
+          "sheet": "ag-test",
+          "state": "q1",
+          "n": 4
+         },
+         {
+          "label": "[적용하기] 클릭",
+          "sheet": "ag-test",
+          "state": "q2",
+          "n": 6
+         },
+         {
+          "label": "팬톡 AI 연동 완료 확인 후 [확인] 클릭",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "블로그페이 연동설정 연동완료 표시",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 2
+         },
+         {
+          "label": "쇼핑몰에 팬톡 챗봇 버튼 노출",
+          "sheet": "buyer-chat",
+          "state": "shop",
+          "n": 1
+         },
+         {
+          "label": "구매자가 개인정보 수집·이용에 동의하고 상담 시작",
+          "sheet": "buyer-chat",
+          "state": "consent",
+          "n": 1
+         }
+        ]
        },
        {
-        "label": "동의하고 시작",
-        "sheet": "buyer-chat",
-        "state": "consent",
-        "n": 1
+        "name": "연결된 워크스페이스",
+        "steps": [
+         {
+          "label": "이미 연결된 워크스페이스 선택 (자료 준비·답변 테스트 생략)",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "저장된 설정으로 연동 완료",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 2
+         }
+        ]
+       },
+       {
+        "name": "업무 설정 변경",
+        "steps": [
+         {
+          "label": "연동 설정에서 [설정 변경] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "AI 업무별 처리 방식 변경",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 3
+         },
+         {
+          "label": "[저장] 클릭",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 7
+         },
+         {
+          "label": "다른 곳에서 설정이 먼저 바뀐 경우 충돌 안내",
+          "sheet": "ag-task",
+          "state": "conflict",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "name": "연동 해제",
+        "steps": [
+         {
+          "label": "[팬톡AI 연동해제] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 3
+         },
+         {
+          "label": "연동해제 확인 후 해제",
+          "sheet": "link-main",
+          "state": "revoke",
+          "n": 3
+         }
+        ]
        }
       ],
       "questions": []

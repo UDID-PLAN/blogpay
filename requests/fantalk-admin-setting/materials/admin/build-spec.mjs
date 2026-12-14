@@ -33,6 +33,43 @@ const stRevoke = S('a-link-revoke', AH, { 1: '#nMsg', 2: '#mCancel', 3: '#mOk' }
 const HISTORY = T(7, { title: '연동 변경 이력', lines: ['연동·연동해제 기록을 수정할 수 없는 이력으로 노출', '변경 일시 / 약관 버전 / 변경 내용 / 관리자 / 비고 순서이며 관리자 아이디는 앞 3자만 노출', '이력이 없으면 {{변경 이력이 없습니다.}} 노출'] });
 const ALLOW = (extra) => T(6, { title: 'AI 업무 설정 (읽기 전용)', lines: ['팬톡 에이전트에서 저장한 업무별 처리 방식과 자동 처리 한도를 표로 노출', '이 화면에서는 수정할 수 없고 변경은 [설정 변경]으로 진행', extra] });
 
+// ───────── 사용자 전체 흐름 (모든 화면 시트 하단에 동일하게 노출) — 블로그페이 관리자 · 팬톡 에이전트 · 쇼핑몰을 넘나든다. label은 전체에서 중복 없이.
+const FULL_FLOW = [
+  { name: '최초 연동', steps: [
+    { label: '블로그페이 [팬톡AI > 연동 설정] 진입', sheet: 'link-main', state: 'default', n: 2 },
+    { label: '[팬톡AI 연동하기] 클릭', sheet: 'link-main', state: 'default', n: 3 },
+    { label: '연동 약관 동의 후 [동의하고 연동하기] 클릭', sheet: 'link-main', state: 'consent', n: 4 },
+    { label: '팬톡 로그인 (로그인되어 있으면 생략)', sheet: 'ag-login', state: 'default', n: 6 },
+    { label: '계정이 없으면 회원가입', sheet: 'ag-login', state: 'signup', n: 7 },
+    { label: '워크스페이스 선택', sheet: 'ag-ws', state: 'default', n: 3 },
+    { label: '새 워크스페이스 만들고 연결', sheet: 'ag-ws', state: 'new', n: 3 },
+    { label: 'AI 업무별 처리 방식 선택', sheet: 'ag-task', state: 'first', n: 4 },
+    { label: '자동 처리 한도 입력 후 [다음] 클릭', sheet: 'ag-task', state: 'set', n: 7 },
+    { label: '자료 생성', sheet: 'ag-prep', state: 'run', n: 3 },
+    { label: '생성 결과 확인 후 [답변 테스트하기] 클릭', sheet: 'ag-prep', state: 'done', n: 5 },
+    { label: '질문을 골라 답변 확인', sheet: 'ag-test', state: 'q1', n: 4 },
+    { label: '[적용하기] 클릭', sheet: 'ag-test', state: 'q2', n: 6 },
+    { label: '팬톡 AI 연동 완료 확인 후 [확인] 클릭', sheet: 'ag-done', state: 'default', n: 3 },
+    { label: '블로그페이 연동설정 연동완료 표시', sheet: 'link-main', state: 'done', n: 2 },
+    { label: '쇼핑몰에 팬톡 챗봇 버튼 노출', sheet: 'buyer-chat', state: 'shop', n: 1 },
+    { label: '구매자가 개인정보 수집·이용에 동의하고 상담 시작', sheet: 'buyer-chat', state: 'consent', n: 1 },
+  ] },
+  { name: '연결된 워크스페이스', steps: [
+    { label: '이미 연결된 워크스페이스 선택 (자료 준비·답변 테스트 생략)', sheet: 'ag-ws', state: 'default', n: 3 },
+    { label: '저장된 설정으로 연동 완료', sheet: 'ag-done', state: 'default', n: 2 },
+  ] },
+  { name: '업무 설정 변경', steps: [
+    { label: '연동 설정에서 [설정 변경] 클릭', sheet: 'link-main', state: 'done', n: 5 },
+    { label: 'AI 업무별 처리 방식 변경', sheet: 'ag-task', state: 'change', n: 3 },
+    { label: '[저장] 클릭', sheet: 'ag-task', state: 'change', n: 7 },
+    { label: '다른 곳에서 설정이 먼저 바뀐 경우 충돌 안내', sheet: 'ag-task', state: 'conflict', n: 1 },
+  ] },
+  { name: '연동 해제', steps: [
+    { label: '[팬톡AI 연동해제] 클릭', sheet: 'link-main', state: 'done', n: 3 },
+    { label: '연동해제 확인 후 해제', sheet: 'link-main', state: 'revoke', n: 3 },
+  ] },
+];
+
 const linkStates = [
   { id: 'default', label: '미연동', ...stDefault, annotations: [
     T(1, { title: '버튼 - 팬톡 대시보드', lines: ['미연동에서는 비활성', '연동완료에서 클릭 시 팬톡 대시보드로 이동'] }),
@@ -106,14 +143,14 @@ const agentSheets = [
       ] },
     ],
     policy: 'policy/agent-login.html',
-    flow: [{ label: '로그인 (이미 로그인되어 있으면 생략)', sheet: 'ag-login', state: 'default', n: 6 }, { label: '회원가입', sheet: 'ag-login', state: 'signup', n: 7 }],
+    flow: FULL_FLOW,
     questions: [] },
   { id: 'ag-ws', tab: '워크스페이스', icon: 'grid', title: '워크스페이스 선택', menuPath: '팬톡 에이전트 > 워크스페이스 선택 (팝업)', kind: 'new',
     intro: ['이 상점의 고객 문의를 받을 워크스페이스를 선택하거나 새로 만드는 화면'],
     states: [
       { id: 'default', label: '선택', ...ws, marks: opens(ws.marks, { 5: 'new' }), annotations: [STEPS, HD(2, ...TT[2]),
         T(3, { title: '워크스페이스 - 연결됨', lines: ['이 상점과 이미 연결된 워크스페이스는 [이 쇼핑몰에 연결됨] 태그 노출', '클릭 시 저장된 설정을 불러오고 자료 준비 · 답변 테스트를 건너뛰어 연동 완료 화면으로 이동', go('이동 화면 → ', { sheet: 'ag-done', label: '팬톡 AI 연동 완료' })] }),
-        T(4, { title: '워크스페이스 - 미연결', lines: ['팬톡 계정의 다른 워크스페이스 노출 (다른 상점이 연결된 워크스페이스도 선택 가능)', '클릭 시 이 상점을 연결하고 AI 업무 설정 화면으로 이동', go('이동 화면 → ', { sheet: 'ag-task', state: 'first', label: 'AI 업무 설정' })] }),
+        T(4, { title: '워크스페이스 - 미연결', lines: ['팬톡 계정의 다른 워크스페이스 노출', '클릭 시 이 상점을 연결하고 AI 업무 설정 화면으로 이동', go('이동 화면 → ', { sheet: 'ag-task', state: 'first', label: 'AI 업무 설정' })] }),
         T(5, { title: '행 - 새 워크스페이스 만들기', lines: ['클릭 시 새 워크스페이스 만들기 창 노출', '만들 수 있는 최대 개수에 도달하면 이 행 대신 안내 문구와 [팬톡 바로가기] 링크 노출'], opens: 'new',
           cases: [{ label: '기본' }, { label: '개수 한도 도달', image: wsMax.image, marks: wsMax.marks.filter(m => m.n === 5) }] }),
       ] },
@@ -124,20 +161,20 @@ const agentSheets = [
       ] },
     ],
     policy: 'policy/agent-ws.html',
-    flow: [{ label: '워크스페이스 선택', sheet: 'ag-ws', state: 'default', n: 3 }, { label: '새 워크스페이스', sheet: 'ag-ws', state: 'default', n: 5 }, { label: '만들고 연결하기', sheet: 'ag-ws', state: 'new', n: 3 }],
+    flow: FULL_FLOW,
     questions: [] },
   { id: 'ag-task', tab: '업무 설정', icon: 'layout', title: 'AI 업무 설정', menuPath: '팬톡 에이전트 > AI 업무 설정 (팝업)', kind: 'new',
     intro: ['AI가 처리할 업무의 처리 방식과 자동 처리 한도를 정하는 화면', '연동 완료 후 블로그페이 [설정 변경]을 눌러도 이 화면이 열림'],
     states: [
       { id: 'first', label: '최초 연동', ...task0, annotations: [STEPS, HD(2, ...TT[3]), LEGEND(3),
         T(4, { title: 'AI 업무 · 처리 방식 표', lines: ['AI 업무마다 처리 방식 4가지 중 1개를 스위치 버튼으로 선택', '기본값은 모두 {{사용 안함}}'] }),
-        T(5, { title: '자동 처리 한도', lines: ['자동 처리를 선택한 업무가 있을 때만 입력 가능', '입력란 아래에 한도 안내 문구 노출'] }),
+        T(5, { title: '자동 처리 한도', lines: ['자동 처리를 선택한 업무가 있을 때만 입력 가능'] }),
         T(6, { title: '버튼 - 다음', lines: ['클릭 시 설정을 저장하고 AI 답변 자료 준비 화면으로 이동', '모두 {{사용 안함}}이어도 이동 가능', go('이동 화면 → ', { sheet: 'ag-prep', state: 'run', label: 'AI 답변 자료 준비' })] }),
       ] },
       { id: 'set', label: '선택 입력', ...task1, annotations: [STEPS, HD(2, ...TT[3]), LEGEND(3),
         T(4, { title: 'AI 업무 · 처리 방식 표', lines: ['업무마다 스위치 버튼으로 처리 방식을 따로 선택'] }),
         WARN(5),
-        T(6, { title: '자동 처리 한도', lines: ['자동 처리를 선택한 업무가 있어 입력 가능 (예 : 50,000원)', '입력란 아래 안내 문구로 한도 규칙을 노출 (초과 건은 판매자 승인 대기 / 비움 : 자동 처리 없음 / 0원 : 환불 금액이 0원인 건만 자동 처리)'] }),
+        T(6, { title: '자동 처리 한도', lines: ['자동 처리를 선택한 업무가 있어 입력 가능 (예 : 50,000원)'] }),
         T(7, { title: '버튼 - 다음', lines: ['클릭 시 설정을 저장하고 AI 답변 자료 준비 화면으로 이동'] }),
       ] },
       { id: 'change', label: '설정 변경', ...taskChg, annotations: [
@@ -155,7 +192,7 @@ const agentSheets = [
       ] },
     ],
     policy: 'policy/agent-task.html',
-    flow: [{ label: '업무 처리 방식 선택', sheet: 'ag-task', state: 'first', n: 4 }, { label: '자동 처리 한도 입력', sheet: 'ag-task', state: 'set', n: 6 }, { label: '다음', sheet: 'ag-task', state: 'set', n: 7 }, { label: '설정 변경 진입', sheet: 'ag-task', state: 'change', n: 3 }, { label: '저장', sheet: 'ag-task', state: 'change', n: 7 }],
+    flow: FULL_FLOW,
     questions: [] },
   { id: 'ag-prep', tab: '자료 준비', icon: 'book', title: 'AI 답변 자료 준비', menuPath: '팬톡 에이전트 > AI 답변 자료 준비 (팝업)', kind: 'new',
     intro: ['쇼핑몰 정보를 읽어 AI 답변 자료를 만들고, 필수 자료를 자동 승인하는 화면'],
@@ -166,12 +203,12 @@ const agentSheets = [
       ] },
       { id: 'done', label: '생성 완료', ...prepDone, annotations: [STEPS, HD(2, ...TT[4]),
         T(3, { title: '생성 결과', lines: ['읽은 페이지 수, 만든 자료 수, 자동 승인 수 노출'] }),
-        T(4, { title: '안내 - 나머지 자료 승인', lines: [copy('나머지 자료는 팬톡 지식 센터에서 확인하고 승인해 주세요.'), '[지식 센터 바로가기] 클릭 시 팬톡 지식 센터로 이동', '자동 승인되지 않은 자료는 승인 전까지 AI 답변에 쓰이지 않음'] }),
+        T(4, { title: '안내 - 나머지 자료 승인', lines: ['나머지 자료는 팬톡 지식 센터에서 확인하고 승인해 주세요.', '[지식 센터 바로가기] 클릭 시 팬톡 지식 센터로 이동', '자동 승인되지 않은 자료는 승인 전까지 AI 답변에 쓰이지 않음'] }),
         T(5, { title: '버튼 - 답변 테스트하기', lines: ['클릭 시 AI 답변 테스트 화면으로 이동', go('이동 화면 → ', { sheet: 'ag-test', state: 'default', label: 'AI 답변 테스트' })] }),
       ] },
     ],
     policy: 'policy/agent-prep.html',
-    flow: [{ label: '자료 생성', sheet: 'ag-prep', state: 'run', n: 3 }, { label: '생성 결과 확인', sheet: 'ag-prep', state: 'done', n: 3 }, { label: '답변 테스트하기', sheet: 'ag-prep', state: 'done', n: 5 }],
+    flow: FULL_FLOW,
     questions: [
       { k: '자료 수집 실패', v: '쇼핑몰 정보를 읽지 못한 경우(접속 불가·비공개 쇼핑몰)의 **실패 안내와 재시도 방식** 확인 필요' },
     ] },
@@ -197,19 +234,18 @@ const agentSheets = [
       ] },
     ],
     policy: 'policy/agent-test.html',
-    flow: [{ label: '질문 선택', sheet: 'ag-test', state: 'default', n: 3 }, { label: '답변 확인', sheet: 'ag-test', state: 'q1', n: 4 }, { label: '교환·환불 테스트', sheet: 'ag-test', state: 'q2', n: 4 }, { label: '적용하기', sheet: 'ag-test', state: 'q2', n: 6 }],
+    flow: FULL_FLOW,
     questions: [] },
   { id: 'ag-done', tab: '연동 완료', icon: 'doc-check', title: '팬톡 AI 연동 완료', menuPath: '팬톡 에이전트 > 팬톡 AI 연동 완료 (팝업)', kind: 'new',
     intro: ['연동 적용을 마치고 블로그페이로 돌아가는 화면'],
     states: [
       { id: 'default', label: '연동 완료', ...done, annotations: [
         HD(1, ...TT[6]),
-        T(2, { title: '연동 결과', lines: ['연동한 워크스페이스명, 연동 약관의 동의완료 상태와 약관 버전을 노출'] }),
+        T(2, { title: '연동 결과', lines: ['연동한 쇼핑몰과 워크스페이스를 노출'] }),
         T(3, { title: '버튼 - 확인', lines: ['클릭 시 팝업이 닫히고 블로그페이 연동 설정에서 {{연동완료}} 확인', go('복귀 화면 → ', { sheet: 'link-main', state: 'done', n: 2, label: '연동완료' })] }),
       ] },
     ],
-    policy: 'policy/agent-done.html',
-    flow: [{ label: '연동 완료', sheet: 'ag-done', state: 'default', n: 2 }, { label: '확인', sheet: 'ag-done', state: 'default', n: 3 }],
+    flow: FULL_FLOW,
     questions: [] },
 ];
 
@@ -220,17 +256,13 @@ const linkSheet = { id: 'link-main', tab: '연동 설정', icon: 'link', title: 
   devices: { pc: { states: linkStates.map(({ id, label, image, marks, annotations, group }) => ({ id, label, image, marks, annotations, ...(group ? { group } : {}) })) }, mobile: null },
   annotations: [],
   blocks: { policyHtml: 'policy/link.html',
-    flow: [
-      { label: '연동 설정 진입', sheet: 'link-main', state: 'default', n: 2 }, { label: '팬톡AI 연동하기', sheet: 'link-main', state: 'default', n: 3 }, { label: '동의하고 연동하기', sheet: 'link-main', state: 'consent', n: 4 },
-      { label: '팬톡 에이전트에서 연동 진행 (팬톡 에이전트 장 참고)', sheet: 'link-main', state: 'consent', n: 4 }, { label: '연동완료 확인', sheet: 'link-main', state: 'done', n: 2 },
-      { label: 'AI 업무 설정 변경 (설정 변경)', sheet: 'link-main', state: 'done', n: 5 }, { label: '팬톡AI 연동해제', sheet: 'link-main', state: 'done', n: 3 }, { label: '해제 확인', sheet: 'link-main', state: 'revoke', n: 3 },
-    ],
+    flow: FULL_FLOW,
     questions: [] } };
 
 // ───────── 쇼핑몰 화면 (구매자 챗봇) — v1.0 반영 ─────────
 const shopBtn = (n, x, y, w, h) => ({ n, x, y, w, h });
 const shopAnn = T(1, { title: '버튼 - 팬톡 챗봇', lines: ['팬톡 연동완료 시 쇼핑몰 화면에 노출', '클릭 시 쇼핑몰 챗봇 노출', go('노출 화면 → ', { sheet: 'buyer-chat', state: 'consent', label: '개인정보 수집·이용 동의' })] });
-const buyerSheet = { id: 'buyer-chat', tab: '쇼핑몰 챗봇', icon: 'bag', title: '쇼핑몰 구매자 챗봇', menuPath: '쇼핑몰 > 쇼핑몰 챗봇 · fantalk.im/embed/chat-widget', kind: 'extend',
+const buyerSheet = { id: 'buyer-chat', tab: '쇼핑몰 적용 화면', icon: 'bag', title: '쇼핑몰 적용 화면', menuPath: '쇼핑몰 > 쇼핑몰 챗봇 · fantalk.im/embed/chat-widget', kind: 'extend',
   intro: ['팬톡이 연동된 쇼핑몰에서 구매자가 챗봇에 진입해 개인정보 수집·이용에 동의하고, 주문 문의 시 주문자 본인 확인을 거치는 화면'],
   devices: {
     pc: { states: [{ id: 'shop', label: '쇼핑몰 연동완료', image: 'screens/f-shop-p.webp', marks: [shopBtn(1, 83.18, 67.95, 3.02, 6.37)], annotations: [shopAnn] }] },
@@ -242,7 +274,7 @@ const buyerSheet = { id: 'buyer-chat', tab: '쇼핑몰 챗봇', icon: 'bag', tit
     ] } },
   annotations: [],
   blocks: { policyHtml: 'policy/buyer.html',
-    flow: [{ label: '팬톡 버튼 클릭', sheet: 'buyer-chat', state: 'shop', n: 1 }, { label: '동의하고 시작', sheet: 'buyer-chat', state: 'consent', n: 1 }],
+    flow: FULL_FLOW,
     questions: [] } };
 
 const spec = {
@@ -254,6 +286,7 @@ const spec = {
   chapters: [
     { id: 'overview', title: '개요', icon: 'grid', sheets: [{ id: 'overview-doc', type: 'document', title: '개요', sections: [
       { title: '개정이력', kind: 'revisions', open: true },
+      { title: '공통 정책', kind: 'html', htmlFile: 'policy/common.html', open: false },
     ] }] },
     { id: 'ch-admin', title: '블로그페이 관리자', icon: 'layout', sheets: [linkSheet] },
     { id: 'ch-agent', title: '팬톡 에이전트', icon: 'user-plus', sheets: agentSheets.map(toSheet) },

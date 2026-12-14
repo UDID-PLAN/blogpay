@@ -163,13 +163,17 @@ export function renderSpec(spec, { dir, fail, warn }) {
     const policyFile = b.policyHtml ?? ch.policyHtml;
     const policyBody = policyFile ? (() => { const f = path.resolve(dir, policyFile); if (!fs.existsSync(f)) fail(`정책 본문 파일이 없습니다: ${policyFile}`); return fs.readFileSync(f, 'utf8'); })() : (b.policy && b.policy.length ? list(b.policy) : '');
     const rowsIn = b.flow ?? ch.flow ?? [];
-    const rows = rowsIn.length && !Array.isArray(rowsIn[0]) ? [rowsIn] : rowsIn;
-    const sheetIds = new Set((ch.sheets || []).map((x) => x.id));
+    // 흐름은 단계 배열 하나, 단계 배열의 배열, 또는 이름 있는 흐름 [{ name, steps }] 모두 가능
+    const flows = !rowsIn.length ? [] : (rowsIn[0] && rowsIn[0].steps ? rowsIn : (Array.isArray(rowsIn[0]) ? rowsIn : [rowsIn]).map((r) => ({ steps: r })));
+    const rows = flows.map((f) => f.steps);
+    // 이동 대상은 같은 챕터뿐 아니라 문서 안 어느 챕터의 시트든 가능(1차 탭·2차 탭·상태 칩을 넘나드는 전체 흐름)
+    const allSheets = (spec.chapters || []).flatMap((c) => c.sheets || []);
+    const sheetIds = new Set(allSheets.map((x) => x.id));
     // 사용자 흐름: 정책·확인 필요와 같은 2열 표(N단계 | 동작). 행을 누르면 해당 화면·상태·번호로 이동
     const flowBody = rows.length ? `<div class="plist flow-list">${rows.map((r, gi) => r.map((x, xi) => {
       if (x.sheet && !sheetIds.has(x.sheet)) fail(`사용자 흐름의 이동 대상 시트가 없습니다: ${x.sheet}`);
       if (x.sheet && sheetIds.has(x.sheet)) {
-        const tg = (ch.sheets || []).find((y) => y.id === x.sheet);
+        const tg = allSheets.find((y) => y.id === x.sheet);
         const sts = Object.values(tg.devices || {}).filter(Boolean).flatMap((v) => v.states || []);
         const ok = new Set(sts.flatMap((y) => [y.id, ...(y.overlays || []).map((o) => o.id)]));
         if (x.state && !ok.has(x.state)) fail(`사용자 흐름의 상태가 없습니다: ${x.sheet}/${x.state}`);
@@ -178,7 +182,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
         if (x.n && st0 && !stMarks(st0).some((m) => m.n === x.n)) fail(`사용자 흐름의 번호 ${x.n}에 해당하는 마크가 없습니다: ${x.sheet}/${st0.id}`);
       }
       const go = x.sheet ? ` data-go-sheet="${esc(x.sheet)}"${x.state ? ` data-go-state="${esc(x.state)}"` : ''}${x.n ? ` data-go-n="${x.n}"` : ''}${x.open ? ` data-go-open="${esc(x.open)}"` : ''}` : ' disabled title="화면 시트 추가 예정"';
-      return `<button type="button" class="plist-row flow-row"${go} data-flow-key="${esc(x.label)}"><span class="plist-k">${rows.length > 1 ? `흐름 ${gi + 1} · ` : ''}${xi + 1}단계</span><span class="plist-v">${esc(x.label)}</span></button>`;
+      return `<button type="button" class="plist-row flow-row"${go} data-flow-key="${esc(x.label)}"><span class="plist-k">${rows.length > 1 ? `${flows[gi].name || `흐름 ${gi + 1}`} · ` : ''}${xi + 1}단계</span><span class="plist-v">${esc(x.label)}</span></button>`;
     }).join('')).join('')}</div>` : '';
     // 확인 필요: 정책 탭과 같은 2열(항목 | 내용) 형식. 항목은 {k, v} 또는 문자열(항목명 없이 내용만)
     const qRow = (q, i) => (typeof q === 'string'
