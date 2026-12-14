@@ -268,33 +268,30 @@ STATES['b-req-blocked-alert'] = lambda: request_list(ROWS, alert_html=alert('이
 
 # ───────── 처리 이력 ─────────
 HIST = [
-  dict(k='h1', no='FT-20261214-005', at='2026-12-14 14:20', ord='20261214-00841', prod='캐시미어 블렌드 니트 외 1건', type='주문 정보 변경', ver='설정 v3 · 승인후 처리',
-       tags=['수령인 주소', '배송 요청사항'], summ='서울 강남구 → 서울 구로구', st='wait', who='미처리', sent=False, pii='mask'),
-  dict(k='h2', no='FT-20261214-004', at='2026-12-14 13:52', ord='20261214-00799', prod='울 더블 롱코트 (차콜/L)', type='주문 전체취소 접수', ver='설정 v2 · 자동 처리',
-       tags=['주문 상태'], summ='전체 취소 189,000원 (자동 처리 한도 초과)', st='wait', who='미처리', sent=False, pii=None),
-  dict(k='h3', no='FT-20261214-003', at='2026-12-14 12:07', ord='20261214-00612', prod='코튼 셔츠 외 2건 (부분 1건)', type='주문 부분취소 접수', ver='설정 v3 · 요청 접수만',
-       tags=['주문 상태'], summ='부분 취소 접수 · 1건 (32,000원)', st='man', who='미처리', sent=False, pii=None),
-  dict(k='h4', no='FT-20261214-002', at='2026-12-14 10:12', ord='20261213-09122', prod='레더 미니 크로스백 (블랙)', type='주문 전체취소 접수', ver='설정 v3 · 승인후 처리',
-       tags=['주문 상태'], summ='전체 취소 65,000원', st='wait', who='미처리', sent=False, pii=None),
-  dict(k='h5', no='FT-20261214-001', at='2026-12-14 09:41', ord='20261213-08810', prod='린넨 와이드 팬츠 (네이비)', type='환불 계좌 입력', ver='설정 v3 · 자동 처리',
-       tags=['은행명', '예금주', '계좌번호'], summ='환불 계좌 입력 (신한은행 / 박*수)', st='done', who='AI 자동', sent=True, pii='mask'),
-  dict(k='h6', no='FT-20261213-009', at='2026-12-13 18:11', ord='20261212-04120', prod='데님 자켓 (인디고)', type='현금영수증 발급', ver='설정 v2 · 자동 처리',
-       tags=['현금영수증 발급', '신분확인번호'], summ='현금영수증 소득공제 신청 (48,000원)', st='done', who='AI 자동', sent=True, pii='read'),
-  dict(k='h7', no='FT-20261213-008', at='2026-12-13 15:04', ord='20261211-02215', prod='이니셜 각인 실버 반지 (주문제작)', type='교환/반품 접수', ver='설정 v2 · 승인후 처리',
-       tags=['교환·반품 구분'], summ='반품 접수 반려 (주문제작 상품)', st='rej', who='sam***', sent=True, pii=None),
+  dict(k='h1', no='FT-20261214-005', at='2026-12-14 14:20', ord='20261214-00841', prod='캐시미어 블렌드 니트 외 1건', type='주문 정보 변경',
+       summ='서울 강남구 → 서울 구로구', st='wait', who='미처리', sent=False, pii='mask'),
+  dict(k='h2', no='FT-20261214-004', at='2026-12-14 13:52', ord='20261214-00799', prod='울 더블 롱코트 (차콜/L)', type='주문 전체취소 접수',
+       summ='전체 취소 189,000원 (자동 처리 한도 초과)', st='wait', who='미처리', sent=False, pii=None),
+  dict(k='h3', no='FT-20261214-003', at='2026-12-14 12:07', ord='20261214-00612', prod='코튼 셔츠 외 2건 (부분 1건)', type='주문 부분취소 접수',
+       summ='부분 취소 접수 · 1건 (32,000원)', st='man', who='미처리', sent=False, pii=None),
+  dict(k='h4', no='FT-20261214-002', at='2026-12-14 10:12', ord='20261213-09122', prod='레더 미니 크로스백 (블랙)', type='주문 전체취소 접수',
+       summ='전체 취소 65,000원', st='wait', who='미처리', sent=False, pii=None),
+  dict(k='h5', no='FT-20261214-001', at='2026-12-14 09:41', ord='20261213-08810', prod='린넨 와이드 팬츠 (네이비)', type='환불 계좌 입력',
+       summ='환불 계좌 입력 (신한은행 / 박*수)', st='done', who='AI 자동', sent=True, pii='mask'),
+  dict(k='h6', no='FT-20261213-009', at='2026-12-13 18:11', ord='20261212-04120', prod='데님 자켓 (인디고)', type='현금영수증 발급',
+       summ='현금영수증 소득공제 신청 (48,000원)', st='done', who='AI 자동', sent=True, pii='read'),
+  dict(k='h7', no='FT-20261213-008', at='2026-12-13 15:04', ord='20261211-02215', prod='이니셜 각인 실버 반지 (주문제작)', type='교환/반품 접수',
+       summ='반품 접수 반려 (주문제작 상품)', st='rej', who='sam***', sent=True, pii=None),
 ]
 
-def hist_row(r):
+def hist_row(r, n):
     lab, cls = ST[r['st']]
-    tags = ''.join(f'<span class="tag c">{t}</span>' for t in r['tags'])
     sent = ('<span class="dot"></span><b style="color:#16a34a">전송 완료</b>' if r['sent'] else '<span class="dot w"></span><span style="color:#94a3b8">전송 대기</span>')
-    pii = {'mask': '<div><span class="tag g">가림 처리</span></div>', 'read': '<div><span class="tag v">열람 이력 있음</span></div>', None: ''}[r['pii']]
-    return (f'<tr id="{r["k"]}"><td><span class="no">{r["no"]}</span><div class="sub">{r["at"]}</div></td>'
-            f'<td class="l"><a class="ord">{r["ord"]}</a><div class="sub">{r["prod"]}</div></td>'
-            f'<td>{r["type"]}<div class="sub">{r["ver"]}</div></td>'
-            f'<td class="l">{tags}<div>{r["summ"]}</div></td>'
-            f'<td><span class="fb {cls}">{lab}</span><div class="sub" style="margin-top:3px">{r["who"]}</div></td>'
-            f'<td id="sec{r["k"]}">{sent}{pii}</td><td><span class="ab" id="bD{r["k"]}" style="min-width:70px">상세보기</span></td></tr>')
+    pii = {'mask': '<span class="tag g">가림 처리</span>', 'read': '<span class="tag v">열람 이력 있음</span>', None: '-'}[r['pii']]
+    return (f'<tr id="{r["k"]}"><td>{n}</td><td><span class="no">{r["no"]}</span><div class="sub">{r["at"]}</div></td>'
+            f'<td><a class="ord">{r["ord"]}</a></td><td>{r["type"]}</td><td class="pc">{r["summ"]}</td>'
+            f'<td><span class="fb {cls}">{lab}</span></td><td>{r["who"]}</td><td>{sent}</td><td>{pii}</td>'
+            f'<td><div class="btn-group-vertical"><a class="btn btn-default btn-sm" id="bD{r["k"]}">상세보기</a></div></td></tr>')
 
 def history(show_read=False, empty=False, none=False):
     rows = HIST if not none else []
@@ -302,21 +299,24 @@ def history(show_read=False, empty=False, none=False):
         rows = [r for r in rows if r['pii'] == 'read']
     if empty:
         rows = []
-    s, main = base(3, '처리 이력', '<a href="javascript:;" class="btn btn-default btn-sm" id="btnCsv" style="float:none">CSV 다운로드</a>', 4)
-    note = '<div class="note" id="hNote">자동 처리 · 승인 · 직접 처리 · 반려 · 처리 불가 건과 개인정보 열람 이력을 최신순으로 확인합니다.</div>'
+    s, main = base(3, '처리 이력', '', 4)
     sch = ('<table class="sch" id="search"><tr id="period"><th>요청 기간</th><td><span class="inp">2026-11-14</span> ~ <span class="inp">2026-12-14</span> '
-           '<span class="inp sel" style="width:140px;margin-left:10px">처리자 전체</span><span class="inp sel" id="selPii" style="width:200px">개인정보 열람 ' + ('열람 이력 있음' if show_read else '전체') + '</span></td>'
+           '<span class="pbtn">당일</span><span class="pbtn">3일</span><span class="pbtn">일주일</span><span class="pbtn on">1개월</span></td>'
            '<td class="go" rowspan="2"><span class="bgo" id="btnSearch">검색</span></td></tr>'
-           '<tr id="cond"><th>검색 조건</th><td><span class="inp ph" style="width:420px">주문번호, 접수번호, 변경 항목 (예: 배송지, 계좌)</span><span class="pbtn" id="btnReset">초기화</span></td></tr></table>')
-    tools = (f'<div class="tools"><div class="l" id="total">총 <b style="color:#ef4444">{len(rows)}</b>건 <span class="sub" style="color:#94a3b8;margin-left:8px">최신순</span></div></div>')
-    head = ('<table class="lst" id="tblList"><colgroup><col width="12%"><col width="17%"><col width="13%"><col width="24%"><col width="11%"><col width="12%"><col width="11%"></colgroup>'
-            '<thead><tr><th>최종 처리일시 / 접수번호</th><th>주문번호 / 상품정보</th><th>요청 유형 / 설정 버전</th><th>변경 내용</th><th>처리자 / 처리 상태</th><th>결과 전송 / 개인정보 열람</th><th>상세</th></tr></thead><tbody>')
+           '<tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:130px">처리자 전체</span><span class="inp sel" id="selPii" style="width:'
+           + ('190' if show_read else '160') + 'px">개인정보 열람 ' + ('열람 이력 있음' if show_read else '전체') + '</span>'
+           '<span class="inp ph" style="width:300px">주문번호, 접수번호, 변경 항목</span></td></tr></table>')
+    tools = (f'<div class="total" id="total">총 <b>{len(rows)}</b>건</div>'
+             '<div class="tableheadbt clearfix table-action" id="tbAct"><div class="r"><a class="btn btn-default btn-sm" id="btnExcel">엑셀 다운로드</a>'
+             '<span class="inp sel" style="width:100px;margin:0 0 0 4px">50개씩</span></div></div>')
+    head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="12%"><col width="11%"><col width="11%"><col width="20%"><col width="9%"><col width="8%"><col width="8%"><col width="9%"><col width="7%"></colgroup>'
+            '<thead><tr><th>번호</th><th>접수번호<br>처리일시</th><th>주문번호</th><th>요청유형</th><th>변경내용</th><th>요청상태</th><th>처리자</th><th>결과전송</th><th>개인정보열람</th><th>관리</th></tr></thead><tbody>')
     if rows:
-        tbl = head + ''.join(hist_row(r) for r in rows) + '</tbody></table><div class="pg"><span class="on">1</span></div>'
+        tbl = head + ''.join(hist_row(r, len(rows) - i) for i, r in enumerate(rows)) + '</tbody></table><div class="pg"><span class="on">1</span></div>'
     else:
         msg = '조건에 맞는 처리 이력이 없습니다.' if not none else '아직 처리 이력이 없습니다.'
         tbl = head + '</tbody></table>' + f'<div class="empty" id="emptyMsg">{msg}</div>'
-    main.append(H(f'<div class="fr">{note}{sch}{tools}{tbl}</div>'))
+    main.append(H(f'<div class="fr">{sch}{tools}{tbl}</div>'))
     return finish(s)
 
 STATES['b-hist-list'] = lambda: history()
@@ -390,24 +390,23 @@ def detail(key, unmask=False):
         f'<tr><td><span class="thumb sm"></span></td><td class="l"><div class="op_list"><strong>{n}</strong><p><em class="opt">옵션</em> {o}</p></div><span class="gray">{c}</span></td>'
         f'<td>1</td><td>{pr}</td><td>{pr}</td><td>{"배송중" if ship else "결제완료"}</td><td>{"샘플택배 1234567890" if ship else "-"}</td></tr>' for n, o, c, pr in items)
     ptab = ('<table class="nest"><tr><th>이미지</th><th>상품명</th><th>수량</th><th>가격</th><th>주문금액</th><th>주문상태</th><th>배송정보</th></tr>' + prow + '</table>')
-    otab = f'<table class="nest ky"><tr><th>주문번호</th><td class="l">{d["ord"]}</td></tr><tr><th>주문금액</th><td class="l">{amt}</td></tr></table>'
     stv = f'<span class="fb {cls}">{lab}</span>' + ('<span class="tag y">자동 처리 한도 초과</span>' if d.get('over') else '')
-    rsn = ''
-    if d.get('rsn'):
-        rsn = f'<tr><th>{"반려 사유" if d["st"] == "rej" else "처리 불가 사유"}</th><td colspan="3" id="rsn">{d["rsn"]}</td></tr>'
-    info = ('<div class="table-wrap"><table class="tbw" id="cInfo"><colgroup><col width="14%"><col width="36%"><col width="14%"><col width="36%"></colgroup><tr><td class="sec" colspan="4">요청 정보</td></tr>'
-            f'<tr><th>접수번호</th><td colspan="3">{d["no"]}</td></tr>'
-            f'<tr><th>요청유형</th><td>{d["task"]}</td><th>요청상태</th><td id="stVal">{stv}</td></tr>'
-            f'<tr><th>주문정보</th><td colspan="3">{otab}</td></tr>'
-            f'<tr><th>상품정보</th><td colspan="3">{ptab}</td></tr>'
-            f'<tr><th>처리방식</th><td colspan="3">{d["mode"]}</td></tr>'
-            f'<tr><th>본인인증일시</th><td colspan="3">{d["otp"]}</td></tr>'
-            f'<tr><th>접수일시</th><td colspan="3">{d["at"]}</td></tr>'
-            f'<tr><th>주문자 요청 내용</th><td colspan="3">{d["q"].strip(chr(34))}</td></tr>{rsn}</table></div>')
+    rsn = d.get('rsn') or '-'
+    info = ('<div class="table-wrap"><table class="tbw" id="cInfo"><colgroup><col width="14%"><col width="86%"></colgroup><tr><td class="sec" colspan="2">요청 정보</td></tr>'
+            f'<tr><th>접수번호</th><td>{d["no"]}</td></tr>'
+            f'<tr><th>주문번호</th><td><a class="ord" id="ordNo">{d["ord"]}</a></td></tr>'
+            f'<tr><th>상품정보</th><td>{ptab}</td></tr>'
+            f'<tr><th>요청유형</th><td>{d["task"]}</td></tr>'
+            f'<tr><th>요청상태</th><td id="stVal">{stv}</td></tr>'
+            f'<tr><th>처리방식</th><td>{d["mode"]}</td></tr>'
+            f'<tr><th>본인인증일시</th><td>{d["otp"]}</td></tr>'
+            f'<tr><th>접수일시</th><td>{d["at"]}</td></tr>'
+            f'<tr><th>요청내용</th><td>{d["q"].strip(chr(34))}</td></tr>'
+            f'<tr><th>처리사유</th><td id="rsn">{rsn}</td></tr></table></div>')
     pii = ''
     if d.get('pii'):
-        pii = '<a class="btn btn-default btn-sm" id="btnPii" style="float:none">' + ('가림 처리 중' if unmask else '개인정보 보기') + '</a>'
-    hdc = {'pre': '변경 요청 내용', 'post': '변경 후', 'nochg': '요청 내용'}[d['chg']]
+        pii = '<a class="btn btn-default btn-sm" id="btnPii" style="float:none">' + ('개인정보 숨기기' if unmask else '개인정보 보기') + '</a>'
+    hdc = '변경 요청 내용'
     rows = chg_rows(d['task'], d.get('acct', True))
     if unmask:
         rows = [(a, b.replace('***호', '402호'), c.replace('서울시 구로구 디지털로 300, ***호', '서울시 구로구 디지털로 300, 5층 501호').replace('신한은행 / 박*수 / 110-***-***', '신한은행 / 박지수 / 110-234-567890').replace('010-****-5678', '010-1234-5678')) for a, b, c in rows]
