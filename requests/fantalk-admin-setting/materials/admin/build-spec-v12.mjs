@@ -210,15 +210,15 @@ const detStates = [
 const arrange = (states, plan) => plan.map(([id, group, label]) => {
   const s = states.find((x) => x.id === id); if (!s) throw new Error('state ' + id);
   const o = { ...s }; delete o.group; if (group) o.group = group; if (label) o.label = label; return o; });
-const listPlan = [['default'], ['wait', null, '승인 대기 필터'], ['empty', '조회 결과 없음', '검색 결과 없음'], ['none', '조회 결과 없음', '요청 없음'],
-  ['approve', '확인 · 입력 창'], ['reject', '확인 · 입력 창'], ['done', '확인 · 입력 창'], ['unable', '확인 · 입력 창'], ['shipped', '확인 · 입력 창'],
-  ['approved', '처리 후 목록'], ['rejected', '처리 후 목록'], ['doned', '처리 후 목록'], ['unabled', '처리 후 목록'], ['blocked', '처리 후 목록'],
+const listPlan = [['default'], ['wait', null, '승인 대기'], ['empty', '결과 없음', '검색 결과 없음'], ['none', '결과 없음', '요청 없음'],
+  ['approve', '모달'], ['reject', '모달'], ['done', '모달'], ['unable', '모달'], ['shipped', '모달'],
+  ['approved', '처리 후'], ['rejected', '처리 후'], ['doned', '처리 후'], ['unabled', '처리 후'], ['blocked', '처리 후'],
   ['blocked-alert', '알림'], ['dup-alert', '알림']];
 const detPlan = [['wait-info', null, '승인 대기'], ['wait-info-open', null, '개인정보 보기 후'], ['man-part', null, '직접 처리 필요'],
-  ['wait-over', '승인 대기 · 유형별'], ['wait-withdraw', '승인 대기 · 유형별'], ['wait-exch', '승인 대기 · 유형별'], ['wait-rcpt', '승인 대기 · 유형별'], ['wait-rcptc', '승인 대기 · 유형별'], ['wait-sub', '승인 대기 · 유형별'],
+  ['wait-over', '유형별'], ['wait-withdraw', '유형별'], ['wait-exch', '유형별'], ['wait-rcpt', '유형별'], ['wait-rcptc', '유형별'], ['wait-sub', '유형별'],
   ['done-info', '처리 완료'], ['doned-part', '처리 완료'], ['auto-acct', '처리 완료'],
-  ['rej-info', '반려 · 처리 불가'], ['fail-ship', '반려 · 처리 불가'], ['unable-part', '반려 · 처리 불가'],
-  ['from-hist', null, '처리 이력에서 열기']];
+  ['rej-info', '반려·불가'], ['fail-ship', '반려·불가'], ['unable-part', '반려·불가'],
+  ['from-hist', null, '이력에서 열기']];
 
 // ───────── 시트 ─────────
 const REVIEW = '본부장 기획안(SCR-002 ~ 004)을 기준으로 추가한 검토안이며 확정 전 내용임';

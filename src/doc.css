@@ -375,15 +375,10 @@ body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
 /* 화면 머리줄 — 제목·경로 / 상태·기기 칩 / 원본 보기·배율 */
 .stage-row { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-4); padding: var(--sp-3) var(--sp-5) var(--sp-2); }
 .stage-head { display: contents; }
-.stage-caption { flex: 1 0 auto; max-width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-4); min-width: 0; }
+.stage-caption { flex: 1 0 100%; max-width: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--sp-1) var(--sp-4); min-width: 0; }
 .stage-caption h2 { margin: 0; padding: 0; border: 0; color: var(--ink); font-size: var(--fs-lg); line-height: var(--lh-lg); letter-spacing: var(--ls-lg); }
 .stage-info { color: var(--body); font-size: var(--fs-xs); line-height: var(--lh-xs); }
-.stage-tools { display: contents; }
-.stage-row:not(.step-row) .stage-caption { flex: 1 0 100%; order: 0; }
-.stage-row .seg:not(.dev) { order: 1; flex: 1 0 100%; }
-.stage-row .seg.dev { order: 2; margin-left: auto; }
-.stage-row .stage-zoom { order: 3; }
-.stage-row:not(.step-row) .stage-zoom { margin-left: 0; }
+.stage-tools { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-3); }
 .stage-zoom { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
 .step-row { padding-bottom: 0; }
 .seg { display: inline-flex; align-items: center; gap: var(--sp-1); }
@@ -391,7 +386,7 @@ body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
 .seg[hidden] { display: none; }
 .seg .fchip[disabled] { color: var(--faint); background: var(--hairline-soft); cursor: not-allowed; }
 .stage-tools .fchip, .menu-btn { gap: var(--sp-1); }
-.seg.dev { gap: 0; padding: var(--sp-1); border: var(--bw) solid var(--hairline); border-radius: var(--radius-full); background: var(--hairline-soft); }
+.seg.dev { margin-left: auto; gap: 0; padding: var(--sp-1); border: var(--bw) solid var(--hairline); border-radius: var(--radius-full); background: var(--hairline-soft); }
 .seg.dev .fchip { border: 0; border-radius: var(--radius-full); background: transparent; color: var(--body); }
 .seg.dev .fchip.active { background: var(--ink); color: var(--on-primary); }
 .seg.dev .fchip[disabled] { background: transparent; }
