@@ -1,35 +1,8 @@
 <div class="plist">
-<div class="plist-row"><span class="plist-k">연동 상태</span><div class="plist-v">상태는 <strong>미연동 · 연동완료</strong> 2가지임. 사용함/사용안함 선택은 두지 않고 [팬톡AI 연동하기] · [팬톡AI 연동해제] 버튼으로 전환함. 연동 진행 중 상태는 두지 않으며 에이전트를 끝까지 마쳐야 연동완료가 됨</div></div>
-<div class="plist-row"><span class="plist-k">미연동 시</span><div class="plist-v">팬톡의 조회·처리 API 요청을 즉시 403 (2203)으로 거절함</div></div>
-<div class="plist-row"><span class="plist-k">연동 약관</span><div class="plist-v">동의 상태는 <strong>미동의 · 동의완료</strong>이며, 상태 오른쪽에 약관 버전·시각·동의/동의철회만 간단히 기록으로 보여 줌. 동의는 <strong>블로그페이 관리자의 약관 동의 팝업</strong>에서 먼저 받고, 이후 팬톡 에이전트를 호출함</div></div>
-<div class="plist-row"><span class="plist-k">첫 연동</span><div class="plist-v">처음 진입한 상점은 <strong>미연동 · 미동의</strong>로 시작함. [팬톡AI 연동하기] → 약관 동의 팝업 → [동의하고 연동하기] → 팬톡 에이전트에서 로그인·워크스페이스·<strong>AI 업무 설정</strong>·자료 준비·답변 시험 → 적용하면 <strong>연동완료</strong>로 반영됨</div></div>
-<div class="plist-row"><span class="plist-k">중간 이탈</span><div class="plist-v">에이전트를 완료하지 않고 닫으면 미연동으로 남음. 다시 시작하면 처음부터 진행함. 그 사이 만들어진 워크스페이스는 유지됨</div></div>
-<div class="plist-row"><span class="plist-k">동의 기록</span><div class="plist-v">동의 일시·약관 버전·동의 관리자는 <strong>연동 완료 시점에 기록</strong>함을 우선 제안함. 대안은 팝업 [동의하고 연동하기] 즉시 기록이며, AI 업무 설정 최초 저장이 동의 기록을 요구하므로 기록 시점은 개발 확인 후 확정함</div></div>
-<div class="plist-row"><span class="plist-k">연동해제</span><div class="plist-v">[팬톡AI 연동해제] 확인 시 AI의 고객 응대와 주문 처리가 중단되고 연동 약관 동의도 함께 철회되어 미연동 · 미동의로 돌아감. 재연동은 약관 동의 팝업부터 다시 진행함</div></div>
-<div class="plist-row"><span class="plist-k">AI 업무 설정</span><div class="plist-v">AI 업무 9종의 처리 방식과 자동 처리 한도는 <strong>팬톡 에이전트에서만</strong> 정하고 바꿈. 이 화면은 읽기 전용이며, 최초 연동 때 에이전트의 AI 업무 설정 단계에서 정하고 이후에는 [설정 변경]으로 같은 설정 화면만 열어 변경함</div></div>
-<div class="plist-row"><span class="plist-k">설정 변경</span><div class="plist-v">[설정 변경]은 연동완료에서만 활성이며 클릭 시 팬톡 에이전트 팝업에서 AI 업무 설정 화면만 노출함. 저장하면 블로그페이 DB에 동기화되어 이 화면에 반영됨</div></div>
-<div class="plist-row"><span class="plist-k">상담창</span><div class="plist-v">관리자 우측 하단 블로그페이 고객센터 상담창은 이 설정과 관계없이 유지함</div></div>
+<div class="plist-row"><span class="plist-k">연동 상태</span><div class="plist-v"><strong>미연동 · 연동완료</strong> 2가지. [팬톡AI 연동하기] · [팬톡AI 연동해제] 버튼으로 전환함</div></div>
+<div class="plist-row"><span class="plist-k">미연동</span><div class="plist-v">팬톡 AI가 쇼핑몰 정보를 조회하거나 주문을 처리할 수 없음</div></div>
+<div class="plist-row"><span class="plist-k">연동 약관</span><div class="plist-v">동의 상태는 <strong>미동의 · 동의완료</strong>이며 연동 시작 때 약관 동의 팝업에서 받음. 동의한 약관 버전·시각은 연동 약관 줄에 기록으로 노출함</div></div>
+<div class="plist-row"><span class="plist-k">연동 진행</span><div class="plist-v">약관에 동의하면 팬톡 에이전트가 열리고, 끝까지 마쳐야 <strong>연동완료</strong>가 됨. 중간에 닫으면 미연동으로 남고 다시 시작하면 처음부터 진행함</div></div>
+<div class="plist-row"><span class="plist-k">연동해제</span><div class="plist-v">확인하면 AI의 고객 응대와 주문 처리가 중단되고 약관 동의도 철회되어 미연동 · 미동의로 돌아감. 재연동은 약관 동의부터 다시 진행함</div></div>
+<div class="plist-row"><span class="plist-k">AI 업무 설정</span><div class="plist-v">이 화면에서는 보기만 가능함. 변경은 [설정 변경]으로 팬톡 에이전트에서 진행함</div></div>
 </div>
-<div class="table-wrap"><table class="ptable">
-<colgroup><col class="c-k"><col><col></colgroup>
-<thead><tr><th>처리 방식(API mode)</th><th>화면 표기</th><th>의미</th></tr></thead>
-<tbody>
-<tr><th>OFF</th><td>사용 안함</td><td>AI의 해당 업무 처리 제한</td></tr>
-<tr><th>REQUEST_ONLY</th><td>요청 접수만</td><td>고객 요청 접수까지만 수행</td></tr>
-<tr><th>APPROVE_THEN_EXECUTE</th><td>승인후 처리</td><td>판매자 승인 후 처리</td></tr>
-<tr><th>AUTO</th><td>자동 처리</td><td>판매자 승인 없이 처리</td></tr>
-</tbody></table></div>
-<div class="table-wrap"><table class="ptable">
-<colgroup><col class="c-k"><col></colgroup>
-<thead><tr><th>AI 업무(API action)</th><th>화면 표기</th></tr></thead>
-<tbody>
-<tr><th>ORDER_INFO_UPDATE</th><td>주문 정보 변경</td></tr>
-<tr><th>ORDER_CANCEL_FULL</th><td>주문 전체취소 접수</td></tr>
-<tr><th>ORDER_CANCEL_PARTIAL</th><td>주문 부분취소 접수</td></tr>
-<tr><th>ORDER_CANCEL_WITHDRAW</th><td>주문 부분취소 접수철회</td></tr>
-<tr><th>EXCHANGE_RETURN_REQUEST</th><td>교환/반품 접수</td></tr>
-<tr><th>REFUND_ACCOUNT_UPDATE</th><td>환불 계좌 입력</td></tr>
-<tr><th>CASH_RECEIPT_ISSUE</th><td>현금영수증 발급</td></tr>
-<tr><th>CASH_RECEIPT_CANCEL</th><td>현금영수증 취소</td></tr>
-<tr><th>SUBSCRIPTION_CANCEL</th><td>정기결제 구독 취소</td></tr>
-</tbody></table></div>

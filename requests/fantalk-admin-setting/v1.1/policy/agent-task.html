@@ -1,9 +1,15 @@
 <div class="plist">
-<div class="plist-row"><span class="plist-k">역할</span><div class="plist-v">AI가 처리할 업무 9종의 처리 방식과 자동 처리 한도를 정하는 <strong>메인 설정 화면</strong>임. 블로그페이의 AI 업무 설정 표는 이 화면에서 저장한 값을 읽기 전용으로 보여 줌</div></div>
-<div class="plist-row"><span class="plist-k">진입 2가지</span><div class="plist-v">① 최초 연동 : 워크스페이스 선택 다음 3단계로 진입함. ② 설정 변경 : 블로그페이 [설정 변경] 클릭 시 진행 단계 없이 이 화면만 팝업으로 노출함</div></div>
-<div class="plist-row"><span class="plist-k">기본값</span><div class="plist-v">최초 연동 시 9종 모두 <strong>사용 안함</strong>이며 자동 처리 한도는 미설정임. 모두 사용 안함인 채로 다음 단계로 이동할 수 있음(우선 제안)</div></div>
-<div class="plist-row"><span class="plist-k">처리 방식</span><div class="plist-v">사용 안함 : AI의 해당 업무 처리 제한 / 요청 접수만 : 고객 요청 접수까지만 수행 / 승인후 처리 : 판매자 승인 후 처리 / 자동 처리 : 판매자 승인 없이 처리</div></div>
-<div class="plist-row"><span class="plist-k">자동 처리 한도</span><div class="plist-v">자동 처리를 선택한 업무가 있을 때만 입력 가능. API autoLimitKrw 기준으로 미설정은 자동 처리 0건, 0은 0원 환불 건만 자동 처리, 양수는 해당 금액(원) 이하 건만 자동 처리함</div></div>
-<div class="plist-row"><span class="plist-k">저장</span><div class="plist-v">최초 저장은 POST(설정 판본 1, Idempotency-Key, 연동 약관 동의 기록 필요), 이후 변경은 PUT(expectedVersion 필수)임. 판본이 다르면 409 VERSION_CONFLICT로 최신 설정을 받아 다시 보여 줌</div></div>
-<div class="plist-row"><span class="plist-k">조회</span><div class="plist-v">진입 시 저장된 설정(GET)을 불러옴. 저장 이력이 없는 상점은 판본 0과 전 항목 사용 안함으로 내려옴</div></div>
+<div class="plist-row"><span class="plist-k">진입</span><div class="plist-v">① 최초 연동 : 워크스페이스 선택 다음 단계로 진입함 ② 설정 변경 : 블로그페이 [설정 변경]에서 진행 단계 없이 이 화면만 열림</div></div>
+<div class="plist-row"><span class="plist-k">기본값</span><div class="plist-v">최초 연동 시 모든 업무가 <strong>사용 안함</strong>이고 자동 처리 한도는 비어 있음. 모두 사용 안함인 채로도 다음으로 이동할 수 있음</div></div>
+<div class="plist-row"><span class="plist-k">자동 처리 한도</span><div class="plist-v">자동 처리를 선택한 업무가 있을 때만 입력할 수 있음. 입력한 금액 이하의 건만 자동 처리하며, 비워 두면 자동 처리되는 건이 없고 0원이면 환불 금액이 0원인 건만 자동 처리함</div></div>
+<div class="plist-row"><span class="plist-k">저장</span><div class="plist-v">저장하면 블로그페이 연동 설정의 AI 업무 설정에 반영됨. 저장하는 사이 다른 곳에서 설정이 먼저 바뀌었으면 최신 설정을 다시 보여 주고 다시 저장하게 함</div></div>
 </div>
+<div class="table-wrap"><table class="ptable">
+<colgroup><col class="c-k"><col></colgroup>
+<thead><tr><th>처리 방식</th><th>의미</th></tr></thead>
+<tbody>
+<tr><th>사용 안함</th><td>AI의 해당 업무 처리 제한</td></tr>
+<tr><th>요청 접수만</th><td>고객 요청 접수까지만 수행</td></tr>
+<tr><th>승인후 처리</th><td>판매자 승인 후 처리</td></tr>
+<tr><th>자동 처리</th><td>판매자 승인 없이 처리</td></tr>
+</tbody></table></div>

@@ -35,8 +35,8 @@ input[type=radio]{-webkit-appearance:radio!important;appearance:auto!important;o
 .fai .row-r{float:right}
 .fai .btn[disabled],.fai .btn.disabled{opacity:.5;cursor:not-allowed}
 #nAlert{position:fixed;top:24px;left:50%;margin-left:-180px;width:360px;background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.35);padding:24px 24px 20px;z-index:99999;transform:scale(1.4);transform-origin:top center;font-family:Pretendard,"Noto Sans KR",sans-serif;color:#1f1f1f}
-#nAlert h4{margin:0 0 12px;font-size:16px;font-weight:400}#nAlert p{margin:0;font-size:14px;line-height:20px}#nAlert .b{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}
-#nAlert .b span{display:inline-block;padding:10px 24px;border-radius:999px;background:#2f5a8f;color:#fff;font-size:14px}#nAlert .b span.c{background:#e8eef6;color:#2f5a8f}
+#nAlert h4{margin:0 0 14px;font-size:16px;font-weight:600;color:#1f1f1f}#nAlert p{margin:0;font-size:14px;line-height:20px}#nAlert .b{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+#nAlert .b span{display:inline-block;padding:9px 24px;border-radius:999px;background:#0b57d0;color:#fff;font-size:14px;font-weight:500}#nAlert .b span.c{background:#d3e3fd;color:#0b57d0}
 .modal-backdrop.in{opacity:.5}
 .tt{width:100%;border-collapse:collapse;margin:8px 0 10px;font-size:11px}.tt th,.tt td{border:1px solid #d5dbe3;padding:4px 6px;vertical-align:top}.tt th{background:#eef2f7}
 #tbox .clause{margin-bottom:10px}#tbox p{margin:3px 0;line-height:1.6}
@@ -94,7 +94,9 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
     card1_body = ('<table class="table table-bordered al" style="margin:0"><colgroup><col width="15%"><col width=""></colgroup><tbody>'
         f'<tr id="rUse"><th class="text-center">팬톡 AI 사용 여부</th><td>{use}</td></tr>'
         f'<tr id="rConsent"><th class="text-center">연동 약관</th><td>{cons}</td></tr></tbody></table>')
-    c1 = sec('cBase', '서비스 연동', '', card1_body)
+    dash = ('<a href="javascript:;" class="btn btn-default btn-sm" id="btnDash">팬톡 대시보드 ↗</a>' if linked
+            else '<a href="javascript:;" class="btn btn-default btn-sm disabled" id="btnDash">팬톡 대시보드 ↗</a>')
+    c1 = sec('cBase', '서비스 연동', dash, card1_body)
     # 카드 2 : AI 업무 설정 (읽기 전용 표)
     bt = ('<a href="javascript:;" class="btn btn-primary btn-sm" id="btnAgent">설정 변경 ↗</a>' if linked
           else '<a href="javascript:;" class="btn btn-default btn-sm disabled" id="btnAgent">설정 변경 ↗</a>')
