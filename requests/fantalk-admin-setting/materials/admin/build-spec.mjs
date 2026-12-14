@@ -27,10 +27,13 @@ const A_COMMON = [
 ];
 const T = (n, rest) => ({ n, ...rest });
 const stDefault = S('a-link-before', AH, admSel({ 10: '#btnStart' }));
+stDefault.marks = opens(stDefault.marks, { 10: 'consent' });
 const stDone = S('a-link-done', AH, admSel({ 10: '#btnTerms', 11: '#btnRevoke' }));
 const csOff = S('a-link-off', AH, { 4: '#rUse', 5: '#rConsent' });
 const csRevoked = S('a-link-revoked', AH, { 5: '#rConsent' });
 const csNew = S('a-link-done-new', AH, { 6: '#cAllow', 9: '#btnAgent' });
+const stConsent = S('a-link-consent', AH, { 1: '#tbox', 2: '#lFull', 3: '#ckRow', 4: '#mCancelBtn', 5: '#mOkBtn' });
+const stConsentOn = S('a-link-consent-on', AH, { 3: '#ckRow', 5: '#mOkBtn' });
 const stTerms = S('a-link-terms', AH, { 1: '#tbox', 2: '#mClose' });
 const stRevoke = S('a-link-revoke', AH, { 1: '#nMsg', 2: '#mCancel', 3: '#mOk' });
 const HISTORY = (n) => T(n, { title: '동의 및 연동 변경 이력', lines: ['약관 판본, 동의·철회·연동 변경 시각, 처리 관리자 아이디를 수정할 수 없는 기록으로 노출', '처리 관리자 아이디는 앞 3자만 노출하고 나머지는 ***로 표시', '이력이 없으면 {{변경 이력이 없습니다.}} 노출'] });
@@ -41,14 +44,14 @@ const BTN_AGENT = (n, lines) => T(n, { title: '버튼 - 팬톡 에이전트에�
 const linkStates = [
   { id: 'default', label: '미연동', ...stDefault, marks: stDefault.marks, annotations: [
     ...A_COMMON,
-    T(4, { title: '팬톡 AI 연동 사용', lines: ['사용함 / 사용안함 중 1개 선택', '처음 진입한 상점은 {{사용안함}}이 기본값', '동의 전 [사용함] 클릭 시 선택은 사용안함으로 유지하고 팬톡 에이전트 새 창을 노출', '사용안함이면 팬톡의 조회·처리 API 요청을 즉시 거절 (403 / 2203)'],
+    T(4, { title: '팬톡 AI 연동 사용', lines: ['사용함 / 사용안함 중 1개 선택', '처음 진입한 상점은 {{사용안함}}이 기본값', '동의 전 [사용함] 클릭 시 선택은 사용안함으로 유지하고 약관 동의 팝업을 노출 ([동의하고 연동 켜기] 클릭과 동일)', '사용안함이면 팬톡의 조회·처리 API 요청을 즉시 거절 (403 / 2203)'],
       cases: [{ label: '동의 전' }, { label: '사용안함 (동의 유지)', image: csOff.image, marks: csOff.marks.filter(m => m.n === 4) }] }),
-    T(5, { title: '정보 공유 동의', lines: ['동의 상태를 한 줄로 노출', '동의 전 : [동의 안 함] 배지와 안내 문구, [팬톡 AI 연동 시작 ↗] 버튼 노출', '철회 후 : [동의 안 함] 배지와 철회 일시 노출'],
+    T(5, { title: '정보 공유 동의', lines: ['동의 상태를 한 줄로 노출', '동의 전 : [동의 안 함] 배지와 안내 문구, [동의하고 연동 켜기] 버튼 노출', '철회 후 : [동의 안 함] 배지와 철회 일시 노출'],
       cases: [{ label: '동의 전' }, { label: '동의 철회 후', image: csRevoked.image, marks: csRevoked.marks.filter(m => m.n === 5) }] }),
     ALLOW(6, ['미연동 상태에서는 모든 항목이 {{사용 안함}}, 설정 판본 v0, 자동 한도 0원으로 노출']),
     HISTORY(7), LIST(8),
     BTN_AGENT(9, ['동의 전에는 비활성', '동의 후 클릭 시 팬톡 에이전트를 새 창으로 노출']),
-    T(10, { title: '버튼 - 팬톡 AI 연동 시작', lines: ['클릭 시 팬톡 에이전트를 새 창으로 노출 ([사용함] 선택과 동일 동작)', '약관 동의는 에이전트에서 진행, 에이전트 완료 후 이 화면에 연동 완료 상태 반영', go('시작 화면 → ', { sheet: 'ag-login', state: 'default', label: '로그인·가입' })] }),
+    T(10, { title: '버튼 - 동의하고 연동 켜기', lines: ['클릭 시 약관 동의 팝업 노출 ([사용함] 선택과 동일 동작)', '팝업에서 동의를 확인하면 팬톡 에이전트를 새 창으로 노출', '연동 상태는 미연동 · 연동 완료 2가지이며, 에이전트를 끝까지 마쳐야 연동 완료로 전환', go('팝업 → ', { sheet: 'link-main', state: 'consent', label: '약관 동의 팝업' })], opens: 'consent' }),
   ] },
   { id: 'done', label: '연동 완료', ...stDone, marks: opens(stDone.marks, { 10: 'terms', 11: 'revoke' }), annotations: [
     ...A_COMMON,
@@ -61,6 +64,14 @@ const linkStates = [
     BTN_AGENT(9, ['클릭 시 팬톡 에이전트를 새 창으로 노출', '3차 기능 9종의 처리 방식과 자동 한도는 에이전트에서만 변경']),
     T(10, { title: '버튼 - 약관 보기', lines: ['클릭 시 동의한 약관 판본의 약관 팝업 노출', '팝업을 확인해도 동의 상태는 바뀌지 않음'], opens: 'terms' }),
     T(11, { title: '버튼 - 동의 철회', lines: ['클릭 시 동의 철회 확인 알림 노출'], opens: 'revoke' }),
+  ] },
+  { id: 'consent', label: '약관 동의 팝업', ...stConsent, annotations: [
+    T(1, { title: '약관 본문', lines: ['팬톡 AI 연동 정보 공유 약관(v3.0) 4개 항목 노출', copy('1. 상점 구매자 문의 응대를 위해 주문·배송·결제 상태를 조회합니다.\n2. 구매자 문자 인증(SMS OTP) 번호는 주문자 대조에만 사용합니다.\n3. 3차 직접 처리는 판매자가 팬톡 에이전트에서 별도 허용한 항목만 실행합니다.\n4. 언제든 연동을 끄면 조회·처리 요청이 즉시 차단됩니다.')] }),
+    T(2, { title: '링크 - 약관 전문 보기', lines: ['클릭 시 약관 전문(팬톡 AI 상담 연동 서비스 이용약관)을 새 창으로 노출', '위탁 · 재위탁 · 국외 이전 내용은 약관 전문에서 확인 (약관 내용은 확정 전)'] }),
+    T(3, { title: '체크박스 - 약관 동의 (필수)', lines: ['약관 전체에 대한 필수 동의 1개', '체크 시 [확인] 활성', '동의는 로그인한 블로그페이 관리자 본인 기준으로 받음'],
+      cases: [{ label: '미체크' }, { label: '체크', image: stConsentOn.image, marks: stConsentOn.marks.filter(m => m.n === 3) }] }),
+    T(4, { title: '버튼 - 취소', lines: ['클릭 시 팝업 닫힘, 미연동 상태 유지'] }),
+    T(5, { title: '버튼 - 확인', lines: ['체크 전 비활성', '클릭 시 팝업 닫고 팬톡 에이전트를 새 창으로 노출', go('이동 화면 → ', { sheet: 'ag-login', state: 'default', label: '로그인·가입' })] }),
   ] },
   { id: 'terms', label: '약관 보기', ...stTerms, annotations: [
     T(1, { title: '약관 본문', lines: [copy('1. 상점 구매자 문의 응대를 위해 주문·배송·결제 상태를 조회합니다.\n2. 구매자 문자 인증(SMS OTP) 번호는 주문자 대조에만 사용합니다.\n3. 3차 직접 처리는 판매자가 팬톡 에이전트에서 별도 허용한 항목만 실행합니다.\n4. 언제든 연동을 끄면 조회·처리 요청이 즉시 차단됩니다.')] }),
@@ -75,24 +86,17 @@ const linkStates = [
 linkStates[0].annotations.forEach(a => a);
 
 // ───────── 팬톡 에이전트 ─────────
-const gSel = (extra) => ({ 1: '#back', 2: '#steps', 3: '#sd', ...extra });
 const G_COMMON = [
-  T(1, { title: '링크 - 블로그페이 관리자로 돌아가기', lines: ['클릭 시 에이전트 창 닫힘, 블로그페이 관리자로 복귀', '진행 중이던 단계는 저장하지 않으며 다시 시작하면 처음부터 진행'] }),
-  T(2, { title: '진행 단계', lines: ['로그인 → 약관 동의 → 워크스페이스 → 자료 준비 → 답변 시험 5단계 중 현재 단계 강조', '이미 로그인된 상태면 로그인 단계를 건너뜀'] }),
+  T(1, { title: '링크 - 블로그페이 관리자로 돌아가기', lines: ['클릭 시 에이전트 창 닫힘, 블로그페이 관리자로 복귀', '연동 완료 전에 닫으면 블로그페이는 미연동 상태로 유지, 다시 시작하면 약관 동의부터 처음부터 진행 (이미 만들어진 워크스페이스는 유지)'] }),
+  T(2, { title: '진행 단계', lines: ['로그인 → 워크스페이스 → 자료 준비 → 답변 시험 4단계 중 현재 단계 강조', '이미 로그인된 상태면 로그인 단계를 건너뜀'] }),
 ];
-const gs = (name, sel, extra) => S(name, GH, gSel(sel), extra);
-const login = gs('g-login', { 4: '#shop', 5: ['#iMail', '#iPw'], 6: '#bLogin', 7: '#lSignup', 8: '#sess' });
-const signup = gs('g-signup', { 4: '#shop', 5: ['#iMail', '#iPw', '#iPw2'], 6: '#bLogin', 7: '#lSignup' });
-const consent = gs('g-consent', { 4: '#shop', 5: '#acc', 6: '#terms', 7: '#ck', 8: '#bAgree' });
-const consentOn = gs('g-consent-on', { 4: '#shop', 5: '#acc', 6: '#terms', 7: '#ck', 8: '#bAgree' });
-const ws = gs('g-ws', { 4: '#wsA', 5: '#wsB', 6: '#wsNew', 7: '#wsNote' });
-const wsNew = S('g-ws-new', GH, { 1: '#dName', 2: '#dCancel', 3: '#dOk' });
-const prepRun = gs('g-prep-run', { 4: '#cPrep', 5: '#bLater' });
-const prepDone = gs('g-prep-done', { 4: '#met', 5: '#mAuto', 6: '#nRest', 7: '#bNext' });
-const t0 = gs('g-test-0', { 4: '#chips', 5: '#wd', 6: '#bSkip', 7: '#bApply' });
-const t1 = gs('g-test-1', { 4: '#chips', 5: '#wd', 6: '#ev', 7: '#bSkip', 8: '#bApply' });
-const t2 = gs('g-test-2', { 4: '#chips', 5: '#wd', 6: '#ev', 7: '#nRef', 8: '#bSkip', 9: '#bApply' });
-const done = S('g-done', GH, { 1: '#back', 2: '#sum', 3: '#bBack' });
+const GM = JSON.parse(fs.readFileSync('agent-real/marks.json', 'utf8'));
+const G = (name, extra = {}) => { // 실제 팬톡 페이지(DOM 편집) 캡처본 → webp, 마커는 캡처 시 실측한 값
+  sh('python3', ['-c', `from PIL import Image;Image.open('${path.resolve('agent-real')}/${name}.png').convert('RGB').save('${V}/screens/${name}.webp','WEBP',quality=90,method=6)`]);
+  return { image: `screens/${name}.webp`, marks: GM[name].map(([n, x, y, w, h]) => ({ n, x, y, w, h })), ...extra };
+};
+const login = G('g-login'), signup = G('g-signup'), ws = G('g-ws'), wsNew = G('g-ws-new'), prepRun = G('g-prep-run'), prepDone = G('g-prep-done');
+const t0 = G('g-test-0'), t1 = G('g-test-1'), t2 = G('g-test-2'), done = G('g-done');
 const SHOP = T(4, { title: '연동 상점', lines: ['블로그페이 관리자에서 연동을 시작한 상점명과 쇼핑몰 주소 노출 (수정 불가)'] });
 const SD = (t) => T(3, { title: '안내 문구', lines: [copy(t)] });
 
@@ -100,15 +104,15 @@ const agentSheets = [
   { id: 'ag-login', tab: '로그인·가입', icon: 'login', title: '로그인·가입', menuPath: '팬톡 에이전트 > 로그인·가입 (새 창)', kind: 'new',
     intro: ['블로그페이 관리자에서 시작한 판매자가 팬톡 계정으로 로그인하거나 회원가입하는 화면'],
     states: [
-      { id: 'default', label: '로그인', ...login, annotations: [...G_COMMON, SD('블로그페이 쇼핑몰 구매자 문의에 팬톡 AI가 답하도록 연결합니다.'), SHOP,
+      { id: 'default', label: '로그인', ...login, annotations: [...G_COMMON, SD('블로그페이 약관 동의가 완료되었습니다. 팬톡 계정으로 연결을 이어갑니다.'), SHOP,
         T(5, { title: '이메일 · 비밀번호', lines: ['팬톡 계정의 이메일과 비밀번호 입력'] }),
-        T(6, { title: '버튼 - 로그인', lines: ['클릭 시 팬톡 로그인 처리 후 약관 동의 화면으로 이동', go('이동 화면 → ', { sheet: 'ag-consent', state: 'default', label: '약관 동의' })] }),
+        T(6, { title: '버튼 - 로그인', lines: ['클릭 시 팬톡 로그인 처리 후 워크스페이스 선택 화면으로 이동', go('이동 화면 → ', { sheet: 'ag-ws', state: 'default', label: '워크스페이스' })] }),
         T(7, { title: '링크 - 회원가입', lines: ['클릭 시 회원가입 화면으로 전환'], go: undefined }),
-        T(8, { title: '로그인 상태 안내', lines: ['팬톡에 이미 로그인된 상태(세션 유지)에서 에이전트를 열면 이 화면 없이 약관 동의 화면으로 이동'] }),
+        T(8, { title: '로그인 상태 안내', lines: ['팬톡에 이미 로그인된 상태(세션 유지)에서 에이전트를 열면 이 화면 없이 워크스페이스 선택 화면으로 이동'] }),
       ] },
-      { id: 'signup', label: '회원가입', ...signup, annotations: [...G_COMMON, SD('가입 후 같은 창에서 약관 동의와 연동을 이어서 진행합니다.'), SHOP,
+      { id: 'signup', label: '회원가입', ...signup, annotations: [...G_COMMON, SD('가입 후 같은 창에서 워크스페이스 선택으로 이어집니다.'), SHOP,
         T(5, { title: '이메일 · 비밀번호 · 비밀번호 확인', lines: ['팬톡 계정으로 사용할 이메일과 비밀번호 입력'] }),
-        T(6, { title: '버튼 - 가입하고 계속하기', lines: ['클릭 시 팬톡 계정 생성 후 약관 동의 화면으로 이동'] }),
+        T(6, { title: '버튼 - 가입하고 계속하기', lines: ['클릭 시 팬톡 계정 생성 후 워크스페이스 선택 화면으로 이동', '팬톡 이용약관·개인정보 동의 항목은 팬톡 가입 기준을 따름 (확인 필요)'] }),
         T(7, { title: '링크 - 로그인', lines: ['클릭 시 로그인 화면으로 전환'] }),
       ] },
     ],
@@ -118,29 +122,6 @@ const agentSheets = [
       { k: '가입 입력 항목', v: '팬톡 회원가입에 필요한 **필수 입력 항목**(이메일·비밀번호 외 이름·휴대폰 인증 등)과 약관 구성 확인 필요' },
       { k: '로그인 창 호출·세션 재사용', v: '블로그페이에서 팬톡 로그인 창을 **새 창으로 호출**하고 팬톡 **로그인 세션을 재사용**하는 방식 개발·팬톡 확인 필요' },
       { k: '관리자 비밀번호 저장', v: '블로그페이 상점 연결 시 **관리자 비밀번호를 저장하지 않는** 인증 방식(토큰·키 발급) 개발·팬톡 확인 필요. 현행 팬톡 블로그페이 연결은 비밀번호를 암호화 보관' },
-    ] },
-  { id: 'ag-consent', tab: '약관 동의', icon: 'doc-check', title: '약관 동의', menuPath: '팬톡 에이전트 > 약관 동의 (새 창)', kind: 'new',
-    intro: ['팬톡 AI 연동 정보 공유 약관을 확인하고 하나의 체크박스로 동의하는 화면'],
-    states: [
-      { id: 'default', label: '동의 전', ...consent, annotations: [...G_COMMON, SD('동의 후 이 상점과 팬톡 AI가 연결됩니다.'), SHOP,
-        T(5, { title: '팬톡 계정', lines: ['로그인된 팬톡 계정 노출', '[다른 계정으로 로그인] 클릭 시 로그아웃 후 로그인 화면으로 이동'] }),
-        T(6, { title: '약관 본문', lines: ['팬톡 AI 연동 정보 공유 약관(v3.0) 4개 항목 노출', copy('1. 상점 구매자 문의 응대를 위해 주문·배송·결제 상태를 조회합니다.\n2. 구매자 문자 인증(SMS OTP) 번호는 주문자 대조에만 사용합니다.\n3. 3차 직접 처리는 판매자가 팬톡 에이전트에서 별도 허용한 항목만 실행합니다.\n4. 언제든 연동을 끄면 조회·처리 요청이 즉시 차단됩니다.')] }),
-        T(7, { title: '체크박스 - 약관 동의 (필수)', lines: ['약관 전체에 대한 필수 동의 1개', '체크 시 [동의하고 계속하기] 활성'] }),
-        T(8, { title: '버튼 - 동의하고 계속하기', lines: ['체크 전 비활성'] }),
-      ] },
-      { id: 'checked', label: '동의 체크', ...consentOn, annotations: [...G_COMMON, SD('동의 후 이 상점과 팬톡 AI가 연결됩니다.'), SHOP,
-        T(5, { title: '팬톡 계정', lines: ['로그인된 팬톡 계정 노출'] }),
-        T(6, { title: '약관 본문', lines: ['팬톡 AI 연동 정보 공유 약관(v3.0) 4개 항목 노출'] }),
-        T(7, { title: '체크박스 - 약관 동의 (필수)', lines: ['체크 상태'] }),
-        T(8, { title: '버튼 - 동의하고 계속하기', lines: ['클릭 시 동의 일시·약관 판본·동의 관리자를 기록하고 워크스페이스 선택 화면으로 이동', '블로그페이 관리자에는 정보 공유 동의 {{동의함}}, 연동 사용 {{사용함}}으로 반영', go('이동 화면 → ', { sheet: 'ag-ws', state: 'default', label: '워크스페이스' })] }),
-      ] },
-    ],
-    policy: 'policy/agent-consent.html',
-    flow: [{ label: '약관 확인', sheet: 'ag-consent', state: 'default', n: 6 }, { label: '필수 동의 체크', sheet: 'ag-consent', state: 'checked', n: 7 }, { label: '동의하고 계속하기', sheet: 'ag-consent', state: 'checked', n: 8 }],
-    questions: [
-      { k: '약관 본문', v: '약관 v3.0 본문에 **구매자 개인정보 처리 위탁(팬톡·수탁사)과 국외 이전(AI 모델 호출)** 고지가 포함되는지 법무 확인 필요. 포함되지 않으면 별도 고지 위치 확정 필요' },
-      { k: '동의 기록 전달', v: '에이전트에서 받은 동의(일시·판본·관리자)를 블로그페이에 **전달하는 API**가 1~3차 명세서에 없음. 개발·팬톡 확인 필요' },
-      { k: '동의 관리자 아이디', v: '동의한 사람이 팬톡 계정이므로 블로그페이 **관리자 아이디와 매핑하는 방식** 확인 필요' },
     ] },
   { id: 'ag-ws', tab: '워크스페이스', icon: 'grid', title: '워크스페이스 선택', menuPath: '팬톡 에이전트 > 워크스페이스 선택 (새 창)', kind: 'new',
     intro: ['이 상점의 구매자 문의를 받을 팬톡 워크스페이스를 선택하거나 새로 만드는 화면'],
@@ -240,7 +221,7 @@ const agentSheets = [
 agentSheets[0].states[0].annotations.find(a => a.n === 7).lines = [go('클릭 시 회원가입 화면으로 전환 → ', { sheet: 'ag-login', state: 'signup', label: '회원가입' })];
 agentSheets[0].states[1].annotations.find(a => a.n === 7).lines = [go('클릭 시 로그인 화면으로 전환 → ', { sheet: 'ag-login', state: 'default', label: '로그인' })];
 // 링크 - 돌아가기: 공통 2번 이전 단계 연결 (워크스페이스 6번 opens)
-agentSheets[2].states[0].marks = opens(agentSheets[2].states[0].marks, { 6: 'new' });
+agentSheets[1].states[0].marks = opens(agentSheets[1].states[0].marks, { 6: 'new' });
 
 const toSheet = (s) => ({ id: s.id, tab: s.tab, icon: s.icon, title: s.title, menuPath: s.menuPath, kind: s.kind, intro: s.intro, devices: { pc: { states: s.states.map(({ id, label, image, marks, annotations, group }) => ({ id, label, image, marks, annotations, ...(group ? { group } : {}) })) }, mobile: null }, annotations: [], blocks: { policyHtml: s.policy, flow: s.flow, questions: s.questions } });
 
@@ -250,13 +231,16 @@ const linkSheet = { id: 'link-main', tab: '연동 및 동의 설정', icon: 'lin
   annotations: [],
   blocks: { policyHtml: 'policy/link.html',
     flow: [
-      { label: '연동 및 동의 설정 진입', sheet: 'link-main', state: 'default', n: 1 }, { label: '연동 시작', sheet: 'link-main', state: 'default', n: 10 },
-      { label: '팬톡 에이전트에서 로그인·약관 동의·워크스페이스·자료 준비 (팬톡 에이전트 장 참고)', sheet: 'link-main', state: 'default', n: 10 }, { label: '연동 완료 상태 확인', sheet: 'link-main', state: 'done', n: 4 },
+      { label: '연동 및 동의 설정 진입', sheet: 'link-main', state: 'default', n: 1 }, { label: '동의하고 연동 켜기', sheet: 'link-main', state: 'default', n: 10 }, { label: '약관 동의 후 확인', sheet: 'link-main', state: 'consent', n: 5 },
+      { label: '팬톡 에이전트에서 로그인·워크스페이스·자료 준비·답변 시험 (팬톡 에이전트 장 참고)', sheet: 'link-main', state: 'consent', n: 5 }, { label: '연동 완료 상태 확인', sheet: 'link-main', state: 'done', n: 4 },
       { label: '약관 보기', sheet: 'link-main', state: 'done', n: 10 }, { label: '동의 철회', sheet: 'link-main', state: 'done', n: 11 }, { label: '철회 확인', sheet: 'link-main', state: 'revoke', n: 3 },
     ],
     questions: [
       { k: '연동 사용 기본값', v: '처음 진입한 상점은 **사용안함 + 동의 안 함**으로 시작하는 것으로 정리함. 이 상태의 기준 화면이 없어 확인 필요' },
-      { k: '미동의 상태에서 사용함 선택', v: '[사용함] 선택 시 선택은 사용안함으로 유지하고 에이전트를 여는 방식으로 정리함. 에이전트를 **중간에 닫았을 때** 상태(동의 전 유지) 확인 필요' },
+      { k: '동의 기록 시점', v: '약관 팝업 [확인] 시 동의 의사를 보관하고 **연동 완료 시점에 동의 일시·약관 판본·관리자를 기록**하는 방식을 우선 제안함. 대안은 [확인] 즉시 기록이며, 중간 이탈 시 동의 기록 잔존 여부가 달라져 확인 필요' },
+      { k: '연동 진행 중 이탈', v: '연동 상태는 **미연동 · 연동 완료 2가지**로 정리함. 완료 전 이탈하면 미연동으로 유지하고 처음부터 다시 진행하며, 이미 만들어진 워크스페이스는 유지됨. 재진입 시 만들어 둔 워크스페이스를 재사용하는 방식 확인 필요' },
+      { k: '연동 완료 후 사용안함', v: '연동 완료 후 [사용안함]으로 끈 상태(동의 유지)를 별도 상태로 두지 않고 **연동 완료 안의 사용 설정**으로 정리함(본부장 기획안 유지). 별도 상태 필요 여부 확인 필요' },
+      { k: '약관 법무 확인', v: '약관 전문은 초안이며 **같은 법인 위탁/제3자 제공 구분, 국외 이전 고지 방식, 보유기간**은 법무 확인 필요. 법령·ISMS-P 인증기준상 수탁자 공개·국외 이전 고지는 동의 화면이 아니라 약관·처리방침 공개로도 충족될 수 있어 어느 화면에서 받을지는 법무 판단 필요' },
       { k: '허용 현황 행 수', v: '9종을 **9개 행**으로 분리해 표시함(기존 8행은 주문 취소 철회·구독 취소를 묶어 표시). 항목별 허용 상태가 달라질 수 있어 분리 필요' },
       { k: '자동 한도', v: '자동 한도(autoLimitKrw)는 상점 1개 값이라 **설정 판본 옆에 1회만 표시**하고 항목별 배지에서는 금액을 뺌. 자동 실행 항목 전체에 같은 한도가 적용되는지, 0원 설정의 의미(0원 환불 건만 자동 실행) 확인 필요' },
       { k: '허용 현황 표시 시점', v: '팬톡에서 설정을 저장한 뒤 이 화면에 반영되는 **동기화 시점**(즉시 / 새로고침)과 실패 시 표시 방식 확인 필요' },
@@ -269,7 +253,7 @@ const linkSheet = { id: 'link-main', tab: '연동 및 동의 설정', icon: 'lin
 const spec = {
   title: '팬톡AI상담 연동 설정', version: '1.1', date: '2026-12-14',
   revisions: [
-    { version: 'v1.1', date: '2026-12-14', reason: '본부장 기획안(팬톡 AI 대메뉴 · 3차수 처리 · 감사 로그) 기준으로 재작성', changes: '연동 및 동의 설정(SCR-001)을 기준으로 개편, 팬톡 에이전트(로그인·약관 동의·워크스페이스·자료 준비·답변 시험·연동 완료) 신규, 요청처리·쇼핑몰 챗봇 시트 제외', author: '최수빈', reviewer: '-' },
+    { version: 'v1.1', date: '2026-12-14', reason: '본부장 기획안(팬톡 AI 대메뉴 · 3차수 처리 · 감사 로그) 기준으로 재작성', changes: '연동 및 동의 설정(SCR-001)을 기준으로 개편(약관 동의 팝업 추가), 팬톡 에이전트(로그인·워크스페이스·자료 준비·답변 시험·연동 완료) 신규, 요청처리·쇼핑몰 챗봇 시트 제외', author: '최수빈', reviewer: '-' },
     { version: 'v1.0', date: '2026-12-09', reason: '-', changes: '최초 작성', author: '최수빈', reviewer: '-' },
   ],
   chapters: [

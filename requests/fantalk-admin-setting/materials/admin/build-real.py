@@ -44,7 +44,7 @@ def sec(id_, title, right, body):
             f'<div class="down-wrap active"><span class="sec-tit">{title}</span><div class="float_r">{right}</div></div>'
             f'</td></tr><tr><td class="table-pt10 table-pb10">{body}</td></tr></tbody></table></div>')
 
-def page(consent, use, ver, hist, terms_modal=False, revoke_alert=False, revoked_at=None):
+def page(consent, use, ver, hist, terms_modal=False, revoke_alert=False, revoked_at=None, consent_modal=None):
     s = BeautifulSoup(SRC.read_text(encoding='utf-8'), 'html.parser')
     for t in s.find_all('script'):
         t.decompose()
@@ -72,7 +72,9 @@ def page(consent, use, ver, hist, terms_modal=False, revoke_alert=False, revoked
         if getattr(e, 'name', None) and e.name != 'h2':
             e.decompose()
     hdr.string = '연동 및 동의 설정'
-    hdr.parent.append(H('<a href="javascript:;" class="btn btn-default btn-sm pull-right" id="btnList" style="margin-top:6px">AI 주문 요청 · 처리 목록 →</a>'))
+    h2 = hdr.parent
+    h2['style'] = 'position:relative'
+    h2.append(H('<a href="javascript:;" class="btn btn-default btn-sm" id="btnList" style="position:absolute;right:0;top:50%;margin-top:-24px;float:none">AI 주문 요청 · 처리 목록 →</a>'))
     warn = ('<div class="alert alert-warning mb20" id="warn" style="line-height:1.9;margin-bottom:20px">'
             '- 연동을 켜면 상점 구매자의 문의에 팬톡 AI가 답하고, 허용된 범위 안에서 주문 정보를 조회·처리합니다.<br>'
             '- <strong>관리자 화면의 블로그페이 고객센터 상담창</strong>은 이 설정과 관계없이 그대로 유지됩니다.</div>')
@@ -83,9 +85,9 @@ def page(consent, use, ver, hist, terms_modal=False, revoke_alert=False, revoked
                 '<span class="row-r"><a href="javascript:;" class="btn btn-default btn-sm" id="btnTerms">약관 보기</a> '
                 '<a href="javascript:;" class="btn btn-danger btn-sm" id="btnRevoke">동의 철회</a></span>')
     else:
-        extra = f'철회 완료 · {revoked_at}' if revoked_at else '팬톡 AI 연동을 시작하면 팬톡 에이전트에서 약관에 동의합니다.'
+        extra = f'철회 완료 · {revoked_at}' if revoked_at else '약관에 동의하면 팬톡 에이전트가 열리고, 연동을 마치면 사용함으로 전환됩니다.'
         cons = (f'<span class="stt off">동의 안 함</span>{extra}'
-                '<span class="row-r"><a href="javascript:;" class="btn btn-primary btn-sm" id="btnStart">팬톡 AI 연동 시작 ↗</a></span>')
+                '<span class="row-r"><a href="javascript:;" class="btn btn-primary btn-sm" id="btnStart">동의하고 연동 켜기</a></span>')
     card1_body = (f'<table class="table table-bordered al" style="margin:0"><colgroup><col width="15%"><col width=""></colgroup><tbody>'
         f'<tr id="rUse"><th class="text-center">팬톡 AI 연동 사용</th><td><label class="radio-inline"><input type="radio" name="u" {u_on}>사용함</label>'
         f'<label class="radio-inline"><input type="radio" name="u" {u_off}>사용안함</label>'
@@ -131,18 +133,33 @@ def page(consent, use, ver, hist, terms_modal=False, revoke_alert=False, revoked
             '3. 3차 직접 처리는 판매자가 팬톡 에이전트에서 별도 허용한 항목만 실행합니다.<br>4. 언제든 연동을 끄면 조회·처리 요청이 즉시 차단됩니다.</div></div>'
             '<div class="modal-footer"><button type="button" class="btn btn-default" id="mFooterClose">닫기</button></div></div></div></div>'))
         s.body['class'] = (s.body.get('class') or []) + ['modal-open']
+    if consent_modal is not None:
+        on = consent_modal
+        ck = ('<i id="ckBox" style="display:inline-block;width:18px;height:18px;border:1px solid #94a3b8;border-radius:3px;background:%s;vertical-align:middle;margin-right:8px;position:relative;color:#fff;font-size:13px;line-height:16px;text-align:center;font-style:normal">%s</i>' % ('#3b82f6' if on else '#fff', '✓' if on else ''))
+        s.body.append(H('<div class="modal-backdrop fade in"></div><div class="modal fade in" style="display:block" id="mConsent"><div class="modal-dialog"><div class="modal-content">'
+            '<div class="modal-header"><button type="button" class="close" id="mClose"><span>×</span></button><h4 class="modal-title">팬톡 AI 연동 정보 공유 약관 (v3.0)</h4></div>'
+            '<div class="modal-body"><div id="tbox" style="border:1px solid #e2e8f0;background:#f8fafc;padding:14px 16px;line-height:1.9">'
+            '1. 상점 구매자 문의 응대를 위해 주문·배송·결제 상태를 조회합니다.<br>2. 구매자 문자 인증(SMS OTP) 번호는 주문자 대조에만 사용합니다.<br>'
+            '3. 3차 직접 처리는 판매자가 팬톡 에이전트에서 별도 허용한 항목만 실행합니다.<br>4. 언제든 연동을 끄면 조회·처리 요청이 즉시 차단됩니다.</div>'
+            '<p style="margin:10px 0 0"><a href="javascript:;" id="lFull" style="color:#2563eb;text-decoration:underline">약관 전문 보기</a></p>'
+            f'<p style="margin:14px 0 0;font-weight:600" id="ckRow">{ck}위 약관에 동의합니다 (필수)</p></div>'
+            '<div class="modal-footer"><button type="button" class="btn btn-default" id="mCancelBtn">취소</button> '
+            f'<button type="button" class="btn btn-primary{"" if on else " disabled"}" id="mOkBtn">확인</button></div></div></div></div>'))
+        s.body['class'] = (s.body.get('class') or []) + ['modal-open']
     if revoke_alert:
         s.body.append(H('<div id="nAlert"><h4>sample.shop.blogpay.co.kr 내용:</h4><p id="nMsg">정보 공유 동의를 철회하면 팬톡 AI 연동 사용도 함께 꺼집니다.<br>계속할까요?</p>'
                         '<div class="b"><span id="mOk">확인</span><span class="c" id="mCancel">취소</span></div></div>'))
     return str(s)
 
-HIST_DONE = [('2026-12-14 14:20:18', '동의 및 연동 켬', 'label-success', '팬톡 에이전트에서 약관 동의 후 연동 활성화')]
+HIST_DONE = [('2026-12-14 14:20:18', '동의 및 연동 켬', 'label-success', '약관 동의 후 팬톡 에이전트 연동 완료')]
 STATES = {
   'a-link-before':   dict(consent=False, use=False, ver=0, hist=[]),
   'a-link-done':     dict(consent=True, use=True, ver=3, hist=HIST_DONE),
   'a-link-done-new': dict(consent=True, use=True, ver=0, hist=HIST_DONE),
   'a-link-off':      dict(consent=True, use=False, ver=3, hist=[('2026-12-14 16:02:11', '연동 끔', 'label-default', '판매자가 연동 사용을 사용안함으로 변경')] + HIST_DONE),
   'a-link-revoked':  dict(consent=False, use=False, ver=3, hist=[('2026-12-14 16:02:11', '동의 철회 · 연동 끔', 'label-danger', '동의 철회에 따른 연동 자동 해제')] + HIST_DONE, revoked_at='2026-12-14 16:02'),
+  'a-link-consent':  dict(consent=False, use=False, ver=0, hist=[], consent_modal=False),
+  'a-link-consent-on': dict(consent=False, use=False, ver=0, hist=[], consent_modal=True),
   'a-link-terms':    dict(consent=True, use=True, ver=3, hist=HIST_DONE, terms_modal=True),
   'a-link-revoke':   dict(consent=True, use=True, ver=3, hist=HIST_DONE, revoke_alert=True),
 }
