@@ -196,7 +196,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
     const drawers = panels.filter(([, , body]) => body).map(([k, , body]) => `<div class="spec-drawer" data-panel="${k}">${body}</div>`).join('');
     const zoom = zoomTools(allStates.some((x) => !x.html));
     return `<section class="spec-sheet${first ? ' on' : ''}" data-sheet="${esc(sh.id)}">
-<div class="stage-row"><div class="stage-head"><div class="stage-caption"><h2>${esc(sh.title)}</h2>${kindTag}<span class="stage-info">${info}</span></div>${tools}</div><div class="stage-zoom">${zoom}</div></div>
+<div class="stage-row"><div class="stage-head"><div class="stage-caption"><h2>${esc(sh.title)}</h2>${kindTag}<span class="stage-info">${info}</span></div>${tools.replace(/<\/div>$/, `<div class="stage-zoom">${zoom}</div></div>`)}</div></div>
 <div class="spec-body"><div class="stage"><div class="viewport">${views}</div></div>
 <aside class="side" aria-label="화면 설명"><div class="side-head"><span>화면 설명</span></div><div class="side-scroll">${intro}${annos}</div></aside></div>
 ${drawers}${bar}</section>`;
