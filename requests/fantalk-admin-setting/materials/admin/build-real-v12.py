@@ -73,7 +73,7 @@ CSS2 = """<style id="mockfix2">
 .fr table.tbw th{background:#f8fafc;color:#334155;font-size:13px;font-weight:600;padding:12px 16px;border:1px solid #e2e8f0;text-align:center;vertical-align:middle}
 .fr table.tbw td{color:#475569;font-size:13px;padding:12px 16px;border:1px solid #e2e8f0;vertical-align:middle}.fr table.tbw td.c{text-align:center}
 .fr .foot{text-align:center;margin:0 0 30px}.fr .foot .btn{min-width:64px;height:40px;line-height:26px}
-.mdl .modal-body{padding:22px 28px 8px}
+.mdl .modal-body{padding:22px 28px 8px;min-height:490px}
 .mdl .sec-tit{margin:0 0 10px;font-size:15px;font-weight:700;color:#334155}.mdl .sec-tit:before{content:"✔";margin-right:8px;font-size:13px;color:#ef4444}
 .mdl table.kvm{width:100%;margin:0 0 22px;border-collapse:collapse}
 .mdl table.kvm th{width:120px;padding:12px 16px;border:1px solid #e2e8f0;background:#f8fafc;color:#334155;font-size:13px;font-weight:600;text-align:center;vertical-align:middle}
@@ -81,7 +81,7 @@ CSS2 = """<style id="mockfix2">
 .mdl table.kvm tr.hr th{width:auto}.mdl .rq{color:#ef4444;font-style:normal}
 .mdl .mbox{height:38px;line-height:36px;padding:0 12px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#334155}.mdl .mbox i{float:right;font-style:normal;color:#64748b}
 .mdl .mbox.h{height:88px;line-height:1.6;padding-top:8px;color:#94a3b8}.mdl .mq{margin:0 0 16px;font-size:14px;color:#334155}
-.mdl .modal-dialog{margin-top:70px}
+.mdl .modal-dialog{margin-top:70px;width:640px}
 </style>"""
 
 # ───────── 샘플 데이터 (가상 · 실제 고객 정보 없음) ─────────
@@ -151,7 +151,7 @@ def base(lnb, title, right='', badge=4):
     return s, main
 
 def modal(mid, title, body, foot, wide=False):
-    return (f'<div class="modal-backdrop fade in"></div><div class="modal fade in mdl" style="display:block" id="{mid}"><div class="modal-dialog"{" style=\"width:640px\"" if wide else ""}><div class="modal-content">'
+    return (f'<div class="modal-backdrop fade in"></div><div class="modal fade in mdl" style="display:block" id="{mid}"><div class="modal-dialog"><div class="modal-content">'
             f'<div class="modal-header"><button type="button" class="close"><span>×</span></button><h4 class="modal-title" id="{mid}T">{title}</h4></div>'
             f'<div class="modal-body" id="{mid}B">{body}</div><div class="modal-footer" id="{mid}F">{foot}</div></div></div></div>')
 
@@ -208,7 +208,7 @@ def request_list(rows, badge=None, modal_html='', alert_html=''):
            '<tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:160px">요청 유형 전체</span><span class="inp sel" style="width:130px">처리 방식 전체</span>'
            '<span class="inp sel" style="width:120px">전체 상태</span><span class="inp ph" style="width:300px">주문번호, 접수번호, 상품명</span></td></tr></table>')
     tools = (f'<div class="total" id="total">총 <b>{len(rows)}</b>건</div>'
-             '<div class="tableheadbt clearfix table-action" id="tbAct"><div class="r"><a class="btn btn-default btn-sm" id="btnExcel">엑셀 다운로드</a> <span id="selSort"><span class="inp sel" style="width:110px;margin:0 0 0 4px">접수일시</span><span class="inp sel" style="width:100px;margin:0 0 0 4px">내림차순</span></span>'
+             '<div class="tableheadbt clearfix table-action" id="tbAct"><div class="r"><a class="btn btn-default btn-sm" id="btnExcel">엑셀 다운로드</a> <span class="inp sel" id="selSort" style="width:150px;margin:0 0 0 4px">접수일시 최신순</span>'
              '<span class="inp sel" id="selSize" style="width:100px;margin:0 0 0 4px">50개씩</span></div></div>')
     head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="12%"><col width="11%"><col width="19%"><col width="12%"><col width="10%"><col width="11%"><col width="9%"><col width="11%"></colgroup>'
             '<thead><tr><th>번호</th><th>접수번호<br>접수일시</th><th>주문번호</th><th>상품정보<br>상품코드</th><th>요청유형</th><th>처리방식</th><th>요청상태</th><th>처리자</th><th>관리</th></tr></thead><tbody>')
@@ -250,7 +250,7 @@ def m_reject(r):
     return modal('mReject', '요청 반려', body, '<button type="button" class="btn btn-default" id="mNo">취소</button> <button type="button" class="btn btn-danger" id="mYes">반려</button>')
 
 def m_done(r):
-    body = m_info(r) + '<p class="mq" id="mMsg">블로그페이에서 해당 요청을 직접 처리하셨습니까?</p>'
+    body = m_info(r) + '<p class="mq" id="mMsg">해당 요청의 직접 처리를 완료하셨습니까?</p>'
     return modal('mDone', '처리 완료', body, '<button type="button" class="btn btn-default" id="mNo">취소</button> <button type="button" class="btn btn-primary" id="mYes">확인</button>')
 
 def m_unable(r):
@@ -307,10 +307,10 @@ def history(show_read=False, empty=False, none=False):
            '<span class="inp ph" style="width:300px">주문번호, 접수번호, 변경 항목</span></td></tr></table>')
     tools = (f'<div class="total" id="total">총 <b>{len(rows)}</b>건</div>'
              '<div class="tableheadbt clearfix table-action" id="tbAct"><div class="r"><a class="btn btn-default btn-sm" id="btnExcel">엑셀 다운로드</a>'
-             '<span id="selSort"><span class="inp sel" style="width:110px;margin:0 0 0 4px">처리일시</span><span class="inp sel" style="width:100px;margin:0 0 0 4px">내림차순</span></span>'
+             '<span class="inp sel" id="selSort" style="width:150px;margin:0 0 0 4px">처리일시 최신순</span>'
              '<span class="inp sel" id="selSize" style="width:100px;margin:0 0 0 4px">50개씩</span></div></div>')
-    head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="12%"><col width="11%"><col width="11%"><col width="20%"><col width="9%"><col width="8%"><col width="8%"><col width="9%"><col width="7%"></colgroup>'
-            '<thead><tr><th>번호</th><th>접수번호<br>처리일시</th><th>주문번호</th><th>요청유형</th><th>변경내용</th><th>요청상태</th><th>처리자</th><th>결과전송</th><th>개인정보<br>열람</th><th>관리</th></tr></thead><tbody>')
+    head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="12%"><col width="11%"><col width="11%"><col width="18%"><col width="9%"><col width="8%"><col width="8%"><col width="11%"><col width="7%"></colgroup>'
+            '<thead><tr><th>번호</th><th>접수번호<br>처리일시</th><th>주문번호</th><th>요청유형</th><th>변경내용</th><th>요청상태</th><th>처리자</th><th>결과전송</th><th>개인정보 열람</th><th>관리</th></tr></thead><tbody>')
     if rows:
         tbl = head + ''.join(hist_row(r, len(rows) - i) for i, r in enumerate(rows)) + '</tbody></table><div class="pg"><span class="on">1</span></div>'
     else:
