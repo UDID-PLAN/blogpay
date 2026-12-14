@@ -48,7 +48,7 @@ const css=`#mockRoot{position:fixed;inset:0;z-index:2147483000;background:#f3f3f
 #mockRoot .lm{margin-top:12px}
 #mockRoot .lm .row{display:flex;align-items:center;gap:8px;font-size:13px}#mockRoot .lm .row b{margin-right:4px}
 #mockRoot .lm .box{width:96px;height:32px;border:1px solid #d4d4d4;border-radius:10px;text-align:right;padding:0 12px;line-height:30px;font-size:13px;background:#fff}#mockRoot .lm .box.d{background:#f3f3f3;border-color:#e5e5e5}
-#mockRoot .lm p{margin-top:8px;font-size:12px;line-height:18px;color:#737373}
+#mockRoot .lm ul{margin-top:8px;padding-left:16px;font-size:12px;line-height:18px;color:#737373;list-style:disc}#mockRoot .lm li{margin:0;padding:0}
 #mockRoot .bt{display:flex;gap:10px;margin-top:12px}#mockRoot .bt .pill{flex:1;margin-top:0}
 #mockRoot .cd2{margin-top:16px;border:1px solid #ebebeb;border-radius:16px;padding:12px}
 #mockRoot .li{display:flex;align-items:center;gap:14px;height:58px;padding:0 10px;border-radius:12px}#mockRoot .li.s{background:#f5f5ff}
@@ -67,7 +67,7 @@ const SEL1=[2,2,1,0,1,3,3,0,0];
 const LEG=`<div class="lg" data-m="LG">${[['사용 안함','AI의 해당 업무 처리 제한'],['요청 접수만','고객 요청 접수까지만 수행'],['승인후 처리','판매자 승인 후 처리'],['자동 처리','판매자 승인 없이 처리']].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}</div>`;
 const TB=(sel,n)=>`<div class="tb" data-m="${n}"><div class="h"><span>AI 업무</span><span>처리 방식</span></div>${TASKS.map((t,i)=>`<div class="r"><span>${t}</span><div class="sg">${MODES.map((m,j)=>`<span class="${sel[i]===j?'s':''}">${m}</span>`).join('')}</div></div>`).join('')}</div>`;
 const BN=`<div class="bn" data-m="BN">자동 처리를 선택한 업무는 판매자 승인 없이 처리됩니다. 처리 범위와 한도를 다시 확인하세요.</div>`;
-const LM=(on,n)=>`<div class="lm" data-m="${n}"><div class="row"><b>자동 처리 한도</b><div class="box ${on?'':'d'}">${on?'50,000':''}</div><span>원</span></div><p>${on?'이 금액 이하의 건만 자동 처리하고, 초과한 건은 판매자 승인을 기다려요.<br>비워 두면 자동 처리하지 않고, 0원이면 환불 금액이 0원인 건만 자동 처리해요.':'자동 처리를 선택하면 입력할 수 있어요.'}</p></div>`;
+const LM=(on,n)=>`<div class="lm" data-m="${n}"><div class="row"><b>자동 처리 한도</b><div class="box ${on?'':'d'}">${on?'50,000':''}</div><span>원</span></div><ul><li>설정 금액 이하의 건은 자동 처리되며, 초과 시 판매자 승인이 필요합니다.</li><li>미입력 시 자동 처리되지 않으며, 0원 입력 시 환불 금액이 0원인 건만 자동 처리됩니다.</li></ul></div>`;
 const S={
 login:()=>STEPS(1)+HD('팬톡 AI 시작하기','팬톡 계정으로 로그인하거나 새 계정을 만들어 주세요.').replace('class="hd "','class="hd" data-m="2"')+SHOP+`<div class="cd"><h2>팬톡 로그인하기</h2>${GB}<div data-m="5">${F('이메일','example@email.com')}${F('비밀번호','비밀번호를 입력하세요',1)}<div class="lk">비밀번호를 잊으셨나요?</div><div class="ck"><i></i>로그인 상태 유지</div></div><div class="pill" data-m="6">로그인</div><div class="ft">계정이 없으신가요? <b data-m="7">무료로 가입하기</b></div></div>`,
 signup:()=>STEPS(1)+HD('팬톡 AI 시작하기','팬톡 계정으로 로그인하거나 새 계정을 만들어 주세요.').replace('class="hd "','class="hd" data-m="2"')+SHOP+`<div class="cd"><h2>팬톡 시작하기</h2>${GB}<div data-m="5">${F('이름','홍길동')}${F('이메일','example@email.com')}${F('비밀번호','비밀번호를 입력하세요',1)}<div class="hn">8자 이상, 대문자·소문자·숫자 포함</div>${F('비밀번호 확인','비밀번호를 다시 입력하세요',1)}</div><div class="tm" data-m="6"><div class="r a"><i></i>모두 동의합니다</div><div class="r"><i></i><div>(필수) 서비스 이용약관 동의</div><u>›</u></div><div class="r"><i></i><div>(필수) 개인정보 수집·이용 동의</div><u>›</u></div><div class="r"><i></i><div>(선택) 마케팅 정보 수신 동의<small>새 기능 소식과 활용 팁을 이메일·문자로 보내드려요. 동의하지 않아도 가입할 수 있어요.</small></div><u>›</u></div></div><div class="pill" style="margin-top:12px" data-m="7">가입하기</div><div class="ft">이미 계정이 있으신가요? <b data-m="8">로그인</b></div></div>`,
