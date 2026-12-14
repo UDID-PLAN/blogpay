@@ -102,7 +102,7 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}#tbox::-webkit-scro
 .fr .btn-group-vertical{display:inline-block;vertical-align:middle}.fr .btn-group-vertical>.btn{display:block;float:none;width:100%;min-width:64px}
 .fr .mt3{margin-top:3px}
 .fr .no{font-family:Menlo,Consolas,monospace;font-size:12px;font-weight:700}.fr a.ord{color:#2563eb;font-weight:600}
-.fb{display:inline-block;min-width:66px;padding:3px 8px;border-radius:3px;font-size:12px;font-weight:700;color:#fff}
+.fb{display:inline-block;min-width:66px;text-align:center;padding:3px 8px;border-radius:3px;font-size:12px;font-weight:700;color:#fff}
 .fb.wait{background:#ef4444}.fb.man{background:#f59e0b}.fb.done{background:#16a34a}.fb.rej{background:#64748b}.fb.fail{background:#334155}
 .tag{display:inline-block;padding:1px 7px;border-radius:3px;font-size:11.5px;margin:1px 2px 1px 0}
 .tag.y{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}.tag.g{background:#eef2f7;color:#475569;border:1px solid #d5dbe3}.tag.v{background:#7c3aed;color:#fff}.tag.c{background:#e0edff;color:#1d4ed8;border:1px solid #b9d3ff}
@@ -117,6 +117,11 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}#tbox::-webkit-scro
 .fr em.opt{display:inline-block;padding:2px 3px 1px;border:1px solid #64748b;background:#fff;color:#64748b;font-size:11px;font-weight:700;font-style:normal;margin-right:2px}
 .fr .gray{display:block;color:#64748b;font-size:11px}.fr table.ol td.pc{text-align:left}
 .fr .table-wrap{margin:0 0 20px}
+.fr table.nest{width:100%;border-collapse:collapse;background:#fff}
+.fr table.nest th{background:#f8fafc;color:#334155;font-size:12px;font-weight:600;padding:8px 12px;border:1px solid #e2e8f0;text-align:center;vertical-align:middle}
+.fr table.nest td{color:#475569;font-size:12px;padding:8px 12px;border:1px solid #e2e8f0;vertical-align:middle;text-align:center}
+.fr table.nest td.l{text-align:left}.fr table.nest.ky th{width:120px}.fr .thumb.sm{width:50px;height:50px;margin:0 auto}
+.fr #stVal .tag{margin-left:10px}
 .fr table.tbw{width:100%;background:#fff;border-collapse:collapse;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .fr table.tbw td.sec{padding:12px 16px;border:1px solid #e2e8f0;font-size:14px;font-weight:700;color:#334155}.fr table.tbw td.sec .sr{float:right;font-weight:400}
 .fr table.tbw th{background:#f8fafc;color:#334155;font-size:13px;font-weight:600;padding:12px 16px;border:1px solid #e2e8f0;text-align:center;vertical-align:middle}
@@ -1114,4 +1119,4 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}#tbox::-webkit-scro
 <!-- Global site tag (gtag.js) - Google Analytics -->
 
 
-</div><div class="ui-datepicker ui-widget ui-widget-content ui-helper-clearfix ui-corner-all" id="ui-datepicker-div"></div><div class="modal-backdrop fade in"></div><div class="modal fade in mdl" id="mUnable" style="display:block"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><button class="close" type="button"><span>×</span></button><h4 class="modal-title" id="mUnableT">처리 불가 등록</h4></div><div class="modal-body" id="mUnableB"><div class="sec-tit">처리 불가 정보 입력</div><table class="kvm"><tr><th>사유 선택</th><td><div class="mbox" id="mSel">취소·반품 불가 상품<i>▾</i></div></td></tr><tr><th>고객 안내 사유 <em class="rq">*</em></th><td><div class="mbox h" id="mTxt">예) 주문 제작 상품이라 취소가 어렵습니다.</div></td></tr></table></div><div class="modal-footer" id="mUnableF"><button class="btn btn-default" id="mNo" type="button">취소</button> <button class="btn btn-danger" id="mYes" type="button">처리 불가</button></div></div></div></div></body></html>
+</div><div class="ui-datepicker ui-widget ui-widget-content ui-helper-clearfix ui-corner-all" id="ui-datepicker-div"></div><div class="modal-backdrop fade in"></div><div class="modal fade in mdl" id="mUnable" style="display:block"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><button class="close" type="button"><span>×</span></button><h4 class="modal-title" id="mUnableT">처리 불가</h4></div><div class="modal-body" id="mUnableB"><div class="sec-tit">요청 정보</div><table class="kvm"><tr><th>접수번호</th><td>FT-20261214-003</td></tr><tr><th>요청유형</th><td>주문 부분취소 접수</td></tr><tr><th>주문번호</th><td>20261214-00612</td></tr></table><div class="sec-tit">정보 입력</div><table class="kvm"><tr><th>사유 선택</th><td><div class="mbox" id="mSel">취소·반품 불가 상품<i>▾</i></div></td></tr><tr><th>상세 안내 <em class="rq">*</em></th><td><div class="mbox h" id="mTxt">예) 주문 제작 상품이라 취소가 어렵습니다.</div></td></tr></table></div><div class="modal-footer" id="mUnableF"><button class="btn btn-default" id="mNo" type="button">취소</button> <button class="btn btn-danger" id="mYes" type="button">처리 불가</button></div></div></div></div></body></html>

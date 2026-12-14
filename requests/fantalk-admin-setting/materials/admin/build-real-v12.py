@@ -48,7 +48,7 @@ CSS2 = """<style id="mockfix2">
 .fr .btn-group-vertical{display:inline-block;vertical-align:middle}.fr .btn-group-vertical>.btn{display:block;float:none;width:100%;min-width:64px}
 .fr .mt3{margin-top:3px}
 .fr .no{font-family:Menlo,Consolas,monospace;font-size:12px;font-weight:700}.fr a.ord{color:#2563eb;font-weight:600}
-.fb{display:inline-block;min-width:66px;padding:3px 8px;border-radius:3px;font-size:12px;font-weight:700;color:#fff}
+.fb{display:inline-block;min-width:66px;text-align:center;padding:3px 8px;border-radius:3px;font-size:12px;font-weight:700;color:#fff}
 .fb.wait{background:#ef4444}.fb.man{background:#f59e0b}.fb.done{background:#16a34a}.fb.rej{background:#64748b}.fb.fail{background:#334155}
 .tag{display:inline-block;padding:1px 7px;border-radius:3px;font-size:11.5px;margin:1px 2px 1px 0}
 .tag.y{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}.tag.g{background:#eef2f7;color:#475569;border:1px solid #d5dbe3}.tag.v{background:#7c3aed;color:#fff}.tag.c{background:#e0edff;color:#1d4ed8;border:1px solid #b9d3ff}
@@ -63,6 +63,11 @@ CSS2 = """<style id="mockfix2">
 .fr em.opt{display:inline-block;padding:2px 3px 1px;border:1px solid #64748b;background:#fff;color:#64748b;font-size:11px;font-weight:700;font-style:normal;margin-right:2px}
 .fr .gray{display:block;color:#64748b;font-size:11px}.fr table.ol td.pc{text-align:left}
 .fr .table-wrap{margin:0 0 20px}
+.fr table.nest{width:100%;border-collapse:collapse;background:#fff}
+.fr table.nest th{background:#f8fafc;color:#334155;font-size:12px;font-weight:600;padding:8px 12px;border:1px solid #e2e8f0;text-align:center;vertical-align:middle}
+.fr table.nest td{color:#475569;font-size:12px;padding:8px 12px;border:1px solid #e2e8f0;vertical-align:middle;text-align:center}
+.fr table.nest td.l{text-align:left}.fr table.nest.ky th{width:120px}.fr .thumb.sm{width:50px;height:50px;margin:0 auto}
+.fr #stVal .tag{margin-left:10px}
 .fr table.tbw{width:100%;background:#fff;border-collapse:collapse;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05)}
 .fr table.tbw td.sec{padding:12px 16px;border:1px solid #e2e8f0;font-size:14px;font-weight:700;color:#334155}.fr table.tbw td.sec .sr{float:right;font-weight:400}
 .fr table.tbw th{background:#f8fafc;color:#334155;font-size:13px;font-weight:600;padding:12px 16px;border:1px solid #e2e8f0;text-align:center;vertical-align:middle}
@@ -228,12 +233,12 @@ def chg_rows(task, acct=True):
     return T[task]
 
 def m_info(r):
-    return (f'<div class="sec-tit">요청 정보</div><table class="kvm"><tr><th>접수번호</th><td>{r["no"]}</td><th>요청유형</th><td>{r["type"]}</td></tr>'
-            f'<tr><th>주문번호</th><td colspan="3">{r["ord"]}</td></tr></table>')
+    return (f'<div class="sec-tit">요청 정보</div><table class="kvm"><tr><th>접수번호</th><td>{r["no"]}</td></tr>'
+            f'<tr><th>요청유형</th><td>{r["type"]}</td></tr><tr><th>주문번호</th><td>{r["ord"]}</td></tr></table>')
 
-def m_reason(title, ph, opt):
-    return (f'<div class="sec-tit">{title}</div><table class="kvm"><tr><th>사유 선택</th><td><div class="mbox" id="mSel">{opt}<i>▾</i></div></td></tr>'
-            f'<tr><th>고객 안내 사유 <em class="rq">*</em></th><td><div class="mbox h" id="mTxt">{ph}</div></td></tr></table>')
+def m_reason(ph, opt):
+    return (f'<div class="sec-tit">정보 입력</div><table class="kvm"><tr><th>사유 선택</th><td><div class="mbox" id="mSel">{opt}<i>▾</i></div></td></tr>'
+            f'<tr><th>상세 안내 <em class="rq">*</em></th><td><div class="mbox h" id="mTxt">{ph}</div></td></tr></table>')
 
 def m_approve(r):
     rows = ''.join(f'<tr><th>{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in chg_rows(r['type']))
@@ -241,16 +246,16 @@ def m_approve(r):
     return modal('mApprove', '요청 승인', body, '<button type="button" class="btn btn-default" id="mNo">취소</button> <button type="button" class="btn btn-primary" id="mYes">승인</button>', True)
 
 def m_reject(r):
-    body = m_reason('반려 정보 입력', '예) 택배사 집화가 완료되어 취소가 어렵습니다. 수령 후 반품으로 접수해 주세요.', '이미 출고(송장 등록)됨')
+    body = m_info(r) + m_reason('예) 택배사 집화가 완료되어 취소가 어렵습니다. 수령 후 반품으로 접수해 주세요.', '이미 출고(송장 등록)됨')
     return modal('mReject', '요청 반려', body, '<button type="button" class="btn btn-default" id="mNo">취소</button> <button type="button" class="btn btn-danger" id="mYes">반려</button>')
 
 def m_done(r):
     body = m_info(r) + '<p class="mq" id="mMsg">블로그페이에서 해당 요청을 직접 처리하셨습니까?</p>'
-    return modal('mDone', '처리 완료 확인', body, '<button type="button" class="btn btn-default" id="mNo">취소</button> <button type="button" class="btn btn-primary" id="mYes">확인</button>', True)
+    return modal('mDone', '처리 완료', body, '<button type="button" class="btn btn-default" id="mNo">취소</button> <button type="button" class="btn btn-primary" id="mYes">확인</button>')
 
 def m_unable(r):
-    body = m_reason('처리 불가 정보 입력', '예) 주문 제작 상품이라 취소가 어렵습니다.', '취소·반품 불가 상품')
-    return modal('mUnable', '처리 불가 등록', body, '<button type="button" class="btn btn-default" id="mNo">취소</button> <button type="button" class="btn btn-danger" id="mYes">처리 불가</button>')
+    body = m_info(r) + m_reason('예) 주문 제작 상품이라 취소가 어렵습니다.', '취소·반품 불가 상품')
+    return modal('mUnable', '처리 불가', body, '<button type="button" class="btn btn-default" id="mNo">취소</button> <button type="button" class="btn btn-danger" id="mYes">처리 불가</button>')
 
 STATES = {}
 R = lambda k: next(r for r in ROWS if r['k'] == k)
@@ -259,7 +264,7 @@ STATES['b-req-approve'] = lambda: request_list(ROWS, modal_html=m_approve(R('r1'
 STATES['b-req-reject'] = lambda: request_list(ROWS, modal_html=m_reject(R('r1')))
 STATES['b-req-done'] = lambda: request_list(ROWS, modal_html=m_done(R('r3')))
 STATES['b-req-unable'] = lambda: request_list(ROWS, modal_html=m_unable(R('r3')))
-STATES['b-req-blocked-alert'] = lambda: request_list(ROWS, alert_html=alert('이미 출고(송장 등록)된 주문이라 취소할 수 없습니다.<br>요청은 처리 불가로 등록되고 고객에게 안내됩니다.'))
+STATES['b-req-blocked-alert'] = lambda: request_list(ROWS, alert_html=alert('이미 송장이 등록된 주문은 취소할 수 없습니다.<br>해당 요청은 처리 불가로 변경되며 고객에게 처리 결과가 안내됩니다.'))
 
 # ───────── 처리 이력 ─────────
 HIST = [
@@ -321,10 +326,16 @@ STATES['b-hist-none'] = lambda: history(none=True)
 
 # ───────── 요청 상세 ─────────
 # 실제 관리자 '주문 정보' 화면(h2 page-header + 흰 카드형 표 + 변경기록 표 + 하단 목록 버튼)을 따른다.
-PINFO = {'캐시미어': ('캐시미어 블렌드 니트 외 1건', '컬러 : 아이보리 / 사이즈 : M', 'GD-10231'), '울 더블': ('울 더블 롱코트', '컬러 : 차콜 / 사이즈 : L', 'GD-10388'),
-         '코튼': ('코튼 셔츠 외 2건 (부분 1건)', '컬러 : 화이트 / 사이즈 : M', 'GD-10074'), '레더': ('레더 미니 크로스백', '컬러 : 블랙', 'GD-10412'),
-         '이니셜': ('이니셜 각인 실버 반지', '각인 문구 : H&K', 'GD-10520'), '데님': ('데님 자켓', '컬러 : 인디고 / 사이즈 : L', 'GD-10097'),
-         '린넨': ('린넨 와이드 팬츠', '컬러 : 네이비 / 사이즈 : M', 'GD-10156'), '프리미엄': ('프리미엄 구독 박스', '옵션 : 월 정기구독', 'GD-10905')}
+PINFO = {
+ '캐시미어': [('캐시미어 블렌드 니트', '컬러 : 아이보리 / 사이즈 : M', 'GD-10231', '54,000원'), ('울 머플러', '컬러 : 그레이', 'GD-10232', '20,000원')],
+ '울 더블': [('울 더블 롱코트', '컬러 : 차콜 / 사이즈 : L', 'GD-10388', '189,000원')],
+ '코튼': [('코튼 셔츠', '컬러 : 화이트 / 사이즈 : M', 'GD-10074', '18,000원'), ('면 양말', '컬러 : 그레이', 'GD-10075', '8,000원'), ('면 양말', '컬러 : 블랙', 'GD-10076', '6,000원')],
+ '레더': [('레더 미니 크로스백', '컬러 : 블랙', 'GD-10412', '65,000원')],
+ '이니셜': [('이니셜 각인 실버 반지', '각인 문구 : H&K', 'GD-10520', '39,000원')],
+ '데님': [('데님 자켓', '컬러 : 인디고 / 사이즈 : L', 'GD-10097', '48,000원')],
+ '린넨': [('린넨 와이드 팬츠', '컬러 : 네이비 / 사이즈 : M', 'GD-10156', '59,000원')],
+ '프리미엄': [('프리미엄 구독 박스', '옵션 : 월 정기구독', 'GD-10905', '29,000원')],
+}
 
 def D(task, no, ord_, prod, mode, st, chg, at, otp, tl, **kw):
     return dict(task=task, no=no, ord=ord_, prod=prod, mode=mode, st=st, chg=chg, at=at, otp=otp, tl=tl, **kw)
@@ -350,7 +361,7 @@ DET = {
   'fail-ship': D('주문 전체취소 접수', 'FT-20261214-002', '20261213-09122', '레더 미니 크로스백 (블랙) (65,000원)', '승인후 처리', 'fail', 'nochg', '2026-12-14 10:12:05', '2026-12-14 10:11:18',
         [('2026-12-14 10:12:05', '팬톡 AI', '요청 접수 : 접수 당시 배송준비중 상태로 정상 접수됨'), ('2026-12-14 10:12:05', '시스템', '승인 대기 등록 : 설정(승인후 처리)에 따라 승인 대기로 등록됨'),
          ('2026-12-14 15:02:11', '시스템', '처리 불가 : 승인 직전 주문 상태 확인에서 이미 송장이 등록되어 취소하지 않음'), ('2026-12-14 15:02:11', '시스템', '결과 전송 : 처리 불가 안내를 팬톡에 전송함 (전송 완료)')],
-        q='"취소하고 싶어요."', acct=False, rsn='승인 직전에 송장이 등록되어 취소할 수 없습니다. 고객에게 출고 완료로 안내되었습니다.'),
+        q='"취소하고 싶어요."', acct=False, rsn='승인 직전에 송장이 등록되어 취소할 수 없습니다. 주문자에게 출고 완료로 안내되었습니다.'),
 }
 # 요청 유형별 승인 대기 상세 — 변경 내용만 달라진다
 for key, task, pr, qq in [('wait-cancel', '주문 전체취소 접수', '레더 미니 크로스백 (블랙) (65,000원)', '"취소하고 싶어요."'), ('wait-part', '주문 부분취소 접수', '코튼 셔츠 외 2건 (부분 1건) (32,000원)', '"같이 시킨 양말 1개만 빼고 보내주세요."'),
@@ -371,20 +382,28 @@ def detail(key, unmask=False):
     d = DET[key]
     lab, cls = ST[d['st']]
     s, main = base(2, '요청 상세', det_btns(d), 4)
-    m = re.search(r'\s*\(([^()]*원)\)$', d['prod'])
-    amt = m.group(1); raw = d['prod'][:m.start()]
-    name, opt, code = next(v for k, v in PINFO.items() if raw.startswith(k))
-    stv = f'<span class="fb {cls}">{lab}</span>' + (' <span class="tag y">자동 처리 한도 초과</span>' if d.get('over') else '')
+    m = re.search(r'\(([^()]*원)\)$', d['prod'])
+    amt = m.group(1).replace('월 ', ''); raw = d['prod'][:m.start()].strip()
+    items = next(v for k, v in PINFO.items() if raw.startswith(k))
+    ship = key == 'fail-ship'
+    prow = ''.join(
+        f'<tr><td><span class="thumb sm"></span></td><td class="l"><div class="op_list"><strong>{n}</strong><p><em class="opt">옵션</em> {o}</p></div><span class="gray">{c}</span></td>'
+        f'<td>1</td><td>{pr}</td><td>{pr}</td><td>{"배송중" if ship else "결제완료"}</td><td>{"샘플택배 1234567890" if ship else "-"}</td></tr>' for n, o, c, pr in items)
+    ptab = ('<table class="nest"><tr><th>이미지</th><th>상품명</th><th>수량</th><th>가격</th><th>주문금액</th><th>주문상태</th><th>배송정보</th></tr>' + prow + '</table>')
+    otab = f'<table class="nest ky"><tr><th>주문번호</th><td class="l">{d["ord"]}</td></tr><tr><th>주문금액</th><td class="l">{amt}</td></tr></table>'
+    stv = f'<span class="fb {cls}">{lab}</span>' + ('<span class="tag y">자동 처리 한도 초과</span>' if d.get('over') else '')
     rsn = ''
     if d.get('rsn'):
         rsn = f'<tr><th>{"반려 사유" if d["st"] == "rej" else "처리 불가 사유"}</th><td colspan="3" id="rsn">{d["rsn"]}</td></tr>'
     info = ('<div class="table-wrap"><table class="tbw" id="cInfo"><colgroup><col width="14%"><col width="36%"><col width="14%"><col width="36%"></colgroup><tr><td class="sec" colspan="4">요청 정보</td></tr>'
-            f'<tr><th>접수번호</th><td>{d["no"]}</td><th>요청상태</th><td id="stVal">{stv}</td></tr>'
-            f'<tr><th>요청유형</th><td>{d["task"]}</td><th>처리방식</th><td>{d["mode"]}</td></tr>'
-            f'<tr><th>주문번호</th><td><a class="ord">{d["ord"]}</a></td><th>접수일시</th><td>{d["at"]}</td></tr>'
-            f'<tr><th>본인인증</th><td>{d["otp"]} 완료</td><th>주문금액</th><td>{amt}</td></tr>'
-            f'<tr><th>상품정보</th><td colspan="3">{prod_cell(name, opt, code)}</td></tr>'
-            f'<tr><th>고객 요청 내용</th><td colspan="3">{d["q"]}</td></tr>{rsn}</table></div>')
+            f'<tr><th>접수번호</th><td colspan="3">{d["no"]}</td></tr>'
+            f'<tr><th>요청유형</th><td>{d["task"]}</td><th>요청상태</th><td id="stVal">{stv}</td></tr>'
+            f'<tr><th>주문정보</th><td colspan="3">{otab}</td></tr>'
+            f'<tr><th>상품정보</th><td colspan="3">{ptab}</td></tr>'
+            f'<tr><th>처리방식</th><td colspan="3">{d["mode"]}</td></tr>'
+            f'<tr><th>본인인증일시</th><td colspan="3">{d["otp"]}</td></tr>'
+            f'<tr><th>접수일시</th><td colspan="3">{d["at"]}</td></tr>'
+            f'<tr><th>주문자 요청 내용</th><td colspan="3">{d["q"].strip(chr(34))}</td></tr>{rsn}</table></div>')
     pii = ''
     if d.get('pii'):
         pii = '<a class="btn btn-default btn-sm" id="btnPii" style="float:none">' + ('가림 처리 중' if unmask else '개인정보 보기') + '</a>'

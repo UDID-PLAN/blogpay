@@ -103,7 +103,7 @@ const linkStates = [
     T(2, { title: '버튼 - 닫기', lines: ['클릭 시 팝업 닫힘 ([×]도 동일)'] }),
   ] },
   { id: 'revoke', label: '연동해제 확인', ...stRevoke, group: '알림', annotations: [
-    T(1, { title: '알림 문구', lines: [copy('팬톡 AI 연동을 해제하시겠습니까?\n해제하면 AI의 고객 응대와 주문 처리가 중단되고 연동 약관 동의도 철회됩니다.')] }),
+    T(1, { title: '알림 문구', lines: [copy('팬톡 AI 연동을 해제하시겠습니까?\nAI 상담 및 주문 처리가 중단되며 약관 동의도 철회됩니다.')] }),
     T(2, { title: '버튼 - 취소', lines: ['클릭 시 알림 닫힘, 연동완료 유지'] }),
     T(3, { title: '버튼 - 확인', lines: ['클릭 시 연동을 해제하고 {{미연동}} · {{미동의}}로 전환', '연동 변경 이력에 {{연동해제}} 기록', go('전환 화면 → ', { sheet: 'link-main', state: 'default', n: 4, case: '4:1', label: '연동해제 후' })] }),
   ] },
