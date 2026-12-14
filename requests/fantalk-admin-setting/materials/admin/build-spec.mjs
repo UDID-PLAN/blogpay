@@ -5,10 +5,10 @@ import { spawnSync } from 'node:child_process';
 const ROOT = path.resolve('../../../..'); // repo root
 const REQ = path.resolve('../..');
 const V = path.join(REQ, 'v1.1');
-const AH = 1100, GH = 1000;
+const AH = 1250, GH = 1000;
 const sh = (c, a) => { const r = spawnSync(c, a, { encoding: 'utf8', cwd: ROOT, maxBuffer: 1 << 26 }); return r; };
-const shot = (name, h) => { const out = `/tmp/${name}.png`; const r = sh('node', ['tools/capture/shot.mjs', `requests/fantalk-admin-setting/materials/admin/${name}.html`, out, 'pc', String(h)]); if (!fs.existsSync(out)) throw new Error('shot ' + name + r.stderr); sh('python3', ['-c', `from PIL import Image;Image.open('${out}').convert('RGB').save('${V}/screens/${name}.webp','WEBP',quality=88,method=6)`]); };
-const measure = (name, map, h) => { const r = sh('node', ['tools/capture/measure.mjs', `requests/fantalk-admin-setting/materials/admin/${name}.html`, JSON.stringify(map), '', String(h)]); const m = /(\[\{.*\}\])\s*$/s.exec(r.stdout || ''); if (!m) throw new Error('measure ' + name + ' ' + r.stdout + r.stderr); return JSON.parse(m[1]); };
+const shot = (name, h) => { const out = `/tmp/${name}.png`; const r = sh('node', ['tools/capture/shot.mjs', `requests/fantalk-admin-setting/materials/admin/${name.startsWith('a-') ? 'real/' : ''}${name}.html`, out, 'pc', String(h)]); if (!fs.existsSync(out)) throw new Error('shot ' + name + r.stderr); sh('python3', ['-c', `from PIL import Image;Image.open('${out}').convert('RGB').save('${V}/screens/${name}.webp','WEBP',quality=88,method=6)`]); };
+const measure = (name, map, h) => { const r = sh('node', ['tools/capture/measure.mjs', `requests/fantalk-admin-setting/materials/admin/${name.startsWith('a-') ? 'real/' : ''}${name}.html`, JSON.stringify(map), '', String(h)]); const m = /(\[\{.*\}\])\s*$/s.exec(r.stdout || ''); if (!m) throw new Error('measure ' + name + ' ' + r.stdout + r.stderr); return JSON.parse(m[1]); };
 const S = (name, h, sel, extra = {}) => { // 상태 이미지·마커 생성
   shot(name, h);
   const marks = measure(name, Object.fromEntries(Object.entries(sel).map(([n, v]) => [n, Array.isArray(v) ? v : [v]])), h);
@@ -31,8 +31,8 @@ const stDone = S('a-link-done', AH, admSel({ 10: '#btnTerms', 11: '#btnRevoke' }
 const csOff = S('a-link-off', AH, { 4: '#rUse', 5: '#rConsent' });
 const csRevoked = S('a-link-revoked', AH, { 5: '#rConsent' });
 const csNew = S('a-link-done-new', AH, { 6: '#cAllow', 9: '#btnAgent' });
-const stTerms = S('a-link-terms', AH, { 1: '.modal .tbox', 2: '#mClose' });
-const stRevoke = S('a-link-revoke', AH, { 1: '.modal .mb', 2: '#mCancel', 3: '#mOk' });
+const stTerms = S('a-link-terms', AH, { 1: '#tbox', 2: '#mClose' });
+const stRevoke = S('a-link-revoke', AH, { 1: '#nMsg', 2: '#mCancel', 3: '#mOk' });
 const HISTORY = (n) => T(n, { title: '동의 및 연동 변경 이력', lines: ['약관 판본, 동의·철회·연동 변경 시각, 처리 관리자 아이디를 수정할 수 없는 기록으로 노출', '처리 관리자 아이디는 앞 3자만 노출하고 나머지는 ***로 표시', '이력이 없으면 {{변경 이력이 없습니다.}} 노출'] });
 const LIST = (n) => T(n, { title: '버튼 - AI 주문 요청 · 처리 목록', lines: ['클릭 시 AI 주문 요청 · 처리 목록 화면으로 이동'] });
 const ALLOW = (n, extraLines = []) => T(n, { title: '팬톡 에이전트 직접 처리 허용 현황 (읽기 전용)', lines: ['팬톡 에이전트에서 저장한 3차 기능 9종의 처리 방식, 설정 판본, 자동 한도를 그대로 노출', '처리 방식 4종 : 사용 안함 / 요청 접수만 / 승인 후 실행 / 자동 실행', '이 화면에서는 수정할 수 없고, 팬톡에서 저장하면 블로그페이 DB에 동기화되어 반영', ...extraLines] });
