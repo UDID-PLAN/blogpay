@@ -61,7 +61,7 @@ const SHOP=`<div class="shp" data-m="3"><div class="ic">샘</div><div><b>샘플�
 const EYE=`<svg viewBox="0 0 24 24" fill="none" stroke="#9ca3af" stroke-width="1.8"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
 const GB=`<div class="gb" data-m="4"><i>G</i>구글로 계속하기</div><div class="dv">또는 이메일로 계속하기</div>`;
 const F=(l,p,e)=>`<div class="lb">${l}</div><div class="in"><span>${p}</span>${e?EYE:''}</div>`;
-const TASKS=['주문 정보 변경','주문 전체취소','주문 부분취소 접수','주문 부분취소 접수철회','교환/반품 접수','환불 계좌 입력','현금영수증 발급','현금영수증 취소','정기결제 구독 취소'];
+const TASKS=['주문 정보 변경','주문 취소','주문 취소 요청','주문 취소 요청 철회','교환/반품 신청','환불 계좌 입력','현금영수증 발급','현금영수증 취소','정기결제 구독 취소'];
 const MODES=['사용 안함','요청 접수만','승인후 처리','자동 처리'];
 const SEL1=[2,2,1,0,1,3,3,0,0];
 const LEG=`<div class="lg" data-m="LG">${[['사용 안함','AI의 해당 업무 처리 제한'],['요청 접수만','고객 요청 접수까지만 수행'],['승인후 처리','판매자 승인 후 처리'],['자동 처리','판매자 승인 없이 처리']].map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}</div>`;
@@ -78,6 +78,6 @@ done:()=>`<div class="stp">${[1,2,3,4,5].map(i=>`<div class="ok">${['1. 계정 �
 };
 window.__mock=(name,top=24)=>{document.getElementById('mockRoot')?.remove();document.getElementById('mockCss')?.remove();const s=document.createElement('style');s.id='mockCss';s.textContent=css;document.head.appendChild(s);const r=document.createElement('div');r.id='mockRoot';r.innerHTML=`<div class="pn" style="top:${top}px">${S[name]()}</div>`;document.body.appendChild(r);return name};
 window.__marks=()=>{const pn=document.querySelector('#mockRoot .pn').getBoundingClientRect();const H=Math.ceil(pn.bottom+24);const out=[];document.querySelectorAll('#mockRoot [data-m]').forEach(e=>{const r=e.getBoundingClientRect();out.push([+e.dataset.m,+(((r.left-338)/1244*100).toFixed(1)),+((r.top/H*100).toFixed(1)),+((r.width/1244*100).toFixed(1)),+((r.height/H*100).toFixed(1))])});return JSON.stringify({H,panelBottom:pn.bottom,marks:out.sort((a,b)=>a[0]-b[0])})};
-return 'ok'})()
+return 'ok'})();
 // 설정 충돌 알림: 설정 변경 화면 + 시스템 알림 (conflict)
 (()=>{const o=window.__mock;window.__mock=(n,t)=>{if(n!=='conflict')return o(n,t);o('change',t);const pn=document.querySelector('#mockRoot .pn');const st=document.createElement('style');st.textContent='#mockRoot .sc{position:absolute;inset:0;border-radius:24px;background:rgba(0,0,0,.32)}#mockRoot .dl{position:absolute;left:36px;top:230px;width:508px;background:#fff;border-radius:24px;padding:26px 24px 24px;box-shadow:0 12px 40px rgba(0,0,0,.2)}#mockRoot .dl h3{font-size:17px;line-height:24px;font-weight:700}#mockRoot .dl p{margin-top:16px;font-size:13.5px;line-height:19px;color:#737373}#mockRoot .dl .ok{margin:22px 0 0 auto;width:64px;height:38px;border-radius:999px;background:#262626;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}';document.head.appendChild(st);pn.insertAdjacentHTML('beforeend','<div class="sc"></div><div class="dl"><h3 data-m="1">설정 변경 안내</h3><p data-m="1">최신 설정이 반영되어 입력하신 내용은 저장되지 않았습니다.<br>변경된 설정을 확인한 후 다시 저장해 주세요.</p><div class="ok" data-m="2">확인</div></div>');return n}})();

@@ -12,10 +12,10 @@ H = lambda h: BeautifulSoup(h, 'html.parser')
 
 ACTIONS = [  # (UI 노출 명칭, 설정키)  — 좌우 2열 배치
     ('주문 정보 변경', 'info'), ('환불 계좌 입력', 'acct'),
-    ('주문 전체취소', 'full'), ('현금영수증 발급', 'rcpt'),
-    ('주문 부분취소 접수', 'part'), ('현금영수증 취소', 'rcptc'),
-    ('주문 부분취소 접수철회', 'wd'), ('정기결제 구독 취소', 'sub'),
-    ('교환/반품 접수', 'exch'), (None, None)]
+    ('주문 취소', 'full'), ('현금영수증 발급', 'rcpt'),
+    ('주문 취소 요청', 'part'), ('현금영수증 취소', 'rcptc'),
+    ('주문 취소 요청 철회', 'wd'), ('정기결제 구독 취소', 'sub'),
+    ('교환/반품 신청', 'exch'), (None, None)]
 MODE = {'OFF': ('사용 안함', 'label-default'), 'REQ': ('요청 접수만', 'label-warning'),
         'APR': ('승인후 처리', 'label-danger'), 'AUTO': ('자동 처리', 'label-success')}
 CFG = {'info': 'APR', 'acct': 'AUTO', 'full': 'APR', 'rcpt': 'AUTO', 'part': 'REQ', 'rcptc': 'OFF', 'sub': 'OFF', 'wd': 'OFF', 'exch': 'REQ'}
