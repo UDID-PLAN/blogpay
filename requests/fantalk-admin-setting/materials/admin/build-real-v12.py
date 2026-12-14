@@ -14,14 +14,15 @@ CSS = re.search(r'CSS = """(.*?)"""', _src, re.S).group(1)
 
 CSS2 = """<style id="mockfix2">
 .fr{font-size:13px;color:#1f2937}
-.fr .sum{display:table;width:100%;table-layout:fixed;background:#fff;border:1px solid #dfe4ea;border-radius:4px;margin-bottom:14px}
-.fr .sum .c{display:table-cell;text-align:center;padding:14px 6px 12px;border-left:1px solid #e5e9ef;vertical-align:middle}
-.fr .sum .c:first-child{border-left:0}
-.fr .sum .c .t{font-size:13px;color:#374151}.fr .sum .c .n{font-size:28px;font-weight:700;line-height:36px;color:#ef4444}.fr .sum .c .n.k{color:#1f2937}.fr .sum .c .n.b{color:#2563eb}
-.fr .sum .c .s{font-size:11px;color:#94a3b8}
-.fr .sum .c.on{background:#eff6ff;box-shadow:inset 0 -3px 0 #2563eb}
-.fr .cfg{background:#f8fafc;border:1px solid #e2e8f0;border-radius:4px;padding:9px 14px;margin-bottom:14px;color:#475569}
-.fr .cfg b{color:#1f2937}.fr .cfg .sp{display:inline-block;width:1px;height:12px;background:#cbd5e1;margin:0 12px;vertical-align:middle}
+.fr .top-summary{background:#fff;border:1px solid #e2e8f0;border-radius:8px;margin:0 0 20px}
+.fr .top-statebox{display:table;width:100%;table-layout:fixed;color:#334155}
+.fr .top-statebox>.counts{display:table-cell;padding:7px 12px 5px;text-align:center;vertical-align:middle;cursor:pointer;font-weight:500}
+.fr .top-statebox>.counts+.counts,.fr .top-statebox>.subcounts{border-left:1px solid #e2e8f0}
+.fr .top-statebox .counts span{display:block;margin:0 0 5px;font-size:14px}
+.fr .top-statebox .counts strong{font-size:24px;font-weight:700;line-height:38px;color:#ef4444}
+.fr .top-statebox>.subcounts{display:table-cell;padding:7px 15px 5px;vertical-align:middle}
+.fr .top-statebox .subcounts .counts{display:flex;justify-content:space-between;padding:0}
+.fr .top-statebox .subcounts .counts span{margin:0}.fr .top-statebox .subcounts .counts strong{font-size:14px;line-height:22px}
 .fr table.sch{width:100%;border:1px solid #dfe4ea;background:#fff;margin-bottom:14px;border-collapse:collapse}
 .fr table.sch th{width:112px;background:#f5f7fa;text-align:center;font-weight:600;border:1px solid #e5e9ef;padding:9px}
 .fr table.sch td{border:1px solid #e5e9ef;padding:9px 12px}
@@ -36,7 +37,16 @@ CSS2 = """<style id="mockfix2">
 .fr table.lst{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dfe4ea}
 .fr table.lst th{background:#f5f7fa;text-align:center;font-weight:600;border:1px solid #e5e9ef;padding:10px 6px;font-size:12.5px}
 .fr table.lst td{border:1px solid #eceff3;padding:11px 8px;vertical-align:middle;text-align:center;font-size:12.5px;line-height:1.5}
-.fr table.lst td.l{text-align:left}.fr table.lst td .sub{color:#94a3b8;font-size:11.5px}.fr table.lst td .q{color:#64748b;font-size:11.5px;margin-top:2px}
+.fr table.lst td.l{text-align:left}.fr table.lst td .sub,.fr table.ol td .sub{color:#94a3b8;font-size:11.5px}.fr table.lst td .q{color:#64748b;font-size:11.5px;margin-top:2px}
+.fr .total{margin:0 0 8px;font-size:14px;color:#334155}.fr .total b{color:#ef4444}
+.fr .table-action{background:#f8fafc;border:1px solid #e2e8f0;border-bottom:0;border-radius:8px 8px 0 0;padding:10px 12px}
+.fr .table-action:after{content:"";display:block;clear:both}.fr .table-action .r{float:right}
+.fr table.ol{width:100%;border-collapse:collapse;background:#fff}
+.fr table.ol th{background:#f8fafc;color:#334155;font-size:12px;font-weight:600;padding:6px 4px;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;height:44px}
+.fr table.ol td{color:#475569;font-size:12px;padding:6px 4px;border-style:solid;border-color:#e2e8f0;border-width:0 0 1px 1px;text-align:center;vertical-align:middle;line-height:18px}
+.fr table.ol td:last-child{border-right:1px solid #e2e8f0}
+.fr .btn-group-vertical{display:inline-block;vertical-align:middle}.fr .btn-group-vertical>.btn{display:block;float:none;width:100%;min-width:64px}
+.fr .mt3{margin-top:3px}
 .fr .no{font-family:Menlo,Consolas,monospace;font-size:12px;font-weight:700}.fr a.ord{color:#2563eb;font-weight:600}
 .fb{display:inline-block;min-width:66px;padding:3px 8px;border-radius:3px;font-size:12px;font-weight:700;color:#fff}
 .fb.wait{background:#ef4444}.fb.man{background:#f59e0b}.fb.done{background:#16a34a}.fb.rej{background:#64748b}.fb.fail{background:#334155}
@@ -76,20 +86,28 @@ CSS2 = """<style id="mockfix2">
 LIMIT = '50,000원'
 # status: wait 승인 대기 / man 직접 처리 필요 / done 처리 완료 / rej 반려 / fail 처리 불가
 ROWS = [
-  dict(k='r1', no='FT-20261214-005', at='12-14 14:20', ord='20261214-00841', prod='캐시미어 블렌드 니트 외 1건', type='주문 정보 변경', mode='승인후 처리',
+  dict(k='r1', no='FT-20261214-005', at='2026-12-14 14:20', ord='20261214-00841', prod='캐시미어 블렌드 니트 외 1건', code='GD-10231', type='주문 정보 변경', mode='승인후 처리',
        summ='배송지 변경 · 서울 강남구 → 서울 구로구', q='"집이 아니라 회사로 받고 싶어요. 배송지랑 메모 바꿔주세요."', st='wait', who=''),
-  dict(k='r2', no='FT-20261214-004', at='12-14 13:52', ord='20261214-00799', prod='울 더블 롱코트 (차콜/L)', type='주문 전체취소 접수', mode='자동 처리', over=True,
+  dict(k='r2', no='FT-20261214-004', at='2026-12-14 13:52', ord='20261214-00799', prod='울 더블 롱코트 (차콜/L)', code='GD-10388', type='주문 전체취소 접수', mode='자동 처리', over=True,
        summ='전체 취소 189,000원 (자동 처리 한도 50,000원 초과)', q='"사이즈를 잘못 주문해서 전체 취소 부탁드려요."', st='wait', who=''),
-  dict(k='r3', no='FT-20261214-003', at='12-14 12:07', ord='20261214-00612', prod='코튼 셔츠 외 2건 (부분 1건)', type='주문 부분취소 접수', mode='요청 접수만',
+  dict(k='r3', no='FT-20261214-003', at='2026-12-14 12:07', ord='20261214-00612', prod='코튼 셔츠 외 2건 (부분 1건)', code='GD-10074', type='주문 부분취소 접수', mode='요청 접수만',
        summ='부분 취소 접수 · 1건 (32,000원)', q='"같이 시킨 양말 1개만 빼고 보내주세요."', st='man', who=''),
-  dict(k='r4', no='FT-20261214-002', at='12-14 10:12', ord='20261213-09122', prod='레더 미니 크로스백 (블랙)', type='주문 전체취소 접수', mode='승인후 처리',
+  dict(k='r4', no='FT-20261214-002', at='2026-12-14 10:12', ord='20261213-09122', prod='레더 미니 크로스백 (블랙)', code='GD-10412', type='주문 전체취소 접수', mode='승인후 처리',
        summ='전체 취소 65,000원', q='"취소하고 싶어요."', st='wait', who=''),
-  dict(k='r5', no='FT-20261214-001', at='12-14 09:41', ord='20261213-08810', prod='린넨 와이드 팬츠 (네이비)', type='환불 계좌 입력', mode='자동 처리',
+  dict(k='r5', no='FT-20261214-001', at='2026-12-14 09:41', ord='20261213-08810', prod='린넨 와이드 팬츠 (네이비)', code='GD-10156', type='환불 계좌 입력', mode='자동 처리',
        summ='환불 계좌 입력 (신한은행 / 박*수)', q='"무통장 환불 계좌 등록해주세요."', st='done', who='AI 자동'),
-  dict(k='r6', no='FT-20261213-009', at='12-13 18:11', ord='20261212-04120', prod='데님 자켓 (인디고)', type='현금영수증 발급', mode='자동 처리',
+  dict(k='r6', no='FT-20261213-009', at='2026-12-13 18:11', ord='20261212-04120', prod='데님 자켓 (인디고)', code='GD-10097', type='현금영수증 발급', mode='자동 처리',
        summ='현금영수증 소득공제 신청 (48,000원)', q='"현금영수증 휴대폰 번호로 발급해주세요."', st='done', who='AI 자동'),
-  dict(k='r7', no='FT-20261213-008', at='12-13 15:04', ord='20261211-02215', prod='이니셜 각인 실버 반지 (주문제작)', type='교환/반품 접수', mode='승인후 처리',
+  dict(k='r7', no='FT-20261213-008', at='2026-12-13 15:04', ord='20261211-02215', prod='이니셜 각인 실버 반지 (주문제작)', code='GD-10520', type='교환/반품 접수', mode='승인후 처리',
        summ='반품 접수', q='"단순 변심으로 반품하고 싶어요."', st='rej', who='sam***'),
+  dict(k='r8', no='FT-20261213-007', at='2026-12-13 11:30', ord='20261212-03317', prod='플리츠 롱스커트 (베이지)', code='GD-10261', type='주문 전체취소 접수', mode='승인후 처리',
+       summ='전체 취소 54,000원', q='"색상이 마음에 안 들어서 취소할게요."', st='done', who='sam***'),
+  dict(k='r9', no='FT-20261213-006', at='2026-12-13 10:02', ord='20261212-03001', prod='모직 머플러 외 1건 (부분 1건)', code='GD-10333', type='주문 부분취소 접수', mode='요청 접수만',
+       summ='부분 취소 접수 · 1건 (18,000원)', q='"머플러는 빼고 장갑만 받고 싶어요."', st='done', who='sam***'),
+  dict(k='r10', no='FT-20261212-004', at='2026-12-12 17:45', ord='20261212-02988', prod='스웨이드 로퍼 (브라운)', code='GD-10479', type='주문 전체취소 접수', mode='승인후 처리',
+       summ='전체 취소 79,000원', q='"주문 취소해 주세요."', st='fail', who='시스템'),
+  dict(k='r11', no='FT-20261212-003', at='2026-12-12 15:20', ord='20261212-02731', prod='주문제작 캔버스 액자', code='GD-10688', type='주문 부분취소 접수', mode='요청 접수만',
+       summ='부분 취소 접수 · 1건 (45,000원)', q='"액자 1개만 취소해 주세요."', st='fail', who='sam***'),
 ]
 ST = {'wait': ('승인 대기', 'wait'), 'man': ('직접 처리 필요', 'man'), 'done': ('처리 완료', 'done'), 'rej': ('반려', 'rej'), 'fail': ('처리 불가', 'fail')}
 
@@ -142,77 +160,53 @@ def finish(s, extra=''):
     return str(s)
 
 # ───────── 요청 관리 (목록) ─────────
-def sorted_rows(rows):
-    pri = {'wait': 0, 'man': 1}
-    return sorted(rows, key=lambda r: (pri.get(r['st'], 2), 0))
-
+# 실제 관리자 '전체주문관리' 의 건수 선택 UI(.top-statebox) · 목록표(#orderTable) · 세로로 쌓은 관리 버튼(.btn-group-vertical) 을 그대로 따른다.
 def btns(r):
     k = r['k']
+    d = f'<a class="btn btn-default btn-sm" id="bD{k}">상세보기</a>'
     if r['st'] == 'wait':
-        return (f'<div id="ab{k}"><span class="ab p" id="bA{k}">승인</span> <span class="ab r" id="bR{k}">반려</span><br>'
-                f'<span class="ab" id="bD{k}" style="width:158px">상세보기</span></div>')
-    if r['st'] == 'man':
-        return (f'<div id="ab{k}"><span class="ab o" id="bC{k}">처리 완료</span> <span class="ab r" id="bU{k}">처리 불가</span><br>'
-                f'<span class="ab" id="bD{k}" style="width:158px">상세보기</span></div>')
-    return f'<div id="ab{k}"><span class="ab" id="bD{k}" style="width:158px">상세보기</span></div>'
+        more = f'<a class="btn btn-primary btn-sm mt3" id="bA{k}">승인</a><a class="btn btn-secondary btn-sm mt3" id="bR{k}">반려</a>'
+    elif r['st'] == 'man':
+        more = f'<a class="btn btn-primary btn-sm mt3" id="bC{k}">처리 완료</a><a class="btn btn-secondary btn-sm mt3" id="bU{k}">처리 불가</a>'
+    else:
+        more = ''
+    return f'<div class="btn-group-vertical btn-group-sm" id="ab{k}">{d}{more}</div>'
 
-def list_row(r):
+def list_row(r, no):
     lab, cls = ST[r['st']]
-    over = '<br><span class="tag y" id="tOver">자동 처리 한도 초과</span>' if r.get('over') else ''
-    who = r['who'] or '-'
-    return (f'<tr id="{r["k"]}"><td><span class="no">{r["no"]}</span><div class="sub">{r["at"]}</div></td>'
-            f'<td class="l"><a class="ord">{r["ord"]}</a><div class="sub">{r["prod"]}</div></td>'
-            f'<td>{r["type"]}<div class="sub">{r["mode"]}</div>{over}</td>'
-            f'<td class="l"><b>{r["summ"]}</b><div class="q">{r["q"]}</div></td>'
-            f'<td><span class="fb {cls}">{lab}</span><div class="sub" style="margin-top:3px">{who}</div></td>'
+    over = '<div class="sub">자동 처리 한도 초과</div>' if r.get('over') else ''
+    return (f'<tr id="{r["k"]}"><td>{no}</td>'
+            f'<td>{r["no"]}<div class="sub">{r["at"]}</div></td>'
+            f'<td><a class="ord">{r["ord"]}</a></td>'
+            f'<td>{r["prod"]}<div class="sub">{r["code"]}</div></td>'
+            f'<td>{r["type"]}</td><td>{r["mode"]}</td>'
+            f'<td><span class="fb {cls}">{lab}</span>{over}</td>'
+            f'<td>{r["who"] or "-"}</td>'
             f'<td>{btns(r)}</td></tr>')
 
-def request_list(rows, filt=None, empty=None, badge=None, modal_html='', alert_html='', sel='all', none=False):
-    """rows: 전체 샘플(상태 반영). filt: 'wait' 등 상태 필터. empty: 검색 결과 없음 / none: 요청 이력 자체가 없음"""
+def request_list(rows, badge=None, modal_html='', alert_html=''):
     cnt = lambda st: sum(1 for r in rows if r['st'] == st)
-    n_wait, n_man = cnt('wait'), cnt('man')
-    n_done = cnt('done'); n_bad = cnt('rej') + cnt('fail')
-    tot = len(rows)
-    if none:
-        n_wait = n_man = n_done = n_bad = tot = 0
-        rows = []
     if badge is None:
-        badge = n_wait + n_man
-    show = sorted_rows(rows)
-    if filt:
-        show = [r for r in show if r['st'] == filt]
-    if empty:
-        show = []
+        badge = cnt('wait') + cnt('man')
     s, main = base(2, '요청 관리', '<a href="javascript:;" class="btn btn-default btn-sm" id="btnHist" style="float:none">처리 이력 바로가기</a>', badge)
-    cell = lambda i, t, n, sub, cls='': (f'<div class="c{" on" if sel == i else ""}" id="sum{i}"><div class="t">{t}</div><div class="n {cls}">{n}</div><div class="s">{sub}</div></div>')
-    sumbar = ('<div class="sum" id="sumBar">' + cell('all', '전체 요청', tot, '조회 기간 기준', 'k') + cell('wait', '승인 대기', n_wait, '전체 기간 기준')
-              + cell('man', '직접 처리 필요', n_man, '전체 기간 기준') + cell('done', '처리 완료', n_done, '조회 기간 기준', 'b') + cell('bad', '반려 · 처리 불가', n_bad, '조회 기간 기준', 'k') + '</div>')
-    cfg = (f'<div class="cfg" id="cfgBar"><b>AI 업무 설정</b><span class="sp"></span>설정 버전 <b>v3</b><span class="sp"></span>자동 처리 한도 <b>{LIMIT}</b>'
-           '<a href="javascript:;" class="btn btn-default btn-sm" id="btnCfg" style="float:right;margin-top:-4px">설정 변경 ↗</a></div>')
+    cell = lambda t, n: f'<div class="counts"><span>{t}</span><strong>{n}</strong></div>'
+    sumbar = ('<div class="top-summary top-state-wrap" id="sumBar"><div class="top-statebox">' + cell('총 요청건수', len(rows)) + cell('승인 대기', cnt('wait'))
+              + cell('직접 처리 필요', cnt('man')) + cell('처리 완료', cnt('done'))
+              + '<div class="subcounts">' + cell('반려', cnt('rej')) + cell('처리 불가', cnt('fail')) + '</div></div></div>')
     sch = ('<table class="sch" id="search"><tr id="period"><th>요청 기간</th><td><span class="inp">2026-11-14</span> ~ <span class="inp">2026-12-14</span> '
            '<span class="pbtn">당일</span><span class="pbtn">3일</span><span class="pbtn">일주일</span><span class="pbtn on">1개월</span></td>'
            '<td class="go" rowspan="2"><span class="bgo" id="btnSearch">검색</span></td></tr>'
            '<tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:160px">요청 유형 전체</span><span class="inp sel" style="width:130px">처리 방식 전체</span>'
            '<span class="inp sel" style="width:120px">전체 상태</span><span class="inp ph" style="width:300px">주문번호, 접수번호, 상품명</span><span class="pbtn" id="btnReset">초기화</span></td></tr></table>')
-    tools = (f'<div class="tools"><div class="l" id="total">총 <b style="color:#ef4444">{len(show)}</b>건 <span class="sub" style="color:#94a3b8;margin-left:8px">승인 대기 · 직접 처리 필요 건이 먼저 표시됩니다</span></div>'
-             '<div class="r"><span class="pbtn" id="btnExcel" style="height:32px;line-height:30px">엑셀 다운로드</span> <span class="inp sel" style="width:100px;margin:0 0 0 4px">50개씩</span></div></div>')
-    head = ('<table class="lst" id="tblList"><colgroup><col width="12%"><col width="19%"><col width="14%"><col width="27%"><col width="11%"><col width="17%"></colgroup>'
-            '<thead><tr><th>접수번호 / 접수일시</th><th>주문번호 / 상품정보</th><th>요청 유형 / 처리 방식</th><th>요청 내용</th><th>상태 / 처리자</th><th>관리</th></tr></thead><tbody>')
-    if show:
-        body = ''.join(list_row(r) for r in show)
-        tbl = head + body + '</tbody></table><div class="pg"><span class="on">1</span></div>'
-    else:
-        msg = '조건에 맞는 요청이 없습니다.' if not none else '아직 접수된 요청이 없습니다.'
-        tbl = head + '</tbody></table>' + f'<div class="empty" id="emptyMsg">{msg}</div>'
-    main.append(H(f'<div class="fr">{cfg}{sumbar}{sch}{tools}{tbl}</div>'))
+    tools = (f'<div class="total" id="total">총 <b>{len(rows)}</b>건</div>'
+             '<div class="tableheadbt clearfix table-action" id="tbAct"><div class="r"><a class="btn btn-default btn-sm" id="btnExcel">엑셀 다운로드</a> <span class="inp sel" id="selSort" style="width:120px;margin:0 0 0 4px">접수일시순</span>'
+             '<span class="inp sel" style="width:100px;margin:0 0 0 4px">50개씩</span></div></div>')
+    head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="12%"><col width="11%"><col width="19%"><col width="12%"><col width="10%"><col width="11%"><col width="9%"><col width="11%"></colgroup>'
+            '<thead><tr><th>번호</th><th>접수번호<br>접수일시</th><th>주문번호</th><th>상품정보<br>상품코드</th><th>요청유형</th><th>처리방식</th><th>요청상태</th><th>처리자</th><th>관리</th></tr></thead><tbody>')
+    show = sorted(rows, key=lambda r: r['at'], reverse=True)
+    body = ''.join(list_row(r, len(show) - i) for i, r in enumerate(show))
+    main.append(H(f'<div class="fr">{sumbar}{sch}{tools}{head}{body}</tbody></table><div class="pg"><span class="on">1</span></div></div>'))
     return finish(s, modal_html + alert_html)
-
-def with_status(updates):
-    rows = copy.deepcopy(ROWS)
-    for r in rows:
-        if r['k'] in updates:
-            r.update(updates[r['k']])
-    return rows
 
 # 업무별 승인 결과 문구
 RESULT = {
@@ -246,21 +240,11 @@ def m_unable(r):
 STATES = {}
 R = lambda k: next(r for r in ROWS if r['k'] == k)
 STATES['b-req-list'] = lambda: request_list(ROWS)
-STATES['b-req-wait'] = lambda: request_list(ROWS, filt='wait', sel='wait')
-STATES['b-req-empty'] = lambda: request_list(ROWS, empty=True)
-STATES['b-req-none'] = lambda: request_list(ROWS, none=True, badge=0)
 STATES['b-req-approve'] = lambda: request_list(ROWS, modal_html=m_approve(R('r1')))
-STATES['b-req-approved'] = lambda: request_list(with_status({'r1': dict(st='done', who='sam***')}))
 STATES['b-req-reject'] = lambda: request_list(ROWS, modal_html=m_reject(R('r1')))
-STATES['b-req-rejected'] = lambda: request_list(with_status({'r1': dict(st='rej', who='sam***')}))
 STATES['b-req-done'] = lambda: request_list(ROWS, modal_html=m_done(R('r3')))
-STATES['b-req-doned'] = lambda: request_list(with_status({'r3': dict(st='done', who='sam***')}))
 STATES['b-req-unable'] = lambda: request_list(ROWS, modal_html=m_unable(R('r3')))
-STATES['b-req-unabled'] = lambda: request_list(with_status({'r3': dict(st='fail', who='sam***')}))
-STATES['b-req-shipped'] = lambda: request_list(ROWS, modal_html=m_approve(R('r4')))
 STATES['b-req-blocked-alert'] = lambda: request_list(ROWS, alert_html=alert('이미 출고(송장 등록)된 주문이라 취소할 수 없습니다.<br>요청은 처리 불가로 등록되고 고객에게 안내됩니다.'))
-STATES['b-req-blocked'] = lambda: request_list(with_status({'r4': dict(st='fail', who='시스템')}))
-STATES['b-req-dup-alert'] = lambda: request_list(ROWS, alert_html=alert('이미 처리된 요청입니다.<br>목록을 새로 불러옵니다.'))
 
 # ───────── 처리 이력 ─────────
 HIST = [
