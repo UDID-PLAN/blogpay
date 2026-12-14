@@ -379,9 +379,11 @@ body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
 .stage-caption h2 { margin: 0; padding: 0; border: 0; color: var(--ink); font-size: var(--fs-lg); line-height: var(--lh-lg); letter-spacing: var(--ls-lg); }
 .stage-info { color: var(--body); font-size: var(--fs-xs); line-height: var(--lh-xs); }
 .stage-tools { display: contents; }
-.stage-row .seg:not(.dev) { order: 2; flex: 1 0 100%; }
-.stage-row .seg.dev { margin-left: auto; }
-.seg.dev ~ .stage-zoom { margin-left: 0; }
+.stage-row:not(.step-row) .stage-caption { flex: 1 0 100%; order: 0; }
+.stage-row .seg:not(.dev) { order: 1; flex: 1 0 100%; }
+.stage-row .seg.dev { order: 2; margin-left: auto; }
+.stage-row .stage-zoom { order: 3; }
+.stage-row:not(.step-row) .stage-zoom { margin-left: 0; }
 .stage-zoom { display: flex; align-items: center; gap: var(--sp-2); margin-left: auto; }
 .step-row { padding-bottom: 0; }
 .seg { display: inline-flex; align-items: center; gap: var(--sp-1); }
