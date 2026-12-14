@@ -208,8 +208,8 @@ def request_list(rows, badge=None, modal_html='', alert_html=''):
            '<tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:160px">요청 유형 전체</span><span class="inp sel" style="width:130px">처리 방식 전체</span>'
            '<span class="inp sel" style="width:120px">전체 상태</span><span class="inp ph" style="width:300px">주문번호, 접수번호, 상품명</span></td></tr></table>')
     tools = (f'<div class="total" id="total">총 <b>{len(rows)}</b>건</div>'
-             '<div class="tableheadbt clearfix table-action" id="tbAct"><div class="r"><a class="btn btn-default btn-sm" id="btnExcel">엑셀 다운로드</a> <span class="inp sel" id="selSort" style="width:120px;margin:0 0 0 4px">접수일시순</span>'
-             '<span class="inp sel" style="width:100px;margin:0 0 0 4px">50개씩</span></div></div>')
+             '<div class="tableheadbt clearfix table-action" id="tbAct"><div class="r"><a class="btn btn-default btn-sm" id="btnExcel">엑셀 다운로드</a> <span id="selSort"><span class="inp sel" style="width:110px;margin:0 0 0 4px">접수일시</span><span class="inp sel" style="width:100px;margin:0 0 0 4px">내림차순</span></span>'
+             '<span class="inp sel" id="selSize" style="width:100px;margin:0 0 0 4px">50개씩</span></div></div>')
     head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="12%"><col width="11%"><col width="19%"><col width="12%"><col width="10%"><col width="11%"><col width="9%"><col width="11%"></colgroup>'
             '<thead><tr><th>번호</th><th>접수번호<br>접수일시</th><th>주문번호</th><th>상품정보<br>상품코드</th><th>요청유형</th><th>처리방식</th><th>요청상태</th><th>처리자</th><th>관리</th></tr></thead><tbody>')
     show = sorted(rows, key=lambda r: r['at'], reverse=True)
@@ -307,7 +307,8 @@ def history(show_read=False, empty=False, none=False):
            '<span class="inp ph" style="width:300px">주문번호, 접수번호, 변경 항목</span></td></tr></table>')
     tools = (f'<div class="total" id="total">총 <b>{len(rows)}</b>건</div>'
              '<div class="tableheadbt clearfix table-action" id="tbAct"><div class="r"><a class="btn btn-default btn-sm" id="btnExcel">엑셀 다운로드</a>'
-             '<span class="inp sel" style="width:100px;margin:0 0 0 4px">50개씩</span></div></div>')
+             '<span id="selSort"><span class="inp sel" style="width:110px;margin:0 0 0 4px">처리일시</span><span class="inp sel" style="width:100px;margin:0 0 0 4px">내림차순</span></span>'
+             '<span class="inp sel" id="selSize" style="width:100px;margin:0 0 0 4px">50개씩</span></div></div>')
     head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="12%"><col width="11%"><col width="11%"><col width="20%"><col width="9%"><col width="8%"><col width="8%"><col width="9%"><col width="7%"></colgroup>'
             '<thead><tr><th>번호</th><th>접수번호<br>처리일시</th><th>주문번호</th><th>요청유형</th><th>변경내용</th><th>요청상태</th><th>처리자</th><th>결과전송</th><th>개인정보<br>열람</th><th>관리</th></tr></thead><tbody>')
     if rows:
