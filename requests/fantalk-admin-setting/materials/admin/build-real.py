@@ -39,6 +39,7 @@ input[type=radio]{-webkit-appearance:radio!important;appearance:auto!important;o
 #nAlert .b span{display:inline-block;padding:9px 24px;border-radius:999px;background:#0b57d0;color:#fff;font-size:14px;font-weight:500}#nAlert .b span.c{background:#d3e3fd;color:#0b57d0}
 .modal-backdrop.in{opacity:.5}
 .tt{width:100%;border-collapse:collapse;margin:8px 0 10px;font-size:11px}.tt th,.tt td{border:1px solid #d5dbe3;padding:4px 6px;vertical-align:top}.tt th{background:#eef2f7}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}#tbox::-webkit-scrollbar{width:14px}#tbox::-webkit-scrollbar-track{background:#eef0f3;border-left:1px solid #d5dbe3}#tbox::-webkit-scrollbar-thumb{background:#9aa3af;border-radius:7px;border:3px solid #eef0f3}
 #tbox .clause{margin-bottom:10px}#tbox p{margin:3px 0;line-height:1.6}
 #ckBox2 label{font-weight:400;margin:0}.ckb{display:inline-block;width:16px;height:16px;border:1px solid #94a3b8;border-radius:3px;background:#fff;vertical-align:middle;margin-right:8px;color:#fff;font-size:12px;line-height:14px;text-align:center;font-style:normal}.ckb.on{background:#3b82f6;border-color:#3b82f6}
 </style>"""
@@ -94,7 +95,7 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
     card1_body = ('<table class="table table-bordered al" style="margin:0"><colgroup><col width="15%"><col width=""></colgroup><tbody>'
         f'<tr id="rUse"><th class="text-center">팬톡 AI 사용 여부</th><td>{use}</td></tr>'
         f'<tr id="rConsent"><th class="text-center">연동 약관</th><td>{cons}</td></tr></tbody></table>')
-    dash = ('<a href="javascript:;" class="btn btn-default btn-sm" id="btnDash">팬톡 대시보드 ↗</a>' if linked
+    dash = ('<a href="javascript:;" class="btn btn-primary btn-sm" id="btnDash">팬톡 대시보드 ↗</a>' if linked
             else '<a href="javascript:;" class="btn btn-default btn-sm disabled" id="btnDash">팬톡 대시보드 ↗</a>')
     c1 = sec('cBase', '서비스 연동', dash, card1_body)
     # 카드 2 : AI 업무 설정 (읽기 전용 표)
