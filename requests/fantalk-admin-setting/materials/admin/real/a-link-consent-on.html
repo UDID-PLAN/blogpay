@@ -62,6 +62,9 @@ input[type=radio]{-webkit-appearance:radio!important;appearance:auto!important;o
 #nAlert h4{margin:0 0 12px;font-size:16px;font-weight:400}#nAlert p{margin:0;font-size:14px;line-height:20px}#nAlert .b{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}
 #nAlert .b span{display:inline-block;padding:10px 24px;border-radius:999px;background:#2f5a8f;color:#fff;font-size:14px}#nAlert .b span.c{background:#e8eef6;color:#2f5a8f}
 .modal-backdrop.in{opacity:.5}
+.tt{width:100%;border-collapse:collapse;margin:8px 0 10px;font-size:11px}.tt th,.tt td{border:1px solid #d5dbe3;padding:4px 6px;vertical-align:top}.tt th{background:#eef2f7}
+#tbox .clause{margin-bottom:10px}#tbox p{margin:3px 0;line-height:1.6}
+#ckBox2 label{font-weight:400;margin:0}.ckb{display:inline-block;width:16px;height:16px;border:1px solid #94a3b8;border-radius:3px;background:#fff;vertical-align:middle;margin-right:8px;color:#fff;font-size:12px;line-height:14px;text-align:center;font-style:normal}.ckb.on{background:#3b82f6;border-color:#3b82f6}
 </style></head>
 <body class="modal-open" style="">
 <nav class="navbar navbar-inverse navbar-fixed-top" id="topArea">
@@ -886,8 +889,8 @@ input[type=radio]{-webkit-appearance:radio!important;appearance:auto!important;o
 
 
 <h2 class="page-header clearfix" style="position:relative">
-<div class="pull-left">연동 및 동의 설정</div>
-<a class="btn btn-default btn-sm" href="javascript:;" id="btnList" style="position:absolute;right:0;top:50%;margin-top:-24px;float:none">AI 주문 요청 · 처리 목록 →</a></h2>
+<div class="pull-left">연동 설정</div>
+<a class="btn btn-default btn-sm" href="javascript:;" id="btnList" style="position:absolute;right:0;top:50%;margin-top:-24px;float:none">요청 관리 바로가기</a></h2>
 
 
 
@@ -895,10 +898,10 @@ input[type=radio]{-webkit-appearance:radio!important;appearance:auto!important;o
 
 <!-- //Modal 카카오톡 친구에게 알리기 -->
 
-<div class="alert alert-warning mb20" id="warn" style="line-height:1.9;margin-bottom:20px">- 연동을 켜면 상점 구매자의 문의에 팬톡 AI가 답하고, 허용된 범위 안에서 주문 정보를 조회·처리합니다.<br/>- <strong>관리자 화면의 블로그페이 고객센터 상담창</strong>은 이 설정과 관계없이 그대로 유지됩니다.</div><div class="table-wrap fai" id="cBase"><table class="table table-bordered"><tbody><tr><td><div class="down-wrap active"><span class="sec-tit">기본 연동 및 정보 공유 동의</span><div class="float_r"></div></div></td></tr><tr><td class="table-pt10 table-pb10"><table class="table table-bordered al" style="margin:0"><colgroup><col width="15%"/><col width=""/></colgroup><tbody><tr id="rUse"><th class="text-center">팬톡 AI 연동 사용</th><td><label class="radio-inline"><input name="u" type="radio"/>사용함</label><label class="radio-inline"><input checked="" name="u" type="radio"/>사용안함</label><span class="row-r muted">사용안함 시 팬톡 API 호출 즉시 거절 (403 / 2203)</span></td></tr><tr id="rConsent"><th class="text-center">정보 공유 동의</th><td><span class="stt off">동의 안 함</span>약관에 동의하면 팬톡 에이전트가 열리고, 연동을 마치면 사용함으로 전환됩니다.<span class="row-r"><a class="btn btn-primary btn-sm" href="javascript:;" id="btnStart">동의하고 연동 켜기</a></span></td></tr></tbody></table></td></tr></tbody></table></div><div class="table-wrap fai" id="cAllow"><table class="table table-bordered"><tbody><tr><td><div class="down-wrap active"><span class="sec-tit">팬톡 에이전트 직접 처리 허용 현황 (읽기 전용)</span><div class="float_r"><a class="btn btn-default btn-sm disabled" href="javascript:;" id="btnAgent">팬톡 에이전트에서 설정 변경 ↗</a></div></div></td></tr><tr><td class="table-pt10 table-pb10"><p class="muted" style="margin:0 0 10px">3차 직접 처리 허용 범위와 자동 한도는 팬톡 에이전트에서 변경하며, 저장 즉시 자동 동기화됩니다.<span class="row-r" id="ver">설정 판본 <strong style="color:#2563eb">v0 (미설정)</strong> · 자동 한도 <strong>0원</strong></span></p><table class="table table-bordered al" id="allow" style="margin:0"><colgroup><col width="28%"/><col width="22%"/><col width="28%"/><col width="22%"/></colgroup><thead><tr><th class="text-center">3차 기능 (9종)</th><th class="text-center">현재 허용 상태</th><th class="text-center">3차 기능 (9종)</th><th class="text-center">현재 허용 상태</th></tr></thead><tbody><tr id="r0"><td>배송지·주문 정보 변경</td><td class="text-center"><span class="label label-default">사용 안함</span></td><td>환불 계좌 입력</td><td class="text-center"><span class="label label-default">사용 안함</span></td></tr><tr id="r1"><td>주문 취소 (전체)</td><td class="text-center"><span class="label label-default">사용 안함</span></td><td>현금영수증 발급 신청</td><td class="text-center"><span class="label label-default">사용 안함</span></td></tr><tr id="r2"><td>주문 취소 접수 (부분)</td><td class="text-center"><span class="label label-default">사용 안함</span></td><td>현금영수증 취소</td><td class="text-center"><span class="label label-default">사용 안함</span></td></tr><tr id="r3"><td>교환/반품 신청 접수</td><td class="text-center"><span class="label label-default">사용 안함</span></td><td>정기결제 구독 취소</td><td class="text-center"><span class="label label-default">사용 안함</span></td></tr><tr id="r4"><td>주문 취소 철회</td><td class="text-center"><span class="label label-default">사용 안함</span></td><td></td><td></td></tr></tbody></table></td></tr></tbody></table></div><div class="table-wrap fai" id="cHist"><table class="table table-bordered"><tbody><tr><td><div class="down-wrap active"><span class="sec-tit">동의 및 연동 변경 이력</span><div class="float_r"><span class="sec-txt">동의 · 철회 시각과 관리자 자동 기록</span></div></div></td></tr><tr><td class="table-pt10 table-pb10"><table class="table table-bordered al" id="hist" style="margin:0"><thead><tr><th class="text-center" width="18%">변경 일시</th><th class="text-center" width="10%">약관 판본</th><th class="text-center" width="18%">처리 내용</th><th class="text-center" width="14%">처리 관리자</th><th class="text-center">비고</th></tr></thead><tbody><tr id="histEmpty"><td class="text-center" colspan="5" style="padding:30px 0;color:#64748b">변경 이력이 없습니다.</td></tr></tbody></table></td></tr></tbody></table></div></div><!-- //main -->
+<div class="alert alert-warning mb20" id="warn" style="line-height:1.9;margin-bottom:20px">- 팬톡 AI를 연동하면 쇼핑몰 고객 문의에 응대하고 설정에 따라 주문 관련 업무를 처리할 수 있습니다.<br/>- 업무별 처리 방식은 팬톡에서 변경할 수 있습니다.</div><div class="table-wrap fai" id="cBase"><table class="table table-bordered"><tbody><tr><td><div class="down-wrap active"><span class="sec-tit">서비스 연동</span><div class="float_r"></div></div></td></tr><tr><td class="table-pt10 table-pb10"><table class="table table-bordered al" style="margin:0"><colgroup><col width="15%"/><col width=""/></colgroup><tbody><tr id="rUse"><th class="text-center">팬톡 AI 사용 여부</th><td><span class="stt off" id="uState">미연동</span><a class="btn btn-primary btn-sm" href="javascript:;" id="btnLink">팬톡AI 연동하기</a></td></tr><tr id="rConsent"><th class="text-center">연동 약관</th><td><span class="stt off" id="cState">미동의</span></td></tr></tbody></table></td></tr></tbody></table></div><div class="table-wrap fai" id="cAllow"><table class="table table-bordered"><tbody><tr><td><div class="down-wrap active"><span class="sec-tit">AI 업무 설정</span><div class="float_r"><a class="btn btn-default btn-sm disabled" href="javascript:;" id="btnAgent">설정 변경 ↗</a></div></div></td></tr><tr><td class="table-pt10 table-pb10"><table class="table table-bordered al" id="lim" style="margin:0 0 10px"><colgroup><col width="15%"/><col width=""/></colgroup><tbody><tr><th class="text-center">자동 처리 한도</th><td>미설정</td></tr></tbody></table><table class="table table-bordered al" id="allow" style="margin:0"><colgroup><col width="28%"/><col width="22%"/><col width="28%"/><col width="22%"/></colgroup><thead><tr><th class="text-center">AI 업무</th><th class="text-center">처리 방식</th><th class="text-center">AI 업무</th><th class="text-center">처리 방식</th></tr></thead><tbody><tr id="r0"><td>주문 정보 변경</td><td class="text-center"><span class="label label-default">사용 안함</span></td><td>환불 계좌 입력</td><td class="text-center"><span class="label label-default">사용 안함</span></td></tr><tr id="r1"><td>주문 전체취소 접수</td><td class="text-center"><span class="label label-default">사용 안함</span></td><td>현금영수증 발급</td><td class="text-center"><span class="label label-default">사용 안함</span></td></tr><tr id="r2"><td>주문 부분취소 접수</td><td class="text-center"><span class="label label-default">사용 안함</span></td><td>현금영수증 취소</td><td class="text-center"><span class="label label-default">사용 안함</span></td></tr><tr id="r3"><td>주문 부분취소 접수철회</td><td class="text-center"><span class="label label-default">사용 안함</span></td><td>정기결제 구독 취소</td><td class="text-center"><span class="label label-default">사용 안함</span></td></tr><tr id="r4"><td>교환/반품 접수</td><td class="text-center"><span class="label label-default">사용 안함</span></td><td></td><td></td></tr></tbody></table></td></tr></tbody></table></div><div class="table-wrap fai" id="cHist"><table class="table table-bordered"><tbody><tr><td><div class="down-wrap active"><span class="sec-tit">연동 변경 이력</span><div class="float_r"></div></div></td></tr><tr><td class="table-pt10 table-pb10"><table class="table table-bordered al" id="hist" style="margin:0"><thead><tr><th class="text-center" width="18%">변경 일시</th><th class="text-center" width="10%">약관 버전</th><th class="text-center" width="18%">변경 내용</th><th class="text-center" width="14%">관리자</th><th class="text-center">비고</th></tr></thead><tbody><tr id="histEmpty"><td class="text-center" colspan="5" style="padding:30px 0;color:#64748b">변경 이력이 없습니다.</td></tr></tbody></table></td></tr></tbody></table></div></div><!-- //main -->
 </div>
 <div class="sidebar">
-<div class="menusub1"><h4 class="lnb_title">팬톡 AI</h4><ul class="nav nav-sidebar" id="lnb"><li class="active" id="lnb1"><a href="javascript:;">연동 및 동의 설정</a></li><li id="lnb2"><a href="javascript:;">AI 주문 요청 · 처리<span class="fai-badge">4</span></a></li><li id="lnb3"><a href="javascript:;">전체 감사 로그 · 추적</a></li></ul></div>
+<div class="menusub1"><h4 class="lnb_title">팬톡 AI</h4><ul class="nav nav-sidebar" id="lnb"><li class="active" id="lnb1"><a href="javascript:;">연동 설정</a></li><li id="lnb2"><a href="javascript:;">요청 관리<span class="fai-badge">4</span></a></li><li id="lnb3"><a href="javascript:;">처리 이력</a></li></ul></div>
 <div class="nav nav-sidebar-2">
 <div class="sidebar-btn bttn btn-left-m sidebar-btn01">
 <a href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#" onclick="window.open('https://sample.shop.blogpay.co.kr','new','scrollbars=yes resizable=no width=400 height=700');return false" style="">MY 모바일 쇼핑몰</a>
@@ -1045,4 +1048,74 @@ input[type=radio]{-webkit-appearance:radio!important;appearance:auto!important;o
 <!-- Global site tag (gtag.js) - Google Analytics -->
 
 
-</div><div class="ui-datepicker ui-widget ui-widget-content ui-helper-clearfix ui-corner-all" id="ui-datepicker-div"></div><div class="modal-backdrop fade in"></div><div class="modal fade in" id="mConsent" style="display:block"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><button class="close" id="mClose" type="button"><span>×</span></button><h4 class="modal-title">팬톡 AI 연동 정보 공유 약관 (v3.0)</h4></div><div class="modal-body"><div id="tbox" style="border:1px solid #e2e8f0;background:#f8fafc;padding:14px 16px;line-height:1.9">1. 상점 구매자 문의 응대를 위해 주문·배송·결제 상태를 조회합니다.<br/>2. 구매자 문자 인증(SMS OTP) 번호는 주문자 대조에만 사용합니다.<br/>3. 3차 직접 처리는 판매자가 팬톡 에이전트에서 별도 허용한 항목만 실행합니다.<br/>4. 언제든 연동을 끄면 조회·처리 요청이 즉시 차단됩니다.</div><p style="margin:10px 0 0"><a href="javascript:;" id="lFull" style="color:#2563eb;text-decoration:underline">약관 전문 보기</a></p><p id="ckRow" style="margin:14px 0 0;font-weight:600"><i id="ckBox" style="display:inline-block;width:18px;height:18px;border:1px solid #94a3b8;border-radius:3px;background:#3b82f6;vertical-align:middle;margin-right:8px;position:relative;color:#fff;font-size:13px;line-height:16px;text-align:center;font-style:normal">✓</i>위 약관에 동의합니다 (필수)</p></div><div class="modal-footer"><button class="btn btn-default" id="mCancelBtn" type="button">취소</button> <button class="btn btn-primary" id="mOkBtn" type="button">확인</button></div></div></div></div></body></html>
+</div><div class="ui-datepicker ui-widget ui-widget-content ui-helper-clearfix ui-corner-all" id="ui-datepicker-div"></div><div class="modal-backdrop fade in"></div><div class="modal fade in" id="mConsent" style="display:block"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><button class="close" id="mClose" type="button"><span>×</span></button><h4 class="modal-title">팬톡 AI 연동 동의</h4></div><div class="modal-body"><div id="tbox" style="height:210px;overflow-y:scroll;border:1px solid #cbd5e1;background:#fff;padding:12px 14px;font-size:12px;line-height:1.6"><h5 style="margin:0 0 12px;font-weight:700">팬톡 AI 상담 연동 서비스 이용약관</h5>
+<div class="clause"><b>제1조 [목적 및 서비스 이용]</b>
+<p>① 이 약관은 주식회사 유디아이디(이하 "회사"라 합니다)가 블로그페이 판매자에게 제공하는 팬톡 AI 상담 연동 서비스(이하 "서비스"라 합니다)의 이용 조건을 정합니다. 판매자는 이 약관에 동의하고 서비스를 이용할 수 있습니다.</p>
+<p>② 서비스는 팬톡 AI가 쇼핑몰 운영정책과 주문정보를 바탕으로 구매자 문의에 답변하고, 구매자의 주문 관련 요청을 접수해 판매자에게 전달합니다. 판매자가 허용한 요청은 제3조에 따라 판매자를 대신해 처리합니다.</p>
+<p>③ 서비스는 쇼핑몰 구매자 상담에만 적용되며, 블로그페이 관리자 고객센터 이용에는 영향을 주지 않습니다.</p>
+<p>④ 판매자가 팬톡에서 계정을 만들고 AI 상담 설정을 하는 경우 팬톡의 이용약관과 개인정보처리방침이 별도로 적용됩니다. 이 약관은 블로그페이와 팬톡 간 연동에 관한 사항을 정합니다.</p></div>
+<div class="clause"><b>제2조 [처리 정보 및 이용 목적]</b>
+<p>① 회사는 구매자가 쇼핑몰에서 문의할 때 블로그페이 API의 기능별로 다음의 정보를 요청·응답받아 처리합니다.</p>
+<table class="tt"><tr><th>기능</th><th>처리하는 개인정보</th><th>이용 목적</th></tr>
+<tr><th colspan="3">조회</th></tr>
+<tr><td>주문 정보 조회 (목록·단건)</td><td>주문번호, 회원번호, 주문자명, 주문자 연락처, 수령인명, 배송지</td><td>본인 확인, 주문 조회</td></tr>
+<tr><td>주문 배송 정보 조회</td><td>주문번호</td><td>배송 조회</td></tr>
+<tr><td>무통장 입금 정보 조회</td><td>주문번호, 입금자명</td><td>입금 확인 조회</td></tr>
+<tr><td>회원 혜택 조회</td><td>회원번호</td><td>회원 혜택 안내</td></tr>
+<tr><td>주문 처리 가능 여부 조회</td><td>주문번호, 휴대전화번호</td><td>처리 가능 여부 안내</td></tr>
+<tr><td>주문 증빙 정보 조회</td><td>주문번호, 휴대전화번호</td><td>증빙 안내</td></tr>
+<tr><th colspan="3">요청 접수·처리</th></tr>
+<tr><td>현금영수증 발급 신청</td><td>주문번호, 휴대전화번호, 신분확인번호(휴대전화번호 또는 사업자등록번호)</td><td>현금영수증 발급</td></tr>
+<tr><td>현금영수증 취소</td><td>주문번호, 휴대전화번호</td><td>현금영수증 취소</td></tr>
+<tr><td>환불 계좌 입력</td><td>주문번호, 휴대전화번호, 은행명, 예금주, 계좌번호</td><td>환불 처리</td></tr>
+<tr><td>주문 정보 변경</td><td>주문번호, 휴대전화번호, 이메일, 수령인명, 수령인 연락처·휴대전화번호, 우편번호, 주소, 상세주소, 입금자명, 주문자명</td><td>배송지·연락처 등 주문 정보 변경</td></tr>
+<tr><td>교환·반품 신청 접수</td><td>주문번호, 휴대전화번호</td><td>교환·반품 접수</td></tr>
+<tr><td>주문 취소 (전체 취소)</td><td>주문번호, 휴대전화번호, 무통장 건의 환불 계좌(은행명, 예금주, 계좌번호)</td><td>주문 취소</td></tr>
+<tr><td>주문 취소 접수 (부분 취소)</td><td>주문번호, 휴대전화번호, 무통장 건의 환불 계좌(은행명, 예금주, 계좌번호)</td><td>부분 취소 접수</td></tr>
+<tr><td>부분 취소 접수 철회</td><td>주문번호, 휴대전화번호</td><td>부분 취소 철회</td></tr>
+<tr><td>정기결제 구독 취소</td><td>주문번호, 휴대전화번호</td><td>구독 취소</td></tr>
+</table>
+<p>※ 위 항목은 구매자 문의 시 블로그페이 API로 요청하거나 응답받는 개인정보이며, 토큰 발급, 상점 운영 정책 조회, 상품 정보 조회는 구매자 개인정보를 처리하지 않습니다.</p>
+<p>※ 판매자가 등록한 쇼핑몰 운영정책, 상담 매뉴얼 등 안내 자료는 답변 기준으로만 이용합니다.</p>
+<p>② 구매자 휴대전화번호는 팬톡이 구매자에게 직접 받아 블로그페이로 전달하며, 주문자 번호와 대조하는 데에만 이용합니다. 회사는 위 정보를 표에 정한 목적 외에는 이용하지 않으며, 광고·분석 목적으로 이용하지 않습니다. 주문 조회 시 기존 수령인·주문자 정보 및 배송 요청사항 원문은 AI 답변 생성에 사용하거나 상담 기록에 포함하지 않습니다.</p>
+<p>③ 회사는 구매자가 상담 중 입력한 내용에서 이름·연락처·주소·계좌번호 등 개인정보로 식별되는 값을 AI 답변 생성 전에 제거하거나 마스킹한 후 외부 AI 서비스에 전달합니다. 주문 조회와 요청 처리에 필요한 실제 값은 블로그페이 API 호출에만 사용합니다.</p></div>
+<div class="clause"><b>제3조 [주문 처리 허용]</b>
+<p>① 팬톡은 판매자가 허용한 항목에 한하여 구매자의 요청을 처리합니다. 허용하지 않은 항목과 새로 추가된 항목은 판매자가 허용하기 전에는 처리하지 않습니다.</p>
+<p>② 요청은 구매자 본인 확인(인증된 휴대전화번호와 주문자 번호의 일치), 구매자의 처리 내용 확인, 주문 상태 확인을 모두 거친 경우에만 처리합니다.</p></div>
+<div class="clause"><b>제4조 [개인정보 처리 위탁 및 국외 이전]</b>
+<p>① 회사는 구매자 문의 응대와 요청 처리를 위해 제2조의 정보를 블로그페이와 팬톡 간에 연계·처리하며, 접근 권한을 업무에 필요한 범위로 제한합니다. 팬톡은 회사가 운영하는 서비스이며, 회사는 다음과 같이 개인정보 처리업무를 위탁합니다.</p>
+<table class="tt"><tr><th>수탁자</th><th>위탁 업무</th><th>위탁 항목</th><th>보유·이용기간</th></tr>
+<tr><td>㈜아트리즈</td><td>팬톡 AI 상담 서비스 운영·유지보수</td><td>제2조 ①의 처리 정보</td><td>위탁 계약 종료 시까지(상담 기록은 제6조 ②)</td></tr>
+<tr><td>(팬톡을 통한 재위탁) Google Cloud(서울 리전), Cloudflare</td><td>서버·데이터베이스·첨부파일 저장</td><td>제2조 ①의 처리 정보</td><td>위탁 계약 종료 시까지(상담 기록은 제6조 ②)</td></tr>
+<tr><td>(팬톡을 통한 재위탁) 문자 발송 대행사 <b>OO</b></td><td>구매자 문자 인증번호 발송</td><td>구매자 휴대전화번호</td><td><b>OO</b></td></tr>
+<tr><td>(팬톡을 통한 재위탁) Google LLC, OpenAI, Cohere, OpenRouter, Anthropic</td><td>AI 상담 답변 생성</td><td>상담 내용, 답변 생성에 필요한 주문·상품·결제·배송 정보(이름·주소·연락처 제외)</td><td>② 표의 보유기간</td></tr></table>
+<p>② 회사는 AI 답변 생성을 위해 외부 AI 서비스를 이용하며, 국외 이전 사항은 다음과 같습니다.</p>
+<div><table class="tt">
+<thead><tr><th>이전받는 자</th><th>연락처</th><th>이전 국가</th><th>보유기간</th></tr></thead>
+<tbody>
+<tr><td>Google LLC</td><td>googlekrsupport@google.com</td><td><b>OO</b></td><td>55일</td></tr>
+<tr><td>OpenAI</td><td><b>OO</b></td><td>미국</td><td>30일</td></tr>
+<tr><td>Cohere</td><td><b>OO</b></td><td><b>OO</b></td><td><b>OO</b></td></tr>
+<tr><td>OpenRouter</td><td><b>OO</b></td><td><b>OO</b></td><td><b>OO</b></td></tr>
+<tr><td>Anthropic</td><td><b>OO</b></td><td><b>OO</b></td><td><b>OO</b></td></tr>
+</tbody></table>
+<p>- 이전 항목 : 상담 내용, 답변 생성에 필요한 주문·상품·결제·배송 정보(이름·주소·연락처 제외). 개인정보로 식별되는 값은 제거·마스킹 후 전송<br/>
+- 이전 시기·방법 : AI 상담 답변 생성 시 네트워크를 통해 전송<br/>
+- 이용 목적 : AI 답변 생성 (답변 생성 목적 범위 내에서만 이용, AI 학습 이용 여부 <b>OO</b>)<br/>
+- 이전 거부 방법·절차 및 거부 효과 : 상담 시작 전 동의 화면에서 동의하지 않으면 AI 상담을 이용할 수 없으며, 쇼핑몰 고객센터를 이용할 수 있습니다.</p></div>
+<p>③ 회사는 외부 AI 업체 또는 이전 사항이 변경되는 경우 적용 전에 안내하고, 동의가 필요한 변경은 적용 전에 동의를 받습니다.</p></div>
+<div class="clause"><b>제5조 [연동 인증 및 해제]</b>
+<p>① 회사는 블로그페이 API 인증 토큰을 사용하고 연동에 필요한 범위로 권한을 제한합니다. 연동을 위해 판매자의 블로그페이 관리자 비밀번호를 수집하거나 보관하지 않습니다.</p>
+<p>② 판매자는 언제든 연동을 해제하거나 항목별 허용을 철회할 수 있습니다. 회사는 철회된 항목의 처리를 즉시 중단하고, 전체 연동이 해제되면 조회·요청 접수·처리를 중단하고 인증 토큰을 폐기합니다. 연동을 해제해도 기록은 제6조에 따라 보관·파기됩니다.</p></div>
+<div class="clause"><b>제6조 [기록의 보관 및 파기]</b>
+<p>① 회사는 판매자의 동의·연동·해제·허용 변경 내역(동의 판본, 시각, 관리자 포함), 구매자의 동의 및 확인, 주문 처리 전후 내용과 결과를 기록합니다.</p>
+<p>② 구매자 상담 기록은 <b>[OO]</b> 동안 보관하며, 팬톡 이용 계약이 종료되면 종료일부터 30일 이내에 파기하고 백업본은 최대 37일 이내에 모두 삭제합니다.</p>
+<p>③ 동의 증빙, 주문 처리 이력, 연결·해제 이력은 관계 법령에서 정한 기간 동안 보관한 뒤 파기합니다.</p>
+<p>④ 요청 처리를 위해 입력된 정보는 처리 목적 범위 내에서만 이용하며, 목적 달성 후 관련 방침에 따라 파기 또는 마스킹합니다.</p></div>
+<div class="clause"><b>제7조 [유의사항 및 책임 제한]</b>
+<p>① 판매자는 쇼핑몰 운영정책을 정확하게 등록하고 변경 사항을 갱신합니다. 판매자는 등록하는 운영정책·상담 매뉴얼 등 자료에 구매자 등 개인정보를 포함하지 않습니다. 구매자는 처리 전에 대상 주문과 요청 내용을 확인할 수 있습니다.</p>
+<p>② AI 답변은 생성형 AI의 특성상 오류가 있을 수 있으며, 판매자는 허용한 항목의 처리 범위와 위험을 충분히 인지하고 선택합니다.</p>
+<p>③ 다음 사유로 발생한 손해에 대해서는 회사의 고의 또는 중대한 과실이 없는 한 회사는 책임을 지지 않습니다.<br/>1. 구매자의 부정확한 입력<br/>2. 판매자의 운영정책·상품 정보 오기입<br/>3. 외부 AI 업체의 장애<br/>4. 제3조 ②의 확인 절차를 거쳐 정상 실행된 처리 결과</p></div>
+<div class="clause"><b>부칙</b>
+<p>이 약관은 [ ]년 [ ]월 [ ]일부터 시행합니다. 회사는 약관 변경 시 적용일과 변경 내용을 사전에 안내하며, 판매자의 권리·의무에 중대한 변경이 있는 경우 동의를 다시 받습니다.</p></div>
+</div><div id="ckGroup" style="border:1px solid #cbd5e1;margin-top:20px;border-radius:3px"><div id="ckAll" style="padding:11px 14px;font-weight:700;border-bottom:1px solid #e2e8f0"><i class="ckb on">✓</i>전체 동의합니다</div><div style="padding:9px 14px"><i class="ckb on">✓</i><span style="color:#2563eb;font-weight:700">[필수]</span> 팬톡 AI 연동 이용약관</div><div style="padding:9px 14px"><i class="ckb on">✓</i><span style="color:#2563eb;font-weight:700">[필수]</span> 구매자 개인정보의 처리 위탁</div><div id="ckLast" style="padding:9px 14px"><i class="ckb on">✓</i><span style="color:#2563eb;font-weight:700">[필수]</span> 구매자 개인정보의 국외 이전</div></div></div><div class="modal-footer"><button class="btn btn-default" id="mCancelBtn" type="button">취소</button> <button class="btn btn-primary" id="mOkBtn" type="button">동의하고 연동하기</button></div></div></div></div></body></html>
