@@ -272,9 +272,9 @@ const shopAnn = T(1, { title: '버튼 - 팬톡 챗봇', lines: ['팬톡 연동�
 const buyerSheet = { id: 'buyer-chat', tab: '쇼핑몰 적용 화면', icon: 'bag', title: '쇼핑몰 적용 화면', menuPath: '쇼핑몰 > 쇼핑몰 챗봇 · fantalk.im/embed/chat-widget', kind: 'extend',
   intro: ['팬톡이 연동된 쇼핑몰에서 구매자가 챗봇에 진입해 개인정보 수집·이용에 동의하고, 주문 문의 시 주문자 본인 확인을 거치는 화면'],
   devices: {
-    pc: { states: [{ id: 'shop', label: '쇼핑몰 연동완료', image: 'screens/f-shop-p.webp', marks: [shopBtn(1, 83.18, 67.95, 3.02, 6.37)], annotations: [shopAnn] }] },
+    pc: { states: [{ id: 'shop', label: '쇼핑몰 연동완료', image: 'screens/f-shop-p.webp', marks: [shopBtn(1, 83.18, 43.94, 3.02, 4.11)], annotations: [shopAnn] }] },
     mobile: { states: [
-      { id: 'shop', label: '쇼핑몰 연동완료', image: 'screens/f-shop-m.webp', marks: [shopBtn(1, 86.67, 81.99, 11.28, 5.21)], annotations: [shopAnn] },
+      { id: 'shop', label: '쇼핑몰 연동완료', image: 'screens/f-shop-m.webp', marks: [shopBtn(1, 86.41, 52.4, 11.79, 3.48)], annotations: [shopAnn] },
       { id: 'consent', label: '개인정보 수집·이용 동의', image: 'screens/f-chat-consent.webp', marks: [shopBtn(1, 6.45, 86.01, 88.67, 5.98)], annotations: [
         T(1, { title: '버튼 - 동의하고 시작', lines: ['블로그페이 팬톡 연동 쇼핑몰 챗봇의 최초 화면(기본 화면)', '클릭 시 개인정보 수집·이용 동의 처리 후 대화 시작', go('시작 화면 → ', { sheet: 'buyer-chat', state: 'verify', label: '구매자 대화' })] })] },
       { id: 'verify', label: '구매자 대화', image: 'screens/f-chat-verify.webp', marks: [], annotations: [] },
