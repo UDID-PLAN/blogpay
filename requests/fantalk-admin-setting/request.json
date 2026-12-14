@@ -10,11 +10,11 @@
   "qa": "",
   "references": [
     {
-      "label": "관련 요청: [팬톡] Rest API 개발",
+      "label": "[팬톡] Rest API 개발",
       "url": "https://flow.team/l/Qo1pG"
     },
     {
-      "label": "관련 기획서: 팬톡 AI 연동 약관 고지 v1.0",
+      "label": "팬톡 AI 연동 약관 고지 v1.0",
       "url": "requests/fantalk-rest-api/v1.0/fantalk-rest-api_v1.0.html"
     },
     {
@@ -22,7 +22,7 @@
       "url": "requests/fantalk-admin-setting/materials/blogpay-fantalk-ai.html"
     },
     {
-      "label": "관련 기획서: 팬톡 메뉴 구조 개편안 v1.0",
+      "label": "팬톡 메뉴 구조 개편안 v1.0",
       "url": "https://udid-plan.github.io/udid/requests/fantalk-menu-restructure/v1.0/fantalk-menu-restructure_v1.0.html"
     }
   ],
