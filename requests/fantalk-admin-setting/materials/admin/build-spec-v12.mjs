@@ -114,7 +114,7 @@ const histStates = [
 const DL = 'b-det-';
 const typeCases = [
   { label: '주문 정보 변경' },
-  ...[['주문 취소', 'wait-cancel'], ['주문 취소 요청', 'wait-part'], ['주문 취소 요청 철회', 'wait-withdraw'], ['교환/반품 신청', 'wait-exch'],
+  ...[['주문 전체취소', 'wait-cancel'], ['주문 부분취소', 'wait-part'], ['주문 부분취소 철회', 'wait-withdraw'], ['교환/반품 신청', 'wait-exch'],
     ['환불 계좌 입력', 'wait-acct'], ['현금영수증 발급', 'wait-rcpt'], ['현금영수증 취소', 'wait-rcptc'], ['정기결제 구독 취소', 'wait-sub']].map(([label, k]) => ({ label, name: DL + k, sel: '#cChg' })),
 ];
 // 페이지 높이: #btnBack 하단 + 여백 (이미지 크기 = 화면 길이)
