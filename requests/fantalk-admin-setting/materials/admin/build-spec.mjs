@@ -200,7 +200,10 @@ const agentSheets = [
     ],
     policy: 'policy/agent-task.html',
     flow: FULL_FLOW,
-    questions: [] },
+    questions: [
+      { k: '주문 전체취소 · 주문 부분취소 구분', v: '두 API의 요청 항목이 같고 응답만 다름(전체취소 = 취소된 주문번호 배열 / 부분취소 = 데이터 없음). **"전체"와 "부분"이 각각 어디까지를 말하는지** 명세서에 없어 확인 필요' },
+      { k: '요청 후 주문 상태', v: '주문 부분취소 · 교환/반품 신청 · 주문 부분취소 철회 API를 호출하면 **주문 상태가 어떻게 바뀌는지** 명세서에 없어 확인 필요' },
+    ] },
   { id: 'ag-prep', tab: '자료 준비', icon: 'book', title: 'AI 답변 자료 준비', menuPath: '팬톡 에이전트 > AI 답변 자료 준비 (팝업)', kind: 'new',
     intro: ['쇼핑몰 정보를 읽어 AI 답변 자료를 만들고, 필수 자료를 자동 승인하는 화면'],
     states: [
