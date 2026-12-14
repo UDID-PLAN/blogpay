@@ -280,7 +280,7 @@ const buyerSheet = { id: 'buyer-chat', tab: '쇼핑몰 적용 화면', icon: 'ba
 const spec = {
   title: '팬톡AI 연동 설정', version: '1.1', date: '2026-12-14',
   revisions: [
-    { version: 'v1.1', date: '2026-12-14', reason: '팬톡 AI 연동 기획 개편', changes: '연동 설정 화면 개편, 팬톡 에이전트 연동 프로세스 추가, 쇼핑몰 적용 화면 분리, 공통 정책 추가, 요청 처리 화면 제외', author: '최수빈', reviewer: '-' },
+    { version: 'v1.1', date: '2026-12-14', reason: '팬톡 AI 연동 기획 개편', changes: '연동 설정 화면 개편, 팬톡 에이전트 연동 프로세스 추가', author: '최수빈', reviewer: '-' },
     { version: 'v1.0', date: '2026-12-09', reason: '-', changes: '최초 작성', author: '최수빈', reviewer: '-' },
   ],
   chapters: [
