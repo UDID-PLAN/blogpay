@@ -496,6 +496,11 @@ a.link-btn { text-decoration: none; color: inherit; }
 .flow-row .plist-v { font-weight: var(--fw-regular); }
 .flow-row:hover .plist-v, .flow-row.here .plist-v { background: var(--link-tint); color: var(--link-deep); }
 .flow-row.here .plist-k { box-shadow: inset var(--bw-accent) 0 var(--link); color: var(--link-deep); }
+.flow-sum { display: grid; grid-template-columns: var(--col-lg) minmax(0, 1fr); align-items: stretch; border-bottom: var(--bw) solid var(--hairline); background: var(--surface); color: var(--ink); font-size: var(--fs-sm); line-height: var(--lh-sm); cursor: pointer; list-style: none; }
+.flow-sum::-webkit-details-marker { display: none; }
+.flow-sum:hover .plist-v { background: var(--link-tint); color: var(--link-deep); }
+.flow-sum .plist-v::after { content: "▾"; float: right; }
+.flow-group[open] > .flow-sum .plist-v::after { content: "▴"; }
 .flow-row[disabled] { color: var(--faint); cursor: not-allowed; }
 .flow-row:focus-visible { outline: var(--bw-focus) solid var(--link); outline-offset: calc(var(--bw-focus) * -1); }
 .menu { position: relative; display: inline-flex; }
