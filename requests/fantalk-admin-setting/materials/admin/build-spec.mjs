@@ -30,7 +30,6 @@ const go = (t, g) => ({ t, go: g });
 const admSel = (extra) => ({ 1: '#btnDash', 2: '#uState', 4: '#cState', 5: '#btnAgent', 6: '#cAllow', 7: '#cHist', ...extra });
 const T = (n, rest) => ({ n, ...rest });
 const stDefault = S('a-link-before', AH, admSel({ 3: '#btnLink' }));
-stDefault.marks = opens(stDefault.marks, { 3: 'consent' });
 const stDone = S('a-link-done', AH, admSel({ 3: '#btnUnlink', 4: ['#cState', '#cRec', '#btnTerms'] }));
 const stTerms = S('a-link-terms', AH, { 1: '#tbox', 2: '#tCloseBtn' });
 const csRevoked = S('a-link-revoked', AH, { 4: ['#cState', '#cRec'] });
@@ -86,7 +85,7 @@ const linkMain = (done, cases) => [
 ];
 
 const linkStates = [
-  { id: 'default', label: '미연동', ...stDefault, marks: stDefault.marks.map(({ opens: _o, ...m }) => m), annotations: linkMain(false, [{ label: '미동의' }, { label: '연동해제 후', image: csRevoked.image, marks: csRevoked.marks.filter(m => m.n === 4) }]) },
+  { id: 'default', label: '미연동', ...stDefault, annotations: linkMain(false, [{ label: '미동의' }, { label: '연동해제 후', image: csRevoked.image, marks: csRevoked.marks.filter(m => m.n === 4) }]) },
   { id: 'done', label: '연동완료', ...stDone, annotations: linkMain(true) },
   { id: 'consent', label: '팬톡 AI 연동 동의', ...stConsent, annotations: [
     T(1, { title: '약관 본문', lines: [] }),
@@ -146,10 +145,10 @@ const agentSheets = [
   { id: 'ag-ws', tab: '워크스페이스', icon: 'grid', title: '워크스페이스 선택', menuPath: '팬톡 에이전트 > 워크스페이스 선택 (팝업)', kind: 'new',
     intro: ['이 상점의 고객 문의를 받을 워크스페이스를 선택하거나 새로 만드는 화면'],
     states: [
-      { id: 'default', label: '선택', ...ws, marks: opens(ws.marks, { 5: 'new' }), annotations: [STEPS, HD(2, ...TT[2]),
+      { id: 'default', label: '선택', ...ws, annotations: [STEPS, HD(2, ...TT[2]),
         T(3, { title: '워크스페이스 - 연결됨', lines: ['이 상점과 이미 연결된 워크스페이스는 [이 쇼핑몰에 연결됨] 태그 노출', '클릭 시 저장된 설정을 불러오고 자료 준비 · 답변 테스트를 건너뛰어 연동 완료 화면으로 이동', go('이동 화면 → ', { sheet: 'ag-done', label: '팬톡 AI 연동 완료' })] }),
         T(4, { title: '워크스페이스 - 미연결', lines: ['팬톡 계정의 다른 워크스페이스 노출', '클릭 시 이 상점을 연결하고 AI 업무 설정 화면으로 이동', go('이동 화면 → ', { sheet: 'ag-task', state: 'first', label: 'AI 업무 설정' })] }),
-        T(5, { title: '행 - 새 워크스페이스 만들기', lines: ['클릭 시 새 워크스페이스 만들기 창 노출', '만들 수 있는 최대 개수에 도달하면 이 행 대신 안내 문구와 [팬톡 바로가기] 링크 노출'], opens: 'new',
+        T(5, { title: '행 - 새 워크스페이스 만들기', lines: ['클릭 시 새 워크스페이스 만들기 창 노출', go('팝업 → ', { sheet: 'ag-ws', state: 'new', label: '새로 만들기' }), '만들 수 있는 최대 개수에 도달하면 이 행 대신 안내 문구와 [팬톡 바로가기] 링크 노출'],
           cases: [{ label: '기본' }, { label: '개수 한도 도달', image: wsMax.image, marks: wsMax.marks.filter(m => m.n === 5) }] }),
       ] },
       { id: 'new', label: '새로 만들기', ...wsNew, annotations: [
