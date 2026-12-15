@@ -138,7 +138,7 @@ Vercel DESIGN.md의 색상 토큰만 사용하며, 규칙은 `src/doc.css` 상�
 
 
 - 최상위: `title` · `version` · `date` · `revisions[]`(최신 버전이 맨 앞) · `chapters[]`
-- 챕터: `{ id, title, icon?, sheets[], policyHtml?, flow?, badge?, noteHtml? }` — 챕터 `flow`는 사용자 흐름 칩 목록, `badge`는 1차 탭 옆 태그(`{ label, tone }`, 예: 이용매뉴얼 `기획참고용`)
+- 챕터: `{ id, title, icon?, sheets[], policyHtml?, flow?, badge?, noteHtml?, divider? }` — 챕터 `flow`는 사용자 흐름 칩 목록, `badge`는 1차 탭 옆 태그(`{ label, tone }`, 예: 이용매뉴얼 `기획참고용`), `divider: true`는 이 챕터 앞에 구분선을 그어 1차 탭을 두 묶음으로 나눔(예: 블로그페이 화면 / 팬톡 화면)
 - 아이콘(`icon`): 챕터·시트·상태에 이름으로 지정합니다. 사용 가능: `grid` `link` `bag` `book` `shield` `layout` `layout-split` `login` `user-plus` `doc-check` (전체 목록 `tools/icons.mjs`, 없는 이름이면 빌드 실패)
 - 문서 시트(개요 등): `sections[{ title, kind: revisions|html, htmlFile, open }]` — 개정이력은 `open:true`(펼침), 정책 아코디언은 `open:false`(접힘)
   - html 본문의 이미지는 버전 폴더 기준 상대경로(`<img src="screens/xxx.webp">`)로 적으면 빌드 시 내장됩니다.

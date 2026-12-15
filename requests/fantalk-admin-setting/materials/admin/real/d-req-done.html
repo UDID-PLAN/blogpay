@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+
+<!-- saved from url=(0069)https://sample.shop.blogpay.co.kr/controller/information/sns_connect -->
+<html lang="ko"><head><meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<title>블로그페이 관리자</title>
+<meta content="no-cache, no-store, must-revalidate" http-equiv="cache-control"/>
+<meta content="no-cache" http-equiv="pragma"/>
+<meta content="0" http-equiv="expires"/>
+<meta content="no" http-equiv="imagetoolbar"/>
+<meta content="noindex, nofollow" name="robots"/>
+<meta content="noimageindex" name="robots"/>
+<meta content="noarchive" name="robots"/>
+<meta content="telephone=no" name="format-detection"/>
+
+
+
+<link href="./files/jquery-ui.min.css" media="all" rel="stylesheet" type="text/css"/>
+
+
+
+
+<link href="./files/default1.css" media="all" rel="stylesheet" type="text/css"/>
+
+<!--<script type="text/javascript" src="/js/exporting.js" charset="utf-8"></script>-->
+<!-- Just to make our placeholder images work. Don't actually copy the next line! -->
+
+<!-- IE10 viewport hack for Surface/desktop Windows 8 bug -->
+
+<!-- <script src="/js/ie-emulation-modes-warning.js"></script> -->
+<!-- HTML5 shim and Respond.js for IE8 support of HTML5 elements and media queries -->
+<!--[if lt IE 9]>
+<script src="https://css.blogpay.co.kr/js/html5shiv.min.js"></script>
+<script src="https://css.blogpay.co.kr/js/respond.min.js"></script>
+<![endif]-->
+
+
+<link href="./files/common.css" rel="stylesheet" type="text/css"/>
+<link href="./files/bsblogpay.css" rel="stylesheet" type="text/css"/>
+<!--<link rel="stylesheet" type="text/css" href="--><!--?//= $css_server_url ?--><!--/css/bsblogpay-theme.css?--><!--?//=CSSVER?--><!--">-->
+<!--<link rel="stylesheet" type="text/css" href="--><!--?//= $css_server_url ?--><!--/css/adm_style.css?--><!--?//=CSSVER?--><!--">-->
+<link href="./files/font-awesome4.5.min.css" rel="stylesheet"/>
+<link href="./files/adm_modern.css" rel="stylesheet" type="text/css"/>
+
+
+
+
+
+<style id="mockfix">
+input[type=radio]{-webkit-appearance:radio!important;appearance:auto!important;opacity:1!important;position:static!important;width:14px!important;height:14px!important;display:inline-block!important;margin:0 5px 0 0!important;visibility:visible!important}
+#fantalk-chat-launcher,#fantalk-chat-panel,.btn-totop,.toast-container{display:none!important}
+.fai-new{display:inline-block;margin-left:5px;padding:0 4px;border-radius:3px;background:#ef4444;color:#fff;font-size:9px;line-height:14px;font-weight:700;vertical-align:middle;font-style:italic}
+.fai-badge{float:right;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:#ef4444;color:#fff;font-size:11px;text-align:center;padding:0 5px;margin-top:2px}
+.fai .sec-txt{font-size:12px;color:#64748b;font-weight:400}
+.fai .label{display:inline-block;min-width:74px;padding:5px 8px;font-size:12px;font-weight:600}
+.fai table.al th,.fai table.al td{vertical-align:middle!important}
+.fai .stt{display:inline-block;padding:3px 9px;border-radius:3px;font-size:12px;font-weight:700;color:#fff;margin-right:8px}
+.fai .stt.on{background:#16a34a}.fai .stt.off{background:#64748b}
+.fai .muted{color:#64748b;font-size:12px}
+.fai .row-r{float:right}
+.fai .btn[disabled],.fai .btn.disabled{opacity:.5;cursor:not-allowed}
+#nAlert{position:fixed;top:24px;left:50%;margin-left:-180px;width:360px;background:#fff;border-radius:16px;box-shadow:0 4px 24px rgba(0,0,0,.35);padding:24px 24px 20px;z-index:99999;transform:scale(1.4);transform-origin:top center;font-family:Pretendard,"Noto Sans KR",sans-serif;color:#1f1f1f}
+#nAlert h4{margin:0 0 14px;font-size:16px;font-weight:600;color:#1f1f1f}#nAlert p{margin:0;font-size:14px;line-height:20px}#nAlert .b{display:flex;justify-content:flex-end;gap:8px;margin-top:24px}
+#nAlert .b span{display:inline-block;padding:9px 24px;border-radius:999px;background:#0b57d0;color:#fff;font-size:14px;font-weight:500}#nAlert .b span.c{background:#d3e3fd;color:#0b57d0}
+.modal-backdrop.in{opacity:.5}
+.tt{width:100%;border-collapse:collapse;margin:8px 0 10px;font-size:11px}.tt th,.tt td{border:1px solid #d5dbe3;padding:4px 6px;vertical-align:top}.tt th{background:#eef2f7}
+html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}#tbox::-webkit-scrollbar{width:14px}#tbox::-webkit-scrollbar-track{background:#eef0f3;border-left:1px solid #d5dbe3}#tbox::-webkit-scrollbar-thumb{background:#9aa3af;border-radius:7px;border:3px solid #eef0f3}
+#tbox .clause{margin-bottom:10px}#tbox p{margin:3px 0;line-height:1.6}
+#ckBox2 label{font-weight:400;margin:0}.ckb{display:inline-block;width:16px;height:16px;border:1px solid #94a3b8;border-radius:3px;background:#fff;vertical-align:middle;margin-right:8px;color:#fff;font-size:12px;line-height:14px;text-align:center;font-style:normal}.ckb.on{background:#3b82f6;border-color:#3b82f6}
+</style><style id="mockfix2">
+.fr{font-size:13px;color:#1f2937}
+.fr .top-summary{background:#fff;border:1px solid #e2e8f0;border-radius:8px;margin:0 0 20px}
+.fr .top-statebox{display:table;width:100%;table-layout:fixed;color:#334155}
+.fr .top-statebox>.counts{display:table-cell;padding:7px 12px 5px;text-align:center;vertical-align:middle;cursor:pointer;font-weight:500}
+.fr .top-statebox>.counts+.counts,.fr .top-statebox>.subcounts{border-left:1px solid #e2e8f0}
+.fr .top-statebox .counts span{display:block;margin:0 0 5px;font-size:14px}
+.fr .top-statebox .counts strong{font-size:24px;font-weight:700;line-height:38px;color:#ef4444}
+.fr .top-statebox>.subcounts{display:table-cell;padding:7px 15px 5px;vertical-align:middle}
+.fr .top-statebox .subcounts .counts{display:flex;justify-content:space-between;padding:0}
+.fr .top-statebox .subcounts .counts span{margin:0}.fr .top-statebox .subcounts .counts strong{font-size:14px;line-height:22px}
+.fr table.sch{width:100%;border:1px solid #dfe4ea;background:#fff;margin-bottom:14px;border-collapse:collapse}
+.fr table.sch th{width:112px;background:#f5f7fa;text-align:center;font-weight:600;border:1px solid #e5e9ef;padding:9px}
+.fr table.sch td{border:1px solid #e5e9ef;padding:9px 12px}
+.fr table.sch td.go{width:130px;text-align:center;background:#fff}
+.fr .inp{display:inline-block;height:32px;line-height:30px;border:1px solid #cbd5e1;border-radius:3px;padding:0 10px;background:#fff;vertical-align:middle;margin-right:4px;color:#334155;font-size:13px}
+.fr .inp.sel:after{content:"▾";float:right;margin-left:14px;color:#64748b}
+.fr .inp.ph{color:#94a3b8}
+.fr .pbtn{display:inline-block;height:28px;line-height:26px;border:1px solid #cbd5e1;border-radius:3px;padding:0 9px;background:#fff;font-size:12px;vertical-align:middle;margin-left:2px}
+.fr .pbtn.on{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:700}
+.fr .bgo{display:inline-block;width:80px;height:70px;line-height:70px;border-radius:4px;background:#0f172a;color:#fff;font-weight:700;font-size:14px;text-align:center}
+.fr .tools{overflow:hidden;margin:6px 0 8px}.fr .tools .l{float:left;line-height:32px}.fr .tools .r{float:right}
+.fr table.lst{width:100%;border-collapse:collapse;background:#fff;border:1px solid #dfe4ea}
+.fr table.lst th{background:#f5f7fa;text-align:center;font-weight:600;border:1px solid #e5e9ef;padding:10px 6px;font-size:12.5px}
+.fr table.lst td{border:1px solid #eceff3;padding:11px 8px;vertical-align:middle;text-align:center;font-size:12.5px;line-height:1.5}
+.fr table.lst td.l{text-align:left}.fr table.lst td .sub,.fr table.ol td .sub{color:#94a3b8;font-size:11.5px}.fr table.lst td .q{color:#64748b;font-size:11.5px;margin-top:2px}
+.fr .total{margin:0 0 8px;font-size:14px;color:#334155}.fr .total b{color:#ef4444}
+.fr .table-action{background:#f8fafc;border:1px solid #e2e8f0;border-bottom:0;border-radius:8px 8px 0 0;padding:10px 12px}
+.fr .table-action:after{content:"";display:block;clear:both}.fr .table-action .r{float:right}
+.fr table.ol{width:100%;border-collapse:collapse;background:#fff}
+.fr table.ol th{background:#f8fafc;color:#334155;font-size:12px;font-weight:600;padding:6px 4px;border:1px solid #e2e8f0;text-align:center;vertical-align:middle;height:44px}
+.fr table.ol td{color:#475569;font-size:12px;padding:6px 4px;border-style:solid;border-color:#e2e8f0;border-width:0 0 1px 1px;text-align:center;vertical-align:middle;line-height:18px}
+.fr table.ol td:last-child{border-right:1px solid #e2e8f0}
+.fr .btn-group-vertical{display:inline-block;vertical-align:middle}.fr .btn-group-vertical>.btn{display:block;float:none;width:100%;min-width:64px}
+.fr .mt3{margin-top:3px}
+.fr .no{font-family:Menlo,Consolas,monospace;font-size:12px;font-weight:700}.fr a.ord{color:#2563eb;font-weight:600}
+.fb{display:inline-block;min-width:66px;text-align:center;padding:3px 8px;border-radius:3px;font-size:12px;font-weight:700;color:#fff}
+.fb.wait0{background:#94a3b8}.fb.view{background:#2563eb}.fb.wait{background:#ef4444}.fb.man{background:#f59e0b}.fb.done{background:#16a34a}.fb.rej{background:#64748b}.fb.fail{background:#334155}
+.tag{display:inline-block;padding:1px 7px;border-radius:3px;font-size:11.5px;margin:1px 2px 1px 0}
+.tag.y{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}.tag.g{background:#eef2f7;color:#475569;border:1px solid #d5dbe3}.tag.v{background:#7c3aed;color:#fff}.tag.c{background:#e0edff;color:#1d4ed8;border:1px solid #b9d3ff}
+.fr .ab{display:inline-block;min-width:74px;height:28px;line-height:26px;border-radius:3px;text-align:center;font-size:12px;font-weight:700;border:1px solid #cbd5e1;background:#fff;color:#334155;margin:1px 0}
+.fr .ab.p{background:#2563eb;border-color:#2563eb;color:#fff}.fr .ab.o{background:#f59e0b;border-color:#f59e0b;color:#fff}.fr .ab.r{color:#dc2626;border-color:#f3a5a5}
+.fr .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;background:#16a34a}.fr .dot.w{background:#fff;border:1px solid #94a3b8}
+.fr .empty{padding:60px 0;text-align:center;color:#64748b;font-size:14px;background:#fff;border:1px solid #dfe4ea;border-top:0}
+.fr .pg{text-align:center;margin:16px 0 4px;color:#475569}.fr .pg span{display:inline-block;min-width:28px;height:28px;line-height:26px;border:1px solid #d5dbe3;border-radius:3px;margin:0 2px;background:#fff}.fr .pg span.on{background:#2563eb;border-color:#2563eb;color:#fff;font-weight:700}
+.fr .note{background:#fffbea;border:1px solid #fde68a;border-radius:4px;padding:9px 14px;margin-bottom:14px;color:#78350f}
+.fr .thumb{display:block;width:60px;height:60px;margin:0 0 4px;background:#e2e8f0}
+.fr .op_list strong{display:block;font-weight:700;color:#334155}.fr .op_list p{margin:0 0 2px}
+.fr em.opt{display:inline-block;padding:2px 3px 1px;border:1px solid #64748b;background:#fff;color:#64748b;font-size:11px;font-weight:700;font-style:normal;margin-right:2px}
+.fr .gray{display:block;color:#64748b;font-size:11px}.fr table.ol td.pc{text-align:left}
+.fr .table-wrap{margin:0 0 20px}
+.fr table.nest{width:100%;border-collapse:collapse;background:#fff}
+.fr table.nest th{background:#f8fafc;color:#334155;font-size:12px;font-weight:600;padding:8px 12px;border:1px solid #e2e8f0;text-align:center;vertical-align:middle}
+.fr table.nest td{color:#475569;font-size:12px;padding:8px 12px;border:1px solid #e2e8f0;vertical-align:middle;text-align:center}
+.fr table.nest td.l{text-align:left}.fr table.nest.ky th{width:120px}.fr table.nest.ky td{text-align:left}.fr .thumb.sm{width:50px;height:50px;margin:0 auto}
+.fr #stVal .tag{margin-left:10px}
+.fr table.tbw{width:100%;background:#fff;border-collapse:collapse;border-radius:8px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.fr table.tbw td.sec{padding:12px 16px;border:1px solid #e2e8f0;font-size:14px;font-weight:700;color:#334155}.fr table.tbw td.sec .sr{float:right;font-weight:400}
+.fr table.tbw th{background:#f8fafc;color:#334155;font-size:13px;font-weight:600;padding:12px 16px;border:1px solid #e2e8f0;text-align:center;vertical-align:middle}
+.fr table.tbw td{color:#475569;font-size:13px;padding:12px 16px;border:1px solid #e2e8f0;vertical-align:middle}.fr table.tbw td.c{text-align:center}
+.fr .foot{text-align:center;margin:0 0 30px}.fr .foot .btn{min-width:64px;height:40px;line-height:26px}
+.mdl .modal-body{padding:22px 28px 8px}
+.mdl .sec-tit{margin:0 0 10px;font-size:15px;font-weight:700;color:#334155}.mdl .sec-tit:before{content:"✔";margin-right:8px;font-size:13px;color:#ef4444}
+.mdl table.kvm{width:100%;margin:0 0 22px;border-collapse:collapse}
+.mdl table.kvm th{width:120px;padding:12px 16px;border:1px solid #e2e8f0;background:#f8fafc;color:#334155;font-size:13px;font-weight:600;text-align:center;vertical-align:middle}
+.mdl table.kvm td{padding:12px 16px;border:1px solid #e2e8f0;color:#475569;font-size:13px;vertical-align:middle}
+.mdl table.kvm tr.hr th{width:auto}.mdl .rq{color:#ef4444;font-style:normal}
+.mdl .mbox{height:38px;line-height:36px;padding:0 12px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#334155}.mdl .mbox i{float:right;font-style:normal;color:#64748b}
+.mdl .mbox.h{height:88px;line-height:1.6;padding-top:8px;color:#94a3b8}.mdl .mq{margin:0 0 16px;font-size:14px;color:#334155}
+.mdl .modal-dialog{margin-top:70px;width:640px}
+</style></head>
+<body class="modal-open" style="">
+<nav class="navbar navbar-inverse navbar-fixed-top" id="topArea">
+<div class="container-fluid">
+<div class="navbar-header">
+<div class="navbar-header-wrap">
+<a class="navbar-brand" href="https://sample.shop.blogpay.co.kr/controller/main?sIncludeSm=1"><h1 class="sr-only">블로그페이 관리자</h1></a>
+<div class="t-menu">
+<div class="user-info">
+<span><em>홍길동(sample)</em>님</span>
+<a href="https://sample.shop.blogpay.co.kr/controller/information/info">정보수정</a>
+<a href="javascript:;" id="logout_button" style="cursor: pointer;">로그아웃</a>
+</div>
+<div class="link-box">
+<button class="btn-top-memo" data-target="#managerMemoDiv" data-toggle="modal" id="managerMemo" type="button">메모장</button>
+<a class="btn-top-schedule" data-target="#scheduleDiv" data-toggle="modal" href="javascript:;" id="schedulerBtn">일정관리<span class=""></span></a>
+<a class="btn-top-api" href="https://blogpay.co.kr/dev/" target="_blank" title="새창열림">API 연동안내</a>
+</div>
+<div class="srch-menu">
+<input id="searchOpen" name="searchOpen" placeholder="메뉴검색" readonly="" type="input"/>
+<span class="ico"></span>
+<div class="layer-srch-menu ui-draggable" id="menu_div" style="display: none; cursor:move;">
+<div id="menuTitle">
+<div class="title">
+                                    검색
+                                    <button id="menu_div_close"><span class="sr-only">닫기</span></button>
+</div>
+<div class="srch-box">
+<input autocomplete="off" id="searchMenu" placeholder="검색어를 입력해주세요." type="text"/>
+<button class="btn btn-primary btn-sm" id="menuSearchBtn">검색</button>
+</div>
+</div>
+<div class="srch-lst" id="menu_result" style="display:none;">
+<div class="srch-lst-detail">
+<p>메뉴</p>
+<ul id="search_menu_list" style="display:none;">
+</ul>
+<ul id="none_menu_list">
+<li class="no-data">검색 결과가 없습니다.</li>
+</ul>
+</div>
+<div class="srch-lst-detail" id="related_menu" style="display: none;">
+<p>키워드</p>
+<ul id="related_menu_list">
+</ul>
+</div>
+</div>
+</div>
+</div>
+<input id="adminVer" name="adminVer" type="hidden" value="pro"/>
+<a class="TransAdmin btn-vertrans" flag="basic" href="javascript:;" style="background:#4ec9d9;">basic 바로가기</a>
+<!--  사장님 왈 : 픽셀 관리자버튼 상시노출로 바꿔주세요.2025-07-09  -->
+<a class="btn-adm-picxell" href="https://sample.shop.blogpay.co.kr/controller/information/goPickSell" target="_blank" title="새창열림">마이픽셀 관리자</a>
+</div>
+</div>
+</div>
+<div class="navbar-collapse collapse" id="navbar">
+<ul class="dropdown">
+<li class="">
+<a href="https://sample.shop.blogpay.co.kr/controller/order/orderlist_all">주문관리</a>
+</li>
+<li class="">
+<a href="javascript:;">상품관리<span class="caret"></span></a>
+<ul class="sub_menu">
+<li class="activeController" data_num="2" data_page="gregist2"><a href="https://sample.shop.blogpay.co.kr/controller/goods/gregist2">상품등록</a></li>
+<li class="activeController" data_num="2" data_page="goodsExcel"><a href="https://sample.shop.blogpay.co.kr/controller/goods/goodsExcel">상품 일괄 등록</a></li>
+<li class="activeController" data_num="2" data_page="glist"><a href="https://sample.shop.blogpay.co.kr/controller/goods/glist">상품관리</a></li>
+<li class="activeController" data_num="2" data_page="category"><a href="https://sample.shop.blogpay.co.kr/controller/goods/category">카테고리관리</a></li>
+<li class="activeController" data_num="2" data_page="ghold"><a href="https://sample.shop.blogpay.co.kr/controller/goods/ghold">묶음상품관리</a></li>
+<li class="activeController" data_num="4" data_page="restock/smsRestockSetting,restock/restockList"><a href="https://sample.shop.blogpay.co.kr/controller/goods/restock/smsRestockSetting">상품 재입고 알림 관리</a></li>
+</ul>
+</li>
+<li class="">
+<a href="javascript:;">SMS관리<span class="caret"></span></a>
+<ul class="sub_menu" style="visibility: hidden;">
+<li class="activeController" data_num="2" data_page="atalksetting"><a href="https://sample.shop.blogpay.co.kr/controller/sms/atalksetting">알림톡설정</a></li>
+<li class="activeController" data_num="2" data_page="smsmessage"><a href="https://sample.shop.blogpay.co.kr/controller/sms/smsmessage">SMS자동발송</a></li>
+<li class=""><a href="javascript:;" id="sendSms">SMS수동발송</a></li>
+<li class="activeController" data_num="2" data_page="smslist,reservationlist"><a href="https://sample.shop.blogpay.co.kr/controller/sms/smslist">발송내역</a></li>
+<li class="activeController" data_num="2" data_page="smscharge"><a href="https://sample.shop.blogpay.co.kr/controller/sms/smscharge">메시지충전</a></li>
+<li class="activeController" data_num="2" data_page="smsautocharge"><a href="https://sample.shop.blogpay.co.kr/controller/sms/smsautocharge">메시지자동충전</a></li>
+<li class="activeController" data_num="2" data_page="smschargelist"><a href="https://sample.shop.blogpay.co.kr/controller/sms/smschargelist">충전내역</a></li>
+<li class="activeController" data_num="2" data_page="smsservice"><a href="https://sample.shop.blogpay.co.kr/controller/sms/smsservice">서비스설정</a></li>
+<li class="activeController" data_num="2" data_page="smsOptOutList"><a href="https://sample.shop.blogpay.co.kr/controller/sms/smsOptOutList">무료수신거부리스트</a></li>
+</ul>
+</li>
+<li class="">
+<a href="javascript:;">매출관리<span class="caret"></span></a>
+<ul class="sub_menu">
+<li class="activeController" data_num="2" data_page="sales2"><a href="https://sample.shop.blogpay.co.kr/controller/sales/sales2?sOrderPayDate=1&amp;sIncludeSm=1">기간별 매출 관리</a></li>
+<li class="activeController" data_num="2" data_page="memberSales"><a href="https://sample.shop.blogpay.co.kr/controller/sales/memberSales">회원별 매출 관리</a></li>
+<li class="activeController" data_num="2" data_page="goodsCateSales,cateSales"><a href="https://sample.shop.blogpay.co.kr/controller/sales/goodsCateSales">카테고리별 매출 관리</a></li>
+<li class="activeController" data_num="2" data_page="goodsSales"><a href="https://sample.shop.blogpay.co.kr/controller/sales/goodsSales">상품별 매출 관리</a></li>
+<!--<li class="activeController" data_page="calculate,calcDetail" data_num="2">
+                                <a href="/controller/sales/calculate">정산 관리</a>
+                                <ul>
+                                    <li <?/*=$pageLocation[1] == "sales" && $pageLocation[2] == "calculate" ? 'class="active"':''; */?>>
+                                        <a href="/controller/sales/calculate">정산 달력(Beta)</a>
+                                    </li>
+                                    <li <?/*=$pageLocation[1] == "sales" && $pageLocation[2] == "calcDetail" ? 'class="active"':''; */?>>
+                                        <a href="/controller/sales/calcDetail">정산 상세내역(Beta)</a>
+                                    </li>
+                                </ul>
+                            </li>-->
+</ul>
+</li>
+<li class="">
+<a href="javascript:;">회원관리<span class="caret"></span></a>
+<ul class="sub_menu" style="visibility: hidden;">
+<li class="activeController" data_num="2" data_page="member">
+<a href="https://sample.shop.blogpay.co.kr/controller/member/member">회원관리</a>
+</li>
+<li class="activeController" data_num="2" data_page="membergrade">
+<a href="https://sample.shop.blogpay.co.kr/controller/member/membergrade">회원등급관리</a>
+</li>
+<li class="activeController" data_num="2" data_page="memberApproval">
+<a href="https://sample.shop.blogpay.co.kr/controller/member/memberApproval">회원승인관리</a>
+</li>
+<li class="activeController" data_num="2" data_page="memberout">
+<a href="https://sample.shop.blogpay.co.kr/controller/member/memberout">탈퇴회원관리</a>
+</li>
+<li class="activeController" data_num="2" data_page="subscribeListMember,subscribeListGoods">
+<a href="https://sample.shop.blogpay.co.kr/controller/member/subscribeListMember">정기구독관리</a>
+</li>
+</ul>
+</li>
+<li class="">
+<a href="javascript:;">혜택관리<span class="caret"></span></a>
+<ul class="sub_menu" style="visibility: hidden;">
+<li class="activeController" data_num="2" data_page="freegift">
+<a href="https://sample.shop.blogpay.co.kr/controller/event/freegift">사은품 관리</a>
+</li>
+<li class="activeController" data_num="2" data_page="savedMoney,savedList,savedUseList">
+<a href="https://sample.shop.blogpay.co.kr/controller/reserve/savedMoney">적립금 관리</a>
+</li>
+<li class="activeController" data_num="2" data_page="coupon,couponCtr,couponRegist,couponList">
+<a href="https://sample.shop.blogpay.co.kr/controller/coupon/coupon">쿠폰 관리</a>
+</li>
+<li class="activeController" data_num="2" data_page="saleList,saleCreate">
+<a href="https://sample.shop.blogpay.co.kr/controller/event/saleList">할인 관리</a>
+</li>
+</ul>
+</li>
+<li class="dropdown">
+<a href="javascript:;">환경설정<span class="caret"></span></a>
+<ul class="sub_menu">
+<li class="activeController" data_num="3" data_page="information/info">
+<a href="https://sample.shop.blogpay.co.kr/controller/information/info">기본정보</a>
+</li>
+<li class="activeController" data_num="2" data_page="policy,deliveryLocalNew,delivery_new,pg">
+<a href="https://sample.shop.blogpay.co.kr/controller/information/policy">운영정책<em></em></a>
+<ul>
+<li>
+<a href="https://sample.shop.blogpay.co.kr/controller/information/policy">상점운영정책</a>
+</li>
+<li>
+<a href="https://sample.shop.blogpay.co.kr/controller/information/delivery_new">배송관련설정</a>
+</li>
+<li>
+<a href="https://sample.shop.blogpay.co.kr/controller/information/pg">결제설정</a>
+</li>
+</ul>
+</li>
+<li class="activeController" data_num="2" data_page="design,newDesign,basicDesign,imgPopup">
+<a href="https://sample.shop.blogpay.co.kr/controller/shop/design">쇼핑몰 설정<em></em></a>
+<ul>
+<li>
+<a href="https://sample.shop.blogpay.co.kr/controller/shop/design">쇼핑몰 기본설정</a>
+</li>
+<li>
+<a href="https://sample.shop.blogpay.co.kr/controller/shop/newDesign">디자인관리</a>
+</li>
+<li>
+<a href="https://sample.shop.blogpay.co.kr/controller/shop/imgPopup">팝업관리</a>
+</li>
+</ul>
+</li>
+<li class="activeController" data_num="2" data_page="pageboard">
+<a href="https://sample.shop.blogpay.co.kr/controller/shop/pageboard">게시판관리</a>
+</li>
+<li class="activeController active" data_num="2" data_page="sns_connect,naverset,domain,supplyID,manageOauth,orderlist_excellog,providersalescontroll,supplyCSlog">
+<a href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect">연동설정<em></em></a>
+<ul>
+<li class="active">
+<a href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect">외부서비스 연동</a>
+</li>
+<li>
+<a href="https://sample.shop.blogpay.co.kr/controller/shop/naverset">네이버 노출</a>
+</li>
+<li>
+<a href="https://sample.shop.blogpay.co.kr/controller/shop/domain">도메인 연결</a>
+</li>
+<li>
+<a href="https://sample.shop.blogpay.co.kr/controller/information/supplyID">스마트 발주관리</a>
+</li>
+<li>
+<a href="https://sample.shop.blogpay.co.kr/controller/information/manageOauth">SNS로그인연동 관리</a>
+</li>
+</ul>
+</li>
+<li class="activeController" data_num="3" data_page="information/loginList">
+<a href="https://sample.shop.blogpay.co.kr/controller/information/loginList">로그인 이력관리</a>
+</li>
+</ul>
+</li>
+<li class="">
+<a href="javascript:;">부가서비스<span class="caret"></span></a>
+<ul class="sub_menu">
+<li class="activeController" data_num="3" data_page="service/info">
+<a href="https://sample.shop.blogpay.co.kr/controller/service/info">부가서비스 안내</a>
+</li>
+<li class="activeController" data_page="picksell">
+<a href="https://sample.shop.blogpay.co.kr/controller/information/goPickSell?returnUrl=https://blogpay.co.kr/submenu/picksell/index.html" target="_blank" title="새창열림">마이픽셀</a>
+</li>
+<li class="activeController" data_num="2" data_page="marketerLink">
+<a href="https://sample.shop.blogpay.co.kr/controller/service/marketerLink">마케터링크</a>
+</li>
+<li class="activeController" data_num="2" data_page="bankinfo">
+<a href="https://sample.shop.blogpay.co.kr/controller/service/bankinfo">뱅크알람</a>
+</li>
+<li class="activeController" data_num="2" data_page="smartorder">
+<a href="https://sample.shop.blogpay.co.kr/controller/service/smartorder">스마트 발주관리</a>
+</li>
+<li class="activeController" data_num="2" data_page="automessageinfo">
+<a href="https://sample.shop.blogpay.co.kr/controller/service/automessageinfo">미입금 자동문자</a>
+</li>
+<li class="activeController" data_num="2" data_page="autocomplete">
+<a href="https://sample.shop.blogpay.co.kr/controller/service/autocomplete">배송완료 자동처리</a>
+</li>
+</ul>
+</li><li class="active" id="gnbAi"><a href="javascript:;">팬톡 AI<span class="fai-new">NEW</span></a></li>
+<li class="">
+<a href="javascript:;"><!--<span class="nav-new-btn">N</span>-->편의기능<span class="caret"></span></a>
+<ul class="sub_menu">
+<li class="activeController" data_num="3" data_page="convenience/info">
+<a href="https://sample.shop.blogpay.co.kr/controller/convenience/info">편의기능 안내</a>
+</li>
+<li class="activeController" data_num="3" data_page="convenience/theme">
+<a href="https://sample.shop.blogpay.co.kr/controller/convenience/theme">디자인테마</a>
+</li>
+<li class="activeController" data_num="3" data_page="convenience/designpro">
+<a href="https://sample.shop.blogpay.co.kr/controller/convenience/designpro">디자인관리</a>
+</li>
+<li class="activeController" data_num="3" data_page="convenience/easyeditor">
+<a href="https://sample.shop.blogpay.co.kr/controller/convenience/easyeditor">이지에디터</a>
+</li>
+<li class="activeController" data_num="3" data_page="convenience/designcenter">
+<a href="https://sample.shop.blogpay.co.kr/controller/convenience/designcenter">디자인센터<!--<span class="nav-new-btn">N</span>--></a>
+</li>
+<li class="activeController" data_num="3" data_page="convenience/dahaedream">
+<a href="https://blogpay.co.kr/submenu/info/dahaedream.html" target="_blank" title="새창열림">다해드림</a>
+</li>
+<li class="activeController" data_num="2" data_page="instapayinfo,snslist">
+<a href="https://sample.shop.blogpay.co.kr/controller/convenience/instapayinfo">인스타폼<em></em></a>
+<ul>
+<li class="activeController" data_num="2" data_page="instapayinfo">
+<a href="https://sample.shop.blogpay.co.kr/controller/convenience/instapayinfo">서비스 안내</a>
+</li>
+<li class="activeController" data_num="2" data_page="snslist">
+<a href="https://sample.shop.blogpay.co.kr/controller/goods/snslist">인스타폼 관리</a>
+</li>
+</ul>
+</li>
+<li class="activeController" data_num="3" data_page="convenience/deputypayinfo">
+<a href="https://sample.shop.blogpay.co.kr/controller/convenience/deputypayinfo">대리결제</a>
+</li>
+<li class="activeController" data_num="3" data_page="convenience/couponinfo">
+<a href="https://sample.shop.blogpay.co.kr/controller/convenience/couponinfo">적립금/쿠폰</a>
+</li>
+<li class="activeController" data_num="2" data_page="Subcontrol,subInfo">
+<a href="https://sample.shop.blogpay.co.kr/controller/convenience/Subcontrol">부계정 관리<em></em></a>
+<ul>
+<li class="activeController" data_num="2" data_page="Subcontrol">
+<a href="https://sample.shop.blogpay.co.kr/controller/convenience/Subcontrol">서비스 안내</a>
+</li>
+<li class="activeController" data_num="2" data_page="subInfo">
+<a href="https://sample.shop.blogpay.co.kr/controller/information/subInfo">사용하기</a>
+</li>
+</ul>
+</li>
+<li class="activeController" data_num="2" data_page="logininfo,multiLogin">
+<a href="https://sample.shop.blogpay.co.kr/controller/multi_login/logininfo">다중로그인<em></em></a>
+<ul>
+<li class="activeController" data_num="2" data_page="logininfo">
+<a href="https://sample.shop.blogpay.co.kr/controller/multi_login/logininfo">서비스 안내</a>
+</li>
+<li class="activeController" data_num="2" data_page="multiLogin">
+<a href="https://sample.shop.blogpay.co.kr/controller/multi_login/multiLogin">다중로그인 관리</a>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="">
+<a href="javascript:;">제휴서비스<span class="caret"></span></a>
+<ul class="sub_menu">
+<li class="activeController" data_num="2" data_page="info">
+<a href="https://sample.shop.blogpay.co.kr/controller/partnershipService/info">제휴서비스 안내</a>
+</li>
+<li class="activeController" data_num="2" data_page="hanjinDelivery">
+<a href="https://sample.shop.blogpay.co.kr/controller/partnershipService/hanjinDelivery">한진 원클릭 택배서비스</a>
+</li>
+<li class="activeController" data_num="2" data_page="oneclickpro">
+<a href="https://hanjinoneclick.co.kr/oneclickpro/quote/main" target="_blank" title="새창열림">한진 원클릭 PRO</a>
+</li>
+<li class="activeController" data_num="2" data_page="cvsDelivery">
+<a href="https://sample.shop.blogpay.co.kr/controller/partnershipService/cvsDelivery">편의점 택배 연동</a>
+</li>
+<li class="activeController" data_num="2" data_page="shortsWorks">
+<a "="" href="https://sample.shop.blogpay.co.kr/controller/partnershipService/shortsWorks">쇼츠웍스</a>
+</li>
+<li class="activeController" data_num="2" data_page="snsLogin">
+<a href="https://sample.shop.blogpay.co.kr/controller/partnershipService/snsLogin">SNS 간편 로그인</a>
+</li>
+<li class="activeController" data_num="2" data_page="portalSiteConnect">
+<a href="https://sample.shop.blogpay.co.kr/controller/partnershipService/portalSiteConnect">포털 사이트 연동</a>
+</li>
+</ul>
+</li>
+<li class="">
+<a href="https://sample.shop.blogpay.co.kr/controller/guide">이용안내</a>
+</li>
+<li class="">
+<a href="javascript:;">즐겨찾기<span class="caret"></span></a>
+<ul class="sub_menu">
+<li class="activeController" data_num="2" data_page="Bookmark"><a href="javascript:;" onclick="window.open('/controller/Bookmark', '','height=700,width=1200,scrollbars=yes')">설정</a></li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- 일정 관리 modal -->
+<div alreadyload="0" aria-hidden="true" class="modal fade in" id="scheduleDiv" role="dialog" tabindex="-1">
+<div class="modal-dialog modal-dialog-750">
+<div class="modal-content">
+<div class="modal-header">
+<h4 class="modal-title">일정 관리</h4>
+</div>
+<div class="modal-body">
+<div class="table-wrap2">
+<table>
+<input id="todayDate" type="hidden" value="2026-11-23"/>
+<input id="selectedDate" type="hidden" value="2026-11-23"/>
+<tbody><tr>
+<td class="col-xs-3"></td>
+<td class="col-xs-9 pb8 pdl-none pdr-none">
+<div>
+<div class="col-xs-10 mt5 pdr-none" style="background:url(/img/ico_calendar.svg)no-repeat;background-position: left;">
+<span class="ml5 selectDate">11월 23일(월)</span>
+                                         -
+                                        <span class="scheduleCntText">일정이 없습니다.</span>
+</div>
+<div class="float_r">
+<button class="btn btn-default" data-selectdate="2026-11-23" data-target="#addScheduleDiv" data-toggle="modal" id="addScheduleModal" type="button">추가</button>
+</div>
+</div>
+</td>
+</tr>
+<tr>
+<td class="col-xs-3 pdl-none">
+<input id="scheduleDates" type="hidden" value="[]"/>
+<div class="inline-block hasDatepicker" id="datepickerDiv"><div class="ui-datepicker-inline ui-datepicker ui-widget ui-widget-content ui-helper-clearfix ui-corner-all" style="display: block;"><div class="ui-datepicker-header ui-widget-header ui-helper-clearfix ui-corner-all"><a class="ui-datepicker-prev ui-corner-all" data-event="click" data-handler="prev" title="이전달"><span class="ui-icon ui-icon-circle-triangle-w">이전달</span></a><a class="ui-datepicker-next ui-corner-all" data-event="click" data-handler="next" title="다음달"><span class="ui-icon ui-icon-circle-triangle-e">다음달</span></a><div class="ui-datepicker-title"><span class="ui-datepicker-year">2026</span>년 <span class="ui-datepicker-month">11월</span></div></div><table class="ui-datepicker-calendar"><thead><tr><th class="ui-datepicker-week-end"><span title="일요일">일</span></th><th><span title="월요일">월</span></th><th><span title="화요일">화</span></th><th><span title="수요일">수</span></th><th><span title="목요일">목</span></th><th><span title="금요일">금</span></th><th class="ui-datepicker-week-end"><span title="토요일">토</span></th></tr></thead><tbody><tr><td class="ui-datepicker-week-end" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">1</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">2</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">3</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">4</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">5</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">6</a></td><td class="ui-datepicker-week-end" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">7</a></td></tr><tr><td class="ui-datepicker-week-end" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">8</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">9</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">10</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">11</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">12</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">13</a></td><td class="ui-datepicker-week-end" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">14</a></td></tr><tr><td class="ui-datepicker-week-end" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">15</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">16</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">17</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">18</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">19</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">20</a></td><td class="ui-datepicker-week-end" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">21</a></td></tr><tr><td class="ui-datepicker-week-end" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">22</a></td><td class="ui-datepicker-days-cell-over ui-datepicker-current-day ui-datepicker-today" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default ui-state-highlight ui-state-active ui-state-hover" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">23</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">24</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">25</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">26</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">27</a></td><td class="ui-datepicker-week-end" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">28</a></td></tr><tr><td class="ui-datepicker-week-end" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">29</a></td><td class="" data-event="click" data-handler="selectDay" data-month="10" data-year="2026"><a class="ui-state-default" href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#">30</a></td><td class="ui-datepicker-other-month ui-datepicker-unselectable ui-state-disabled"> </td><td class="ui-datepicker-other-month ui-datepicker-unselectable ui-state-disabled"> </td><td class="ui-datepicker-other-month ui-datepicker-unselectable ui-state-disabled"> </td><td class="ui-datepicker-other-month ui-datepicker-unselectable ui-state-disabled"> </td><td class="ui-datepicker-week-end ui-datepicker-other-month ui-datepicker-unselectable ui-state-disabled"> </td></tr></tbody></table></div></div>
+</td>
+<td class="col-xs-9 pt10 pb10 d-block" id="contents" style="border: 1px solid #ddd; height: 303px; width: 422px; vertical-align: top !important; overflow-y: auto;">
+<div class="alert" style="padding: 0px">
+<ul>
+</ul>
+</div>
+</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+<div class="modal-footer" style="text-align: center!important;">
+<button class="btn btn-secondary" data-dismiss="modal" type="button">닫기</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 일정 관리 modal -->
+<!-- 일정 추가 modal -->
+<div alreadyload="0" aria-hidden="true" class="modal fade in" id="addScheduleDiv" role="dialog" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h4 class="modal-title">일정 추가</h4>
+</div>
+<div class="modal-body">
+<div class="table-wrap2">
+<table id="addScheduleTable">
+<input id="scheduleCnt" type="hidden" value="0"/>
+<tbody><tr>
+<td class="col-xs-11">
+<span class="selectDate">11월 23일(월)</span>
+                                -
+                                <span class="scheduleCntText">일정이 없습니다.</span>
+</td>
+<td class="col-xs-1">
+<button class="btn btn-default" id="addScheduleTr" type="button">+ 추가</button>
+</td>
+</tr>
+<tr id="scheduleArea">
+<td class="col-xs-11">
+<div class="form-control virtual-textarea inline-block" contenteditable="true" data-no="" name="scheduleContent[]" style="width:427px; height: 150px; overflow-y: auto;">
+</div>
+</td>
+<td class="col-xs-1">
+<button class="btn btn-default" onclick="deleteSchedule(this)" type="button">- 삭제</button>
+</td>
+</tr>
+</tbody></table>
+</div>
+</div>
+<div class="modal-footer" style="text-align: center!important;">
+<button class="btn btn-primary" id="saveScheduleBtn" type="button">저장</button>
+<button class="btn btn-secondary" data-dismiss="modal" id="closeAddScheduleBtn" type="button">닫기</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 일정 추가 modal -->
+<div alreadyload="0" aria-hidden="true" aria-labelledby="sendSMSForm" class="modal fade" id="sendSMSForm" role="dialog" tabindex="-1">
+<div class="modal-dialog modal-md">
+<div class="modal-content" id="sendSMSFormContent">
+<form id="smsForm">
+<input name="searchtarget" type="hidden" value=""/>
+<input name="searchpk" type="hidden" value=""/>
+<input name="searchform" type="hidden" value=""/>
+<div class="modal-header">
+<h4 class="modal-title">SMS 보내기</h4>
+<a class="close" data-dismiss="modal" href="javascript:;" id="closebtn">
+<span class="sr-only">닫기</span>
+</a>
+</div>
+<div class="modal-body">
+<textarea class="form-control mb12" id="smsMessage" name="smsMessage" rows="8"></textarea>
+<div class="mb12">
+<label class="form-label">받는 사람</label>
+<input class="form-control" id="smsReceive" name="smsReceive" type="text" value=""/>
+</div>
+<div>
+<label class="form-label">보내는 사람</label>
+<input class="form-control input-sm" id="smsSender" name="smsSender" readonly="" type="text" value="01000000000"/>
+</div>
+</div>
+<div class="modal-footer">
+<a class="btn btn-primary event-duplicate" href="javascript:;" id="smsSendBtn">발송하기</a>
+<a class="btn btn-secondary" data-dismiss="modal" href="javascript:;" id="closebtn">닫기</a>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!--상품구분 툴팁 모달-->
+<div alreadyload="1" aria-hidden="false" aria-labelledby="myModalLabel" class="modal fade bs-example-modal-lg in modal-new-align" id="viewTooltip" role="dialog" style="display:none; z-index:99999999999999;" tabindex="-1">
+<div class="modal-dialog modal-new">
+<div class="modal-content">
+<div class="modal-header">
+<button aria-label="Close" class="close" data-dismiss="modal" onclick="$('#viewTooltip').modal('hide');" type="button">
+<img alt="close" src="./files/icon_ttip_close.png"/>
+</button>
+<h4 class="modal-title">
+</h4>
+</div>
+<div class="modal-body">
+</div>
+</div><!-- //modal-content -->
+</div><!-- //modal-dialog -->
+</div>
+<!--//상품구분 툴팁 모달-->
+
+<div alreadyload="0" aria-hidden="true" aria-labelledby="sendSMSForms" class="modal fade" id="sendSMSForms" role="dialog" tabindex="-1">
+<div class="modal-dialog modal-md">
+<div class="modal-content" id="sendSMSFormContent">
+<form id="smsForms">
+<input name="searchtarget" type="hidden" value=""/>
+<input name="searchpk" type="hidden" value=""/>
+<input name="searchform" type="hidden" value=""/>
+<div class="modal-header">
+<h4 class="modal-title">SMS 보내기</h4>
+<a class="close" data-dismiss="modal" href="javascript:;" id="closebtn">
+<span class="sr-only">닫기</span>
+</a>
+</div>
+<div class="modal-body">
+<textarea class="form-control mb5" id="smsMessages" name="smsMessages" rows="8"></textarea>
+<p class="mb12"><small class="red">이모지 발송은 지원되지 않습니다.</small></p>
+<div>
+<label class="form-label">보내는 사람</label>
+<input class="form-control input-sm" id="smsSenders" name="smsSenders" readonly="" type="text" value="01000000000"/>
+</div>
+</div>
+<div class="modal-footer">
+<a class="btn btn-primary event-duplicate" href="javascript:;" id="smsSendBtns">발송하기</a>
+<a class="btn btn-secondary" data-dismiss="modal" href="javascript:;" id="closebtn">닫기</a>
+</div>
+</form>
+</div>
+</div>
+</div>
+<div alreadyload="0" aria-hidden="true" aria-labelledby="sendSMSFormto" class="modal fade" id="sendSMSFormto" role="dialog" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content" id="sendSMSFormContent">
+<div class="sms_wrap" style="width:400px;">
+<iframe id="targetFrame" name="targetFrame" src="./files/saved_resource.html" style="overflow:hidden; height:0; width:0; text-indent:-1000px; border:none; position:absolute;"></iframe>
+<form enctype="multipart/form-data" id="smsFormto" method="post" name="smsFormto" target="targetFrame">
+<input id="mode" name="mode" type="hidden" value="smsSendTo"/>
+<h2>SMS 보내기<span>수신번호가 여러 개일 경우, 번호마다 콤마(,)로 구분하세요</span></h2>
+<div class="sms_number">
+<ul>
+<li class="clearfix">
+<span class="name">제목</span>
+<span class="phone">BEAN701</span>
+</li>
+</ul>
+</div>
+<p><textarea class="form-control" id="smsMessageto" name="smsMessageto" rows="3" style="height:130px;resize:none;"></textarea></p>
+<div class="sms_number">
+<ul>
+<li class="clearfix">
+<span class="name">받는 사람</span>
+<span class="phone"><input class="form-control input-sm" id="smsReceiveto" name="smsReceiveto" type="text" value=""/></span>
+</li>
+<li class="clearfix">
+<span class="name">보내는사람</span>
+<span class="phone"><input class="form-control input-sm" id="smsSenderto" name="smsSenderto" readonly="" type="text" value="01000000000"/></span>
+</li>
+</ul>
+</div>
+<div class="text-center mt20">
+<a class="btn btn-info btn-sm smsSendBtnto" href="javascript:;" id="smsSendBtnto">발송하기</a>
+<a class="btn btn-default btn-sm" data-dismiss="modal" href="javascript:;" id="closebtn">닫기</a>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+<div alreadyload="0" aria-hidden="true" aria-labelledby="sendMemoForm" class="modal fade" id="sendMemoForm" role="dialog" tabindex="-1">
+<div class="modal-dialog modal-md">
+<div class="modal-content" id="sendMemoFormContent">
+<form id="smsForm">
+<input id="memoPop" name="memoPop" type="hidden" value=""/>
+<div class="modal-header">
+<h4 class="modal-title">주문 관리자 메모</h4>
+<a class="close" data-dismiss="modal" href="javascript:;" id="closebtn">
+<span class="sr-only">닫기</span>
+</a>
+</div>
+<div class="modal-body">
+<textarea class="form-control" id="memoComm" name="memoComm" rows="12"></textarea>
+</div>
+<div class="modal-footer">
+<a class="btn btn-primary" href="javascript:;" id="memoSendBtn">수정하기</a>
+<a class="btn btn-secondary" data-dismiss="modal" href="javascript:;" id="closebtn">닫기</a>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!--상품 관리자메모 모달-->
+<div alreadyload="0" aria-hidden="true" aria-labelledby="sendAdminMemoForm" class="modal fade" id="sendAdminMemoForm" role="dialog" tabindex="-1">
+<div class="modal-dialog modal-md">
+<div class="modal-content" id="sendAdminMemoFormContent">
+<form id="smsForm">
+<input id="adminMemoPop" name="adminMemoPop" type="hidden" value=""/>
+<div class="modal-header">
+<h4 class="modal-title">상품 관리자 메모</h4>
+<a class="close" data-dismiss="modal" href="javascript:;" id="closebtn"><span class="sr-only">닫기</span></a>
+</div>
+<div class="modal-body">
+<textarea class="form-control" id="adminMemoComm" name="adminMemoComm" rows="12"></textarea>
+</div>
+<div class="modal-footer">
+<a class="btn btn-primary" href="javascript:;" id="adminMemoSendBtn">저장</a>
+<a class="btn btn-secondary" data-dismiss="modal" href="javascript:;" id="closebtn">닫기</a>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!--상품 관리자메모 모달-->
+<!-- 정보 -->
+<div alreadyload="0" aria-hidden="true" aria-labelledby="infoPopV" class="modal" id="infoPopV" role="dialog" tabindex="-1">
+<div class="modal-dialog ask_pop_wrap">
+<div class="modal-content" id="sendAskFormContent" style="top:50px; width: 500px; margin: 0 auto">
+<div class="modal-header">
+<h4 class="modal-title" id="myModalLabel">업체정보</h4>
+</div>
+<div class="ask_pop">
+<form id="smsForm">
+<div class="sms-box" style="border: none">
+<table class="table table-bordered" style="width:100%;">
+<colgroup>
+<col width="30%"/>
+<col width="70%"/>
+</colgroup>
+<tbody><tr>
+<th style="font-size:13px;background: #f9f9f9;">상호명</th>
+<td id="sp_compname" style="font-size:13px;"></td>
+</tr>
+<tr>
+<th style="font-size:13px;background: #f9f9f9;">대표자</th>
+<td id="sp_name" style="font-size:13px;"></td>
+</tr>
+<tr>
+<th style="font-size:13px;background: #f9f9f9;">담당자명</th>
+<td id="sp_managername" style="font-size:13px;"></td>
+</tr>
+<tr>
+<th style="font-size:13px;background: #f9f9f9;">연락처</th>
+<td id="sp_hp" style="font-size:13px;"></td>
+</tr>
+<tr>
+<th style="font-size:13px;background: #f9f9f9;">이메일</th>
+<td id="sp_email" style="font-size:13px;"></td>
+</tr>
+<!--<tr>
+                                <th style="font-size:13px;background: #f9f9f9;">홈페이지 운영여부</th>
+                                <td id="sp_homepage" style="font-size:13px;"></td>
+                            </tr>-->
+<tr>
+<th style="font-size:13px;background: #f9f9f9;">정산방식
+                                    <a class="btnToolTip" data-idx="59" href="javascript:;">
+<i aria-hidden="true" class="fa fa-question-circle fa-lg tooltip2-btn"></i>
+</a>
+</th>
+<td id="sp_calc" style="font-size:13px;"></td>
+</tr>
+<tr>
+<th style="font-size:13px;background: #f9f9f9;">배송마감시간</th>
+<td id="sp_deliveryTime" style="font-size:13px;"></td>
+</tr>
+<tr>
+<th style="font-size:13px;background: #f9f9f9;">반품주체</th>
+<td id="whereReCall" style="font-size:13px;">공급업체</td>
+</tr>
+<!--<tr>
+                                <th style="font-size:13px;background: #f9f9f9;">주요카테고리</th>
+                                <td id="sp_category" style="font-size:13px;"></td>
+                            </tr>-->
+</tbody></table>
+<div class="text-center" style="margin: 20px 0 10px 0;">
+<a class="btn btn-sm btn-primary" href="javascript:;" id="infoUrl" target="_blank">문의하기</a>
+<a class="btn btn-sm btn-info" href="javascript:;" id="goodUrl" target="_blank">전체상품보기</a>
+</div>
+</div>
+</form>
+</div>
+<div class="modal-footer">
+<button class="btn btn-default" data-dismiss="modal" type="button">닫기</button>
+</div>
+</div>
+</div>
+</div>
+<div alreadyload="0" aria-hidden="true" aria-labelledby="priceInfoModal" class="modal" id="priceInfoModal" role="dialog" tabindex="-1">
+<div class="modal-dialog ask_pop_wrap" style="width:800px;">
+<div class="modal-content" id="sendAskFormContent">
+<div class="modal-header">
+<h4 class="modal-title" id="myModalLabel">가격정보</h4>
+</div>
+<div class="ask_pop">
+</div>
+<div class="modal-footer" id="cancelbut">
+<button class="btn btn-default cancelbut" data-dismiss="modal" type="button">닫기</button>
+</div>
+</div>
+</div>
+</div>
+<div alreadyload="0" aria-hidden="true" aria-labelledby="loadingModal" class="modal wrap-loading" id="loadingModal" role="dialog" tabindex="-1">
+<div class="modal-dialog ask_pop_wrap" style="width:100px;">
+<div class="modal-content" id="sendAskFormContent">
+<div class="ask_pop">
+<div id="floatingBarsG">
+<span class="blockG" id="rotateG_01"></span>
+<span class="blockG" id="rotateG_02"></span>
+<span class="blockG" id="rotateG_03"></span>
+<span class="blockG" id="rotateG_04"></span>
+<span class="blockG" id="rotateG_05"></span>
+<span class="blockG" id="rotateG_06"></span>
+<span class="blockG" id="rotateG_07"></span>
+<span class="blockG" id="rotateG_08"></span>
+</div>
+<!--<span><img src="/img/loading3.gif" width="150px"></span>-->
+</div>
+</div>
+</div>
+</div>
+<!-- 이미지보기 -->
+<div aria-labelledby="imgThumbnailLabel" class="modal fade" id="imgThumbnail">
+<div class="modal-dialog" role="document">
+<div class="modal-content">
+<div class="modal-header">
+<button aria-label="Close" class="close" data-dismiss="modal" type="button"><span aria-hidden="true">×</span></button>
+<h4 class="modal-title" id="imgThumbnailLabel">상품 미리보기</h4>
+</div>
+<div class="modal-body">
+<img id="imgLargeView" width="100%"/>
+</div>
+<div class="modal-footer">
+<button class="btn btn-default" data-dismiss="modal" type="button">Close</button>
+</div>
+</div>
+</div>
+</div>
+<div alreadyload="0" aria-hidden="true" aria-labelledby="sendSMSFormtoOrder" class="modal fade" id="sendSMSFormtoOrder" role="dialog" tabindex="-1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content" id="sendSMSFormContentOrder">
+<div class="modal-header">
+<button aria-label="Close" class="close" data-dismiss="modal" type="button"><span aria-hidden="true">×</span></button>
+<h4 class="modal-title">SMS 보내기</h4>
+</div>
+<div class="modal-body">
+<div class="sms_wrap message">
+<div class="sms-box-layout">
+<div class="sms-box">
+<div class="alert alert-warning mb10">
+<ul>
+<li>메시지선택을 누르시면,메시지가 화면에 입력됩니다.</li>
+<li>메시지 설정 : SMS관리&gt;SMS메시지관리에서 설정</li>
+<li class="red">이모지 발송은 지원되지 않습니다.</li>
+</ul>
+</div>
+<div class="list-wrap">
+<div class="clearfix">
+<p class="message-l"><textarea class="form-control" id="" name="" rows="3">[SHOPNAME] 주문해주셔셔 대단히 감사드립니다. 앞으로도 잘 부탁 드리며 빠른배송 정확한 배송에 최선을 다하겠습니다.</textarea></p>
+<p class="message-r"><span class="d-b fnot_13 gray mb2">사용자정의1</span><a class="btn btn-default btn-sm mcbt" id="" massage="[SHOPNAME] 주문해주셔셔 대단히 감사드립니다. 앞으로도 잘 부탁 드리며 빠른배송 정확한 배송에 최선을 다하겠습니다." style="cursor: pointer;">메시지선택</a></p>
+</div>
+<div class="clearfix">
+<p class="message-l"><textarea class="form-control" id="" name="" rows="3">[SHOPNAME] 주문해주셔셔 대단히 감사드립니다. 앞으로도 잘 부탁 드리며 빠른배송 정확한 배송에 최선을 다하겠습니다.</textarea></p>
+<p class="message-r"><span class="d-b fnot_13 gray mb2">사용자정의2</span><a class="btn btn-default btn-sm mcbt" id="" massage="[SHOPNAME] 주문해주셔셔 대단히 감사드립니다. 앞으로도 잘 부탁 드리며 빠른배송 정확한 배송에 최선을 다하겠습니다." style="cursor: pointer;">메시지선택</a></p>
+</div>
+<div class="clearfix">
+<p class="message-l"><textarea class="form-control" id="" name="" rows="3">[SHOPNAME] 주문해주셔셔 대단히 감사드립니다. 앞으로도 잘 부탁 드리며 빠른배송 정확한 배송에 최선을 다하겠습니다.</textarea></p>
+<p class="message-r"><span class="d-b fnot_13 gray mb2">사용자정의3</span><a class="btn btn-default btn-sm mcbt" id="" massage="[SHOPNAME] 주문해주셔셔 대단히 감사드립니다. 앞으로도 잘 부탁 드리며 빠른배송 정확한 배송에 최선을 다하겠습니다." style="cursor: pointer;">메시지선택</a></p>
+</div>
+<div class="clearfix">
+<p class="message-l"><textarea class="form-control" id="" name="" rows="3">[SHOPNAME] 주문해주셔셔 대단히 감사드립니다. 앞으로도 잘 부탁 드리며 빠른배송 정확한 배송에 최선을 다하겠습니다.</textarea></p>
+<p class="message-r"><span class="d-b fnot_13 gray mb2">사용자정의4</span><a class="btn btn-default btn-sm mcbt" id="" massage="[SHOPNAME] 주문해주셔셔 대단히 감사드립니다. 앞으로도 잘 부탁 드리며 빠른배송 정확한 배송에 최선을 다하겠습니다." style="cursor: pointer;">메시지선택</a></p>
+</div>
+<div class="clearfix">
+<p class="message-l"><textarea class="form-control" id="" name="" rows="3">[SHOPNAME] 주문해주셔셔 대단히 감사드립니다. 앞으로도 잘 부탁 드리며 빠른배송 정확한 배송에 최선을 다하겠습니다.</textarea></p>
+<p class="message-r"><span class="d-b fnot_13 gray mb2">사용자정의5</span><a class="btn btn-default btn-sm mcbt" id="" massage="[SHOPNAME] 주문해주셔셔 대단히 감사드립니다. 앞으로도 잘 부탁 드리며 빠른배송 정확한 배송에 최선을 다하겠습니다." style="cursor: pointer;">메시지선택</a></p>
+</div>
+</div>
+</div>
+<div class="sms-box">
+<form id="smsFormtoOrder">
+<h3>여러건은 번호마다 콤마(,) 구분</h3>
+<div class="sms-txt-form">
+<textarea class="form-control textareaByte" id="smsMessagetoOrder" name="smsMessagetoOrder" rows="12"></textarea>
+<div class="fnot_13 gray text-right">
+<small class="sms_type">SMS</small>
+<small class="byte_count">0/90bytes</small>
+</div>
+</div>
+<div class="sms_number mt10">
+<ul>
+<li class="clearfix" style="display:none;">
+<span class="name">주문 번호</span>
+<span class="phone"><input class="form-control input-sm" id="smsOrderNum" name="smsOrderNum" readonly="" type="text" value=""/></span>
+</li>
+<li class="clearfix">
+<span class="name">받는 사람</span>
+<span class="phone"><input class="form-control input-sm" id="smsReceivetoOrder" name="smsReceivetoOrder" readonly="" type="text" value=""/></span>
+</li>
+<li class="clearfix">
+<span class="name">보내는사람</span>
+<span class="phone"><input class="form-control input-sm" id="smsSendertoOrder" name="smsSendertoOrder" readonly="" type="text" value="01000000000"/></span>
+</li>
+</ul>
+</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+<div class="modal-footer">
+<div>
+<a class="btn btn-primary btn-sm event-duplicate" href="javascript:;" id="smsSendBtntoOrder">발송하기</a>
+<a class="btn btn-secondary btn-sm" data-dismiss="modal" href="javascript:;" id="closebtnOrder">닫기</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 교환/반품 사유 -->
+<div alreadyload="0" aria-hidden="true" aria-labelledby="returnMsgModal" class="modal fade" id="returnMsgModal" role="dialog" tabindex="-1">
+<div class="modal-dialog modal-md">
+<div class="modal-content">
+<form id="returnMsgForm">
+<div class="modal-header">
+<h4 class="modal-title">교환/반품 사유</h4>
+<a class="close" data-dismiss="modal" href="javascript:;" id="closebtn">
+<span class="sr-only">닫기</span>
+</a>
+</div>
+<div class="modal-body">
+<input id="returnOrderNum" name="returnOrderNum" type="hidden"/>
+<textarea class="form-control mb12" id="returnMsg" name="returnMsg" rows="8"></textarea>
+</div>
+<div class="modal-footer">
+<a class="btn btn-primary" href="javascript:;" id="modifyReturnMsgBtn">수정하기</a>
+<a class="btn btn-secondary" data-dismiss="modal" href="javascript:;" id="closebtn">닫기</a>
+</div>
+</form>
+</div>
+</div>
+</div>
+
+<div class="container-fluid window-height">
+<!-- 뱅크알람 매뉴얼 모달 inc -->
+<div alreadyload="0" aria-hidden="true" aria-labelledby="myModalLabel" class="modal fade bs-example-modal-lg" id="bankTab" role="dialog" tabindex="-1"></div>
+<!-- //뱅크알람 매뉴얼 모달 inc -->
+<!-- 모바일앱 신청하기 inc -->
+<div alreadyload="0" aria-hidden="true" aria-labelledby="appModalLabel" class="modal fade bs-example-modal-lg" id="appTab" role="dialog" tabindex="-1"></div>
+<!-- //모바일앱 신청하기 inc -->
+<div class="row">
+<div style="float: left;width: 100%;">
+<div class="main clearfix">
+
+
+<h2 class="page-header clearfix" style="position:relative">
+<div class="pull-left">요청 관리</div>
+<div style="position:absolute;right:0;top:50%;margin-top:-24px"><a class="btn btn-default btn-sm" href="javascript:;" id="btnHist" style="float:none">처리 이력 바로가기</a></div></h2>
+
+
+
+<!-- Modal 카카오톡 친구에게 알리기 -->
+
+<!-- //Modal 카카오톡 친구에게 알리기 -->
+
+<div class="fr"><div class="top-summary top-state-wrap" id="sumBar"><div class="top-statebox"><div class="counts"><span>총 요청건수</span><strong>11</strong></div><div class="counts"><span>처리 대기</span><strong>3</strong></div><div class="counts"><span>처리 완료</span><strong>6</strong></div><div class="counts"><span>처리 불가</span><strong>2</strong></div></div></div><table class="sch" id="search"><tr id="period"><th>요청 기간</th><td><span class="inp">2026-11-14</span> ~ <span class="inp">2026-12-14</span> <span class="pbtn">당일</span><span class="pbtn">3일</span><span class="pbtn">일주일</span><span class="pbtn on">1개월</span></td><td class="go" rowspan="2"><span class="bgo" id="btnSearch">검색</span></td></tr><tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:160px">요청 유형 전체</span><span class="inp sel" style="width:130px">처리 방식 전체</span><span class="inp sel" style="width:120px">전체 상태</span><span class="inp ph" style="width:300px">주문번호, 접수번호, 상품명</span></td></tr></table><div class="total" id="total">총 <b>11</b>건</div><div class="tableheadbt clearfix table-action" id="tbAct"><div class="r"><a class="btn btn-default btn-sm" id="btnExcel">엑셀 다운로드</a> <span class="inp sel" id="selSort" style="width:150px;margin:0 0 0 4px">접수일시 최신순</span><span class="inp sel" id="selSize" style="width:100px;margin:0 0 0 4px">50개씩</span></div></div><table class="ol" id="tblList"><colgroup><col width="5%"/><col width="12%"/><col width="11%"/><col width="19%"/><col width="12%"/><col width="10%"/><col width="11%"/><col width="9%"/><col width="11%"/></colgroup><thead><tr><th>번호</th><th>접수번호<br/>접수일시</th><th>주문번호</th><th>상품정보<br/>상품코드</th><th>요청유형</th><th>처리방식</th><th>요청상태</th><th>처리 주체</th><th>관리</th></tr></thead><tbody><tr id="r1"><td>11</td><td>FT-20261214-005<div class="sub">2026-12-14 14:20</div></td><td><a class="ord">20261214-00841</a></td><td class="pc"><span class="thumb"></span><div class="op_list"><strong>캐시미어 블렌드 니트 외 1건</strong><p><em class="opt">옵션</em> 컬러 : 아이보리 / 사이즈 : M</p></div><span class="gray">GD-10231</span></td><td>주문 정보 변경</td><td>요청 접수만</td><td><span class="fb wait">처리 대기</span><div class="sub">요청 접수만</div></td><td>-</td><td><div class="btn-group-vertical btn-group-sm" id="abr1"><a class="btn btn-default btn-sm" id="bDr1">상세보기</a><a class="btn btn-primary btn-sm mt3" id="bCr1">처리 완료</a><a class="btn btn-secondary btn-sm mt3" id="bUr1">처리 불가</a></div></td></tr><tr id="r2"><td>10</td><td>FT-20261214-004<div class="sub">2026-12-14 13:52</div></td><td><a class="ord">20261214-00799</a></td><td class="pc"><span class="thumb"></span><div class="op_list"><strong>울 더블 롱코트</strong><p><em class="opt">옵션</em> 컬러 : 차콜 / 사이즈 : L</p></div><span class="gray">GD-10388</span></td><td>주문 전체취소</td><td>자동 처리</td><td><span class="fb wait">처리 대기</span><div class="sub">자동 처리 한도 초과</div></td><td>-</td><td><div class="btn-group-vertical btn-group-sm" id="abr2"><a class="btn btn-default btn-sm" id="bDr2">상세보기</a><a class="btn btn-primary btn-sm mt3" id="bCr2">처리 완료</a><a class="btn btn-secondary btn-sm mt3" id="bUr2">처리 불가</a></div></td></tr><tr id="r3"><td>9</td><td>FT-20261214-003<div class="sub">2026-12-14 12:07</div></td><td><a class="ord">20261214-00612</a></td><td class="pc"><span class="thumb"></span><div class="op_list"><strong>울 양말 세트</strong><p><em class="opt">옵션</em> 컬러 : 그레이</p></div><span class="gray">GD-10074</span></td><td>주문 부분취소</td><td>자동 처리</td><td><span class="fb done">처리 완료</span></td><td>AI 자동</td><td><div class="btn-group-vertical btn-group-sm" id="abr3"><a class="btn btn-default btn-sm" id="bDr3">상세보기</a></div></td></tr><tr id="r4"><td>8</td><td>FT-20261214-002<div class="sub">2026-12-14 10:12</div></td><td><a class="ord">20261213-09122</a></td><td class="pc"><span class="thumb"></span><div class="op_list"><strong>레더 미니 크로스백</strong><p><em class="opt">옵션</em> 컬러 : 블랙</p></div><span class="gray">GD-10412</span></td><td>교환/반품 신청</td><td>요청 접수만</td><td><span class="fb wait">처리 대기</span><div class="sub">요청 접수만</div></td><td>-</td><td><div class="btn-group-vertical btn-group-sm" id="abr4"><a class="btn btn-default btn-sm" id="bDr4">상세보기</a><a class="btn btn-primary btn-sm mt3" id="bCr4">처리 완료</a><a class="btn btn-secondary btn-sm mt3" id="bUr4">처리 불가</a></div></td></tr><tr id="r5"><td>7</td><td>FT-20261214-001<div class="sub">2026-12-14 09:41</div></td><td><a class="ord">20261213-08810</a></td><td class="pc"><span class="thumb"></span><div class="op_list"><strong>린넨 와이드 팬츠</strong><p><em class="opt">옵션</em> 컬러 : 네이비 / 사이즈 : M</p></div><span class="gray">GD-10156</span></td><td>환불 계좌 입력</td><td>자동 처리</td><td><span class="fb done">처리 완료</span></td><td>AI 자동</td><td><div class="btn-group-vertical btn-group-sm" id="abr5"><a class="btn btn-default btn-sm" id="bDr5">상세보기</a></div></td></tr><tr id="r6"><td>6</td><td>FT-20261213-009<div class="sub">2026-12-13 18:11</div></td><td><a class="ord">20261212-04120</a></td><td class="pc"><span class="thumb"></span><div class="op_list"><strong>데님 자켓</strong><p><em class="opt">옵션</em> 컬러 : 인디고 / 사이즈 : L</p></div><span class="gray">GD-10097</span></td><td>현금영수증 발급</td><td>자동 처리</td><td><span class="fb done">처리 완료</span></td><td>AI 자동</td><td><div class="btn-group-vertical btn-group-sm" id="abr6"><a class="btn btn-default btn-sm" id="bDr6">상세보기</a></div></td></tr><tr id="r7"><td>5</td><td>FT-20261213-008<div class="sub">2026-12-13 15:04</div></td><td><a class="ord">20261211-02215</a></td><td class="pc"><span class="thumb"></span><div class="op_list"><strong>플리츠 롱스커트</strong><p><em class="opt">옵션</em> 컬러 : 베이지 / 사이즈 : F</p></div><span class="gray">GD-10261</span></td><td>주문 정보 변경</td><td>요청 접수만</td><td><span class="fb done">처리 완료</span></td><td>sam***</td><td><div class="btn-group-vertical btn-group-sm" id="abr7"><a class="btn btn-default btn-sm" id="bDr7">상세보기</a></div></td></tr><tr id="r8"><td>4</td><td>FT-20261213-007<div class="sub">2026-12-13 11:30</div></td><td><a class="ord">20261212-03317</a></td><td class="pc"><span class="thumb"></span><div class="op_list"><strong>모직 코트</strong><p><em class="opt">옵션</em> 컬러 : 카멜 / 사이즈 : L</p></div><span class="gray">GD-10333</span></td><td>주문 전체취소</td><td>자동 처리</td><td><span class="fb done">처리 완료</span></td><td>sam***</td><td><div class="btn-group-vertical btn-group-sm" id="abr8"><a class="btn btn-default btn-sm" id="bDr8">상세보기</a></div></td></tr><tr id="r9"><td>3</td><td>FT-20261213-006<div class="sub">2026-12-13 10:02</div></td><td><a class="ord">20261212-03001</a></td><td class="pc"><span class="thumb"></span><div class="op_list"><strong>모직 머플러</strong><p><em class="opt">옵션</em> 컬러 : 그레이</p></div><span class="gray">GD-10334</span></td><td>주문 부분취소</td><td>자동 처리</td><td><span class="fb done">처리 완료</span></td><td>AI 자동</td><td><div class="btn-group-vertical btn-group-sm" id="abr9"><a class="btn btn-default btn-sm" id="bDr9">상세보기</a></div></td></tr><tr id="r10"><td>2</td><td>FT-20261212-004<div class="sub">2026-12-12 17:45</div></td><td><a class="ord">20261212-02988</a></td><td class="pc"><span class="thumb"></span><div class="op_list"><strong>스웨이드 로퍼</strong><p><em class="opt">옵션</em> 컬러 : 브라운 / 사이즈 : 250</p></div><span class="gray">GD-10479</span></td><td>주문 전체취소</td><td>자동 처리</td><td><span class="fb fail">처리 불가</span><div class="sub">실행 실패 (이미 출고)</div></td><td>시스템</td><td><div class="btn-group-vertical btn-group-sm" id="abr10"><a class="btn btn-default btn-sm" id="bDr10">상세보기</a></div></td></tr><tr id="r11"><td>1</td><td>FT-20261212-003<div class="sub">2026-12-12 15:20</div></td><td><a class="ord">20261212-02731</a></td><td class="pc"><span class="thumb"></span><div class="op_list"><strong>주문제작 캔버스 액자</strong><p><em class="opt">옵션</em> 사이즈 : A3</p></div><span class="gray">GD-10688</span></td><td>교환/반품 신청</td><td>요청 접수만</td><td><span class="fb fail">처리 불가</span><div class="sub">판매자 거절</div></td><td>sam***</td><td><div class="btn-group-vertical btn-group-sm" id="abr11"><a class="btn btn-default btn-sm" id="bDr11">상세보기</a></div></td></tr></tbody></table><div class="pg"><span class="on">1</span></div></div></div><!-- //main -->
+</div>
+<div class="sidebar">
+<div class="menusub1"><h4 class="lnb_title">팬톡 AI</h4><ul class="nav nav-sidebar" id="lnb"><li id="lnb1"><a href="javascript:;">연동 설정</a></li><li class="active" id="lnb2"><a href="javascript:;">요청 관리<span class="fai-badge" id="lnbBadge">3</span></a></li><li id="lnb3"><a href="javascript:;">처리 이력</a></li></ul></div>
+<div class="nav nav-sidebar-2">
+<div class="sidebar-btn bttn btn-left-m sidebar-btn01">
+<a href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#" onclick="window.open('https://sample.shop.blogpay.co.kr','new','scrollbars=yes resizable=no width=400 height=700');return false" style="">MY 모바일 쇼핑몰</a>
+</div>
+<div class="sidebar-btn bttn btn-left-m sidebar-btn04">
+<input class="form-control input-sm" id="shortBuyUrl" name="shortBuyUrl" style="position:absolute; left:-9999px; top:0;" value="https://sample.shop.blogpay.co.kr"/>
+<a class="btnUrl" data-init="3" data-text="shortBuyUrl" style="cursor: pointer;">쇼핑몰 주소 복사</a>
+</div>
+<div class="sidebar-btn bttn btn-left-m sidebar-btn05">
+<input class="form-control input-sm" id="shortDeliUrl" name="shortDeliUrl" style="position:absolute; left:-9999px; top:0;" value="https://bp2.kr/sample"/>
+<a class="btnUrl" data-init="2" data-text="shortDeliUrl" id="shortShip" style="cursor: pointer;">배송조회 주소 복사</a>
+</div>
+</div>
+<div class="nav nav-sidebar-2">
+<div class="sidebar-btn bttn btn-left-m sidebar-btn03">
+<a href="https://seller.payapp.kr/p/saleInfoTax" target="_blank">
+                        페이앱 부가세 신고자료
+                    </a>
+<div class="sidebar-btn03-sub" onclick="window.open('https://seller.payapp.kr/p/saleInfoTax','new','');return false">
+<img alt="페이앱 부가세 신고자료 바로가기" src="./files/img_payapp_logo.svg"/>
+<p>관리자 &gt; 결제 현황 &gt; <span>부가세 신고자료</span></p>
+</div>
+</div>
+<div class="sidebar-btn bttn btn-left-m sidebar-btn03">
+<a href="https://docs.google.com/forms/d/e/1FAIpQLSdINPg7btYHSxpSqy3TzaFQzGhS5HUMbhx5UF4csVMr9KWfFA/viewform" target="_blank" title="새창열림">
+                        쇼핑몰 교육 신청하기
+                    </a>
+</div>
+<div class="sidebar-btn bttn btn-left-m sidebar-btn03">
+<a href="https://udidhub.oopy.io/" target="_blank" title="새창열림">
+                        판매자 성장센터
+                    </a>
+</div>
+<div class="sidebar-btn bttn btn-left-m sidebar-btn06">
+<a href="https://blogpay.co.kr/downLoad.php?download=picksell_about.pdf">
+                        마이픽셀 제안서 다운받기
+                    </a>
+</div>
+<div class="sidebar-btn bttn btn-left-m sidebar-btn07">
+<a href="https://sample.shop.blogpay.co.kr/controller/shop/qna/qna1n1?siteid=sample">
+                        문의게시판 바로가기
+                    </a>
+</div>
+</div>
+<div class="service-login-area">
+<a data-type="payapp" href="https://seller.payapp.kr/a/signIn" target="_blank" title="새창열림">
+<img alt="페이앱 로그인" src="./files/payapp_login_btn.png"/>
+</a>
+<a class="sso-login" data-type="prosell" href="javascript:;" title="새창열림">
+<img alt="프로셀 로그인" src="./files/prosell_login_btn.png"/>
+</a>
+<a class="sso-login" data-type="ucansign" href="javascript:;" title="새창열림">
+<img alt="유캔싸인 로그인" src="./files/ucansign_login_btn.png"/>
+</a>
+<a data-type="picksell" href="https://sample.shop.blogpay.co.kr/controller/information/goPickSell" target="_blank" title="새창열림">
+<img alt="픽셀 로그인" src="./files/picksell_login_btn.png"/>
+</a>
+<a data-type="linkstory" href="https://linkstory.co.kr/login" target="_blank" title="새창열림">
+<img alt="링크스토리 로그인" src="./files/linkstory_login_btn.png"/>
+</a>
+</div>
+<div class="nav nav-sidebar-1">
+<div class="customer">
+<p class="number01"><span class="d-block">블로그페이 고객센터</span>
+<strong>1800-3925</strong>
+</p>
+<p class="number02"><span class="d-block">페이앱 고객센터</span><strong>1800-3772</strong></p>
+<ul>
+<li>평일 09:00~18:00 </li>
+<li>토요일/공휴일 휴무</li>
+<li><h6 style="font-size: 9.7px;">payapphome@udid.co.kr</h6></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="btn-totop" id="toTop" style="display: none;">
+<span class="sr-only">위로가기</span>
+</div>
+
+
+
+<div class="toast-container"></div>
+<!-- 관리자 메모장 모달 -->
+<div alreadyload="1" aria-hidden="false" class="modal fade in" id="managerMemoDiv" role="dialog" tabindex="-1">
+<div class="modal-dialog modal-lg">
+<div class="modal-content">
+<div class="modal-header">
+<h4 class="modal-title">
+                    메모장
+                    <span class="fnot_12 lightgray pdl8">총 20개까지 저장 가능합니다</span>
+</h4>
+<button aria-label="Close" class="close" data-dismiss="modal" type="button">
+<span aria-hidden="true"><img alt="닫기" src="./files/btn_xbtn.png"/></span>
+</button>
+</div>
+<div class="modal-body-02 pd-none">
+<div id="managerMemoWrap">
+<div class="clearfix table-action">
+<div class="pull-left">
+<button class="btn btn-sm btn-default" id="managerMemoAllDelete" type="button">전체삭제</button>
+<button class="btn btn-sm btn-default" disabled="" id="managerMemoChkDelete" type="button">선택삭제</button>
+</div>
+</div>
+<div class="memo-list">
+<ul id="memoAllList">
+<li class="memo-list__item" id="memoNewItem">
+<div class="memo-list__txt-box">
+<!--새메모-->
+<div class="memo-list__textarea">
+<textarea class="form-control" id="newMemoContent" placeholder="여기에 메모하세요" rows="14"></textarea>
+<span class="memo-content-count" id="newMemoCnt">0/300</span>
+</div>
+</div>
+</li>
+<!--메모 기본 view-->
+</ul>
+</div>
+</div>
+</div>
+<div class="modal-footer">
+<button aria-label="Close" class="btn btn-secondary" data-dismiss="modal" type="button">닫기</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 관리자 메모장 모달 -->
+
+<form method="post" name="daosem" target="_blank">
+<input id="daosemFrom" name="from" type="hidden" value="PAYAPP"/>
+<input name="memberID" type="hidden" value="sample"/>
+<input id="daosemToken" name="token" type="hidden" value=""/>
+<input id="daosemMove" name="moveUrl" type="hidden" value=""/>
+</form>
+
+<div aria-hidden="true" aria-labelledby="commonModal" class="modal fade" id="commonModal" role="dialog" tabindex="-1">
+</div>
+<footer class="text-center small text-muted footer" id="footerArea">
+<div class="address">
+	Copyright (c) <strong>UDID</strong> Corp. All Rights Reserved. Inspired by Charlie C
+        	</div>
+</footer>
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+
+
+</div><div class="ui-datepicker ui-widget ui-widget-content ui-helper-clearfix ui-corner-all" id="ui-datepicker-div"></div><div class="modal-backdrop fade in"></div><div class="modal fade in mdl" id="mDone" style="display:block"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><button class="close" type="button"><span>×</span></button><h4 class="modal-title" id="mDoneT">처리 완료</h4></div><div class="modal-body" id="mDoneB"><div class="sec-tit">요청 정보</div><table class="kvm"><tr><th>접수번호</th><td>FT-20261214-005</td></tr><tr><th>요청유형</th><td>주문 정보 변경</td></tr><tr><th>주문번호</th><td>20261214-00841</td></tr></table><p class="mq" id="mMsg">해당 요청의 직접 처리를 완료하셨습니까?</p></div><div class="modal-footer" id="mDoneF"><button class="btn btn-default" id="mNo" type="button">취소</button> <button class="btn btn-primary" id="mYes" type="button">확인</button></div></div></div></div></body></html>

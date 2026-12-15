@@ -330,6 +330,7 @@ body.spec .topbar { position: static; gap: var(--sp-5); background: var(--surfac
 
 /* 1차 탭 — 데스크톱은 왼쪽 레일, 그 아래 폭은 상단 가로 스크롤 */
 body.spec > nav.tabs { flex: none; display: flex; overflow-x: auto; border-bottom: var(--bw) solid var(--hairline); background: var(--surface); }
+body.spec > nav.tabs > .tab-div { flex: none; align-self: stretch; width: 0; margin: var(--sp-2) var(--sp-1); border: 0; border-left: var(--bw) solid var(--hairline); }
 body.spec > nav.tabs > .tab { flex: none; display: flex; align-items: center; gap: var(--sp-2); white-space: nowrap; }
 body.spec > nav.tabs > .tab.active { color: var(--link-deep); border-bottom-color: var(--link); }
 body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
@@ -342,6 +343,7 @@ body.spec > nav.tabs > .tab .tag { margin-left: var(--sp-1); }
   /* 레일 항목: [아이콘] | 글자 — 긴 이름·태그는 글자 칸 안에서 줄바꿈(아이콘 아래로 내려가지 않음) */
   body.spec > nav.tabs > .tab { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: 0; row-gap: var(--sp-1); min-width: 0; padding: var(--sp-2) var(--sp-3); border: 0; border-left: var(--bw-focus) solid transparent; border-top-right-radius: var(--radius-sm); border-bottom-right-radius: var(--radius-sm); text-align: left; white-space: normal; }
   body.spec > nav.tabs > .tab.active { border-left-color: var(--link); background: var(--link-tint); }
+  body.spec > nav.tabs > .tab-div { flex: none; width: 100%; height: 0; margin: var(--sp-2) 0; border: 0; border-top: var(--bw) solid var(--hairline); }
   body.spec > nav.tabs > .tab > .ico { grid-column: 1; height: var(--lh-sm); margin-right: var(--sp-2); }
   body.spec > nav.tabs > .tab > .tab-label, body.spec > nav.tabs > .tab > .tag { grid-column: 2; justify-self: start; margin-left: 0; }
 }
