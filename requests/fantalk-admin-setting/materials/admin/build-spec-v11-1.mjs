@@ -202,7 +202,7 @@ const reqDet = sheet({ id: 'req-detail', tab: '요청 상세', icon: 'layout-spl
 
 // ───────── 조립: v1.1 spec 을 기반으로 ─────────
 const spec = JSON.parse(fs.readFileSync(path.join(V11, 'spec.json'), 'utf8'));
-spec.version = '1.2'; spec.date = '2026-12-14';
+spec.version = '1.1-1'; spec.date = '2026-12-14';
 spec.revisions.unshift({ version: 'v1.1-1', date: '2026-12-14', reason: '요청 처리 화면 보완', changes: '요청 관리, 처리 이력 및 요청 상세 화면 추가', author: '최수빈', reviewer: '-' });
 const adm = spec.chapters.find(c => c.id === 'ch-admin');
 adm.sheets.push(reqList, reqHist, reqDet);
