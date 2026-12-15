@@ -37,8 +37,6 @@ const csRevoked = S('a-link-revoked', AH, { 4: ['#cState', '#cRec'] });
 const stConsent = S('a-link-consent', AH, { 1: '#tbox', 2: '#ckGroup', 3: '#mCancelBtn', 4: '#mOkBtn', 5: '#mClose' });
 const stConsentOn = S('a-link-consent-on', AH, { 2: '#ckGroup', 4: '#mOkBtn' });
 const stRevoke = S('a-link-revoke', AH, { 1: '#nMsg', 2: '#mCancel', 3: '#mOk' });
-const HISTORY = T(7, { title: '연동 변경 이력', lines: ['연동·연동해제 기록을 수정할 수 없는 이력으로 노출 (관리자 아이디는 앞 3자만 노출)', '이력이 없으면 {{변경 이력이 없습니다.}} 노출'] });
-const ALLOW = (extra) => T(6, { title: 'AI 업무 설정 (읽기 전용)', lines: ['팬톡 에이전트에서 저장한 업무별 처리 방식과 자동 처리 한도를 읽기 전용으로 노출', extra].filter(Boolean) });
 
 // ───────── 사용자 전체 흐름 (모든 화면 시트 하단에 동일하게 노출) — 블로그페이 관리자 · 팬톡 에이전트 · 쇼핑몰을 넘나든다. label은 전체에서 중복 없이.
 const FULL_FLOW = [
@@ -77,42 +75,35 @@ const FULL_FLOW = [
   ] },
 ];
 
+const linkMain = (cases) => [
+  T(1, { title: '버튼 - 팬톡 대시보드', lines: ['클릭 시 팬톡 대시보드로 이동 (미연동에서는 비활성)'] }),
+  T(2, { title: '사용여부 - 미연동 / 연동완료', lines: [] }),
+  T(3, { title: '버튼 - 연동하기 / 연동해제', lines: ['클릭 시 연동 약관 동의 팝업 노출', go('팝업 → ', { sheet: 'link-main', state: 'consent', label: '팬톡 AI 연동 동의' }), '클릭 시 연동해제 확인 알림 노출', go('알림 → ', { sheet: 'link-main', state: 'revoke', label: '연동해제 알림' })] }),
+  T(4, { title: '연동약관 - 미동의 / 동의완료', lines: ['약관 버전·시각 노출'], ...(cases ? { cases } : {}) }),
+  T(5, { title: '버튼 - 설정 변경', lines: ['클릭 시 팬톡 에이전트 AI 업무 설정 노출 (미연동에서는 비활성)', go('팝업 → ', { sheet: 'ag-task', state: 'change', label: 'AI 업무 설정' })] }),
+  T(6, { title: 'AI 업무 설정 (읽기 전용)', lines: ['팬톡 에이전트 설정 정보 읽기 전용으로 노출'] }),
+  T(7, { title: '연동 변경 이력', lines: ['연동·연동해제 이력 기록'] }),
+];
+
 const linkStates = [
-  { id: 'default', label: '미연동', ...stDefault, annotations: [
-    T(1, { title: '버튼 - 팬톡 대시보드', lines: ['연동완료에서 클릭 시 팬톡 대시보드로 이동 (미연동에서는 비활성)'] }),
-    T(2, { title: '팬톡 AI 사용 여부', lines: ['연동 상태 2종 : {{미연동}} / {{연동완료}} (최초 진입 시 {{미연동}})'] }),
-    T(3, { title: '버튼 - 팬톡AI 연동하기', lines: ['클릭 시 연동 약관 동의 팝업 노출', go('팝업 → ', { sheet: 'link-main', state: 'consent', label: '팬톡 AI 연동 동의' })], opens: 'consent' }),
-    T(4, { title: '연동 약관', lines: ['동의 상태 2종 : {{미동의}} / {{동의완료}}, 약관 버전·시각 노출 (예 : v3.0 2026-12-01 11:00 동의)'],
-      cases: [{ label: '동의 전' }, { label: '연동해제 후', image: csRevoked.image, marks: csRevoked.marks.filter(m => m.n === 4) }] }),
-    T(5, { title: '버튼 - 설정 변경', lines: ['연동완료에서 클릭 시 팬톡 에이전트의 AI 업무 설정 화면 노출 (미연동에서는 비활성)', go('이동 화면 → ', { sheet: 'ag-task', state: 'change', label: 'AI 업무 설정 (설정 변경)' })] }),
-    ALLOW('미연동에서는 모든 업무가 {{사용 안함}}, 자동 처리 한도는 {{미설정}}으로 노출'),
-    HISTORY,
-  ] },
-  { id: 'done', label: '연동완료', ...stDone, marks: opens(stDone.marks, { 3: 'revoke', 4: 'terms' }), annotations: [
-    T(1, { title: '버튼 - 팬톡 대시보드', lines: ['클릭 시 팬톡 대시보드로 이동'] }),
-    T(2, { title: '팬톡 AI 사용 여부', lines: ['{{연동완료}} 상태 노출'] }),
-    T(3, { title: '버튼 - 팬톡AI 연동해제', lines: ['클릭 시 연동해제 확인 알림 노출'], opens: 'revoke' }),
-    T(4, { title: '연동 약관', lines: ['{{동의완료}}와 약관 버전·동의 시각 노출 (예 : v3.0 2026-12-14 14:20 동의)', '[약관 보기] 클릭 시 동의한 약관 팝업 노출'], opens: 'terms' }),
-    T(5, { title: '버튼 - 설정 변경', lines: ['클릭 시 팬톡 에이전트의 AI 업무 설정 화면 노출', go('이동 화면 → ', { sheet: 'ag-task', state: 'change', label: 'AI 업무 설정 (설정 변경)' })] }),
-    ALLOW(),
-    HISTORY,
-  ] },
+  { id: 'default', label: '미연동', ...stDefault, marks: stDefault.marks.map(({ opens: _o, ...m }) => m), annotations: linkMain([{ label: '미동의' }, { label: '연동해제 후', image: csRevoked.image, marks: csRevoked.marks.filter(m => m.n === 4) }]) },
+  { id: 'done', label: '연동완료', ...stDone, annotations: linkMain() },
   { id: 'consent', label: '팬톡 AI 연동 동의', ...stConsent, annotations: [
-    T(1, { title: '약관 본문', lines: ['약관 전문을 팝업 안 스크롤 영역에 노출'] }),
-    T(2, { title: '체크박스 - 동의 (필수)', lines: ['[전체 동의합니다]와 필수 3종(팬톡 AI 연동 이용약관 / 구매자 개인정보의 처리 위탁 / 구매자 개인정보의 국외 이전) 노출', '전체 동의 체크 시 3종 모두 체크'],
+    T(1, { title: '약관 본문', lines: [] }),
+    T(2, { title: '체크박스 - 동의', lines: ['전체 동의', '팬톡 AI 연동 이용약관', '구매자 개인정보의 처리 위탁', '구매자 개인정보의 국외 이전'],
       cases: [{ label: '미체크' }, { label: '전체 체크', image: stConsentOn.image, marks: stConsentOn.marks.filter(m => m.n === 2 || m.n === 4) }] }),
-    T(3, { title: '버튼 - 취소', lines: ['클릭 시 팝업 닫힘, 미연동 유지'] }),
-    T(4, { title: '버튼 - 동의하고 연동하기', lines: ['3종을 모두 체크해야 활성', '클릭 시 팝업을 닫고 팬톡 에이전트 노출', go('이동 화면 → ', { sheet: 'ag-login', state: 'default', label: '계정 연결' })] }),
-    T(5, { title: '버튼 - 닫기(×)', lines: ['클릭 시 [취소]와 동일'] }),
+    T(3, { title: '버튼 - 취소', lines: [] }),
+    T(4, { title: '버튼 - 동의하고 연동하기', lines: ['클릭 시 팝업 닫고 팬톡 에이전트 노출 (미동의시 비활성)', go('팝업 → ', { sheet: 'ag-login', state: 'default', label: '계정 연결' })] }),
+    T(5, { title: '버튼 - 닫기', lines: [] }),
   ] },
   { id: 'terms', label: '약관 보기', ...stTerms, annotations: [
-    T(1, { title: '약관 본문', lines: ['동의한 약관 전문을 팝업 안 스크롤 영역에 노출 (읽기 전용)'] }),
-    T(2, { title: '버튼 - 닫기', lines: ['클릭 시 팝업 닫힘 ([×]도 동일)'] }),
+    T(1, { title: '약관 본문', lines: [] }),
+    T(2, { title: '버튼 - 닫기', lines: [] }),
   ] },
-  { id: 'revoke', label: '연동해제 확인', ...stRevoke, group: '알림', annotations: [
+  { id: 'revoke', label: '연동해제 알림', ...stRevoke, group: '알림', annotations: [
     T(1, { title: '알림 문구', lines: [copy('팬톡 AI 연동을 해제하시겠습니까?\nAI 상담 및 주문 처리가 중단되며 약관 동의도 철회됩니다.')] }),
-    T(2, { title: '버튼 - 취소', lines: ['클릭 시 알림 닫힘, 연동완료 유지'] }),
-    T(3, { title: '버튼 - 확인', lines: ['클릭 시 연동을 해제하고 {{미연동}} · {{미동의}}로 전환', '연동 변경 이력에 {{연동해제}} 기록', go('전환 화면 → ', { sheet: 'link-main', state: 'default', n: 4, case: '4:1', label: '연동해제 후' })] }),
+    T(2, { title: '버튼 - 취소', lines: [] }),
+    T(3, { title: '버튼 - 확인', lines: ['클릭 시 연동을 해제하고 {{미연동}} · {{미동의}}로 전환', '연동 변경 이력에 {{연동해제}} 기록', go('화면 → ', { sheet: 'link-main', state: 'default', n: 4, case: '4:1', label: '연동해제 후' })] }),
   ] },
 ];
 
