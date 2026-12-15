@@ -309,8 +309,9 @@ function cmdIndex() {
       ...[...groups].map(([g, arr]) => `<details class="refgroup"><summary>${esc(g)} <span class="count">${arr.length}</span></summary>${ul(arr)}</details>`)].filter(Boolean).join('');
     const noteCell = [r.note ? `<div>${esc(r.note)}</div>` : '', refList].filter(Boolean).join('');
 
-    const q = esc([r.title, r.content, r.issue, r.requestedAt, r.project].join(' ')).toLowerCase();
+    const q = esc([r.no, r.title, r.content, r.issue, r.requestedAt, r.project].join(' ')).toLowerCase();
     return `<tr data-status="${esc(r.status)}" data-project="${esc(r.project || '')}" data-q="${q}">
+  <td class="nowrap">${esc(r.no ?? '-')}</td>
   <td class="nowrap">${esc(r.requestedAt || '-')}</td>
   <td class="nowrap">${esc(r.issue || '-')}</td>
   <td>${projectTag(r.project)}</td>
@@ -323,9 +324,9 @@ function cmdIndex() {
   <td><div class="vbtns vbtns-extract">${extractBtn}${more}</div></td></tr>`;
   });
   const table = `<div class="table-wrap"><table class="index-table">
-<colgroup><col class="w-sm"><col class="w-xs"><col class="w-md"><col class="w-xs"><col class="w-md"><col class="w-fluid"><col class="w-xs"><col class="w-md"><col class="w-lg"><col class="w-md"></colgroup>
-<thead><tr><th>요청일</th><th>이슈 번호</th><th>프로젝트</th><th>진행상태</th><th>제목</th><th>내용</th><th>플로우</th><th>기획서</th><th>비고</th><th>기획 추출</th></tr></thead>
-<tbody>${rows.join('\n') || '<tr><td colspan="10" class="mute">등록된 요청 건이 없습니다.</td></tr>'}<tr class="empty-row" hidden><td colspan="10" class="mute">조건에 맞는 요청이 없습니다.</td></tr></tbody></table></div>`;
+<colgroup><col class="w-xs"><col class="w-sm"><col class="w-xs"><col class="w-md"><col class="w-xs"><col class="w-md"><col class="w-fluid"><col class="w-xs"><col class="w-md"><col class="w-lg"><col class="w-md"></colgroup>
+<thead><tr><th>번호</th><th>요청일</th><th>이슈 번호</th><th>프로젝트</th><th>진행상태</th><th>제목</th><th>내용</th><th>플로우</th><th>기획서</th><th>비고</th><th>기획 추출</th></tr></thead>
+<tbody>${rows.join('\n') || '<tr><td colspan="11" class="mute">등록된 요청 건이 없습니다.</td></tr>'}<tr class="empty-row" hidden><td colspan="11" class="mute">조건에 맞는 요청이 없습니다.</td></tr></tbody></table></div>`;
 
   // 필터: 진행상태·프로젝트(선택형) + 키워드 검색(제목·내용·이슈 번호·요청일)
   const chips = (group, names) => `<div class="chips"><button type="button" class="fchip active" data-group="${group}" data-value="" aria-pressed="true">전체</button>`
@@ -333,7 +334,7 @@ function cmdIndex() {
   const filters = `<div class="filters">
   <div class="filter-row"><span class="filter-label">진행상태</span>${chips('status', statusNames)}</div>
   <div class="filter-row"><span class="filter-label">프로젝트</span>${chips('project', (site.projectTags || []).map((t) => t.name))}</div>
-  <div class="filter-row"><span class="filter-label">검색</span><div class="chips search-wrap"><input class="search" type="search" placeholder="제목·내용·이슈 번호 검색" autocomplete="off"><span class="mute result-count"></span></div></div>
+  <div class="filter-row"><span class="filter-label">검색</span><div class="chips search-wrap"><input class="search" type="search" placeholder="번호·제목·내용·이슈 번호 검색" autocomplete="off"><span class="mute result-count"></span></div></div>
 </div>`;
 
   // ── 정기배포 탭: 시트 한 행 구조에 맞춰 옆으로 늘어놓지 않고, 관련 이슈·기획서·비고는 한 칸 안에 세로 목록으로 쌓는다.
@@ -382,12 +383,12 @@ function cmdIndex() {
     });
     const rfilters = `<div class="filters">
   <div class="filter-row"><span class="filter-label">진행상태</span>${chips('status', relStatuses.map((x) => x.name))}</div>
-  <div class="filter-row"><span class="filter-label">검색</span><div class="chips search-wrap"><input class="search" type="search" placeholder="제목·내용·이슈 번호 검색" autocomplete="off"><span class="mute result-count"></span></div></div>
+  <div class="filter-row"><span class="filter-label">검색</span><div class="chips search-wrap"><input class="search" type="search" placeholder="번호·제목·내용·이슈 번호 검색" autocomplete="off"><span class="mute result-count"></span></div></div>
 </div>`;
     const rtable = `<div class="table-wrap"><table class="index-table release-table">
 <colgroup><col class="w-xs"><col class="w-xs"><col class="w-md"><col class="w-fluid"><col class="w-xs"><col class="w-md"><col class="w-md"><col class="w-fluid"><col class="w-lg"></colgroup>
 <thead><tr><th>이슈 번호</th><th>진행상태</th><th>제목</th><th>내용</th><th>플로우</th><th>기획서</th><th>QA</th><th>관련 이슈</th><th>비고</th></tr></thead>
-<tbody>${rrows.join('\n') || '<tr><td colspan="9" class="mute">등록된 배포 건이 없습니다.</td></tr>'}<tr class="empty-row" hidden><td colspan="9" class="mute">조건에 맞는 건이 없습니다.</td></tr></tbody></table></div>`;
+<tbody>${rrows.join('\n') || '<tr><td colspan="10" class="mute">등록된 배포 건이 없습니다.</td></tr>'}<tr class="empty-row" hidden><td colspan="10" class="mute">조건에 맞는 건이 없습니다.</td></tr></tbody></table></div>`;
     return rfilters + rtable;
   }
 

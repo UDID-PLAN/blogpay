@@ -245,7 +245,7 @@ details > summary { cursor: pointer; margin-top: var(--sp-2); color: var(--body)
      fluid  : 내용 (최소 240)
    현재 열 구성: sm 요청일 · xs 이슈 번호 · md 프로젝트 · xs 진행상태 · md 제목 · fluid 내용 · xs 플로우 · md 기획서 · lg 비고
    표 최소 폭 = 토큰 합계. 화면이 이보다 좁으면(태블릿·모바일) 줄바꿈 대신 가로 스크롤이 생긴다. */
-.index-table { table-layout: fixed; --table-min: calc(var(--col-sm) + var(--col-xs) * 3 + var(--col-md) * 4 + var(--col-lg) + var(--col-fluid-min)); }
+.index-table { table-layout: fixed; --table-min: calc(var(--col-sm) + var(--col-xs) * 4 + var(--col-md) * 4 + var(--col-lg) + var(--col-fluid-min)); }
 .index-table col.w-xs { width: var(--col-xs); }
 .index-table col.w-sm { width: var(--col-sm); }
 .index-table col.w-md { width: var(--col-md); }
@@ -607,11 +607,11 @@ a.link-btn { text-decoration: none; color: inherit; }
 <section class="rel-panel" id="panel-all" data-panel="all" role="tabpanel" aria-labelledby="tab-all"><div class="filters">
   <div class="filter-row"><span class="filter-label">진행상태</span><div class="chips"><button type="button" class="fchip active" data-group="status" data-value="" aria-pressed="true">전체</button><button type="button" class="fchip" data-group="status" data-value="대기" aria-pressed="false">대기</button><button type="button" class="fchip" data-group="status" data-value="보류" aria-pressed="false">보류</button><button type="button" class="fchip" data-group="status" data-value="기획진행" aria-pressed="false">기획진행</button><button type="button" class="fchip" data-group="status" data-value="기획완료" aria-pressed="false">기획완료</button><button type="button" class="fchip" data-group="status" data-value="개발진행" aria-pressed="false">개발진행</button><button type="button" class="fchip" data-group="status" data-value="개발완료" aria-pressed="false">개발완료</button></div></div>
   <div class="filter-row"><span class="filter-label">프로젝트</span><div class="chips"><button type="button" class="fchip active" data-group="project" data-value="" aria-pressed="true">전체</button><button type="button" class="fchip" data-group="project" data-value="기능 업데이트" aria-pressed="false">기능 업데이트</button><button type="button" class="fchip" data-group="project" data-value="이슈사항" aria-pressed="false">이슈사항</button><button type="button" class="fchip" data-group="project" data-value="1본부 개발" aria-pressed="false">1본부 개발</button><button type="button" class="fchip" data-group="project" data-value="기획팀 업무 관리" aria-pressed="false">기획팀 업무 관리</button></div></div>
-  <div class="filter-row"><span class="filter-label">검색</span><div class="chips search-wrap"><input class="search" type="search" placeholder="제목·내용·이슈 번호 검색" autocomplete="off"><span class="mute result-count"></span></div></div>
+  <div class="filter-row"><span class="filter-label">검색</span><div class="chips search-wrap"><input class="search" type="search" placeholder="번호·제목·내용·이슈 번호 검색" autocomplete="off"><span class="mute result-count"></span></div></div>
 </div><div class="table-wrap"><table class="index-table">
-<colgroup><col class="w-sm"><col class="w-xs"><col class="w-md"><col class="w-xs"><col class="w-md"><col class="w-fluid"><col class="w-xs"><col class="w-md"><col class="w-lg"><col class="w-md"></colgroup>
-<thead><tr><th>요청일</th><th>이슈 번호</th><th>프로젝트</th><th>진행상태</th><th>제목</th><th>내용</th><th>플로우</th><th>기획서</th><th>비고</th><th>기획 추출</th></tr></thead>
-<tbody><tr data-status="기획진행" data-project="기획팀 업무 관리" data-q="[팬톡] 블로그페이 관리자 팬톡 ai 연동 설정 화면 기획 [ 배경 ]
+<colgroup><col class="w-xs"><col class="w-sm"><col class="w-xs"><col class="w-md"><col class="w-xs"><col class="w-md"><col class="w-fluid"><col class="w-xs"><col class="w-md"><col class="w-lg"><col class="w-md"></colgroup>
+<thead><tr><th>번호</th><th>요청일</th><th>이슈 번호</th><th>프로젝트</th><th>진행상태</th><th>제목</th><th>내용</th><th>플로우</th><th>기획서</th><th>비고</th><th>기획 추출</th></tr></thead>
+<tbody><tr data-status="기획진행" data-project="기획팀 업무 관리" data-q="7 [팬톡] 블로그페이 관리자 팬톡 ai 연동 설정 화면 기획 [ 배경 ]
 - 팬톡 ai 채팅 상담 연동 rest api 개발 건(이슈 2270)에서 팬톡이 블로그페이 관리자 화면 시안(연동 설정·동의)을 제안함
 - 대표님 지시(12/08): 팬톡 제안에 의존하지 않고 블로그페이에서 판매자용 관리자 설정 화면을 기획
 
@@ -629,6 +629,7 @@ a.link-btn { text-decoration: none; color: inherit; }
 
 * 대리님 지난번 팬톡 미팅때 사장님이 그리라했던 화면기획서 (에이전트쪽포함) 본부장님이 기획팀에서 진행해달라고 하시네요 내용 기억하시죠?
 * 지난번에 에이전트가 포함된 사용동의가 완료되는 부분까지 해주세요 - 2026.12.08 기획팀 업무 관리">
+  <td class="nowrap">7</td>
   <td class="nowrap">2026.12.08</td>
   <td class="nowrap">-</td>
   <td><span class="tag tone-cyan">기획팀 업무 관리</span></td>
@@ -656,9 +657,10 @@ a.link-btn { text-decoration: none; color: inherit; }
   <td><div class="vbtns"><a class="btn primary" href="requests/fantalk-admin-setting/v1.2/fantalk-admin-setting_v1.2.html" target="_blank" rel="noopener noreferrer" title="2026-12-14 · 블로그페이 관리자 팬톡 AI 요청 관리·처리 이력·요청 상세 (승인·반려·직접 처리 모달 및 상태 포함)">v1.2</a><a class="btn" href="requests/fantalk-admin-setting/v1.1/fantalk-admin-setting_v1.1.html" target="_blank" rel="noopener noreferrer" title="2026-12-14 · 블로그페이 관리자 팬톡 AI 연동 및 동의 설정(미연동·연동 완료·약관 보기·동의 철회), 팬톡 에이전트 6개 화면">v1.1</a><a class="btn" href="requests/fantalk-admin-setting/v1.0/fantalk-admin-setting_v1.0.html" target="_blank" rel="noopener noreferrer" title="2026-12-09 · 팬톡AI상담 연동설정(미연동·연동완료, 이용약관 동의, 연동 해제 알림), 요청처리, 블로그페이 팬톡 연동, 쇼핑몰 챗봇(개인정보 동의·본인 확인)">v1.0</a></div></td>
   <td><ul class="reflist"><li><a href="https://flow.team/l/Qo1pG" target="_blank" rel="noopener noreferrer">[팬톡] Rest API 개발</a></li><li><a href="requests/fantalk-rest-api/v1.0/fantalk-rest-api_v1.0.html" target="_blank" rel="noopener noreferrer">팬톡 AI 연동 약관 고지 v1.0</a></li><li><a href="requests/fantalk-admin-setting/materials/blogpay-fantalk-ai.html" target="_blank" rel="noopener noreferrer">팬톡 AI 대메뉴·3차수 처리 화면명세서</a></li><li><a href="https://udid-plan.github.io/udid/requests/fantalk-menu-restructure/v1.0/fantalk-menu-restructure_v1.0.html" target="_blank" rel="noopener noreferrer">팬톡 메뉴 구조 개편안 v1.0</a></li></ul></td>
   <td><div class="vbtns vbtns-extract"><a class="btn" href="requests/fantalk-admin-setting/v1.2/fantalk-admin-setting_v1.2.html" download="fantalk-admin-setting_v1.2.html" data-extract title="v1.2 기획서를 HTML 파일로 내려받습니다 (스타일·이미지 내장)">기획 추출</a><details class="more"><summary class="btn">과거 버전</summary><ul class="more-list"><li><a href="requests/fantalk-admin-setting/v1.1/fantalk-admin-setting_v1.1.html" download="fantalk-admin-setting_v1.1.html" data-extract>v1.1</a></li><li><a href="requests/fantalk-admin-setting/v1.0/fantalk-admin-setting_v1.0.html" download="fantalk-admin-setting_v1.0.html" data-extract>v1.0</a></li></ul></details></div></td></tr>
-<tr data-status="기획진행" data-project="1본부 개발" data-q="[팬톡] rest api 개발 팬톡 ai 채팅 상담 서비스 대응 rest api 개발
+<tr data-status="기획진행" data-project="1본부 개발" data-q="6 [팬톡] rest api 개발 팬톡 ai 채팅 상담 서비스 대응 rest api 개발
  
 팬톡 api 요청서 : (링크) 2270 2026.12.04 1본부 개발">
+  <td class="nowrap">6</td>
   <td class="nowrap">2026.12.04</td>
   <td class="nowrap">2270</td>
   <td><span class="tag tone-violet">1본부 개발</span></td>
@@ -671,7 +673,7 @@ a.link-btn { text-decoration: none; color: inherit; }
   <td><div class="vbtns"><a class="btn primary" href="requests/fantalk-rest-api/v1.1/fantalk-rest-api_v1.1.html" target="_blank" rel="noopener noreferrer" title="2026-12-09 · 팬톡 AI 연동 약관 고지">v1.1</a><a class="btn" href="requests/fantalk-rest-api/v1.0/fantalk-rest-api_v1.0.html" target="_blank" rel="noopener noreferrer" title="2026-12-07 · 팬톡 AI 연동 약관 고지">v1.0</a></div></td>
   <td><details class="refgroup"><summary>요청·가이드 <span class="count">2</span></summary><ul class="reflist"><li><a href="https://docs.google.com/document/d/1kyKOQE_0Q7yn1X0yENSt4rx-aUSGYqNNLh0oAD25Vog/edit?usp=sharing" target="_blank" rel="noopener noreferrer">CS API 요청서</a></li><li><a href="https://docs.google.com/document/d/1TU15anQZnxseBaJHMj8QOWfSS8GMWV8L/edit?usp=drive_link&amp;ouid=107355833966066135700&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">API 연동 가이드</a></li></ul></details><details class="refgroup"><summary>기획 자료 <span class="count">3</span></summary><ul class="reflist"><li><a href="https://drive.google.com/file/d/1XtshcJI_lk4NsL4IOntOfk4AVBoLhsmn/view?usp=drive_link" target="_blank" rel="noopener noreferrer">에이전트 설정 화면정의서</a></li><li><a href="https://drive.google.com/file/d/1642N-cCuF-hAmrwcrz6LSlg35AEckD44/view?usp=drive_link" target="_blank" rel="noopener noreferrer">AI 연동 동의·에이전트 설정 기획서</a></li><li><a href="requests/fantalk-rest-api/materials/ai_v1_3.html" target="_blank" rel="noopener noreferrer">AI 연동·약관 검토안</a></li></ul></details><details class="refgroup"><summary>API 명세·Postman <span class="count">7</span></summary><ul class="reflist"><li><a href="https://drive.google.com/file/d/1rtm1k6SxdfQpIQJceWyF_1WU6-RlMayI/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">1차 API 명세서</a></li><li><a href="https://drive.google.com/file/d/14KpVYzrWsXTjsp4sTS027Olw2Ztlj_5t/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">2차 API 명세서</a></li><li><a href="https://drive.google.com/file/d/1ZQ1dKjbxxgHry0Fr_z3f9-ugrmUHzdDk/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">3차 API 명세서</a></li><li><a href="https://drive.google.com/file/d/1DHkqfw_b8VFwrJHKrK9kW4zGrCT1MJRi/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Postman 1차</a></li><li><a href="https://drive.google.com/file/d/1CuR1BUm7L-fuo0pp_3LfYpTjd65ZETj6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Postman 2차</a></li><li><a href="https://drive.google.com/file/d/105N834Lbmp3LMpm5UpgM-qs2ZEoDvWyR/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Postman 3차</a></li><li><a href="https://drive.google.com/file/d/1kIoZnV1BjtVZkI0597DUmRqdtE1eG_mp/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">Postman 환경</a></li></ul></details><details class="refgroup"><summary>방침·약관 <span class="count">6</span></summary><ul class="reflist"><li><a href="https://drive.google.com/file/d/1eF3p3R70Y3mua2jM-D4PnWxobiltzVqT/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">라이트페이 방침 (수집항목)</a></li><li><a href="https://drive.google.com/file/d/1baF--yhHv_YDOLsu2Pi-7ygiSdTCqIK6/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">라이트페이 방침 (위탁)</a></li><li><a href="https://drive.google.com/file/d/1daaDF4fMyS695n_L8GdzTtEct3qUOWCO/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">라이트페이 방침 (국외 이전)</a></li><li><a href="https://verish.me/member/privacy.html" target="_blank" rel="noopener noreferrer">verish 방침</a></li><li><a href="https://fantalk.im/terms" target="_blank" rel="noopener noreferrer">팬톡 이용약관</a></li><li><a href="https://fantalk.im/privacy" target="_blank" rel="noopener noreferrer">팬톡 방침</a></li></ul></details></td>
   <td><div class="vbtns vbtns-extract"><a class="btn" href="requests/fantalk-rest-api/v1.1/fantalk-rest-api_v1.1.html" download="fantalk-rest-api_v1.1.html" data-extract title="v1.1 기획서를 HTML 파일로 내려받습니다 (스타일·이미지 내장)">기획 추출</a><details class="more"><summary class="btn">과거 버전</summary><ul class="more-list"><li><a href="requests/fantalk-rest-api/v1.0/fantalk-rest-api_v1.0.html" download="fantalk-rest-api_v1.0.html" data-extract>v1.0</a></li></ul></details></div></td></tr>
-<tr data-status="기획진행" data-project="기능 업데이트" data-q="선물하기 기능 구매자가 상품을 직접 받는 게 아니라, 상대방에게 선물로 보내는 구매 방식
+<tr data-status="보류" data-project="기능 업데이트" data-q="5 선물하기 기능 구매자가 상품을 직접 받는 게 아니라, 상대방에게 선물로 보내는 구매 방식
 
 핵심 포인트만 말하면:
 - 일반 구매: 내가 사고 내가 받음
@@ -684,10 +686,11 @@ a.link-btn { text-decoration: none; color: inherit; }
 - 주의점: 미수락 시 자동취소, 옵션 변경, 품절 처리 기준을 명확히 해야 함
  
 선물하기는 상품 구매를 “내가 쓰는 쇼핑”에서 “상대에게 보내는 쇼핑”으로 확장하는 기능 - 2026.11.30 기능 업데이트">
+  <td class="nowrap">5</td>
   <td class="nowrap">2026.11.30</td>
   <td class="nowrap">-</td>
   <td><span class="tag tone-blue">기능 업데이트</span></td>
-  <td><span class="tag tone-blue">기획진행</span></td>
+  <td><span class="tag tone-gray">보류</span></td>
   <td><strong>선물하기 기능</strong></td>
   <td class="col-content"><details class="cell-content"><summary><span class="ell">구매자가 상품을 직접 받는 게 아니라, 상대방에게 선물로 보내는 구매 방식 / 핵심 포인트만 말하면: / - 일반 구매: 내가 사고 내가 받음 / - 선물하기: 내가 결제하고 상대방이 받음 / - 방식: 받는 사람에게 카카오톡/SMS/링크로 선물 수락 페이지 전달 / - 받는 사람 역할: 배송지 입력, 옵션 선택, 수락/거절 가능 / - 목적: 생일, 기념일, 감사 선물처럼 구매 전환을 쉽게 만듦 / - 강점: 상대방 주소를 몰라도 선물 가능해서 구매 장벽이 낮음 / - 중요한 요소: 선물 메시지, 배송지 입력, 유효기간, 취소/환불 정책 / - 주의점: 미수락 시 자동취소, 옵션 변경, 품절 처리 기준을 명확히 해야 함 / 선물하기는 상품 구매를 “내가 쓰는 쇼핑”에서 “상대에게 보내는 쇼핑”으로 확장하는 기능</span></summary><div>구매자가 상품을 직접 받는 게 아니라, 상대방에게 선물로 보내는 구매 방식
 
@@ -706,13 +709,14 @@ a.link-btn { text-decoration: none; color: inherit; }
   <td><div class="vbtns"><a class="btn primary" href="requests/gift-feature/v1.0/gift-feature_v1.0.html" target="_blank" rel="noopener noreferrer" title="2026-12-02 · 최초 작성">v1.0</a></div></td>
   <td><span class="mute">-</span></td>
   <td><div class="vbtns vbtns-extract"><a class="btn" href="requests/gift-feature/v1.0/gift-feature_v1.0.html" download="gift-feature_v1.0.html" data-extract title="v1.0 기획서를 HTML 파일로 내려받습니다 (스타일·이미지 내장)">기획 추출</a></div></td></tr>
-<tr data-status="기획완료" data-project="기능 업데이트" data-q="신규 가입 시 pro 온보딩 기획 as is : 신규 가입 시 basic으로 연결되어 basic 서비스 온보딩 진행 
+<tr data-status="기획완료" data-project="기능 업데이트" data-q="3 신규 가입 시 pro 온보딩 기획 as is : 신규 가입 시 basic으로 연결되어 basic 서비스 온보딩 진행 
 to be : 신규 가입 시 pro로 연결되어 pro 서비스 온보딩 진행 
 → 추후 논의 후 basic 버전 클로징 예정 
 
 ===
 
 블로그페이 가입하고 처음 판매자 관리자 페이지 들어오면 베이직으로 접속이 되고 온보딩이 나오고 있는데 이 부분을 처음 판매자 관리자 페이지 들어오면 프로 페이지로 들어오게하고 온보딩이 나오면 될거 같아요 프로, 베이직 두개 버전으로 나뉘어져있어서 하나로 통합하기위함이에요 - 2026.11.25 기능 업데이트">
+  <td class="nowrap">3</td>
   <td class="nowrap">2026.11.25</td>
   <td class="nowrap">-</td>
   <td><span class="tag tone-blue">기능 업데이트</span></td>
@@ -729,7 +733,7 @@ TO BE : 신규 가입 시 PRO로 연결되어 PRO 서비스 온보딩 진행
   <td><div class="vbtns"><a class="btn primary" href="requests/pro-onboarding/v1.1/pro-onboarding_v1.1.html" target="_blank" rel="noopener noreferrer" title="2026-11-26 · 듀얼모드 소개 삭제">v1.1</a><a class="btn" href="requests/pro-onboarding/v1.0/pro-onboarding_v1.0.html" target="_blank" rel="noopener noreferrer" title="2026-11-26 · 최초 작성">v1.0</a></div></td>
   <td><span class="mute">-</span></td>
   <td><div class="vbtns vbtns-extract"><a class="btn" href="requests/pro-onboarding/v1.1/pro-onboarding_v1.1.html" download="pro-onboarding_v1.1.html" data-extract title="v1.1 기획서를 HTML 파일로 내려받습니다 (스타일·이미지 내장)">기획 추출</a><details class="more"><summary class="btn">과거 버전</summary><ul class="more-list"><li><a href="requests/pro-onboarding/v1.0/pro-onboarding_v1.0.html" download="pro-onboarding_v1.0.html" data-extract>v1.0</a></li></ul></details></div></td></tr>
-<tr data-status="기획완료" data-project="기능 업데이트" data-q="meta 로 상품 연동 개발의 건 [ 니즈 배경 ] 
+<tr data-status="기획완료" data-project="기능 업데이트" data-q="4 meta 로 상품 연동 개발의 건 [ 니즈 배경 ] 
  - 팬톡으로 아래와 같이 문의 옴.
 
 ===
@@ -762,6 +766,7 @@ TO BE : 신규 가입 시 PRO로 연결되어 PRO 서비스 온보딩 진행
 (이미지)
 
 - 개발 외 meta 연동으로 환경 설정 등 기획도 필요할것으로 판단됨. - 2026.11.23 기능 업데이트">
+  <td class="nowrap">4</td>
   <td class="nowrap">2026.11.23</td>
   <td class="nowrap">-</td>
   <td><span class="tag tone-blue">기능 업데이트</span></td>
@@ -804,13 +809,14 @@ TO BE : 신규 가입 시 PRO로 연결되어 PRO 서비스 온보딩 진행
   <td><div class="vbtns"><a class="btn primary" href="requests/meta-product-sync/v1.0/meta-product-sync_v1.0.html" target="_blank" rel="noopener noreferrer" title="2026-11-24 · 최초 작성">v1.0</a></div></td>
   <td><ul class="reflist"><li><a href="https://drive.google.com/file/d/1PpuvRX48PY3n_4-VfdTz_qphDA3hAMch/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">검토 결과 이미지</a></li></ul></td>
   <td><div class="vbtns vbtns-extract"><a class="btn" href="requests/meta-product-sync/v1.0/meta-product-sync_v1.0.html" download="meta-product-sync_v1.0.html" data-extract title="v1.0 기획서를 HTML 파일로 내려받습니다 (스타일·이미지 내장)">기획 추출</a></div></td></tr>
-<tr data-status="기획완료" data-project="기능 업데이트" data-q="카카오싱크 연동 개발 요청 카카오싱크 연동 개발 요청 드립니다.
+<tr data-status="기획완료" data-project="기능 업데이트" data-q="2 카카오싱크 연동 개발 요청 카카오싱크 연동 개발 요청 드립니다.
 
 카카오싱크 개발가이드
 https://developers.kakao.com/docs/latest/ko/kakaosync/common
 
 카카오싱크 개발자 문의 게시판
 https://devtalk.kakao.com/c/kakao-sync/115 - 2026.11.20 기능 업데이트">
+  <td class="nowrap">2</td>
   <td class="nowrap">2026.11.20</td>
   <td class="nowrap">-</td>
   <td><span class="tag tone-blue">기능 업데이트</span></td>
@@ -827,7 +833,7 @@ https://devtalk.kakao.com/c/kakao-sync/115 - 2026.11.20 기능 업데이트">
   <td><div class="vbtns"><a class="btn primary" href="requests/kakao-sync/v1.1/kakao-sync_v1.1.html" target="_blank" rel="noopener noreferrer" title="2026-11-20 · 쇼핑몰 간편가입 화면 추가, 화면정의서 레이아웃 개편">v1.1</a><a class="btn" href="requests/kakao-sync/v1.0/kakao-sync_v1.0.html" target="_blank" rel="noopener noreferrer" title="2026-11-20 · 최초 작성">v1.0</a></div></td>
   <td><ul class="reflist"><li><a href="https://developers.kakao.com/docs/ko/kakaologin/common" target="_blank" rel="noopener noreferrer">카카오 로그인 가이드</a></li><li><a href="https://kakaobusiness.gitbook.io/main/tool/kakaosync/phase-in#id-1" target="_blank" rel="noopener noreferrer">카카오싱크 도입 가이드</a></li></ul></td>
   <td><div class="vbtns vbtns-extract"><a class="btn" href="requests/kakao-sync/v1.1/kakao-sync_v1.1.html" download="kakao-sync_v1.1.html" data-extract title="v1.1 기획서를 HTML 파일로 내려받습니다 (스타일·이미지 내장)">기획 추출</a><details class="more"><summary class="btn">과거 버전</summary><ul class="more-list"><li><a href="requests/kakao-sync/v1.0/kakao-sync_v1.0.html" download="kakao-sync_v1.0.html" data-extract>v1.0</a></li></ul></details></div></td></tr>
-<tr data-status="보류" data-project="기능 업데이트" data-q="네이버 스마트 스토어 연동 서비스 분석 1. 작업명
+<tr data-status="보류" data-project="기능 업데이트" data-q="1 네이버 스마트 스토어 연동 서비스 분석 1. 작업명
 네이버 스마트 스토어 연동 서비스 분석
 
 2. 작업내용
@@ -838,6 +844,7 @@ https://devtalk.kakao.com/c/kakao-sync/115 - 2026.11.20 기능 업데이트">
 ===
 
 이거 다시 알아보고 블로그페이에서 어떻게 써야하는지 체크해보고 기획서를 블로그페이에 맞게 한번 만들어봐요 - 2026.11.03 기능 업데이트">
+  <td class="nowrap">1</td>
   <td class="nowrap">2026.11.03</td>
   <td class="nowrap">-</td>
   <td><span class="tag tone-blue">기능 업데이트</span></td>
@@ -857,10 +864,10 @@ https://devtalk.kakao.com/c/kakao-sync/115 - 2026.11.20 기능 업데이트">
   <td class="nowrap"><a href="https://flow.team/l/QLo76" target="_blank" rel="noopener noreferrer">플로우</a></td>
   <td><div class="vbtns"><a class="btn primary" href="requests/smartstore-integration/vSample/smartstore-integration_vSample.html" target="_blank" rel="noopener noreferrer" title="2026-11-19 · 화면정의서 템플릿 샘플">vSample</a><a class="btn" href="https://drive.google.com/file/d/1idyfI_jUp8LT7Pi0sNi7Jd-pe5vF7RXj/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" title="2026-11-19 · 주문관리 제외, 재고·템플릿 삭제, 배송비 매칭 신설">v1.1</a><a class="btn" href="https://drive.google.com/file/d/1u-8wMBgc82k0zaqv7KqmyAv56T0seNFR/view?usp=drivesdk" target="_blank" rel="noopener noreferrer" title="2026-11-16 · 최초 작성">v1.0</a></div></td>
   <td><ul class="reflist"><li><a href="https://docs.google.com/presentation/d/1y0gYoWjSCApLbNffp-bFZvm2qP3aNC5o/edit?usp=drive_link&amp;ouid=107355833966066135700&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">자료조사</a></li><li><a href="https://docs.google.com/spreadsheets/d/1o0Dy55emC7KasMEDpt5TespjSIzzQgTyCjCYUeDsPJI/edit?usp=drivesdk&amp;ouid=111238274888123773065" target="_blank" rel="noopener noreferrer">상품 API 정리</a></li><li><a href="https://docs.google.com/spreadsheets/d/10w2IR9UbVSn9n004jyQyybupC-c3pDnaTX691Sg6eGw/edit?usp=drivesdk&amp;ouid=111238274888123773065" target="_blank" rel="noopener noreferrer">주문 API 정리</a></li></ul></td>
-  <td><div class="vbtns vbtns-extract"><a class="btn" href="requests/smartstore-integration/vSample/smartstore-integration_vSample.html" download="smartstore-integration_vSample.html" data-extract title="vSample 기획서를 HTML 파일로 내려받습니다 (스타일·이미지 내장)">기획 추출</a><details class="more"><summary class="btn">과거 버전</summary><ul class="more-list"><li><a href="https://drive.google.com/file/d/1idyfI_jUp8LT7Pi0sNi7Jd-pe5vF7RXj/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">v1.1</a></li><li><a href="https://drive.google.com/file/d/1u-8wMBgc82k0zaqv7KqmyAv56T0seNFR/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">v1.0</a></li></ul></details></div></td></tr><tr class="empty-row" hidden><td colspan="10" class="mute">조건에 맞는 요청이 없습니다.</td></tr></tbody></table></div></section>
+  <td><div class="vbtns vbtns-extract"><a class="btn" href="requests/smartstore-integration/vSample/smartstore-integration_vSample.html" download="smartstore-integration_vSample.html" data-extract title="vSample 기획서를 HTML 파일로 내려받습니다 (스타일·이미지 내장)">기획 추출</a><details class="more"><summary class="btn">과거 버전</summary><ul class="more-list"><li><a href="https://drive.google.com/file/d/1idyfI_jUp8LT7Pi0sNi7Jd-pe5vF7RXj/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">v1.1</a></li><li><a href="https://drive.google.com/file/d/1u-8wMBgc82k0zaqv7KqmyAv56T0seNFR/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">v1.0</a></li></ul></details></div></td></tr><tr class="empty-row" hidden><td colspan="11" class="mute">조건에 맞는 요청이 없습니다.</td></tr></tbody></table></div></section>
 <section class="rel-panel" id="panel-release-2701" data-panel="release-2701" role="tabpanel" aria-labelledby="tab-release-2701" hidden><div class="filters">
   <div class="filter-row"><span class="filter-label">진행상태</span><div class="chips"><button type="button" class="fchip active" data-group="status" data-value="" aria-pressed="true">전체</button><button type="button" class="fchip" data-group="status" data-value="요청" aria-pressed="false">요청</button><button type="button" class="fchip" data-group="status" data-value="진행" aria-pressed="false">진행</button><button type="button" class="fchip" data-group="status" data-value="피드백" aria-pressed="false">피드백</button><button type="button" class="fchip" data-group="status" data-value="완료" aria-pressed="false">완료</button><button type="button" class="fchip" data-group="status" data-value="보류" aria-pressed="false">보류</button></div></div>
-  <div class="filter-row"><span class="filter-label">검색</span><div class="chips search-wrap"><input class="search" type="search" placeholder="제목·내용·이슈 번호 검색" autocomplete="off"><span class="mute result-count"></span></div></div>
+  <div class="filter-row"><span class="filter-label">검색</span><div class="chips search-wrap"><input class="search" type="search" placeholder="번호·제목·내용·이슈 번호 검색" autocomplete="off"><span class="mute result-count"></span></div></div>
 </div><div class="table-wrap"><table class="index-table release-table">
 <colgroup><col class="w-xs"><col class="w-xs"><col class="w-md"><col class="w-fluid"><col class="w-xs"><col class="w-md"><col class="w-md"><col class="w-fluid"><col class="w-lg"></colgroup>
 <thead><tr><th>이슈 번호</th><th>진행상태</th><th>제목</th><th>내용</th><th>플로우</th><th>기획서</th><th>QA</th><th>관련 이슈</th><th>비고</th></tr></thead>
@@ -1515,7 +1522,7 @@ ex) 결제 승인, 취소 등등
 
 관련 내용의 패치가 적용되었습니다.
 이후 1회 클릭 이후 통신이 정상적으로 완료될때까지 버튼이 눌리지 않도록 추가 변경되었습니다.</div></details></li></ul></td>
-  <td><span class="mute">-</span></td></tr><tr class="empty-row" hidden><td colspan="9" class="mute">조건에 맞는 건이 없습니다.</td></tr></tbody></table></div></section>
+  <td><span class="mute">-</span></td></tr><tr class="empty-row" hidden><td colspan="10" class="mute">조건에 맞는 건이 없습니다.</td></tr></tbody></table></div></section>
   </main>
 </div>
 <script>
