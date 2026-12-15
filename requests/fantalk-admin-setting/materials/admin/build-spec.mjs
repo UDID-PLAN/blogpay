@@ -75,19 +75,19 @@ const FULL_FLOW = [
   ] },
 ];
 
-const linkMain = (cases) => [
+const linkMain = (done, cases) => [
   T(1, { title: '버튼 - 팬톡 대시보드', lines: ['클릭 시 팬톡 대시보드로 이동 (미연동에서는 비활성)'] }),
   T(2, { title: '사용여부 - 미연동 / 연동완료', lines: [] }),
-  T(3, { title: '버튼 - 연동하기 / 연동해제', lines: ['클릭 시 연동 약관 동의 팝업 노출', go('팝업 → ', { sheet: 'link-main', state: 'consent', label: '팬톡 AI 연동 동의' }), '클릭 시 연동해제 확인 알림 노출', go('알림 → ', { sheet: 'link-main', state: 'revoke', label: '연동해제 알림' })] }),
-  T(4, { title: '연동약관 - 미동의 / 동의완료', lines: ['약관 버전·시각 노출'], ...(cases ? { cases } : {}) }),
+  T(3, { title: '버튼 - 연동하기 / 연동해제', lines: done ? ['클릭 시 연동해제 확인 알림 노출', go('알림 → ', { sheet: 'link-main', state: 'revoke', label: '연동해제 알림' })] : ['클릭 시 연동 약관 동의 팝업 노출', go('팝업 → ', { sheet: 'link-main', state: 'consent', label: '팬톡 AI 연동 동의' })] }),
+  T(4, { title: '연동약관 - 미동의 / 동의완료', lines: done ? ['약관 버전·시각 노출', '[약관 보기] 클릭 시 약관 팝업 노출', go('팝업 → ', { sheet: 'link-main', state: 'terms', label: '약관 보기' })] : ['약관 버전·시각 노출'], ...(cases ? { cases } : {}) }),
   T(5, { title: '버튼 - 설정 변경', lines: ['클릭 시 팬톡 에이전트 AI 업무 설정 노출 (미연동에서는 비활성)', go('팝업 → ', { sheet: 'ag-task', state: 'change', label: 'AI 업무 설정' })] }),
-  T(6, { title: 'AI 업무 설정 (읽기 전용)', lines: ['팬톡 에이전트 설정 정보 읽기 전용으로 노출'] }),
+  T(6, { title: 'AI 업무 설정', lines: ['팬톡 에이전트 설정 정보 읽기 전용으로 노출'] }),
   T(7, { title: '연동 변경 이력', lines: ['연동·연동해제 이력 기록'] }),
 ];
 
 const linkStates = [
-  { id: 'default', label: '미연동', ...stDefault, marks: stDefault.marks.map(({ opens: _o, ...m }) => m), annotations: linkMain([{ label: '미동의' }, { label: '연동해제 후', image: csRevoked.image, marks: csRevoked.marks.filter(m => m.n === 4) }]) },
-  { id: 'done', label: '연동완료', ...stDone, annotations: linkMain() },
+  { id: 'default', label: '미연동', ...stDefault, marks: stDefault.marks.map(({ opens: _o, ...m }) => m), annotations: linkMain(false, [{ label: '미동의' }, { label: '연동해제 후', image: csRevoked.image, marks: csRevoked.marks.filter(m => m.n === 4) }]) },
+  { id: 'done', label: '연동완료', ...stDone, annotations: linkMain(true) },
   { id: 'consent', label: '팬톡 AI 연동 동의', ...stConsent, annotations: [
     T(1, { title: '약관 본문', lines: [] }),
     T(2, { title: '체크박스 - 동의', lines: ['전체 동의', '팬톡 AI 연동 이용약관', '구매자 개인정보의 처리 위탁', '구매자 개인정보의 국외 이전'],

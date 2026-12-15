@@ -14,7 +14,7 @@
 //                                      html = image 대신 화면 영역에 넣는 HTML 파일(버전 폴더 기준 경로, 글·표 중심 화면). css? = 그 HTML에만 쓰는 CSS 파일(문자열|배열).
 //                                             내용은 shadow DOM에 격리되어 이 문서의 스타일과 서로 섞이지 않는다. 마크는 파일 안에 class="mark in" data-n="N" + <span class="n">N</span>로 적는다
 //                                      overlays = 상태 전환 없이 화면 위에 띄우는 팝업(box는 캔버스 대비 %)
-//   opens                            : 마크·설명을 누르면 열 상태 id 또는 overlay id (없는 id는 무시되므로 반드시 빌드 검증을 통과시킬 것)
+//   opens                            : 설명을 누르면 열 overlay id (같은 화면 안의 팝업). 다른 상태 화면으로는 이동하지 않으며 화면 이동은 lines의 go 링크로 연결
 //   flow[]                           : { label, sheet, state?, n?, open? } 또는 행 배열 — 누르면 해당 시트·상태·번호(·팝업)로 이동
 //   marks x,y,w,h: 이미지 가로·세로 대비 % (번호 배지는 박스 좌상단)
 import fs from 'node:fs';
@@ -136,7 +136,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
 <div class="seg dev" role="group" aria-label="디바이스">${keys.map((k) => `<button type="button" class="fchip${k === d0 ? ' active' : ''}" data-dev-btn="${k}"${devs[k] ? '' : ` disabled title="${k === 'pc' ? 'PC' : '모바일'} 화면 없음"`}>${icon(k === 'pc' ? 'monitor' : 'phone')}${k === 'pc' ? 'PC 화면' : '모바일 화면'}</button>`).join('')}</div></div>`;
     const allStates = keys.filter((k) => devs[k]).flatMap((k) => devs[k].states);
     const targets = new Set(allStates.flatMap((x) => [x.id, ...(x.overlays || []).map((o) => o.id)]));
-    [...allStates.flatMap((x) => x.marks || []), ...(sh.annotations || [])].forEach((x) => { if (x.opens && !targets.has(x.opens)) fail(`${sh.id}: opens가 가리키는 상태·팝업이 없습니다: ${x.opens}`); });
+    [...allStates.flatMap((x) => x.marks || []), ...(sh.annotations || [])].forEach((x) => { if (x.opens && !targets.has(x.opens)) fail(`${sh.id}: opens가 가리키는 상태·팝업이 없습니다: ${x.opens}`); if (x.opens && !allStates.some((y) => (y.overlays || []).some((o) => o.id === x.opens))) console.warn(`⚠ ${sh.id}: opens는 더 이상 다른 화면으로 이동하지 않습니다(${x.opens}). 화면 이동은 lines의 go 링크로 연결하세요.`); });
     allStates.forEach((x) => { const own = new Set((x.annotations || sh.annotations || []).map((a) => a.n)); stMarks(x).forEach((m) => { if (!own.has(m.n)) fail(`${sh.id}/${x.id}: 마크 ${m.n}번에 대응하는 설명이 없습니다`); }); });
     const views = keys.filter((k) => devs[k]).flatMap((k) => devs[k].states.map((s, i) => view(sh.id, k, s, k === d0 && i === 0))).join('');
     // intro 항목: 문자열 또는 {t, tryHtml} — tryHtml은 직접 입력해 볼 수 있는 예시 HTML(같은 폴더 파일)을 새 탭으로 연다
@@ -265,7 +265,7 @@ $('.spec-chapter').forEach(function(ch){
       var li=items(n).filter(function(e){return e.tagName==='LI';})[0];if(li&&scrollList)li.scrollIntoView({block:'nearest',behavior:'smooth'});}
     mk().forEach(function(e){var n=e.getAttribute('data-n');
       e.addEventListener('mouseenter',function(){hot(n,true);});e.addEventListener('mouseleave',function(){hot(n,false);});
-      e.addEventListener('click',function(){var sc=e.tagName==='LI'&&e.getAttribute('data-showcase');if(sc){var p=sc.split(':'),cb=$('.cases [data-case-n="'+p[0]+'"]',sh)[+p[1]];if(cb){if(!cb.classList.contains('active')||caseN!==p[0])cb.click();pickN(n,false);return;}}var o=e.tagName==='LI'&&e.getAttribute('data-opens');if(o){var ov=$('.spec-view.on .ovl[data-ovl="'+o+'"]',sh)[0];if(ov){noMarkScroll=true;pickN(n,false);noMarkScroll=false;ovl(o,true);ov.scrollIntoView({block:'start',inline:'nearest',behavior:'smooth'});return;}var ob=$('[data-state-btn="'+o+'"]',sh)[0];if(ob){ob.click();return;}}pickN(n,e.classList.contains('mark'));});});
+      e.addEventListener('click',function(){var sc=e.tagName==='LI'&&e.getAttribute('data-showcase');if(sc){var p=sc.split(':'),cb=$('.cases [data-case-n="'+p[0]+'"]',sh)[+p[1]];if(cb){if(!cb.classList.contains('active')||caseN!==p[0])cb.click();pickN(n,false);return;}}var o=e.tagName==='LI'&&e.getAttribute('data-opens');if(o){var ov=$('.spec-view.on .ovl[data-ovl="'+o+'"]',sh)[0];if(ov){noMarkScroll=true;pickN(n,false);noMarkScroll=false;ovl(o,true);ov.scrollIntoView({block:'start',inline:'nearest',behavior:'smooth'});return;}}pickN(n,e.classList.contains('mark'));});});
     $('[data-panel-btn]',sh).forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-panel-btn'),was=b.classList.contains('active');
       $('[data-panel-btn]',sh).forEach(function(x){x.classList.remove('active');x.setAttribute('aria-expanded','false');});$('.spec-drawer',sh).forEach(function(d){d.classList.remove('on');});
       if(!was){b.classList.add('active');b.setAttribute('aria-expanded','true');$('.spec-drawer[data-panel="'+k+'"]',sh).forEach(function(d){d.classList.add('on');});}PANEL=was?null:k;});});
