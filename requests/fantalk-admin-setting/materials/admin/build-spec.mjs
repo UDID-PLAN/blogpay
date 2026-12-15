@@ -89,7 +89,7 @@ const linkStates = [
   { id: 'done', label: '연동완료', ...stDone, annotations: linkMain(true) },
   { id: 'consent', label: '팬톡 AI 연동 동의', ...stConsent, annotations: [
     T(1, { title: '약관 본문', lines: [] }),
-    T(2, { title: '체크박스 - 동의', lines: ['전체 동의', '팬톡 AI 연동 이용약관', '구매자 개인정보의 처리 위탁', '구매자 개인정보의 국외 이전'],
+    T(2, { title: '체크박스 - 동의', lines: ['전체 동의', '팬톡 AI 연동 이용약관 동의', '구매자 개인정보의 처리 위탁 동의', '구매자 개인정보의 국외 이전 동의'],
       cases: [{ label: '미체크' }, { label: '전체 체크', image: stConsentOn.image, marks: stConsentOn.marks.filter(m => m.n === 2 || m.n === 4) }] }),
     T(3, { title: '버튼 - 취소', lines: [] }),
     T(4, { title: '버튼 - 동의하고 연동하기', lines: ['클릭 시 팝업 닫고 팬톡 에이전트 노출 (미동의시 비활성)', go('팝업 → ', { sheet: 'ag-login', state: 'default', label: '계정 연결' })] }),

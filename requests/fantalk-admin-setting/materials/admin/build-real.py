@@ -137,9 +137,9 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
             f'<div class="modal-body"><div id="tbox" style="height:210px;overflow-y:scroll;border:1px solid #cbd5e1;background:#fff;padding:12px 14px;font-size:12px;line-height:1.6">{TERMS}</div>'
             '<div id="ckGroup" style="border:1px solid #cbd5e1;margin-top:20px;border-radius:3px">'
             f'<div id="ckAll" style="padding:11px 14px;font-weight:700;border-bottom:1px solid #e2e8f0">{cb(allon)}전체 동의합니다</div>'
-            f'<div style="padding:9px 14px">{cb(allon)}<span style="color:#2563eb;font-weight:700">[필수]</span> 팬톡 AI 연동 이용약관</div>'
-            f'<div style="padding:9px 14px">{cb(allon)}<span style="color:#2563eb;font-weight:700">[필수]</span> 구매자 개인정보의 처리 위탁</div>'
-            f'<div style="padding:9px 14px" id="ckLast">{cb(allon)}<span style="color:#2563eb;font-weight:700">[필수]</span> 구매자 개인정보의 국외 이전</div></div></div>'
+            f'<div style="padding:9px 14px">{cb(allon)}<span style="color:#2563eb;font-weight:700">[필수]</span> 팬톡 AI 연동 이용약관 동의</div>'
+            f'<div style="padding:9px 14px">{cb(allon)}<span style="color:#2563eb;font-weight:700">[필수]</span> 구매자 개인정보의 처리 위탁 동의</div>'
+            f'<div style="padding:9px 14px" id="ckLast">{cb(allon)}<span style="color:#2563eb;font-weight:700">[필수]</span> 구매자 개인정보의 국외 이전 동의</div></div></div>'
             '<div class="modal-footer"><button type="button" class="btn btn-default" id="mCancelBtn">취소</button> '
             f'<button type="button" class="btn btn-primary{"" if allon else " disabled"}" id="mOkBtn">동의하고 연동하기</button></div></div></div></div>'))
         s.body['class'] = (s.body.get('class') or []) + ['modal-open']
