@@ -99,7 +99,8 @@
   --w-icon: 16px;
   --scrim: rgba(23, 23, 23, 0.4);
 
-  /* 인덱스 표 열 너비 — 이 5개만 쓴다 */
+  /* 인덱스 표 열 너비 — 이 6개만 쓴다 */
+  --col-xxs: 64px;
   --col-xs: 96px;
   --col-sm: 120px;
   --col-md: 160px;
@@ -107,6 +108,7 @@
   --col-fluid-min: 240px;
   --table-min: 640px;
   /* 넓은 화면(1600px 이상)용 인덱스 열 너비 — 표가 넓어진 만큼 열도 넓게 */
+  --col-xxs-wide: 72px;
   --col-xs-wide: 112px;
   --col-sm-wide: 136px;
   --col-md-wide: 192px;
@@ -226,15 +228,17 @@ a.btn:hover { text-decoration: none; border-color: var(--ink); }
 .links { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 details > summary { cursor: pointer; margin-top: var(--sp-2); color: var(--body); }
 
-/* 인덱스 표 — 열 너비는 --col-* 5개 토큰만 쓴다 (xs·sm·md·lg는 고정폭, fluid는 남는 폭)
+/* 인덱스 표 — 열 너비는 --col-* 6개 토큰만 쓴다 (xxs·xs·sm·md·lg는 고정폭, fluid는 남는 폭)
+     xxs 64 : 번호
      xs 96  : 이슈 번호, 진행상태, 플로우
      sm 120 : 요청일
      md 160 : 프로젝트(태그), 제목, 기획서(버전 버튼)
      lg 192 : 비고(링크 목록)
      fluid  : 내용 (최소 240)
-   현재 열 구성: sm 요청일 · xs 이슈 번호 · md 프로젝트 · xs 진행상태 · md 제목 · fluid 내용 · xs 플로우 · md 기획서 · lg 비고
+   현재 열 구성: xxs 번호 · sm 요청일 · xs 이슈 번호 · md 프로젝트 · xs 진행상태 · md 제목 · fluid 내용 · xs 플로우 · md 기획서 · lg 비고
    표 최소 폭 = 토큰 합계. 화면이 이보다 좁으면(태블릿·모바일) 줄바꿈 대신 가로 스크롤이 생긴다. */
-.index-table { table-layout: fixed; --table-min: calc(var(--col-sm) + var(--col-xs) * 4 + var(--col-md) * 4 + var(--col-lg) + var(--col-fluid-min)); }
+.index-table { table-layout: fixed; --table-min: calc(var(--col-xxs) + var(--col-sm) + var(--col-xs) * 3 + var(--col-md) * 4 + var(--col-lg) + var(--col-fluid-min)); }
+.index-table col.w-xxs { width: var(--col-xxs); }
 .index-table col.w-xs { width: var(--col-xs); }
 .index-table col.w-sm { width: var(--col-sm); }
 .index-table col.w-md { width: var(--col-md); }
@@ -284,6 +288,7 @@ details > summary { cursor: pointer; margin-top: var(--sp-2); color: var(--body)
 .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); }
 .chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2); min-width: 0; }
 @media (min-width: 1600px) {
+  .index-table col.w-xxs { width: var(--col-xxs-wide); }
   .index-table col.w-xs { width: var(--col-xs-wide); }
   .index-table col.w-sm { width: var(--col-sm-wide); }
   .index-table col.w-md { width: var(--col-md-wide); }
