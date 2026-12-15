@@ -15,23 +15,28 @@
     },
     {
       "label": "팬톡 AI 연동 약관 고지 v1.0",
-      "url": "requests/fantalk-rest-api/v1.0/fantalk-rest-api_v1.0.html"
+      "url": "requests/fantalk-rest-api/v1.0/fantalk-rest-api_v1.0.html",
+      "group": "기획 자료"
     },
     {
       "label": "팬톡 AI 대메뉴·3차수 처리 화면명세서",
-      "url": "requests/fantalk-admin-setting/materials/blogpay-fantalk-ai.html"
+      "url": "requests/fantalk-admin-setting/materials/blogpay-fantalk-ai.html",
+      "group": "기획 자료"
     },
     {
       "label": "팬톡 메뉴 구조 개편안 v1.0",
-      "url": "https://udid-plan.github.io/udid/requests/fantalk-menu-restructure/v1.0/fantalk-menu-restructure_v1.0.html"
+      "url": "https://udid-plan.github.io/udid/requests/fantalk-menu-restructure/v1.0/fantalk-menu-restructure_v1.0.html",
+      "group": "기획 자료"
     },
     {
-      "label": "블로그페이 팬톡 개발분담표 (2026.12.15, 팬톡 공유)",
-      "url": "https://drive.google.com/file/d/1ibAzVk8xFUm0EDEy1PdWrTDe79yyhvRc/view?usp=drive_link"
+      "label": "블로그페이 팬톡 개발분담표",
+      "url": "https://drive.google.com/file/d/1ibAzVk8xFUm0EDEy1PdWrTDe79yyhvRc/view?usp=drive_link",
+      "group": "팬톡 공유 자료"
     },
     {
-      "label": "팬톡 에이전트 설정 화면정의서 (2026.12.15, 팬톡 공유)",
-      "url": "https://drive.google.com/file/d/1Bnb2YGpwSkBgNDB21kneUgOzYvmwEXLM/view?usp=drive_link"
+      "label": "팬톡 에이전트 설정 화면정의서",
+      "url": "https://drive.google.com/file/d/1Bnb2YGpwSkBgNDB21kneUgOzYvmwEXLM/view?usp=drive_link",
+      "group": "팬톡 공유 자료"
     }
   ],
   "materials": [
