@@ -41,17 +41,21 @@ def appcard(on):
             f'<div class="min-w-0 flex-1 space-y-1"><div class="flex flex-wrap items-center gap-2"><span class="min-w-0 break-words font-medium text-foreground">블로그페이</span>{tg}</div>{lines}</div></div>{box}'
             f'<div class="flex flex-wrap gap-2">{btns}</div></li>')
 
-def page(on):
+def page(on, custom=None):
     secs = (f'<section class="space-y-3" id="apps"><div class="min-w-0"><h2 class="text-base font-semibold text-foreground md:text-lg">외부 서비스 연동하기</h2>'
             f'<p class="mt-0.5 text-sm text-muted-foreground">연결할 서비스를 선택해 팬톡과 연동해요.</p></div>'
             f'<ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">{appcard(on)}</ul></section>')
+    if custom:
+        secs = custom[1]
     crumb = f'<nav class="hidden md:flex items-center gap-2 text-sm mb-2"><a class="flex items-center gap-1.5 text-muted-foreground">{ic("gear","h-4 w-4")}<span class="font-medium">설정</span></a><div class="flex items-center gap-2">{ic("right","h-4 w-4 text-muted-foreground")}<a class="inline-flex min-h-10 items-center text-muted-foreground">워크스페이스</a></div><div class="flex items-center gap-2">{ic("right","h-4 w-4 text-muted-foreground")}<span class="text-foreground font-medium">연동</span></div></nav>'
-    head = f'<h1 class="font-display text-xl sm:text-2xl font-bold tracking-tight leading-tight text-foreground">연동</h1>'
+    head = f'<h1 class="font-display text-xl sm:text-2xl font-bold tracking-tight leading-tight text-foreground">{custom[0] if custom else "연동"}</h1>'
+    if custom:
+        crumb = crumb.replace('>설정</span>','>팬톡AI</span>').replace('>워크스페이스</a>','>해야 할 일</a>').replace('>연동</span></div></nav>','>블로그페이</span></div></nav>')
     def li(t, act=False): return f'<div class="flex min-h-9 items-center rounded-lg px-3 text-sm {"bg-fill-light font-medium text-strong" if act else "text-default"}">{t}</div>'
     def grp(t): return f'<div class="flex min-h-9 items-center gap-1 px-1 pt-2 text-sm font-medium text-strong">{t}{ic("down","size-4 text-light")}</div>'
     lnb = (f'<aside id="lnb" style="width:290px;flex:none;padding:18px 12px 12px 8px;background:#fff"><h2 class="px-2 text-desk-title text-strong" style="font-size:20px;font-weight:700;margin-bottom:10px">워크스페이스 설정</h2>'
            + li('홈') + grp('채팅 운영') + li('채널') + li('웹챗 설치') + li('인사말·운영시간') + li('상담원 배정') + li('워크스페이스 정보')
-           + grp('운영 관리') + li('웹챗 화면') + li('연동', True) + li('자동화') + li('대화 태그') + '</aside>')
+           + grp('운영 관리') + li('웹챗 화면') + li('연동', not custom) + li('자동화') + li('대화 태그') + '</aside>')
     main = (f'<main class="flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-card border border-line bg-surface-high" id="mainBox" style="background:#fff;border-radius:16px 0 0 0">{lnb}'
             f'<div class="min-w-0 flex-1"><div class="mx-auto max-w-5xl px-6 pt-5 pb-10" style="padding-left:40px"><div id="crumbBox">{crumb}</div><div class="space-y-6"><div>{head}</div>{secs}</div></div></div></main>')
     tabs = ''.join(f'<span style="padding:9px 22px;border-radius:999px;font-size:15px;{"background:#e8e8e8;font-weight:600;color:#262626" if i == 3 else "color:#777"}">{t}</span>' for i, t in enumerate(['응대', '지식관리', '팬톡AI', '설정']))
@@ -64,5 +68,25 @@ def page(on):
     html = (f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="3bx.css"><style>html,body{{margin:0;padding:0}}body{{font-family:Pretendard,"Noto Sans KR","Noto Sans CJK KR",sans-serif;background:#efefef;color:#262626}}'
             f'html::-webkit-scrollbar,body::-webkit-scrollbar{{display:none}}#app{{display:flex;flex-direction:column;height:100vh}}#row{{display:flex;flex:1;min-height:0}}#row>main{{margin:0}}</style></head>'
             f'<body class="bg-surface"><div id="app">{top}<div id="row">{rail}{main}</div></div></body></html>')
-    (D / f'ft-int-{"on" if on else "off"}.html').write_text(html, encoding='utf-8')
+    (D / (custom[2] if custom else f'ft-int-{"on" if on else "off"}.html')).write_text(html, encoding='utf-8')
+
+def todo():
+    TH = 'px-3 py-2.5 text-left text-xs font-medium text-muted-foreground'
+    def chip(t, c): return f'<span class="inline-flex items-center whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-medium {c}">{t}</span>'
+    WAIT, DONE, SKIP = 'border-transparent bg-primary text-primary-foreground', 'text-success-strong border-line', 'text-default border-line'
+    def row(i, dt, no, job, req, mode, st, act, note=''):
+        return (f'<tr class="border-t border-line" id="t{i}"><td class="px-3 py-3 text-sm">{dt}</td><td class="px-3 py-3 text-sm">{no}</td><td class="px-3 py-3 text-sm font-medium text-foreground">{job}</td>'
+                f'<td class="px-3 py-3 text-sm text-muted-foreground">{req}</td><td class="px-3 py-3 text-sm">{mode}</td><td class="px-3 py-3" id="s{i}">{st}</td><td class="px-3 py-3 text-sm" id="a{i}">{act}{note}</td></tr>')
+    b1 = f'<button class="{BTN} mr-1" id="bDone{{i}}">완료</button><button class="{BTN}" id="bSkip{{i}}">처리 안 함</button>'
+    rows = (row(1, '26. 12. 15. 오후 3:02', '2026121500123', '주문 전체취소', '단순 변심으로 전체 취소 요청', '요청 접수만', chip('해야 할 일', WAIT), b1.format(i=1))
+          + row(2, '26. 12. 15. 오후 2:41', '2026121500098', '주문 정보 변경', '배송지 주소 변경 요청', '요청 접수만', chip('해야 할 일', WAIT), b1.format(i=2))
+          + row(3, '26. 12. 15. 오전 11:20', '2026121500051', '환불 계좌 입력', '환불 계좌 등록 요청', '자동 처리', chip('완료', DONE), '<span class="text-muted-foreground">자동 처리</span>')
+          + row(4, '26. 12. 14. 오후 5:12', '2026121400210', '교환/반품 신청', '반품 신청 요청', '요청 접수만', chip('완료', DONE), '<span class="text-muted-foreground">주문 조회로 확인되어 자동 완료</span>')
+          + row(5, '26. 12. 14. 오후 1:30', '2026121400077', '주문 부분취소', '일부 상품 취소 요청', '요청 접수만', chip('처리 안 함', SKIP), '<span class="text-muted-foreground">판매자 선택</span>'))
+    tbl = (f'<section class="space-y-3"><div class="flex flex-wrap items-center gap-2" id="tabs"><span class="inline-flex h-9 items-center rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground">전체</span>'
+           f'<span class="inline-flex h-9 items-center rounded-full border border-line px-4 text-sm text-default">해야 할 일 2</span><span class="inline-flex h-9 items-center rounded-full border border-line px-4 text-sm text-default">완료</span><span class="inline-flex h-9 items-center rounded-full border border-line px-4 text-sm text-default">처리 안 함</span></div>'
+           f'<p class="text-sm text-muted-foreground" id="note">블로그페이에서 접수된 요청이에요. 판매자가 블로그페이 관리자에서 주문을 처리하면 팬톡이 주문 정보를 다시 확인해 «완료»로 바꿔요. 조회로 확인할 수 없으면 직접 선택해 주세요.</p>'
+           f'<div class="overflow-x-auto rounded-lg border border-line"><table class="w-full" id="tbl"><thead><tr class="bg-fill-lighter"><th class="{TH}">접수 일시</th><th class="{TH}">주문번호</th><th class="{TH}">업무</th><th class="{TH}">요청 내용</th><th class="{TH}">처리 방식</th><th class="{TH}">상태</th><th class="{TH}">처리</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
+    page(True, ('해야 할 일 · 블로그페이', tbl, 'ft-todo.html'))
+todo()
 page(True); page(False); print('ok')

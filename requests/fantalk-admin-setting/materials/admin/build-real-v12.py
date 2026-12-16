@@ -78,7 +78,6 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
     hdr.string = '연동 설정'
     h2 = hdr.parent
     h2['style'] = 'position:relative'
-    h2.append(H('<a href="javascript:;" class="btn btn-default btn-sm' + ('' if linked else ' disabled') + '" id="btnList" style="position:absolute;right:0;top:50%;margin-top:-24px;float:none">팬톡 요청 이력 ↗</a>'))
     warn = ('<div class="alert alert-warning mb20" id="warn" style="line-height:1.9;margin-bottom:20px">'
             '- 팬톡 AI를 연동하면 쇼핑몰 고객 문의에 응대하고 설정에 따라 주문 관련 업무를 처리할 수 있습니다.<br>'
             '- AI 업무별 처리 방식은 팬톡에서 변경할 수 있습니다.</div>')
@@ -108,7 +107,8 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
         f'<tr id="rConsent"><th class="text-center">연동 약관</th><td>{cons}</td></tr></tbody></table>')
     dash = ('<a href="javascript:;" class="btn btn-primary btn-sm" id="btnDash">팬톡 대시보드 ↗</a>' if linked
             else '<a href="javascript:;" class="btn btn-default btn-sm disabled" id="btnDash">팬톡 대시보드 ↗</a>')
-    c1 = sec('cBase', '서비스 연동', dash, card1_body)
+    hist_btn = ('<a href="javascript:;" class="btn btn-default btn-sm' + ('' if linked else ' disabled') + '" id="btnList" style="margin-right:6px">팬톡 요청 이력 ↗</a>')
+    c1 = sec('cBase', '서비스 연동', hist_btn + dash, card1_body)
     # 카드 2 : AI 업무 설정 (읽기 전용 표)
     bt = ('<a href="javascript:;" class="btn btn-primary btn-sm" id="btnAgent">설정 변경 ↗</a>' if linked
           else '<a href="javascript:;" class="btn btn-default btn-sm disabled" id="btnAgent">설정 변경 ↗</a>')

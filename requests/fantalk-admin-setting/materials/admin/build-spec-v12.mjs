@@ -60,14 +60,14 @@ const linkItems = (st) => {
   { sel: '#cHist', title: '연동 변경 이력', lines: ['연동·연동해제 이력 기록'] },
   ...(st === 'on' ? [{ sel: '#btnOff', title: '버튼 - 팬톡AI 끄기', lines: ['클릭 시 {{꺼짐}}으로 전환하고 팬톡에 알림', '꺼도 연결과 AI 업무 설정은 유지'] }] : []),
   ...(st === 'off' ? [{ sel: '#btnOn', title: '버튼 - 팬톡AI 켜기', lines: ['클릭 시 동의·연결을 다시 하지 않고 {{사용 중}}으로 전환하고 팬톡에 알림'] }] : []),
-  { sel: '#btnList', title: '버튼 - 팬톡 요청 이력', lines: ['클릭 시 팬톡의 요청 이력(해야 할 일) 화면을 새 탭으로 노출 (연결 전에는 비활성)', '요청 접수 · 처리 확인 · 완료 처리와 이력은 팬톡에서 함'] },
+  { sel: '#btnList', title: '버튼 - 팬톡 요청 이력', lines: ['클릭 시 팬톡의 요청 이력(해야 할 일) 화면을 새 탭으로 노출 (연결 전에는 비활성)', '요청 접수 · 처리 확인 · 완료 처리와 이력은 팬톡에서 함', go('새 탭 → ', { sheet: 'ft-todo', state: 'default', label: '해야 할 일' })] },
   ];
 };
 const linkQ = [
   { k: '연동 상태 동기화', v: '블로그페이와 팬톡이 같은 연동 상태를 쓰도록 **끈 것 · 켠 것 · 해제를 서로 알리는 방법(알림 / 조회)** 확인 필요. 끄기 · 켜기 버튼 문구와 {{준비 중}}에서 버튼을 눌렀을 때의 동작도 확인 필요' },
   { k: '꺼짐 중 이미 접수된 요청', v: '꺼짐으로 바꾸기 전에 접수된 요청을 꺼짐 중에도 팬톡 요청 이력에서 처리할 수 있는지 확인 필요' },
   { k: '팬톡 요청 이력 화면 주소', v: '[팬톡 요청 이력]이 여는 **팬톡 화면의 주소**는 팬톡 화면이 준비되면 전달받을 예정. 화면 명칭(요청 이력 / 해야 할 일)도 확인 필요' },
-  { k: '챗봇 버튼 노출 방식', v: '{{사용 중}}인 쇼핑몰의 우측 하단 고정 버튼 영역에 블로그페이가 챗봇 버튼을 자동으로 띄우는 방식의 **개발 가능 여부와 적용 시점** 확인 필요' },
+  { k: '챗봇 버튼 노출 방식', v: '{{사용 중}}인 쇼핑몰의 우측 하단에 블로그페이가 챗봇 버튼을 자동으로 띄우는 방식의 **개발 가능 여부와 적용 시점** 확인 필요' },
   { k: '3차 API 오픈 일정', v: '3차 API가 열리는 시점에 따라 **AI 업무별 처리 방식이 실제로 동작하는 시점**이 달라지므로 일정 확인 필요' },
   { k: '팬톡 화면 여는 방식', v: '팬톡 화면은 **새 탭**으로 여는 안으로 작성함. 아이프레임 등 다른 방식 적용 여부 확인 필요' },
 ];
@@ -217,6 +217,24 @@ const ftIntItems = (on) => on ? [
   { sel: '#btnBlog', title: '버튼 - 연결하기', lines: ['클릭 시 블로그페이 연동 승인 화면(약관 동의)을 새 탭으로 노출', '연결된 블로그페이 상점이 없을 때만 노출', go('새 탭 → ', { sheet: 'link-main', state: 'approve', label: '블로그페이 연동 승인' })] },
   { sel: '#apps', title: '연결된 앱', lines: ['연결된 앱 영역에서 블로그페이를 연동 · 해제 · 설정'] },
 ];
+const ftTodoQ = [
+  { k: '화면 위치 · 명칭', v: '팬톡 내 메뉴 위치와 화면 명칭(요청 이력 / 해야 할 일)은 팬톡이 정함. 현재는 «해야 할 일 · 블로그페이»로 가정한 화면이며 확인 필요' },
+  { k: '화면 주소', v: '블로그페이 [팬톡 요청 이력]이 여는 주소는 팬톡이 추후 안내하기로 함' },
+  { k: '자동 완료 확인 시점', v: '팬톡이 주문 조회 API로 처리 여부를 다시 확인하는 시점(주기·조회 시점)과 확인 방식 확인 필요' },
+  { k: '처리 안 함 이후', v: '«처리 안 함» 선택 시 구매자 안내 방식과 되돌릴 수 있는지 확인 필요' },
+];
+const ftTodoItems = [
+  { sel: '#tabs', title: '상태 탭', lines: ['전체 · {{해야 할 일}} · {{완료}} · {{처리 안 함}} 건수별로 조회'] },
+  { sel: '#note', title: '안내 문구', lines: ['블로그페이에서 접수된 요청이라는 안내', '판매자가 블로그페이 관리자에서 주문을 처리하면 팬톡이 주문 정보를 다시 확인해 {{완료}}로 바꾼다는 안내'] },
+  { sel: '#tbl', title: '요청 목록', lines: ['«요청 접수만» 업무로 접수된 요청과 «자동 처리» 이력을 접수 일시 최신순으로 노출', '접수 일시 · 주문번호 · 업무 · 요청 내용 · 처리 방식 · 상태 · 처리를 노출', '이 요청은 블로그페이 관리자에 남지 않고 팬톡에서만 관리'] },
+  { sel: '#s3', title: '상태 - 완료', lines: ['{{완료}} : 자동 처리를 마쳤거나, 팬톡이 주문 조회로 처리를 확인해 자동으로 바뀐 건', '{{완료}}로 바뀌면 구매자에게 안내'] },
+  { sel: '#bDone1', title: '버튼 - 완료', lines: ['{{해야 할 일}} 건에 노출', '주문 조회로 확인할 수 없을 때 판매자가 직접 {{완료}}로 변경'] },
+  { sel: '#bSkip1', title: '버튼 - 처리 안 함', lines: ['{{해야 할 일}} 건에 노출', '판매자가 처리하지 않기로 한 건을 {{처리 안 함}}으로 변경'] },
+];
+const ftTodo = { id: 'ft-todo', tab: '요청 이력', icon: 'doc-check', title: '해야 할 일 > 블로그페이', menuPath: '팬톡 > 해야 할 일 · 블로그페이 [팬톡 요청 이력] 버튼으로 새 탭 진입 (주소 팬톡 안내 예정)', kind: 'new',
+  intro: ['블로그페이에서 «요청 접수만»으로 접수된 요청과 처리 이력을 확인하고 완료 처리하는 팬톡 화면', '블로그페이 관리자에는 요청 · 처리 이력 화면이 없으며 이 화면에서 확인함'],
+  devices: { pc: { states: [mk('default', '요청 이력', 'ft-todo', FI, ftTodoItems)] }, mobile: null }, annotations: [],
+  blocks: { policyHtml: 'policy/ft-todo.html', flow: null, questions: ftTodoQ } };
 const ftLink = { id: 'ft-link', tab: '연동', icon: 'link', title: '연동 > 블로그페이', menuPath: '팬톡 > 설정 > 서비스 설정 > 연동 · fantalk.im/user/settings/integrations', kind: 'new',
   intro: ['현행 팬톡 서비스 설정 > 연동 화면의 연결된 앱 영역에서 블로그페이 연동을 시작하고 AI 업무 설정으로 이동하는 화면. 블로그페이에서 시작하는 연동과 같은 결과를 만듦'],
   devices: { pc: { states: [mk('on', '연결됨', 'ft-int-on', FI, ftIntItems(true)), mk('off', '연결 안 됨', 'ft-int-off', FI, ftIntItems(false))] }, mobile: null }, annotations: [],
@@ -262,7 +280,7 @@ const FULL_FLOW = [
   ] },
   { name: '요청 처리 확인', steps: [
     { label: '블로그페이 [팬톡 요청 이력] 클릭', sheet: 'link-main', state: 'done', n: 9 },
-    { label: '팬톡 요청 이력(새 탭)에서 접수된 요청 확인 · 완료 처리', sheet: 'link-main', state: 'done', n: 9 },
+    { label: '팬톡 요청 이력(새 탭)에서 접수된 요청 확인 · 완료 처리', sheet: 'ft-todo', state: 'default', n: 3 },
   ] },
 ];
 
@@ -276,12 +294,13 @@ const byId = Object.fromEntries(spec.chapters.map((c) => [c.id, c]));
 byId['ch-admin'].sheets = [linkSheet];
 byId['ch-agent'].sheets = [agWs, agTask, agPrep, agTest, agDone, agChg];
 byId['ch-agent'].title = '팬톡 에이전트'; byId['ch-agent'].divider = true;
-spec.chapters.push({ id: 'ch-ft', title: '팬톡 관리자', icon: 'layout-split', sheets: [ftLink] });
+spec.chapters.push({ id: 'ch-ft', title: '팬톡 관리자', icon: 'layout-split', sheets: [ftLink, ftTodo] });
 spec.chapters.sort((a, b) => ['overview', 'ch-admin', 'ch-shop', 'ch-agent', 'ch-ft'].indexOf(a.id) - ['overview', 'ch-admin', 'ch-shop', 'ch-agent', 'ch-ft'].indexOf(b.id));
 const buyer = byId['ch-shop'].sheets[0];
 for (const d of ['pc', 'mobile']) if (buyer.devices[d]) for (const st of buyer.devices[d].states) if (st.id === 'shop') {
   st.label = '챗봇 버튼 노출';
-  for (const a of st.annotations) if (a.n === 1) a.lines = ['연동 상태가 {{사용 중}}일 때만 쇼핑몰 화면 우측 하단 고정 버튼 영역(최근 본 상품 · TOP 아래)에 자동 노출', '{{사용 전}} · {{준비 중}} · {{꺼짐}}이거나 연동 해제 시 노출하지 않음', '클릭 시 쇼핑몰 챗봇 노출'];
+  if (d === 'pc') st.marks = [{ n: 1, x: 94.79, y: 92.13, w: 3.12, h: 4.25 }];
+  for (const a of st.annotations) if (a.n === 1) a.lines = ['연동 상태가 {{사용 중}}일 때만 쇼핑몰 화면 우측 하단에 고정 노출', '{{사용 전}} · {{준비 중}} · {{꺼짐}}이거나 연동 해제 시 노출하지 않음', '클릭 시 쇼핑몰 챗봇 노출'];
 }
 const setFlow = (o) => { if (Array.isArray(o)) o.forEach(setFlow); else if (o && typeof o === 'object') { for (const [k, v] of Object.entries(o)) { if (k === 'flow' && (Array.isArray(v) || v === null)) o[k] = FULL_FLOW; else setFlow(v); } } };
 setFlow(spec.chapters);
