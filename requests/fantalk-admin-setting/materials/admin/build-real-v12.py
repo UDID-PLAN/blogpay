@@ -69,7 +69,9 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
     side = s.select_one('.sidebar .menusub1')
     side.clear()
     side.append(H('<h4 class="lnb_title">팬톡 AI</h4>'))
-    side.append(H('<ul class="nav nav-sidebar" id="lnb"><li class="active" id="lnb1"><a href="javascript:;">연동 설정</a></li></ul>'))
+    side.append(H('<ul class="nav nav-sidebar" id="lnb"><li class="active" id="lnb1"><a href="javascript:;">연동 설정</a></li>'
+                  '<li id="lnb2"><a href="javascript:;">요청 관리</a></li>'
+                  '<li id="lnb3"><a href="javascript:;">처리 이력</a></li></ul>'))
     main = s.select_one('.main.clearfix')
     hdr = main.select_one('h2.page-header .pull-left')
     for e in list(main.children):
@@ -107,8 +109,7 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
         f'<tr id="rConsent"><th class="text-center">연동 약관</th><td>{cons}</td></tr></tbody></table>')
     dash = ('<a href="javascript:;" class="btn btn-primary btn-sm" id="btnDash">팬톡 대시보드 ↗</a>' if linked
             else '<a href="javascript:;" class="btn btn-default btn-sm disabled" id="btnDash">팬톡 대시보드 ↗</a>')
-    hist_btn = ('<a href="javascript:;" class="btn btn-default btn-sm' + ('' if linked else ' disabled') + '" id="btnList" style="margin-right:6px">팬톡 요청 이력 ↗</a>')
-    c1 = sec('cBase', '서비스 연동', hist_btn + dash, card1_body)
+    c1 = sec('cBase', '서비스 연동', dash, card1_body)
     # 카드 2 : AI 업무 설정 (읽기 전용 표)
     bt = ('<a href="javascript:;" class="btn btn-primary btn-sm" id="btnAgent">설정 변경 ↗</a>' if linked
           else '<a href="javascript:;" class="btn btn-default btn-sm disabled" id="btnAgent">설정 변경 ↗</a>')
