@@ -69,7 +69,8 @@ def shell(step, pct, inner, bar=True):
         pass
     for sp in s.find_all('span'):
         if sp.get_text(strip=True) == '최':
-            sp.string = '공'
+            sp.clear()
+            sp.append(H('<span class="flex h-full w-full items-center justify-center rounded-full bg-muted text-sm font-medium">공</span>'))
     return s
 
 
@@ -113,7 +114,7 @@ def ws_page(new=False):
     items = (item('블로그페이 연동 테스트', '워크스페이스', '이 쇼핑몰에 연결됨', 'wsOn') + item('공구몰 운영팀', '워크스페이스', '', 'wsOff')
              + f'<li><a class="flex min-h-14 items-center gap-3 rounded-item border border-dashed border-line px-4 py-3 text-sm font-semibold text-strong" id="wsNew">+ 새 워크스페이스 만들기</a></li>')
     inner = (heading('워크스페이스 선택', '쇼핑몰의 고객 문의를 관리할 워크스페이스를 선택해 주세요.') + f'<ul class="w-full space-y-2" id="wsList">{items}</ul>')
-    s = shell('2 / 5 · 워크스페이스', 40, inner)
+    s = shell('1 / 4 · 워크스페이스', 25, inner)
     if new:
         s.body.append(H(overlay(f'<h4 style="margin:0 0 12px;font-size:16px;font-weight:600">새 워크스페이스 만들기</h4><label class="{LBL}" for="wsName">이름</label>'
                                 f'<input id="wsName" value="{SHOP}" style="margin-top:6px;width:100%;box-sizing:border-box;height:44px;border:1px solid #e5e5e5;border-radius:10px;padding:0 12px;font-size:14px">'
@@ -176,7 +177,7 @@ def task_page(cfg, limit, mode, conflict=False):
     if mode == 'change':
         s = shell('AI 업무 설정', 0, inner, bar=False)
     else:
-        s = shell('3 / 5 · 업무 설정', 60, inner)
+        s = shell('2 / 4 · 업무 설정', 50, inner)
     if conflict:
         s.body.append(H(overlay('<h4 style="margin:0 0 12px;font-size:16px;font-weight:600">설정 변경 안내</h4>'
                                 '<p id="cfMsg" style="margin:0;font-size:14px;line-height:21px">최신 설정이 반영되어 입력하신 내용은 저장되지 않았습니다.<br>변경된 설정을 확인한 후 다시 저장해 주세요.</p>'
@@ -209,7 +210,7 @@ def prep_page(done):
     inner = (heading('AI 답변 자료 준비', sub)
              + f'<div class="w-full space-y-4"><section class="{CARD}" id="prog"><div class="flex flex-wrap items-center gap-2 text-sm"><span class="break-all text-strong">{URL}</span>'
                f'<span class="{CHIP_OK}">연결됨</span></div><ol class="space-y-1" id="steps" aria-label="자료 준비 단계">{items}</ol></section>{note}{foot}</div>')
-    return shell('4 / 5 · 자료 준비', 80, inner)
+    return shell('3 / 4 · 자료 준비', 75, inner)
 
 
 dump(prep_page(False), 'prep-run')
@@ -248,11 +249,11 @@ def test_page(state):
     right = widget
     # 왼쪽 안내 패널
     left = (f'<div class="space-y-4" id="lft"><section class="{CARD}" id="intro"><h2 class="text-base font-semibold text-strong">고객이 되어 질문해 보세요</h2>'
-            f'<p class="text-sm leading-5 text-light">오른쪽 채팅창의 추천 질문을 누르거나 직접 입력해 AI가 어떻게 답하는지 확인해 보세요. 테스트 대화는 실제 고객에게 보이지 않아요.</p></section>'
-            f'<div class="flex justify-end gap-2" id="foot"><a class="{BTN_P}" id="btnApply">적용하기</a></div></div>')
+            f'<p class="text-sm leading-5 text-light">오른쪽 채팅창의 추천 질문을 누르거나 직접 입력해 AI가 어떻게 답하는지 확인해 보세요. 테스트 대화는 실제 고객에게 보이지 않아요.</p></section></div>')
     inner = (heading('AI 답변 테스트', '쇼핑몰에 적용하기 전에 AI의 답변을 미리 확인해 주세요.')
-             + f'<div class="lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-6" id="grid"><div>{left}</div><div id="wdg">{str(right)}</div></div>')
-    return shell('5 / 5 · 답변 테스트', 100, inner)
+             + f'<div class="w-full space-y-4"><div class="lg:grid lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start lg:gap-6" id="grid"><div>{left}</div><div id="wdg">{str(right)}</div></div>'
+             f'<div class="flex justify-end" id="foot"><a class="{BTN_P}" id="btnApply">적용하기</a></div></div>')
+    return shell('4 / 4 · 답변 테스트', 100, inner)
 
 
 dump(test_page(0), 'test-0')
