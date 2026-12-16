@@ -81,9 +81,6 @@ def overlay(body_html):
 # ───────── 가입 · 로그인 (실제 화면 + 블로그페이 진입 안내) ─────────
 def auth(name, src):
     s = soup(src)
-    head = s.find('h1').parent
-    head.insert_before(H(f'<div id="ctx" style="margin-bottom:24px;border-radius:12px;background:#f5f5f5;padding:10px 12px;font-size:13px;line-height:19px;color:#262626">'
-                         f'블로그페이 상점 <b>{SHOP}</b>의 팬톡 AI 연동을 진행하고 있어요.</div>'))
     btns = s.find_all('button')
     g = next(b for b in btns if '구글로 계속하기' in b.get_text())
     g['id'] = 'btnGoogle'
@@ -107,55 +104,75 @@ def auth(name, src):
 auth('login', 'login')
 auth('signup', 'signup')
 
-# ───────── 업무 설정 ─────────
-GROUPS = [  # (업무 묶음, 포함하는 요청, 한도 적용)
-    ('주문 취소', '주문 전체취소 · 주문 부분취소 · 주문 부분취소 철회', True),
-    ('주문 정보 변경', '배송지 · 연락처 · 배송 요청사항 변경', False),
-    ('교환·반품 접수', '교환 · 반품 신청', False),
-    ('환불 계좌 입력', '환불 계좌 등록 · 변경', False),
-    ('현금영수증', '현금영수증 발급 · 취소', False),
-    ('정기결제 구독 취소', '정기결제 구독 해지', False)]
-MODES = [('OFF', '사용 안함', '요청을 접수하지 않아요.'), ('REQ', '요청 접수만', '요청을 접수하고 판매자가 직접 처리해요.'), ('AUTO', '자동 처리', 'AI가 요청을 바로 처리해요.')]
+# ───────── 워크스페이스 선택 ─────────
+def ws_page(new=False):
+    def item(name, sub, tag, cid):
+        t = f'<span class="{CHIP_OK}">{tag}</span>' if tag else ''
+        return (f'<li><a class="flex min-h-14 items-center gap-3 rounded-item border border-line bg-surface px-4 py-3" id="{cid}"><span class="min-w-0 flex-1">'
+                f'<span class="block text-sm font-semibold text-strong">{name}</span><span class="block text-xs text-light">{sub}</span></span>{t}</a></li>')
+    items = (item('블로그페이 연동 테스트', '워크스페이스', '이 쇼핑몰에 연결됨', 'wsOn') + item('공구몰 운영팀', '워크스페이스', '', 'wsOff')
+             + f'<li><a class="flex min-h-14 items-center gap-3 rounded-item border border-dashed border-line px-4 py-3 text-sm font-semibold text-strong" id="wsNew">+ 새 워크스페이스 만들기</a></li>')
+    inner = (heading('워크스페이스 선택', '쇼핑몰의 고객 문의를 관리할 워크스페이스를 선택해 주세요.') + f'<ul class="w-full space-y-2" id="wsList">{items}</ul>')
+    s = shell('2 / 5 · 워크스페이스', 40, inner)
+    if new:
+        s.body.append(H(overlay(f'<h4 style="margin:0 0 12px;font-size:16px;font-weight:600">새 워크스페이스 만들기</h4><label class="{LBL}" for="wsName">이름</label>'
+                                f'<input id="wsName" value="{SHOP}" style="margin-top:6px;width:100%;box-sizing:border-box;height:44px;border:1px solid #e5e5e5;border-radius:10px;padding:0 12px;font-size:14px">'
+                                '<div style="display:flex;justify-content:flex-end;gap:8px;margin-top:20px"><span id="wsCancel" style="display:inline-block;padding:9px 20px;border-radius:999px;border:1px solid #e5e5e5;font-size:14px;font-weight:600">취소</span>'
+                                '<span id="wsMake" style="display:inline-block;padding:9px 20px;border-radius:999px;background:#262626;color:#fff;font-size:14px;font-weight:600">만들고 연결하기</span></div>')))
+    return s
 
 
-def mode_card(i, name, inc, mode, lim_on):
+dump(ws_page(False), 'ws')
+dump(ws_page(True), 'ws-new')
+
+# ───────── 업무 설정 (AI 업무 9줄) ─────────
+GROUPS = [  # (AI 업무, 설명)  — 블로그페이 3차 API 1개 = 1줄 (명세 v3.9 순서)
+    ('현금영수증 발급', '개인 · 사업자 현금영수증 발급 신청'),
+    ('현금영수증 취소', '발급된 현금영수증 취소'),
+    ('환불 계좌 입력', '환불 계좌 등록'),
+    ('주문 정보 변경', '배송지 · 받는 분 연락처 · 배송 요청사항 변경'),
+    ('교환/반품 신청', '배송 완료 주문의 교환 · 반품 접수'),
+    ('주문 전체취소', '주문 전체 취소'),
+    ('주문 부분취소', '주문 일부 취소 접수'),
+    ('주문 부분취소 철회', '접수한 부분취소 철회'),
+    ('정기결제 구독 취소', '정기결제 구독 해지')]
+MODES = [('OFF', '사용 안함', 'AI의 해당 업무 처리 제한'), ('REQ', '요청 접수만', '요청 접수까지만 수행'), ('AUTO', '자동 처리', '조건이 맞으면 AI가 바로 처리')]
+
+
+def mode_row(i, name, inc, mode):
     opts = ''
-    for k, lab, desc in MODES:
+    for k, lab, _ in MODES:
         on = k == mode
         cls = 'border-primary bg-fill-lighter' if on else 'border-line bg-surface'
-        d = desc
-        if k == 'AUTO' and lim_on:
-            d = '요청 금액이 자동 처리 한도 이하이면 AI가 바로 처리해요.'
-        opts += (f'<label class="flex min-h-11 min-w-0 cursor-pointer items-start gap-2 rounded-item border px-3 py-2.5 {cls}" id="g{i}{k}">'
-                 f'<input {"checked" if on else ""} class="mt-0.5 h-5 w-5 shrink-0 accent-primary" name="g{i}" type="radio" value="{k}">'
-                 f'<span class="min-w-0 flex-1"><span class="block break-words text-sm font-semibold leading-5 text-strong">{lab}</span>'
-                 f'<span class="block break-words text-[12px] leading-[17px] text-light">{d}</span></span></label>')
-    tag = f' <span class="{CHIP_GR}" style="margin-left:6px">자동 처리 한도 적용</span>' if lim_on else ''
-    return (f'<section class="{CARD}" id="grp{i}"><div class="min-w-0"><h3 class="text-sm font-semibold text-strong">{name}{tag}</h3>'
-            f'<p class="mt-0.5 text-[13px] leading-[18px] text-light">{inc}</p></div><div class="grid grid-cols-3 gap-2" id="modes{i}">{opts}</div></section>')
+        opts += (f'<label class="flex min-h-10 min-w-0 cursor-pointer items-center gap-2 rounded-item border px-3 {cls}" id="g{i}{k}">'
+                 f'<input {"checked" if on else ""} class="h-4 w-4 shrink-0 accent-primary" name="g{i}" type="radio" value="{k}">'
+                 f'<span class="whitespace-nowrap text-sm font-semibold text-strong">{lab}</span></label>')
+    return (f'<div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3" id="grp{i}"><div class="min-w-0"><p class="text-sm font-semibold text-strong">{name}</p>'
+            f'<p class="text-xs leading-4 text-light">{inc}</p></div><div class="grid grid-cols-3 gap-2" style="width:400px" id="modes{i}">{opts}</div></div>')
 
 
 def task_page(cfg, limit, mode, conflict=False):
-    # mode: first / set / change
-    show_lim = any(cfg[i] == 'AUTO' and GROUPS[i][2] for i in range(len(GROUPS)))
-    any_auto = 'AUTO' in cfg
-    cards = ''.join(mode_card(i, g[0], g[1], cfg[i], g[2]) for i, g in enumerate(GROUPS))
+    show_lim = 'AUTO' in cfg
+    rows = ''.join(mode_row(i, g[0], g[1], cfg[i]) for i, g in enumerate(GROUPS))
+    table = f'<section class="min-w-0 divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface" id="groups">{rows}</section>'
     lim_val = f'value="{limit}"' if limit else ''
     lim = (f'<section class="{CARD}" id="limit"><div class="min-w-0 space-y-1"><label class="{LBL}" for="limInput">자동 처리 한도</label>'
            f'<div class="flex items-center gap-2"><input class="h-11 w-full min-w-0 rounded-item border border-line bg-surface px-3 text-sm text-strong" id="limInput" type="text" {lim_val} placeholder="예) 50,000" {"" if show_lim else "disabled"}>'
            f'<span class="shrink-0 text-sm text-strong">원</span></div>'
-           f'<p class="text-xs leading-4 text-light">{"한도를 넘는 요청은 요청 접수로 처리돼요. 상점 전체에 같은 금액이 적용돼요." if show_lim else "한도를 적용하는 업무 묶음(주문 취소)에서 자동 처리를 선택하면 입력할 수 있어요."}</p></div></section>')
+           f'<p class="text-xs leading-4 text-light">설정 금액 이하의 건은 자동 처리되며, 초과하면 요청 접수로 처리돼요. 자동 처리를 하나라도 선택하면 반드시 입력해야 해요.</p></div></section>')
     warn = ('<p class="break-keep rounded-row bg-fill-lighter px-3 py-2 text-[13px] leading-[18px] text-strong" id="warn" role="status">'
-            '자동 처리를 선택한 업무는 AI가 바로 처리해요. 처리 범위와 한도를 다시 확인해 주세요.</p>') if any_auto else ''
+            '자동 처리를 선택한 업무는 AI가 바로 처리해요. 처리 범위와 한도를 다시 확인해 주세요.</p>') if show_lim else ''
     legend = ''.join(f'<div class="min-w-0 rounded-item border border-line bg-surface px-3 py-2"><p class="text-[13px] font-semibold leading-[18px] text-strong">{lab}</p>'
                      f'<p class="text-[12px] leading-[17px] text-light">{d}</p></div>' for _, lab, d in MODES)
     legend = f'<div class="grid grid-cols-3 gap-2" id="legend">{legend}</div>'
+    agree = (f'<label class="flex min-h-11 items-center gap-2 text-sm text-strong" id="agree"><input type="checkbox" class="h-5 w-5 accent-primary" {"checked" if mode != "first" else ""}>'
+             f'(필수) 선택한 업무의 처리에 동의합니다</label>')
     if mode == 'change':
         foot = f'<div class="flex justify-end gap-2" id="foot"><a class="{BTN_S}" id="btnCancel">취소</a><a class="{BTN_P}" id="btnSave">저장</a></div>'
     else:
         foot = f'<div class="flex justify-end" id="foot"><a class="{BTN_P}" id="btnNext">다음</a></div>'
-    inner = (heading('AI 업무 설정', 'AI에 맡길 업무 묶음과 묶음별 처리 방식을 선택해 주세요.')
-             + f'<div class="w-full space-y-4"><div class="space-y-3" id="groups">{cards}</div>{warn}{lim}{foot}</div>')
+    inner = (heading('AI 업무 설정', 'AI에 맡길 업무와 업무별 처리 방식을 선택해 주세요.')
+             + f'<div class="w-full space-y-4">{legend}{table}{warn}{lim}{agree}{foot}</div>')
     if mode == 'change':
         s = shell('AI 업무 설정', 0, inner, bar=False)
     else:
@@ -167,10 +184,11 @@ def task_page(cfg, limit, mode, conflict=False):
     return s
 
 
-dump(task_page(['OFF'] * 6, '', 'first'), 'task-first')
-dump(task_page(['AUTO', 'REQ', 'REQ', 'AUTO', 'AUTO', 'OFF'], '50,000', 'set'), 'task-set')
-dump(task_page(['AUTO', 'REQ', 'REQ', 'AUTO', 'AUTO', 'OFF'], '50,000', 'change'), 'task-change')
-dump(task_page(['AUTO', 'REQ', 'REQ', 'AUTO', 'AUTO', 'OFF'], '50,000', 'change', conflict=True), 'task-conflict')
+SET = ['REQ', 'AUTO', 'REQ', 'REQ', 'REQ', 'AUTO', 'REQ', 'OFF', 'OFF']
+dump(task_page(['REQ'] * 9, '', 'first'), 'task-first')
+dump(task_page(SET, '50,000', 'set'), 'task-set')
+dump(task_page(SET, '50,000', 'change'), 'task-change')
+dump(task_page(SET, '50,000', 'change', conflict=True), 'task-conflict')
 
 # ───────── 자료 준비 ─────────
 def prep_page(done):
@@ -252,7 +270,7 @@ def done_page():
                   f'<p class="text-sm text-light" id="sub">이제 쇼핑몰에서 팬톡 AI가 고객 문의에 응대해요.</p></section>'
                   f'<section class="{CARD}" id="res"><div class="flex flex-wrap items-center gap-2 text-sm"><span class="break-all font-semibold">{SHOP}</span><span class="break-all text-light">{URL}</span>'
                   f'<span class="{CHIP_OK}">연결됨</span></div>'
-                  f'<ol class="space-y-1" aria-label="연동 결과">{li("업무 설정", "업무 묶음 6개의 처리 방식을 저장했어요.")}{li("자료 준비", "답변 자료 8개를 만들었어요.")}{li("답변 테스트", "쇼핑몰에 적용했어요.")}</ol></section>'
+                  f'<ol class="space-y-1" aria-label="연동 결과">{li("업무 설정", "AI 업무 9개의 처리 방식을 저장했어요.")}{li("자료 준비", "답변 자료 8개를 만들었어요.")}{li("답변 테스트", "쇼핑몰에 적용했어요.")}</ol></section>'
                   f'<div class="flex"><a class="{BTN_P}" id="btnBack">블로그페이로 돌아가기</a></div></div>'))
     top = c.find('span', string=lambda x: x and '현재 조직은' in x)
     dump(c, 'done')

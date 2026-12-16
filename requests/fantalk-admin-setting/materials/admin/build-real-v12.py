@@ -52,7 +52,7 @@ def sec(id_, title, right, body):
             f'<div class="down-wrap active"><span class="sec-tit">{title}</span><div class="float_r">{right}</div></div>'
             f'</td></tr><tr><td class="table-pt10 table-pb10">{body}</td></tr></tbody></table></div>')
 
-def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=None, limit=True, terms_modal=False, approve=False):
+def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=None, limit=True, terms_modal=False, approve=False, ust=None, notice=False):
     """consent: 동의완료 여부 / linked: 연동완료 여부 / ver_txt: 연동 약관 행 우측 기록 문구"""
     s = BeautifulSoup(SRC.read_text(encoding='utf-8'), 'html.parser')
     for t in s.find_all('script'):
@@ -85,12 +85,22 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
             '- 팬톡 AI를 연동하면 쇼핑몰 고객 문의에 응대하고 설정에 따라 주문 관련 업무를 처리할 수 있습니다.<br>'
             '- AI 업무별 처리 방식은 팬톡에서 변경할 수 있습니다.</div>')
     # 카드 1 : 서비스 연동
-    if linked:
-        use = ('<span class="stt on" id="uState">연동완료</span>'
+    ust = ust or ('on' if linked else 'before')
+    NOTE = '<div class="muted" id="uNote" style="margin-top:8px">연결이 해제되었습니다. 다시 쓰려면 [팬톡AI 연동하기]를 눌러주세요.</div>' if notice else ''
+    if ust == 'on':
+        use = ('<span class="stt on" id="uState">사용 중</span>'
+               '<a href="javascript:;" class="btn btn-default btn-sm" id="btnOff">팬톡AI 끄기</a> '
                '<a href="javascript:;" class="btn btn-danger btn-sm" id="btnUnlink">팬톡AI 연동해제</a>')
-    else:
-        use = ('<span class="stt off" id="uState">미연동</span>'
+    elif ust == 'off':
+        use = ('<span class="stt off" id="uState">꺼짐</span>'
+               '<a href="javascript:;" class="btn btn-primary btn-sm" id="btnOn">팬톡AI 켜기</a> '
+               '<a href="javascript:;" class="btn btn-danger btn-sm" id="btnUnlink">팬톡AI 연동해제</a>')
+    elif ust == 'prep':
+        use = ('<span class="stt off" id="uState">준비 중</span>'
                '<a href="javascript:;" class="btn btn-primary btn-sm" id="btnLink">팬톡AI 연동하기</a>')
+    else:
+        use = ('<span class="stt off" id="uState">사용 전</span>'
+               '<a href="javascript:;" class="btn btn-primary btn-sm" id="btnLink">팬톡AI 연동하기</a>' + NOTE)
     if consent:
         cons = '<span class="stt on" id="cState">동의완료</span><span class="muted" id="cRec">' + (ver_txt or 'v3.0 2026-12-14 14:20 동의') + '</span><a href="javascript:;" class="btn btn-default btn-sm" id="btnTerms" style="margin-left:8px">약관 보기</a>'
     else:
@@ -161,7 +171,9 @@ HIST_DONE = [('2026-12-14 14:20:18', '연동', 'label-success', '약관 동의 �
 STATES = {
   'c-link-before':     dict(consent=False, linked=False, hist=[]),
   'c-link-done':       dict(consent=True, linked=True, hist=HIST_DONE),
-  'c-link-revoked':    dict(consent=False, linked=False, ver_txt='v3.0 2026-12-14 16:02 동의철회', hist=[('2026-12-14 16:02:11', '연동해제', 'label-danger', '관리자가 연동 해제, 약관 동의 철회')] + HIST_DONE),
+  'c-link-off':        dict(consent=True, linked=True, hist=HIST_DONE, ust='off'),
+  'c-link-prep':       dict(consent=True, linked=False, hist=[], ust='prep'),
+  'c-link-revoked':    dict(consent=False, linked=False, ver_txt='v3.0 2026-12-14 16:02 동의철회', hist=[('2026-12-14 16:02:11', '연동해제', 'label-danger', '관리자가 연동 해제, 약관 동의 철회')] + HIST_DONE, notice=True),
   'c-link-consent':    dict(consent=False, linked=False, hist=[], consent_modal=0),
   'c-link-approve':    dict(consent=False, linked=False, hist=[], consent_modal=4, approve=True),
   'c-link-consent-on': dict(consent=False, linked=False, hist=[], consent_modal=4),
