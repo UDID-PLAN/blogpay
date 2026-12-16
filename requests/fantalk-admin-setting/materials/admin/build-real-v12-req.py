@@ -196,7 +196,7 @@ def request_list(rows, badge=None, modal_html='', alert_html=''):
              '<div class="tableheadbt clearfix table-action" id="tbAct"><div class="r"><a class="btn btn-default btn-sm" id="btnExcel">엑셀 다운로드</a> <span class="inp sel" id="selSort" style="width:150px;margin:0 0 0 4px">접수일시 최신순</span>'
              '<span class="inp sel" id="selSize" style="width:100px;margin:0 0 0 4px">50개씩</span></div></div>')
     head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="13%"><col width="12%"><col width="22%"><col width="13%"><col width="12%"><col width="10%"><col width="13%"></colgroup>'
-            '<thead><tr><th>번호</th><th>이력번호<br>접수일시</th><th>주문번호</th><th>상품정보<br>상품코드</th><th>요청유형</th><th>요청상태</th><th>처리 주체</th><th>관리</th></tr></thead><tbody>')
+            '<thead><tr><th>번호</th><th>이력번호<br>접수일시</th><th>주문번호</th><th>상품정보<br>상품코드</th><th>요청유형</th><th>요청상태</th><th>처리주체</th><th>관리</th></tr></thead><tbody>')
     show = sorted(rows, key=lambda r: r['at'], reverse=True)
     body = ''.join(list_row(r, len(show) - i) for i, r in enumerate(show))
     main.append(H(f'<div class="fr">{sumbar}{sch}{tools}{head}{body}</tbody></table><div class="pg"><span class="on">1</span></div></div>'))
@@ -288,7 +288,7 @@ def history(show_read=False, empty=False, none=False, err=None):
     sch = ('<table class="sch" id="search"><tr id="period"><th>처리 기간</th><td><span class="inp">2026-11-14</span> ~ <span class="inp">2026-12-14</span> '
            '<span class="pbtn">당일</span><span class="pbtn">3일</span><span class="pbtn">일주일</span><span class="pbtn on">1개월</span></td>'
            '<td class="go" rowspan="2"><span class="bgo" id="btnSearch">검색</span></td></tr>'
-           '<tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:140px">처리구분 전체</span><span class="inp sel" style="width:130px">처리 주체 전체</span>'
+           '<tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:140px">처리구분 전체</span><span class="inp sel" style="width:130px">처리주체 전체</span>'
            '<span class="inp sel" id="selView" style="width:150px">' + ('개인정보열람 : 열람' if show_read else '개인정보열람 전체') + '</span>'
            '<span class="inp ph" style="width:280px">주문번호, 내역번호, 처리내용</span></td></tr></table>')
     tools = (f'<div class="total" id="total">총 <b>{len(rows)}</b>건</div>'
@@ -296,7 +296,7 @@ def history(show_read=False, empty=False, none=False, err=None):
              '<span class="inp sel" id="selSort" style="width:150px;margin:0 0 0 4px">처리일시 최신순</span>'
              '<span class="inp sel" id="selSize" style="width:100px;margin:0 0 0 4px">50개씩</span></div></div>')
     head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="11%"><col width="11%"><col width="11%"><col width="19%"><col width="11%"><col width="8%"><col width="7%"><col width="10%"><col width="7%"></colgroup>'
-            '<thead><tr><th>번호</th><th>내역번호</th><th>주문번호</th><th>처리구분</th><th>처리내용</th><th>처리결과</th><th>처리 주체</th><th style="white-space:nowrap">개인정보열람</th><th>처리일시</th><th>관리</th></tr></thead><tbody>')
+            '<thead><tr><th>번호</th><th>내역번호</th><th>주문번호</th><th>처리구분</th><th>처리내용</th><th>처리결과</th><th>처리주체</th><th style="white-space:nowrap">개인정보열람</th><th>처리일시</th><th>관리</th></tr></thead><tbody>')
     if rows:
         tbl = head + ''.join(hist_row(r, len(rows) - i) for i, r in enumerate(rows)) + '</tbody></table><div class="pg"><span class="on">1</span></div>'
     else:
@@ -373,7 +373,7 @@ def detail(key, unmask=False):
           f'<tr><th>처리구분</th><td>{d["task"]}</td></tr>'
           f'<tr><th>처리결과</th><td id="stVal">{stv}</td></tr>'
           f'<tr><th>처리사유</th><td id="rsn">{rsn}</td></tr>'
-          f'<tr><th>처리 주체</th><td id="who">{d.get("who") or "-"}</td></tr></table>')
+          f'<tr><th>처리주체</th><td id="who">{d.get("who") or "-"}</td></tr></table>')
     info = ('<div class="table-wrap"><table class="tbw" id="cInfo"><colgroup><col width="14%"><col width="86%"></colgroup><tr><td class="sec" colspan="2">내역 정보</td></tr>'
             f'<tr><th>내역번호</th><td>{d["no"]}</td></tr>'
             f'<tr><th>주문정보</th><td>{od}</td></tr>'
