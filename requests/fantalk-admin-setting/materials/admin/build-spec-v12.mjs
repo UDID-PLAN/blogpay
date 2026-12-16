@@ -53,7 +53,7 @@ const linkItems = (st) => {
   { sel: '#btnDash', title: '버튼 - 팬톡 대시보드', lines: ['클릭 시 팬톡 대시보드로 이동 (연결 전에는 비활성)'] },
   { sel: '#uState', title: '사용여부 - 사용 전 / 준비 중 / 사용 중 / 꺼짐', lines: [{ t: '4가지 상태로 노출', sub: ['{{사용 전}} : 동의 전, 또는 연결을 해제한 상태', '{{준비 중}} : 동의를 마쳤고 팬톡에서 [적용하기]를 누르기 전', '{{사용 중}} : 팬톡 AI가 쇼핑몰 문의에 응대하는 상태', '{{꺼짐}} : 블로그페이 또는 팬톡에서 끈 상태. 연결과 설정은 유지'] }, '어느 상태에서든 해제하면 {{사용 전}}으로 돌아가며, 해제 후에는 안내 한 줄을 함께 노출'],
     ...(st === 'before' ? { cases: [{ label: '처음' }, { label: '해제 후', name: LK + 'revoked', sel: '*#uState, #uNote' }] } : {}) },
-  { sel: linked ? '#btnUnlink' : '#btnLink', title: '버튼 - 연동하기 / 연동해제', lines: linked ? ['클릭 시 연동해제 확인 알림 노출', go('알림 → ', { sheet: 'link-main', state: 'revoke', label: '연동해제 알림' })] : ['클릭 시 연동 약관 동의 팝업 노출', go('팝업 → ', { sheet: 'link-main', state: 'consent', label: '팬톡 AI 연동 동의' }), ...(st === 'prep' ? ['{{준비 중}}에서 누르면 팬톡 연동 화면을 이어서 열지 확인 필요'] : [])] },
+  { sel: linked ? '#btnUnlink' : '#btnLink', title: '버튼 - 연동하기 / 연동해제', lines: linked ? ['클릭 시 연동해제 확인 알림 노출', go('알림 → ', { sheet: 'link-main', state: 'revoke', label: '연동해제 알림' })] : ['클릭 시 연동 약관 동의 팝업 노출', go('팝업 → ', { sheet: 'link-main', state: 'consent', label: '팬톡 AI 연동 동의' })] },
   { sel: linked ? '*#cState, #cRec, #btnTerms' : '#cState', title: '연동약관 - 미동의 / 동의완료', lines: linked || st === 'prep' ? ['약관 버전·시각 노출', '[약관 보기] 클릭 시 약관 팝업 노출', go('팝업 → ', { sheet: 'link-main', state: 'terms', label: '약관 보기' })] : ['약관 버전·시각 노출'] },
   { sel: '#btnAgent', title: '버튼 - 설정 변경', lines: ['클릭 시 팬톡 AI 업무 설정 화면을 새 탭으로 노출 (연결 전에는 비활성)', go('새 탭 → ', { sheet: 'ag-task', state: 'change', label: 'AI 업무 설정' })] },
   { sel: '#cAllow', title: 'AI 업무 설정', lines: ['팬톡에 저장된 AI 업무 설정을 읽기 전용으로 노출', 'AI 업무 9개마다 처리 방식을 노출', '처리 방식은 {{사용 안함}} · {{요청 접수만}} · {{자동 처리}} 3가지', '자동 처리 한도는 상점 전체에 같은 금액을 노출 (연결 전에는 {{미설정}})', '한도를 넘는 요청은 요청 접수로 처리'] },
@@ -63,10 +63,11 @@ const linkItems = (st) => {
   ];
 };
 const linkQ = [
-  { k: '연동 상태 4종', v: '팬톡 답변(12-15) 6절의 상태 4종을 따름. **끄기·켜기 버튼 문구, {{준비 중}}에서의 버튼 동작, 끈 것을 팬톡에 알리는 방법(알림 / 팬톡 조회)** 확인 필요' },
-  { k: '챗봇 설치 코드', v: '판매자가 팬톡 설치 코드를 넣는 **블로그페이 외부스크립트의 위치와 안내 방식** 확인 필요' },
+  { k: '연동 상태 동기화', v: '블로그페이와 팬톡이 같은 연동 상태를 쓰도록 **끈 것 · 켠 것 · 해제를 서로 알리는 방법(알림 / 조회)** 확인 필요. 끄기 · 켜기 버튼 문구와 {{준비 중}}에서 버튼을 눌렀을 때의 동작도 확인 필요' },
+  { k: '꺼짐 중 이미 접수된 요청', v: '꺼짐으로 바꾸기 전에 접수된 {{처리 대기}} 요청을 꺼짐 중에도 [처리 완료] · [처리 불가]로 입력할 수 있는지 확인 필요' },
+  { k: '챗봇 버튼 노출 방식', v: '{{사용 중}}인 쇼핑몰 하단에 블로그페이가 챗봇 버튼을 자동으로 띄우는 방식의 **개발 가능 여부와 적용 시점** 확인 필요' },
   { k: '3차 API 오픈 일정', v: '3차 API가 열리는 시점에 따라 **AI 업무별 처리 방식이 실제로 동작하는 시점**이 달라지므로 일정 확인 필요' },
-  { k: '팬톡 화면 여는 방식', v: '팬톡 답변은 팬톡 화면을 **새 탭**으로 여는 안을 제안함(아이프레임은 미검증). 새 탭 / 새 탭 중 **어느 방식으로 할지** 확인 필요' },
+  { k: '팬톡 화면 여는 방식', v: '팬톡 화면은 **새 탭**으로 여는 안으로 작성함. 아이프레임 등 다른 방식 적용 여부 확인 필요' },
 ];
 const linkStates = [
   mk('default', '사용 전', LK + 'before', ADM, linkItems('before')),
@@ -84,7 +85,7 @@ const linkStates = [
     { sel: '#apvNote', title: '안내 문구', lines: ['팬톡 설정 > 워크스페이스 > 연동에서 [연결하기]를 눌러 들어온 경우에 노출', '팬톡 화면에서 새 탭으로 열림'] },
     { sel: '#ckGroup', title: '체크박스 - 동의', lines: ['동의 팝업과 같은 구성'] },
     { sel: '#mCancelBtn', title: '버튼 - 취소', lines: ['클릭 시 창을 닫고 팬톡 연동 화면으로 돌아감'] },
-    { sel: '#mOkBtn', title: '버튼 - 승인하고 연동하기', lines: ['클릭 시 동의를 저장하고 팬톡 연동 화면(새 탭)으로 이동. 팬톡에 로그인되어 있지 않으면 기존 팬톡 로그인·가입 후 이어짐 (미동의시 비활성)', go('이동 화면 → ', { sheet: 'ag-ws', state: 'default', label: '워크스페이스 선택' })] },
+    { sel: '#mOkBtn', title: '버튼 - 승인하고 연동하기', lines: ['클릭 시 동의를 저장하고 팬톡으로 돌아가 연동을 시작한 현재 워크스페이스에 연결 (미동의시 비활성)', '워크스페이스 선택은 건너뛰고 AI 업무 설정 화면으로 이동', go('이동 화면 → ', { sheet: 'ag-task', state: 'first', label: 'AI 업무 설정' })] },
   ]),
   mk('terms', '약관 보기', LK + 'terms', ADM, [{ sel: '#tbox', title: '약관 본문', lines: [] }, { sel: '#tCloseBtn', title: '버튼 - 닫기', lines: [] }]),
   mk('revoke', '연동해제 알림', LK + 'revoke', ADM, [
@@ -102,8 +103,8 @@ const linkSheet = { id: 'link-main', tab: '연동 설정', icon: 'link', title: 
 const L = 'd-req-';
 const stc = (id) => `#${id} td:nth-child(7)`, who = (id) => `#${id} td:nth-child(8)`;
 const listQ = [
-  { k: '요청 상태 4종 저장', v: '본부장 기획안의 요청 상태 6종(승인 대기·직접 처리 필요·처리 완료·수동 완료·반려됨·처리 불가) 중 승인 단계가 없어져 {{승인 대기}} · {{반려됨}}을 빼고, 이름을 바꿔 **처리 대기 · 수동 처리 완료 · 자동 처리 완료 · 처리 불가 4종 + 처리 주체 + 사유**로 사용함. **저장 방식과 팬톡에 전달하는 값** 개발 확인 필요' },
-  { k: '요청 관리 · 처리 이력 위치', v: '현재 요청 관리 · 처리 이력 · 요청 상세는 **블로그페이 관리자에만** 둠. 팬톡 «해야 할 일»에서의 완료 처리 방식(12-03 SCR-010 기준)과 **양쪽에서 같은 요청 · 처리 이력을 볼 수 있는 구조인지**는 팬톡 답변 확인 필요' },
+  { k: '요청 상태 4종 저장', v: '승인 단계가 없어 {{승인 대기}} · {{반려됨}} 없이 **처리 대기 · 수동 처리 완료 · 자동 처리 완료 · 처리 불가 4종 + 처리 주체 + 사유**로 사용함. **저장 방식과 팬톡에 전달하는 값** 개발 확인 필요' },
+  { k: '요청 관리 · 처리 이력 위치', v: '현재 요청 관리 · 처리 이력 · 요청 상세는 **블로그페이 관리자에만** 둠. 팬톡 «해야 할 일»에서의 완료 처리 방식과 **양쪽에서 같은 요청 · 처리 이력을 볼 수 있는 구조인지** 팬톡 확인 필요' },
   { k: '직접 처리 후 상태 반영', v: '판매자가 블로그페이 주문 상세에서 주문을 직접 처리했을 때 요청 상태가 **자동으로 바뀌는지**, [처리 완료]를 눌러야만 바뀌는지 개발 확인 필요' },
 ];
 const listStates = [
@@ -208,9 +209,9 @@ const HDR = '[data-testid="onboarding-header-journey"]';
 const STEPS = (name) => ({ sel: HDR, title: '진행 단계', lines: [`워크스페이스 → 업무 설정 → 자료 준비 → 답변 테스트 4단계 중 현재 단계(${name})를 상단에 노출`] });
 const TTL = (title, desc) => ({ sel: '*#ttl, #sub', title: '제목 · 안내 문구', lines: [copy(title + '\n' + desc)] });
 const taskQ = [
-  { k: 'AI 업무 구성', v: '팬톡 답변(12-15)에 따라 **블로그페이 3차 API 1개 = 1줄, 9줄**로 구성함. 팬톡 내부 묶음 이름은 사용하지 않음' },
-  { k: '설정 저장값 · 전달 방식', v: '선택한 처리 방식·금액 한도·설정 버전을 **블로그페이에 전달하는 API 형식과 거절 코드**는 협의 중(팬톡 답변 ④)' },
-  { k: '주문 전체취소·부분취소 범위', v: '자동 처리는 **미입금 무통장 주문만 바로 취소**하고 나머지는 요청 접수로 받는다는 팬톡 답변(6번 API)이 있음. 화면 문구 반영 여부 확인 필요' },
+  { k: 'AI 업무 구성', v: '**블로그페이 3차 API 1개 = 1줄, 9줄**로 구성하며 순서는 블로그페이 연동 설정의 AI 업무 설정과 같음. 팬톡 내부 묶음 이름은 사용하지 않음' },
+  { k: '설정 저장값 · 전달 방식', v: '선택한 처리 방식·금액 한도·설정 버전을 **블로그페이에 전달하는 API 형식과 거절 코드**는 협의 중' },
+  { k: '주문 전체취소·부분취소 범위', v: '자동 처리는 **미입금 무통장 주문만 바로 취소**하고 나머지는 요청 접수로 받는 안이 있음. 화면 문구 반영 여부 확인 필요' },
 ];
 const AGSTEP = STEPS('2 / 4 · 업무 설정');
 const LEGI = () => ({ sel: '#legend', title: '처리 방식 안내', lines: ['처리 방식 3가지를 안내', '{{사용 안함}} : AI의 해당 업무 처리 제한', '{{요청 접수만}} : 요청 접수까지만 수행', '{{자동 처리}} : 조건이 맞으면 AI가 바로 처리'] });
@@ -299,8 +300,8 @@ const agDone = { id: 'ag-done', tab: '연동 완료', icon: 'doc-check', title: 
 const FI = { W: 1568, q: 82, H: 760 };
 const ftIntQ = [
   { k: '블로그페이 연동 위치', v: '현행 연동 화면의 **연결된 앱** 영역에 블로그페이를 추가하는 안(페이앱 운영센터와 같은 형태)으로 제안함. 위치·명칭 확인 필요' },
-  { k: '팬톡에서 시작하는 연동', v: '[블로그페이 연동하기]는 블로그페이 연동 승인 화면(블로그페이 화면)을 새 탭으로 엶. **연동 인증 방식은 미정**이라 팬톡이 정한 뒤 개발(팬톡 답변)' },
-  { k: '연동 해제', v: '팬톡 [연동 해제]를 누르면 연결을 끊고 블로그페이에 해제를 알림(팬톡 답변 기준). **확인 창 문구와 해제 후 블로그페이 표시**는 연동 상태 결정에 따라 확인 필요' },
+  { k: '팬톡에서 시작하는 연동', v: '[블로그페이 연결하기]는 블로그페이 연동 승인 화면(블로그페이 화면)을 새 탭으로 엶. **연동 인증 방식은 미정**이라 팬톡이 정한 뒤 개발' },
+  { k: '연동 해제', v: '팬톡 [연동 해제]를 누르면 연결을 끊고 블로그페이에 해제를 알림. **확인 창 문구와 해제 후 블로그페이 표시**는 연동 상태 결정에 따라 확인 필요' },
   { k: '여러 워크스페이스', v: '이 화면은 현재 워크스페이스 기준이므로 **같은 상점을 다른 워크스페이스에서 연동하려 할 때의 안내** 확인 필요' },
 ];
 const ftIntItems = (on) => on ? [
@@ -310,7 +311,7 @@ const ftIntItems = (on) => on ? [
   { sel: '#btnTask', title: '버튼 - AI 업무 설정', lines: ['클릭 시 AI 업무 설정 화면을 새 탭으로 노출', '저장하면 블로그페이 연동 설정에 반영', go('새 탭 → ', { sheet: 'ag-task', state: 'change', label: 'AI 업무 설정' })] },
   { sel: '#btnOpen', title: '링크 - 블로그페이 관리자', lines: ['클릭 시 블로그페이 관리자를 새 탭으로 열기'] },
 ] : [
-  { sel: '#btnBlog', title: '버튼 - 블로그페이 연동하기', lines: ['클릭 시 블로그페이 연동 승인 화면을 새 탭으로 노출', '연결된 블로그페이 상점이 없을 때만 노출', go('새 탭 → ', { sheet: 'link-main', state: 'approve', label: '블로그페이 연동 승인' })] },
+  { sel: '#btnBlog', title: '버튼 - 연결하기', lines: ['클릭 시 블로그페이 연동 승인 화면(약관 동의)을 새 탭으로 노출', '연결된 블로그페이 상점이 없을 때만 노출', go('새 탭 → ', { sheet: 'link-main', state: 'approve', label: '블로그페이 연동 승인' })] },
   { sel: '#apps', title: '연결된 앱', lines: ['연결된 앱 영역에서 블로그페이를 연동 · 해제 · 설정'] },
 ];
 const ftLink = { id: 'ft-link', tab: '연동', icon: 'link', title: '연동 > 블로그페이', menuPath: '팬톡 > 설정 > 서비스 설정 > 연동 · fantalk.im/user/settings/integrations', kind: 'new',
@@ -334,13 +335,13 @@ const FULL_FLOW = [
     { label: '[적용하기] 클릭', sheet: 'ag-test', state: 'q2', n: 6 },
     { label: '팬톡 AI 연동 완료 확인 후 [확인] 클릭', sheet: 'ag-done', state: 'default', n: 3 },
     { label: '블로그페이 연동 설정에 사용 중 표시', sheet: 'link-main', state: 'done', n: 2 },
-    { label: '팬톡 설치 코드를 외부스크립트에 넣으면 쇼핑몰에 챗봇 버튼 노출', sheet: 'buyer-chat', state: 'shop', n: 1 },
+    { label: '사용 중이 되면 쇼핑몰 하단에 챗봇 버튼 자동 노출', sheet: 'buyer-chat', state: 'shop', n: 1 },
   ] },
   { name: '팬톡에서 연동', steps: [
     { label: '팬톡 [설정 > 워크스페이스 > 연동] 진입', sheet: 'ft-link', state: 'off', n: 2 },
     { label: '블로그페이 [연결하기] 클릭', sheet: 'ft-link', state: 'off', n: 1 },
     { label: '블로그페이 연동 승인 화면에서 약관 확인 후 [승인하고 연동하기] 클릭', sheet: 'link-main', state: 'approve', n: 4 },
-    { label: '워크스페이스 선택 → AI 업무 설정 (이후 자료 준비 · 답변 테스트 · 완료는 같은 흐름)', sheet: 'ag-ws', state: 'default', n: 3 },
+    { label: '현재 워크스페이스에 연결되고 AI 업무 설정으로 이동 (워크스페이스 선택 생략, 이후 자료 준비 · 답변 테스트 · 완료는 같은 흐름)', sheet: 'ag-task', state: 'first', n: 4 },
   ] },
   { name: '연결된 워크스페이스', steps: [
     { label: '이미 연결된 워크스페이스 선택 (자료 준비·답변 테스트 생략)', sheet: 'ag-ws', state: 'default', n: 3 },
@@ -381,7 +382,7 @@ fs.mkdirSync(`${V}/screens`, { recursive: true });
 fs.mkdirSync(`${V}/policy`, { recursive: true });
 const spec = JSON.parse(fs.readFileSync(path.join(V11_1, 'spec.json'), 'utf8'));
 spec.version = '1.2'; spec.date = '2026-12-15';
-spec.revisions.unshift({ version: 'v1.2', date: '2026-12-15', reason: '처리 방식·요청 상태 개편, 팬톡 답변 및 현행 팬톡 화면 반영', changes: '처리 방식 3단계(사용 안함·요청 접수만·자동 처리), 요청 상태 4종(처리 대기·수동 처리 완료·자동 처리 완료·처리 불가), AI 업무 9줄 설정, 약관 일괄 동의, 팬톡 연동 화면(블로그페이 연동 시작·해제) 및 ', author: '최수빈', reviewer: '-' });
+spec.revisions.unshift({ version: 'v1.2', date: '2026-12-15', reason: '처리 방식·요청 상태 개편, 팬톡 연동 화면 추가', changes: '처리 방식 3단계(사용 안함·요청 접수만·자동 처리), 요청 상태 4종(처리 대기·수동 처리 완료·자동 처리 완료·처리 불가), AI 업무 9줄 설정, 약관 일괄 동의, 팬톡 연동 화면(블로그페이 연동 시작·해제) 및 ', author: '최수빈', reviewer: '-' });
 const byId = Object.fromEntries(spec.chapters.map((c) => [c.id, c]));
 byId['ch-admin'].sheets = [linkSheet, reqList, reqHist, reqDet];
 byId['ch-agent'].sheets = [agWs, agTask, agPrep, agTest, agDone];
@@ -390,7 +391,7 @@ spec.chapters.push({ id: 'ch-ft', title: '팬톡 관리자', icon: 'layout-split
 const buyer = byId['ch-shop'].sheets[0];
 for (const d of ['pc', 'mobile']) if (buyer.devices[d]) for (const st of buyer.devices[d].states) if (st.id === 'shop') {
   st.label = '챗봇 버튼 노출';
-  for (const a of st.annotations) if (a.n === 1) a.lines = ['팬톡 설치 코드를 외부스크립트에 넣은 쇼핑몰 화면에 노출', '클릭 시 쇼핑몰 챗봇 노출'];
+  for (const a of st.annotations) if (a.n === 1) a.lines = ['연동 상태가 {{사용 중}}일 때만 쇼핑몰 화면 하단에 자동 노출', '{{사용 전}} · {{준비 중}} · {{꺼짐}}이거나 연동 해제 시 노출하지 않음', '클릭 시 쇼핑몰 챗봇 노출'];
 }
 const setFlow = (o) => { if (Array.isArray(o)) o.forEach(setFlow); else if (o && typeof o === 'object') { for (const [k, v] of Object.entries(o)) { if (k === 'flow' && (Array.isArray(v) || v === null)) o[k] = FULL_FLOW; else setFlow(v); } } };
 setFlow(spec.chapters);
