@@ -3342,8 +3342,393 @@
    ]
   },
   {
+   "id": "ch-shop",
+   "title": "쇼핑몰 화면",
+   "icon": "bag",
+   "sheets": [
+    {
+     "id": "buyer-chat",
+     "tab": "쇼핑몰 적용 화면",
+     "icon": "bag",
+     "title": "쇼핑몰 적용 화면",
+     "menuPath": "쇼핑몰 > 쇼핑몰 챗봇 · fantalk.im/embed/chat-widget",
+     "kind": "extend",
+     "intro": [
+      "팬톡이 연동된 쇼핑몰에서 구매자가 챗봇에 진입해 개인정보 수집·이용에 동의하고, 주문 문의 시 주문자 본인 확인을 거치는 화면"
+     ],
+     "devices": {
+      "pc": {
+       "states": [
+        {
+         "id": "shop",
+         "label": "챗봇 버튼 노출",
+         "image": "screens/f-shop-p.webp",
+         "marks": [
+          {
+           "n": 1,
+           "x": 83.18,
+           "y": 43.94,
+           "w": 3.02,
+           "h": 4.11
+          }
+         ],
+         "annotations": [
+          {
+           "n": 1,
+           "title": "버튼 - 팬톡 챗봇",
+           "lines": [
+            "연동 상태가 {{사용 중}}일 때만 쇼핑몰 화면 우측 하단 고정 버튼 영역(최근 본 상품 · TOP 아래)에 자동 노출",
+            "{{사용 전}} · {{준비 중}} · {{꺼짐}}이거나 연동 해제 시 노출하지 않음",
+            "클릭 시 쇼핑몰 챗봇 노출"
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      "mobile": {
+       "states": [
+        {
+         "id": "shop",
+         "label": "챗봇 버튼 노출",
+         "image": "screens/f-shop-m.webp",
+         "marks": [
+          {
+           "n": 1,
+           "x": 86.41,
+           "y": 52.4,
+           "w": 11.79,
+           "h": 3.48
+          }
+         ],
+         "annotations": [
+          {
+           "n": 1,
+           "title": "버튼 - 팬톡 챗봇",
+           "lines": [
+            "연동 상태가 {{사용 중}}일 때만 쇼핑몰 화면 우측 하단 고정 버튼 영역(최근 본 상품 · TOP 아래)에 자동 노출",
+            "{{사용 전}} · {{준비 중}} · {{꺼짐}}이거나 연동 해제 시 노출하지 않음",
+            "클릭 시 쇼핑몰 챗봇 노출"
+           ]
+          }
+         ]
+        },
+        {
+         "id": "consent",
+         "label": "개인정보 수집·이용 동의",
+         "image": "screens/f-chat-consent.webp",
+         "marks": [
+          {
+           "n": 1,
+           "x": 6.45,
+           "y": 86.01,
+           "w": 88.67,
+           "h": 5.98
+          }
+         ],
+         "annotations": [
+          {
+           "n": 1,
+           "title": "버튼 - 동의하고 시작",
+           "lines": [
+            "블로그페이 팬톡 연동 쇼핑몰 챗봇의 최초 화면(기본 화면)",
+            "클릭 시 개인정보 수집·이용 동의 처리 후 대화 시작",
+            {
+             "t": "시작 화면 → ",
+             "go": {
+              "sheet": "buyer-chat",
+              "state": "verify",
+              "label": "구매자 대화"
+             }
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "id": "verify",
+         "label": "구매자 대화",
+         "image": "screens/f-chat-verify.webp",
+         "marks": [],
+         "annotations": []
+        }
+       ]
+      }
+     },
+     "annotations": [],
+     "blocks": {
+      "policyHtml": "policy/buyer.html",
+      "flow": [
+       {
+        "name": "블로그페이에서 연동",
+        "steps": [
+         {
+          "label": "블로그페이 [팬톡AI > 연동 설정] 진입",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 2
+         },
+         {
+          "label": "[팬톡AI 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "약관 일괄 동의 후 [동의하고 연동하기] 클릭 (팬톡 새 탭이 열리고, 로그인되어 있지 않으면 기존 팬톡 로그인·가입)",
+          "sheet": "link-main",
+          "state": "consent",
+          "n": 4
+         },
+         {
+          "label": "워크스페이스 선택",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "새 워크스페이스 만들고 연결",
+          "sheet": "ag-ws",
+          "state": "new",
+          "n": 3
+         },
+         {
+          "label": "AI 업무별 처리 방식 선택",
+          "sheet": "ag-task",
+          "state": "first",
+          "n": 4
+         },
+         {
+          "label": "자동 처리 한도 입력 후 [다음] 클릭",
+          "sheet": "ag-task",
+          "state": "set",
+          "n": 8
+         },
+         {
+          "label": "자료 자동 생성",
+          "sheet": "ag-prep",
+          "state": "run",
+          "n": 3
+         },
+         {
+          "label": "생성 결과 확인 후 [답변 테스트하기] 클릭",
+          "sheet": "ag-prep",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "질문을 골라 답변 확인",
+          "sheet": "ag-test",
+          "state": "q1",
+          "n": 4
+         },
+         {
+          "label": "[적용하기] 클릭",
+          "sheet": "ag-test",
+          "state": "q2",
+          "n": 6
+         },
+         {
+          "label": "팬톡 AI 연동 완료 확인 후 [확인] 클릭",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "블로그페이 연동 설정에 사용 중 표시",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 2
+         },
+         {
+          "label": "사용 중이 되면 쇼핑몰 우측 하단에 챗봇 버튼 자동 노출",
+          "sheet": "buyer-chat",
+          "state": "shop",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "name": "팬톡에서 연동",
+        "steps": [
+         {
+          "label": "팬톡 [설정 > 워크스페이스 > 연동] 진입",
+          "sheet": "ft-link",
+          "state": "off",
+          "n": 2
+         },
+         {
+          "label": "블로그페이 [연결하기] 클릭",
+          "sheet": "ft-link",
+          "state": "off",
+          "n": 1
+         },
+         {
+          "label": "블로그페이 연동 승인 화면에서 약관 확인 후 [승인하고 연동하기] 클릭",
+          "sheet": "link-main",
+          "state": "approve",
+          "n": 4
+         },
+         {
+          "label": "현재 워크스페이스에 연결되고 AI 업무 설정으로 이동 (워크스페이스 선택 생략, 이후 자료 준비 · 답변 테스트 · 완료는 같은 흐름)",
+          "sheet": "ag-task",
+          "state": "first",
+          "n": 4
+         }
+        ]
+       },
+       {
+        "name": "연결된 워크스페이스",
+        "steps": [
+         {
+          "label": "이미 연결된 워크스페이스 선택 (자료 준비·답변 테스트 생략)",
+          "sheet": "ag-ws",
+          "state": "default",
+          "n": 3
+         },
+         {
+          "label": "저장된 설정으로 연동 완료",
+          "sheet": "ag-done",
+          "state": "default",
+          "n": 2
+         }
+        ]
+       },
+       {
+        "name": "업무 설정 변경",
+        "steps": [
+         {
+          "label": "블로그페이 [설정 변경] 또는 팬톡 [AI 업무 설정] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 5
+         },
+         {
+          "label": "AI 업무별 처리 방식 변경",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 3
+         },
+         {
+          "label": "[저장] 클릭",
+          "sheet": "ag-task",
+          "state": "change",
+          "n": 8
+         },
+         {
+          "label": "다른 곳에서 설정이 먼저 바뀐 경우 충돌 안내",
+          "sheet": "ag-task",
+          "state": "conflict",
+          "n": 1
+         }
+        ]
+       },
+       {
+        "name": "연동 해제",
+        "steps": [
+         {
+          "label": "블로그페이 [팬톡AI 연동해제] 또는 팬톡 [연동 해제] 클릭",
+          "sheet": "link-main",
+          "state": "done",
+          "n": 3
+         },
+         {
+          "label": "연동해제 확인 후 해제",
+          "sheet": "link-main",
+          "state": "revoke",
+          "n": 3
+         }
+        ]
+       },
+       {
+        "name": "직접 처리 완료",
+        "steps": [
+         {
+          "label": "처리 대기 건 확인 후 블로그페이 주문 상세에서 직접 처리",
+          "sheet": "req-list",
+          "state": "default",
+          "n": 7
+         },
+         {
+          "label": "[처리 완료] 클릭 후 처리 완료 확인",
+          "sheet": "req-list",
+          "state": "done",
+          "n": 2
+         }
+        ]
+       },
+       {
+        "name": "처리 불가 등록",
+        "steps": [
+         {
+          "label": "처리 대기 건에서 [처리 불가] 클릭",
+          "sheet": "req-list",
+          "state": "default",
+          "n": 8
+         },
+         {
+          "label": "처리 불가 사유 입력 후 [처리 불가] 클릭",
+          "sheet": "req-list",
+          "state": "unable",
+          "n": 4
+         }
+        ]
+       },
+       {
+        "name": "요청 상세 확인",
+        "steps": [
+         {
+          "label": "요청 관리 목록에서 [상세보기] 클릭",
+          "sheet": "req-list",
+          "state": "default",
+          "n": 9
+         },
+         {
+          "label": "요청 상세에서 변경 내용 · 처리 이력 확인",
+          "sheet": "req-detail",
+          "state": "default",
+          "n": 6
+         },
+         {
+          "label": "[목록] 클릭 후 요청 관리 목록으로 이동",
+          "sheet": "req-detail",
+          "state": "default",
+          "n": 9
+         }
+        ]
+       },
+       {
+        "name": "처리 이력 확인",
+        "steps": [
+         {
+          "label": "[팬톡AI > 처리 이력] 진입 후 조건을 입력해 처리 이력 조회",
+          "sheet": "req-hist",
+          "state": "default",
+          "n": 1
+         },
+         {
+          "label": "처리 이력에서 [상세보기] 클릭",
+          "sheet": "req-hist",
+          "state": "default",
+          "n": 9
+         },
+         {
+          "label": "요청 상세 확인 후 [처리 이력] 목록으로 이동",
+          "sheet": "req-detail",
+          "state": "default",
+          "n": 9
+         }
+        ]
+       }
+      ],
+      "questions": []
+     }
+    }
+   ]
+  },
+  {
    "id": "ch-agent",
-   "title": "팬톡 연동",
+   "title": "팬톡 에이전트",
    "icon": "user-plus",
    "sheets": [
     {
@@ -3351,7 +3736,7 @@
      "tab": "워크스페이스",
      "icon": "grid",
      "title": "워크스페이스 선택",
-     "menuPath": "팬톡 연동 > 워크스페이스 선택",
+     "menuPath": "팬톡 에이전트 > 워크스페이스 선택",
      "kind": "new",
      "intro": [
       "이 상점의 고객 문의를 받을 워크스페이스를 선택하거나 새로 만드는 화면"
@@ -5982,398 +6367,13 @@
       "questions": []
      }
     }
-   ]
-  },
-  {
-   "id": "ch-shop",
-   "title": "쇼핑몰 화면",
-   "icon": "bag",
-   "sheets": [
-    {
-     "id": "buyer-chat",
-     "tab": "쇼핑몰 적용 화면",
-     "icon": "bag",
-     "title": "쇼핑몰 적용 화면",
-     "menuPath": "쇼핑몰 > 쇼핑몰 챗봇 · fantalk.im/embed/chat-widget",
-     "kind": "extend",
-     "intro": [
-      "팬톡이 연동된 쇼핑몰에서 구매자가 챗봇에 진입해 개인정보 수집·이용에 동의하고, 주문 문의 시 주문자 본인 확인을 거치는 화면"
-     ],
-     "devices": {
-      "pc": {
-       "states": [
-        {
-         "id": "shop",
-         "label": "챗봇 버튼 노출",
-         "image": "screens/f-shop-p.webp",
-         "marks": [
-          {
-           "n": 1,
-           "x": 83.18,
-           "y": 43.94,
-           "w": 3.02,
-           "h": 4.11
-          }
-         ],
-         "annotations": [
-          {
-           "n": 1,
-           "title": "버튼 - 팬톡 챗봇",
-           "lines": [
-            "연동 상태가 {{사용 중}}일 때만 쇼핑몰 화면 우측 하단 고정 버튼 영역(최근 본 상품 · TOP 아래)에 자동 노출",
-            "{{사용 전}} · {{준비 중}} · {{꺼짐}}이거나 연동 해제 시 노출하지 않음",
-            "클릭 시 쇼핑몰 챗봇 노출"
-           ]
-          }
-         ]
-        }
-       ]
-      },
-      "mobile": {
-       "states": [
-        {
-         "id": "shop",
-         "label": "챗봇 버튼 노출",
-         "image": "screens/f-shop-m.webp",
-         "marks": [
-          {
-           "n": 1,
-           "x": 86.41,
-           "y": 52.4,
-           "w": 11.79,
-           "h": 3.48
-          }
-         ],
-         "annotations": [
-          {
-           "n": 1,
-           "title": "버튼 - 팬톡 챗봇",
-           "lines": [
-            "연동 상태가 {{사용 중}}일 때만 쇼핑몰 화면 우측 하단 고정 버튼 영역(최근 본 상품 · TOP 아래)에 자동 노출",
-            "{{사용 전}} · {{준비 중}} · {{꺼짐}}이거나 연동 해제 시 노출하지 않음",
-            "클릭 시 쇼핑몰 챗봇 노출"
-           ]
-          }
-         ]
-        },
-        {
-         "id": "consent",
-         "label": "개인정보 수집·이용 동의",
-         "image": "screens/f-chat-consent.webp",
-         "marks": [
-          {
-           "n": 1,
-           "x": 6.45,
-           "y": 86.01,
-           "w": 88.67,
-           "h": 5.98
-          }
-         ],
-         "annotations": [
-          {
-           "n": 1,
-           "title": "버튼 - 동의하고 시작",
-           "lines": [
-            "블로그페이 팬톡 연동 쇼핑몰 챗봇의 최초 화면(기본 화면)",
-            "클릭 시 개인정보 수집·이용 동의 처리 후 대화 시작",
-            {
-             "t": "시작 화면 → ",
-             "go": {
-              "sheet": "buyer-chat",
-              "state": "verify",
-              "label": "구매자 대화"
-             }
-            }
-           ]
-          }
-         ]
-        },
-        {
-         "id": "verify",
-         "label": "구매자 대화",
-         "image": "screens/f-chat-verify.webp",
-         "marks": [],
-         "annotations": []
-        }
-       ]
-      }
-     },
-     "annotations": [],
-     "blocks": {
-      "policyHtml": "policy/buyer.html",
-      "flow": [
-       {
-        "name": "블로그페이에서 연동",
-        "steps": [
-         {
-          "label": "블로그페이 [팬톡AI > 연동 설정] 진입",
-          "sheet": "link-main",
-          "state": "default",
-          "n": 2
-         },
-         {
-          "label": "[팬톡AI 연동하기] 클릭",
-          "sheet": "link-main",
-          "state": "default",
-          "n": 3
-         },
-         {
-          "label": "약관 일괄 동의 후 [동의하고 연동하기] 클릭 (팬톡 새 탭이 열리고, 로그인되어 있지 않으면 기존 팬톡 로그인·가입)",
-          "sheet": "link-main",
-          "state": "consent",
-          "n": 4
-         },
-         {
-          "label": "워크스페이스 선택",
-          "sheet": "ag-ws",
-          "state": "default",
-          "n": 3
-         },
-         {
-          "label": "새 워크스페이스 만들고 연결",
-          "sheet": "ag-ws",
-          "state": "new",
-          "n": 3
-         },
-         {
-          "label": "AI 업무별 처리 방식 선택",
-          "sheet": "ag-task",
-          "state": "first",
-          "n": 4
-         },
-         {
-          "label": "자동 처리 한도 입력 후 [다음] 클릭",
-          "sheet": "ag-task",
-          "state": "set",
-          "n": 8
-         },
-         {
-          "label": "자료 자동 생성",
-          "sheet": "ag-prep",
-          "state": "run",
-          "n": 3
-         },
-         {
-          "label": "생성 결과 확인 후 [답변 테스트하기] 클릭",
-          "sheet": "ag-prep",
-          "state": "done",
-          "n": 5
-         },
-         {
-          "label": "질문을 골라 답변 확인",
-          "sheet": "ag-test",
-          "state": "q1",
-          "n": 4
-         },
-         {
-          "label": "[적용하기] 클릭",
-          "sheet": "ag-test",
-          "state": "q2",
-          "n": 6
-         },
-         {
-          "label": "팬톡 AI 연동 완료 확인 후 [확인] 클릭",
-          "sheet": "ag-done",
-          "state": "default",
-          "n": 3
-         },
-         {
-          "label": "블로그페이 연동 설정에 사용 중 표시",
-          "sheet": "link-main",
-          "state": "done",
-          "n": 2
-         },
-         {
-          "label": "사용 중이 되면 쇼핑몰 우측 하단에 챗봇 버튼 자동 노출",
-          "sheet": "buyer-chat",
-          "state": "shop",
-          "n": 1
-         }
-        ]
-       },
-       {
-        "name": "팬톡에서 연동",
-        "steps": [
-         {
-          "label": "팬톡 [설정 > 워크스페이스 > 연동] 진입",
-          "sheet": "ft-link",
-          "state": "off",
-          "n": 2
-         },
-         {
-          "label": "블로그페이 [연결하기] 클릭",
-          "sheet": "ft-link",
-          "state": "off",
-          "n": 1
-         },
-         {
-          "label": "블로그페이 연동 승인 화면에서 약관 확인 후 [승인하고 연동하기] 클릭",
-          "sheet": "link-main",
-          "state": "approve",
-          "n": 4
-         },
-         {
-          "label": "현재 워크스페이스에 연결되고 AI 업무 설정으로 이동 (워크스페이스 선택 생략, 이후 자료 준비 · 답변 테스트 · 완료는 같은 흐름)",
-          "sheet": "ag-task",
-          "state": "first",
-          "n": 4
-         }
-        ]
-       },
-       {
-        "name": "연결된 워크스페이스",
-        "steps": [
-         {
-          "label": "이미 연결된 워크스페이스 선택 (자료 준비·답변 테스트 생략)",
-          "sheet": "ag-ws",
-          "state": "default",
-          "n": 3
-         },
-         {
-          "label": "저장된 설정으로 연동 완료",
-          "sheet": "ag-done",
-          "state": "default",
-          "n": 2
-         }
-        ]
-       },
-       {
-        "name": "업무 설정 변경",
-        "steps": [
-         {
-          "label": "블로그페이 [설정 변경] 또는 팬톡 [AI 업무 설정] 클릭",
-          "sheet": "link-main",
-          "state": "done",
-          "n": 5
-         },
-         {
-          "label": "AI 업무별 처리 방식 변경",
-          "sheet": "ag-task",
-          "state": "change",
-          "n": 3
-         },
-         {
-          "label": "[저장] 클릭",
-          "sheet": "ag-task",
-          "state": "change",
-          "n": 8
-         },
-         {
-          "label": "다른 곳에서 설정이 먼저 바뀐 경우 충돌 안내",
-          "sheet": "ag-task",
-          "state": "conflict",
-          "n": 1
-         }
-        ]
-       },
-       {
-        "name": "연동 해제",
-        "steps": [
-         {
-          "label": "블로그페이 [팬톡AI 연동해제] 또는 팬톡 [연동 해제] 클릭",
-          "sheet": "link-main",
-          "state": "done",
-          "n": 3
-         },
-         {
-          "label": "연동해제 확인 후 해제",
-          "sheet": "link-main",
-          "state": "revoke",
-          "n": 3
-         }
-        ]
-       },
-       {
-        "name": "직접 처리 완료",
-        "steps": [
-         {
-          "label": "처리 대기 건 확인 후 블로그페이 주문 상세에서 직접 처리",
-          "sheet": "req-list",
-          "state": "default",
-          "n": 7
-         },
-         {
-          "label": "[처리 완료] 클릭 후 처리 완료 확인",
-          "sheet": "req-list",
-          "state": "done",
-          "n": 2
-         }
-        ]
-       },
-       {
-        "name": "처리 불가 등록",
-        "steps": [
-         {
-          "label": "처리 대기 건에서 [처리 불가] 클릭",
-          "sheet": "req-list",
-          "state": "default",
-          "n": 8
-         },
-         {
-          "label": "처리 불가 사유 입력 후 [처리 불가] 클릭",
-          "sheet": "req-list",
-          "state": "unable",
-          "n": 4
-         }
-        ]
-       },
-       {
-        "name": "요청 상세 확인",
-        "steps": [
-         {
-          "label": "요청 관리 목록에서 [상세보기] 클릭",
-          "sheet": "req-list",
-          "state": "default",
-          "n": 9
-         },
-         {
-          "label": "요청 상세에서 변경 내용 · 처리 이력 확인",
-          "sheet": "req-detail",
-          "state": "default",
-          "n": 6
-         },
-         {
-          "label": "[목록] 클릭 후 요청 관리 목록으로 이동",
-          "sheet": "req-detail",
-          "state": "default",
-          "n": 9
-         }
-        ]
-       },
-       {
-        "name": "처리 이력 확인",
-        "steps": [
-         {
-          "label": "[팬톡AI > 처리 이력] 진입 후 조건을 입력해 처리 이력 조회",
-          "sheet": "req-hist",
-          "state": "default",
-          "n": 1
-         },
-         {
-          "label": "처리 이력에서 [상세보기] 클릭",
-          "sheet": "req-hist",
-          "state": "default",
-          "n": 9
-         },
-         {
-          "label": "요청 상세 확인 후 [처리 이력] 목록으로 이동",
-          "sheet": "req-detail",
-          "state": "default",
-          "n": 9
-         }
-        ]
-       }
-      ],
-      "questions": []
-     }
-    }
-   ]
+   ],
+   "divider": true
   },
   {
    "id": "ch-ft",
    "title": "팬톡 관리자",
    "icon": "layout-split",
-   "divider": true,
    "sheets": [
     {
      "id": "ft-link",

@@ -250,7 +250,7 @@ const wsStates = [
     { sel: '#wsCancel', title: '버튼 - 취소', lines: ['클릭 시 창 닫힘'] },
     { sel: '#wsMake', title: '버튼 - 만들고 연결하기', lines: ['클릭 시 워크스페이스를 만들어 이 상점에 연결하고 AI 업무 설정 화면으로 이동'] }], { group: '팝업' }),
 ];
-const agWs = { id: 'ag-ws', tab: '워크스페이스', icon: 'grid', title: '워크스페이스 선택', menuPath: '팬톡 연동 > 워크스페이스 선택', kind: 'new',
+const agWs = { id: 'ag-ws', tab: '워크스페이스', icon: 'grid', title: '워크스페이스 선택', menuPath: '팬톡 에이전트 > 워크스페이스 선택', kind: 'new',
   intro: ['이 상점의 고객 문의를 받을 워크스페이스를 선택하거나 새로 만드는 화면'], devices: { pc: { states: wsStates }, mobile: null }, annotations: [], blocks: { policyHtml: 'policy/agent-ws.html', flow: null, questions: [] } };
 
 const prepStates = [
@@ -386,8 +386,9 @@ spec.revisions.unshift({ version: 'v1.2', date: '2026-12-15', reason: '처리 �
 const byId = Object.fromEntries(spec.chapters.map((c) => [c.id, c]));
 byId['ch-admin'].sheets = [linkSheet, reqList, reqHist, reqDet];
 byId['ch-agent'].sheets = [agWs, agTask, agPrep, agTest, agDone];
-byId['ch-agent'].title = '팬톡 연동';
-spec.chapters.push({ id: 'ch-ft', title: '팬톡 관리자', icon: 'layout-split', divider: true, sheets: [ftLink] });
+byId['ch-agent'].title = '팬톡 에이전트'; byId['ch-agent'].divider = true;
+spec.chapters.push({ id: 'ch-ft', title: '팬톡 관리자', icon: 'layout-split', sheets: [ftLink] });
+spec.chapters.sort((a, b) => ['overview', 'ch-admin', 'ch-shop', 'ch-agent', 'ch-ft'].indexOf(a.id) - ['overview', 'ch-admin', 'ch-shop', 'ch-agent', 'ch-ft'].indexOf(b.id));
 const buyer = byId['ch-shop'].sheets[0];
 for (const d of ['pc', 'mobile']) if (buyer.devices[d]) for (const st of buyer.devices[d].states) if (st.id === 'shop') {
   st.label = '챗봇 버튼 노출';
