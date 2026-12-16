@@ -33,7 +33,7 @@ def appcard(on):
     lines = ('<p class="text-sm text-muted-foreground">연결 상점 · 공구몰(sample)</p><p class="text-sm text-muted-foreground">sample.shop.blogpay.co.kr</p><p class="text-sm text-muted-foreground">연결 26. 12. 15. 오후 2:20</p>' if on
              else '<p class="text-sm text-muted-foreground">블로그페이 쇼핑몰의 주문 · 상품 정보를 팬톡 AI가 읽고, 주문 요청을 접수하거나 처리해요.</p>')
     box = ('<div class="space-y-1 rounded-lg border border-border/60 bg-muted/30 p-3" id="blogBox"><span class="min-w-0 break-words text-sm font-medium text-foreground">AI 업무 설정</span><p class="text-sm text-muted-foreground">AI가 처리할 업무와 처리 방식, 자동 처리 한도를 정해요. 저장하면 블로그페이 관리자에도 반영돼요.</p></div>') if on else ''
-    btns = (f'<button class="{BTN} flex-1 text-destructive sm:flex-none" id="btnUnlink">연결 해제</button><button class="{BTN} flex-1 sm:flex-none" id="btnTask">AI 업무 설정</button>'
+    btns = (f'<button class="{BTN} flex-1 text-destructive sm:flex-none" id="btnUnlink">연결 해제</button><button class="{BTN} flex-1 sm:flex-none" id="btnTask">AI 업무 설정</button><button class="{BTN} flex-1 sm:flex-none" id="btnTodo">해야 할 일</button>'
             f'<a class="inline-flex h-11 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-md px-3 text-sm font-medium text-foreground sm:flex-none" id="btnOpen">블로그페이 관리자{ic("ext","h-3.5 w-3.5")}</a>') if on else \
            f'<button class="{BTN} flex-1 sm:flex-none" id="btnBlog" style="background:#262626;color:#fff;border-color:#262626">연결하기</button>'
     return (f'<li class="flex flex-col justify-between gap-3 rounded-lg border border-border bg-background p-4" id="blogCard"><div class="flex min-w-0 items-start gap-3">'

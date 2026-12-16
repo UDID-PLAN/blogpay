@@ -120,7 +120,7 @@ const AGRI = () => ({ sel: '#agree', title: '체크박스 - 처리 동의', line
 const taskStates = [
   mk('first', '최초 연동', 'ft-task-first', POP, [AGSTEP, { sel: '*#ttl, #sub', title: '제목 · 안내 문구', lines: [copy('AI 업무 설정\nAI에 맡길 업무와 업무별 처리 방식을 선택해 주세요.')] }, LEGI(), TBLI(),
     LIMI(5, ['자동 처리를 선택한 업무가 없으면 입력 불가']), AGRI(),
-    { sel: '#btnNext', title: '버튼 - 다음', lines: ['클릭 시 설정을 저장하고 자료 준비 화면으로 이동', go('이동 화면 → ', { sheet: 'ag-prep', state: 'run', label: '자료 준비' })] }]),
+    { sel: '#btnNext', title: '버튼 - 다음', lines: ['클릭 시 설정을 저장하고 자료 준비 화면으로 이동', go('이동 화면 → ', { sheet: 'ag-prep', state: 'start', label: '자료 준비' })] }]),
   mk('set', '선택 입력', 'ft-task-set', POP, [AGSTEP, { sel: '*#ttl, #sub', title: '제목 · 안내 문구', lines: [copy('AI 업무 설정\nAI에 맡길 업무와 업무별 처리 방식을 선택해 주세요.')] }, LEGI(), TBLI(), WARNI(),
     LIMI(6, ['자동 처리를 하나라도 선택하면 필수 입력 (예 : 50,000원)', '상점 전체에 같은 금액을 적용하며, 한도를 넘는 요청은 요청 접수로 처리']), AGRI(),
     { sel: '#btnNext', title: '버튼 - 다음', lines: ['클릭 시 설정을 저장하고 자료 준비 화면으로 이동'] }]),
@@ -157,21 +157,30 @@ const agWs = { id: 'ag-ws', tab: '워크스페이스', icon: 'grid', title: '워
   intro: ['이 상점의 고객 문의를 받을 워크스페이스를 선택하거나 새로 만드는 화면'], devices: { pc: { states: wsStates }, mobile: null }, annotations: [], blocks: { policyHtml: 'policy/agent-ws.html', flow: null, questions: [] } };
 
 const prepStates = [
-  mk('run', '생성 중', 'ft-prep-run', POP, [STEPS('3 / 4 · 자료 준비'), TTL('AI 답변 자료 준비', '쇼핑몰 정보를 바탕으로 고객 문의에 필요한 답변 자료를 만들고 있어요.'),
-    { sel: '#prog', title: '진행 상태', lines: ['블로그페이 쇼핑몰 주소를 자동으로 사용하며, 이 화면에 들어오면 자료 준비가 자동으로 시작', '쇼핑몰 정보 읽기 → 주제별 답변 자료 만들기 순서로 단계별 상태를 노출'] },
-    { sel: '#note', title: '안내 문구', lines: [copy('자료 준비는 자동으로 시작돼요. 건너뛰어도 연동은 계속할 수 있어요.')] },
-    { sel: '#btnSkip', title: '버튼 - 건너뛰기', lines: ['클릭 시 자료 준비를 중단하고 AI 답변 테스트 화면으로 이동', go('이동 화면 → ', { sheet: 'ag-test', state: 'default', label: 'AI 답변 테스트' })] }]),
-  mk('done', '생성 완료', 'ft-prep-done', POP, [STEPS('3 / 4 · 자료 준비'), TTL('AI 답변 자료 준비', '쇼핑몰 정보를 바탕으로 답변 자료를 만들었어요.'),
-    { sel: '#prog', title: '생성 결과', lines: ['읽은 페이지 수와 만든 자료 수를 단계별로 노출'] },
-    { sel: '#note', title: '안내 문구', lines: [copy('만든 자료는 팬톡 지식 센터에서 확인하고 고칠 수 있어요.')] },
-    { sel: '#btnSkip', title: '버튼 - 건너뛰기', lines: ['클릭 시 AI 답변 테스트 화면으로 이동'] },
-    { sel: '#btnTest', title: '버튼 - 답변 테스트하기', lines: ['클릭 시 AI 답변 테스트 화면으로 이동', go('이동 화면 → ', { sheet: 'ag-test', state: 'default', label: 'AI 답변 테스트' })] }]),
+  mk('start', '자료 선택', 'ft-prep-start', POP, [STEPS('3 / 4 · 자료 준비'), TTL('AI 답변 자료 준비', '답변에 쓸 자료를 준비해요. 블로그페이 상품 정보는 꼭 가져와야 하고, AI로 답변 자료를 만드는 것은 선택이에요.'),
+    { sel: '#cProd', title: '블로그페이 상품 정보 가져오기', lines: ['필수 단계이며 AI와 크레딧을 사용하지 않음', '연결된 블로그페이 쇼핑몰의 상품 정보를 한 번에 가져옴'] },
+    { sel: '#aiOpt', title: '선택 - AI로 지식 자료 만들기', lines: ['선택 단계. 체크를 해제하면 AI 자료 만들기를 건너뛰고 상품 정보만 가져옴', '크레딧이 사용된다는 안내 노출', '체크 시 아래 3가지 자료 중 1개 이상을 사용'] },
+    { sel: '#srcUrl', title: '쇼핑몰 페이지 링크 읽기', lines: ['기본값은 블로그페이 쇼핑몰 주소', '다른 페이지 주소로 바꿀 수 있음'] },
+    { sel: '#srcTxt', title: '텍스트 직접 입력', lines: ['배송 · 교환/반품 · 결제 안내나 자주 묻는 질문을 직접 입력하거나 붙여넣기'] },
+    { sel: '#btnStart', title: '버튼 - 자료 준비 시작', lines: ['클릭 시 상품 정보 가져오기를 시작하고, AI를 선택한 경우 이어서 지식 자료를 만듦', go('진행 화면 → ', { sheet: 'ag-prep', state: 'start', label: '진행 중' })] }]),
+  mk('run', '진행 중', 'ft-prep-run', POP, [STEPS('3 / 4 · 자료 준비'), TTL('AI 답변 자료 준비', '답변 자료를 준비하고 있어요.'),
+    { sel: '#prog', title: '진행 상태', lines: ['블로그페이 상품 정보 가져오기 → (AI 선택 시) 쇼핑몰 정보 읽기 → 주제별 답변 자료 만들기 순서로 단계별 상태를 노출', 'AI를 선택하지 않으면 상품 정보 가져오기만 노출'] },
+    { sel: '#note', title: '안내 문구', lines: [copy('준비가 끝나면 필수 자료를 확인해 주세요.')] }]),
+  mk('done', '결과 확인', 'ft-prep-done', POP, [STEPS('3 / 4 · 자료 준비'), TTL('AI 답변 자료 준비', '아래 필수 자료 4개를 확인하고 승인해 주세요. 승인한 자료만 답변에 쓰여요.'),
+    { sel: '#reqs', title: '필수 자료 4개', lines: ['배송 · 교환/반품 · 결제 · 상품 자료를 한 줄씩 요약해 노출', '상태는 {{확인 전}} · {{승인됨}} 2가지'] },
+    { sel: '#cnt', title: '승인 현황', lines: ['승인한 자료 수를 4개 기준으로 노출'] },
+    { sel: '#bEd', title: '버튼 - 수정', lines: ['클릭 시 해당 자료 내용을 수정'] },
+    { sel: '#bAp', title: '버튼 - 승인', lines: ['{{확인 전}} 자료에만 노출', '클릭 시 해당 자료를 {{승인됨}}으로 변경'] },
+    { sel: '#btnAll', title: '버튼 - 모두 승인', lines: ['클릭 시 {{확인 전}} 자료를 모두 {{승인됨}}으로 변경'] },
+    { sel: '#btnTest', title: '버튼 - 답변 테스트하기', lines: ['필수 자료 4개를 모두 승인해야 활성', '클릭 시 AI 답변 테스트 화면으로 이동', go('이동 화면 → ', { sheet: 'ag-test', state: 'default', label: 'AI 답변 테스트' })] }]),
 ];
 const agPrep = { id: 'ag-prep', tab: '자료 준비', icon: 'book', title: 'AI 답변 자료 준비', menuPath: '팬톡 에이전트 > AI 답변 자료 준비', kind: 'new',
-  intro: ['쇼핑몰 정보를 읽어 AI 답변 자료를 자동으로 만드는 화면'], devices: { pc: { states: prepStates }, mobile: null }, annotations: [],
+  intro: ['블로그페이 상품 정보를 가져오고, 선택에 따라 AI 지식 자료를 만든 뒤 필수 자료 4개를 승인하는 화면'], devices: { pc: { states: prepStates }, mobile: null }, annotations: [],
   blocks: { policyHtml: 'policy/agent-prep.html', flow: null, questions: [
-    { k: '자료 생성 시간', v: '상품·페이지가 많은 상점에서 **자료 생성에 걸리는 시간**과, 쇼핑몰 정보를 읽지 못한 경우(접속 불가·비공개 쇼핑몰)의 **실패·지연 안내와 재시도 방식** 팬톡 확인 필요' },
-    { k: '건너뛴 경우', v: '자료 준비를 건너뛴 뒤 **지식 센터에서 자료를 만드는 방식**과 답변 테스트에서의 안내 팬톡 확인 필요' }] } };
+    { k: '상품 일괄 가져오기', v: '현재 블로그페이 API 명세에는 **상품을 한 번에 가져오는 목록 API가 없음**(상품 정보 조회는 상품번호 1건 단위, 상품 검색은 4차 미완성본). 일괄 가져오기 방식과 **상품 수 한도** 확인 필요' },
+    { k: 'AI 건너뛴 경우의 필수 자료', v: 'AI 자료 만들기를 선택하지 않으면 **배송 · 교환/반품 · 결제 자료를 무엇으로 채우는지**(직접 입력, 블로그페이 상점 운영 정책 조회 등) 확인 필요' },
+    { k: '자료 생성 시간', v: '상품 · 페이지가 많은 상점의 **생성 시간**과 읽기 실패(접속 불가 · 비공개 쇼핑몰) 시 **실패 · 재시도 방식** 팬톡 확인 필요' },
+    { k: '승인 전 답변', v: '필수 자료를 승인하지 않고 나간 경우 **답변 테스트 · 실제 답변에 쓰이는 자료 범위** 확인 필요' }] } };
 
 const testItems = (sub) => [STEPS('4 / 4 · 답변 테스트'), TTL('AI 답변 테스트', '쇼핑몰에 적용하기 전에 AI의 답변을 미리 확인해 주세요.'),
   { sel: '#intro', title: '안내', lines: ['추천 질문을 누르거나 직접 입력해 AI의 답변을 확인', '테스트 대화는 실제 고객에게 보이지 않음'] },
@@ -213,6 +222,7 @@ const ftIntItems = (on) => on ? [
   { sel: '#btnUnlink', title: '버튼 - 연동 해제', lines: ['클릭 시 연동 해제 확인 후 연결을 끊고 블로그페이에 해제를 알림'] },
   { sel: '#btnTask', title: '버튼 - AI 업무 설정', lines: ['클릭 시 AI 업무 설정 화면을 새 탭으로 노출', '저장하면 블로그페이 연동 설정에 반영', go('새 탭 → ', { sheet: 'ag-chg', state: 'change', label: 'AI 업무 설정' })] },
   { sel: '#btnOpen', title: '링크 - 블로그페이 관리자', lines: ['클릭 시 블로그페이 관리자를 새 탭으로 열기'] },
+  { sel: '#btnTodo', title: '버튼 - 해야 할 일', lines: ['클릭 시 블로그페이 요청 이력(해야 할 일) 화면으로 이동', go('이동 화면 → ', { sheet: 'ft-todo', state: 'default', label: '해야 할 일' })] },
 ] : [
   { sel: '#btnBlog', title: '버튼 - 연결하기', lines: ['클릭 시 블로그페이 연동 승인 화면(약관 동의)을 새 탭으로 노출', '연결된 블로그페이 상점이 없을 때만 노출', go('새 탭 → ', { sheet: 'link-main', state: 'approve', label: '블로그페이 연동 승인' })] },
   { sel: '#apps', title: '연결된 앱', lines: ['연결된 앱 영역에서 블로그페이를 연동 · 해제 · 설정'] },
@@ -250,8 +260,8 @@ const FULL_FLOW = [
     { label: '새 워크스페이스 만들고 연결', sheet: 'ag-ws', state: 'new', n: 3 },
     { label: 'AI 업무별 처리 방식 선택', sheet: 'ag-task', state: 'first', n: 4 },
     { label: '자동 처리 한도 입력 후 [다음] 클릭', sheet: 'ag-task', state: 'set', n: 8 },
-    { label: '자료 자동 생성', sheet: 'ag-prep', state: 'run', n: 3 },
-    { label: '생성 결과 확인 후 [답변 테스트하기] 클릭', sheet: 'ag-prep', state: 'done', n: 5 },
+    { label: '상품 정보 가져오기 · (선택) AI 자료 만들기', sheet: 'ag-prep', state: 'start', n: 7 },
+    { label: '필수 자료 4개 승인 후 [답변 테스트하기] 클릭', sheet: 'ag-prep', state: 'done', n: 8 },
     { label: '질문을 골라 답변 확인', sheet: 'ag-test', state: 'q1', n: 4 },
     { label: '[적용하기] 클릭', sheet: 'ag-test', state: 'q2', n: 6 },
     { label: '팬톡 AI 연동 완료 확인 후 [확인] 클릭', sheet: 'ag-done', state: 'default', n: 3 },

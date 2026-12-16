@@ -192,29 +192,57 @@ dump(task_page(SET, '50,000', 'change'), 'task-change')
 dump(task_page(SET, '50,000', 'change', conflict=True), 'task-conflict')
 
 # ───────── 자료 준비 ─────────
-def prep_page(done):
+INP = 'w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-strong'
+def ck(on, t, sub=''):
+    box = f'<span class="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded border {"border-foreground bg-foreground text-background" if on else "border-line"} text-[10px]">{"✓" if on else ""}</span>'
+    return f'<div class="flex items-start gap-2 text-sm">{box}<span class="min-w-0 flex-1 font-medium text-strong">{t}{f"<span class=\"block text-xs font-normal text-light\">{sub}</span>" if sub else ""}</span></div>'
+def prep_page(kind):
     def li(t, st, sub=''):
         mark = {'done': f'<span class="{CHIP_OK}">완료</span>', 'run': f'<span class="{CHIP_GR}">진행 중</span>', 'wait': f'<span class="{CHIP_GR}">대기</span>'}[st]
         return (f'<li class="flex min-h-11 items-center gap-3 rounded-lg border border-border/60 px-4 {"bg-primary/5" if st == "run" else ""}">'
                 f'<span class="min-w-0 flex-1 text-left text-sm font-medium break-keep">{t}{f"<span class=\"block text-xs font-normal text-light\">{sub}</span>" if sub else ""}</span>{mark}</li>')
-    if done:
-        items = li('쇼핑몰 정보 읽기', 'done', '페이지 24개를 읽었어요.') + li('주제별 답변 자료 만들기', 'done', '답변 자료 8개를 만들었어요.')
-        note = '<p class="text-xs leading-4 text-light" id="note">만든 자료는 팬톡 지식 센터에서 확인하고 고칠 수 있어요.</p>'
-        foot = f'<div class="flex justify-end gap-2" id="foot"><a class="{BTN_S}" id="btnSkip">건너뛰기</a><a class="{BTN_P}" id="btnTest">답변 테스트하기</a></div>'
-        sub = '쇼핑몰 정보를 바탕으로 답변 자료를 만들었어요.'
-    else:
-        items = li('쇼핑몰 정보 읽기', 'run', '쇼핑몰 페이지를 읽고 있어요.') + li('주제별 답변 자료 만들기', 'wait')
-        note = '<p class="text-xs leading-4 text-light" id="note">자료 준비는 자동으로 시작돼요. 건너뛰어도 연동은 계속할 수 있어요.</p>'
-        foot = f'<div class="flex justify-end gap-2" id="foot"><a class="{BTN_S}" id="btnSkip">건너뛰기</a></div>'
-        sub = '쇼핑몰 정보를 바탕으로 고객 문의에 필요한 답변 자료를 만들고 있어요.'
+    if kind == 'start':
+        sub = '답변에 쓸 자료를 준비해요. 블로그페이 상품 정보는 꼭 가져와야 하고, AI로 답변 자료를 만드는 것은 선택이에요.'
+        c1 = (f'<section class="{CARD}" id="cProd"><div class="flex items-center gap-2"><h2 class="text-sm font-semibold text-strong">1. 블로그페이 상품 정보 가져오기</h2><span class="{CHIP_OK}">필수</span></div>'
+              f'<p class="text-sm text-light">블로그페이 쇼핑몰의 상품 정보를 한 번에 가져와요. AI를 쓰지 않아요.</p>'
+              f'<div class="text-sm text-strong" id="prodInfo">{URL}<span class="ml-2 {CHIP_OK}">연결됨</span></div></section>')
+        c2 = (f'<section class="{CARD}" id="cAi"><div class="flex items-center gap-2"><h2 class="text-sm font-semibold text-strong">2. AI 지식 자료 만들기</h2><span class="{CHIP_GR}">선택</span></div>'
+              f'<p class="text-sm text-light">배송·교환·반품·결제 안내처럼 상품 정보에 없는 내용을 AI가 읽어 답변 자료로 만들어요. 크레딧이 사용돼요.</p>'
+              f'<div class="space-y-3" id="aiOpt">{ck(True, "AI로 지식 자료 만들기", "선택하지 않으면 상품 정보만 가져와요.")}'
+              f'<div class="space-y-2 pl-6" id="srcs">{ck(True, "쇼핑몰 페이지 링크 읽기")}<input class="{INP}" id="srcUrl" value="https://{URL}" readonly>'
+              f'{ck(True, "텍스트 직접 입력")}<textarea class="{INP}" id="srcTxt" rows="3" placeholder="배송 · 교환/반품 · 결제 안내나 자주 묻는 질문을 붙여 넣어 주세요."></textarea>'
+              f'{ck(False, "파일 올리기", "PDF · 문서 · 엑셀")}</div></div></section>')
+        foot = f'<div class="flex justify-end gap-2" id="foot"><a class="{BTN_P}" id="btnStart">자료 준비 시작</a></div>'
+        inner = heading('AI 답변 자료 준비', sub) + f'<div class="w-full space-y-4">{c1}{c2}{foot}</div>'
+        return shell('3 / 4 · 자료 준비', 75, inner)
+    if kind == 'run':
+        sub = '답변 자료를 준비하고 있어요.'
+        items = li('블로그페이 상품 정보 가져오기', 'done', '상품 128개를 가져왔어요.') + li('쇼핑몰 정보 읽기', 'run', '쇼핑몰 페이지를 읽고 있어요.') + li('주제별 답변 자료 만들기', 'wait')
+        note = '<p class="text-xs leading-4 text-light" id="note">준비가 끝나면 필수 자료를 확인해 주세요.</p>'
+        foot = '<div id="foot" style="height:8px"></div>'
+        inner = (heading('AI 답변 자료 준비', sub)
+                 + f'<div class="w-full space-y-4"><section class="{CARD}" id="prog"><div class="flex flex-wrap items-center gap-2 text-sm"><span class="break-all text-strong">{URL}</span>'
+                   f'<span class="{CHIP_OK}">연결됨</span></div><ol class="space-y-1" id="steps" aria-label="자료 준비 단계">{items}</ol></section>{note}{foot}</div>')
+        return shell('3 / 4 · 자료 준비', 75, inner)
+    sub = '아래 필수 자료 4개를 확인하고 승인해 주세요. 승인한 자료만 답변에 쓰여요.'
+    def rowc(t, body, ok):
+        chip = f'<span class="{CHIP_OK}">승인됨</span>' if ok else f'<span class="{CHIP_GR}">확인 전</span>'
+        btn = '' if ok else f'<a class="{BTN_P} !min-h-9 !px-4" id="bAp">승인</a>'
+        return (f'<li class="flex items-start gap-3 rounded-lg border border-border/60 px-4 py-3"><span class="min-w-0 flex-1 text-left text-sm font-medium break-keep">{t}'
+                f'<span class="block text-xs font-normal text-light">{body}</span></span>{chip}<a class="{BTN_S} !min-h-9 !px-4" id="bEd">수정</a>{btn}</li>')
+    items = (rowc('배송 안내', '배송비 3,000원, 5만 원 이상 무료배송. 결제 후 2~3일 이내 출고', True) + rowc('교환·반품 안내', '수령 후 7일 이내 신청, 단순 변심 시 왕복 배송비 부담', True)
+             + rowc('결제 안내', '카드 · 무통장입금 · 간편결제 이용 가능', False) + rowc('상품 정보', '블로그페이 상품 128개의 이름 · 가격 · 옵션', False))
     inner = (heading('AI 답변 자료 준비', sub)
-             + f'<div class="w-full space-y-4"><section class="{CARD}" id="prog"><div class="flex flex-wrap items-center gap-2 text-sm"><span class="break-all text-strong">{URL}</span>'
-               f'<span class="{CHIP_OK}">연결됨</span></div><ol class="space-y-1" id="steps" aria-label="자료 준비 단계">{items}</ol></section>{note}{foot}</div>')
+             + f'<div class="w-full space-y-4"><section class="{CARD}" id="prog"><div class="flex items-center justify-between"><h2 class="text-sm font-semibold text-strong">필수 자료 4개</h2><span class="text-xs text-light" id="cnt">2 / 4 승인</span></div>'
+               f'<ul class="space-y-2" id="reqs">{items}</ul></section>'
+               f'<p class="text-xs leading-4 text-light" id="note">만든 자료는 팬톡 지식 센터에서도 확인하고 고칠 수 있어요.</p>'
+               f'<div class="flex justify-end gap-2" id="foot"><a class="{BTN_S}" id="btnAll">모두 승인</a><a class="{BTN_P}" id="btnTest">답변 테스트하기</a></div></div>')
     return shell('3 / 4 · 자료 준비', 75, inner)
 
 
-dump(prep_page(False), 'prep-run')
-dump(prep_page(True), 'prep-done')
+dump(prep_page('start'), 'prep-start')
+dump(prep_page('run'), 'prep-run')
+dump(prep_page('done'), 'prep-done')
 
 # ───────── 답변 테스트 (f1 의 채팅 위젯 사용) ─────────
 def test_page(state):
