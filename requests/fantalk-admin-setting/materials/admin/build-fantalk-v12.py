@@ -262,19 +262,14 @@ dump(test_page(2), 'test-2')
 
 # ───────── 연동 완료 (connect 화면 기반) ─────────
 def done_page():
-    c = soup('connect')
-    main = c.find('main')
-    main.clear()
     li = lambda t, sub: (f'<li class="flex min-h-11 items-center gap-3 rounded-lg border border-border/60 px-4"><span class="min-w-0 flex-1 text-left text-sm font-medium break-keep">{t}'
                          f'<span class="block text-xs font-normal text-light">{sub}</span></span><span class="{CHIP_OK}">완료</span></li>')
-    main.append(H(f'<div class="space-y-6"><section class="space-y-2"><h1 class="text-2xl font-bold" id="ttl">팬톡 AI 연동이 완료됐어요</h1>'
-                  f'<p class="text-sm text-light" id="sub">이제 쇼핑몰에서 팬톡 AI가 고객 문의에 응대해요.</p></section>'
-                  f'<section class="{CARD}" id="res"><div class="flex flex-wrap items-center gap-2 text-sm"><span class="break-all font-semibold">{SHOP}</span><span class="break-all text-light">{URL}</span>'
-                  f'<span class="{CHIP_OK}">연결됨</span></div>'
-                  f'<ol class="space-y-1" aria-label="연동 결과">{li("업무 설정", "AI 업무 9개의 처리 방식을 저장했어요.")}{li("자료 준비", "답변 자료 8개를 만들었어요.")}{li("답변 테스트", "쇼핑몰에 적용했어요.")}</ol></section>'
-                  f'<div class="flex"><a class="{BTN_P}" id="btnBack">블로그페이로 돌아가기</a></div></div>'))
-    top = c.find('span', string=lambda x: x and '현재 조직은' in x)
-    dump(c, 'done')
+    inner = (heading('팬톡 AI 연동이 완료됐어요', '이제 쇼핑몰에서 팬톡 AI가 고객 문의에 응대해요.')
+             + f'<div class="w-full space-y-4"><section class="{CARD}" id="res"><div class="flex flex-wrap items-center gap-2 text-sm"><span class="break-all font-semibold">{SHOP}</span><span class="break-all text-light">{URL}</span>'
+               f'<span class="{CHIP_OK}">연결됨</span></div>'
+               f'<ol class="space-y-1" aria-label="연동 결과">{li("업무 설정", "AI 업무 9개의 처리 방식을 저장했어요.")}{li("자료 준비", "답변 자료 8개를 만들었어요.")}{li("답변 테스트", "쇼핑몰에 적용했어요.")}</ol></section>'
+               f'<div class="flex justify-end" id="foot"><a class="{BTN_P}" id="btnBack">블로그페이로 돌아가기</a></div></div>')
+    dump(shell('연동 완료', 100, inner), 'done')
 
 
 done_page()

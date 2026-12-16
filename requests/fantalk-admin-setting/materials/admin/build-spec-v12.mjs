@@ -299,24 +299,6 @@ const agDone = { id: 'ag-done', tab: '연동 완료', icon: 'doc-check', title: 
 
 
 // ───────── 팬톡 관리자 ─────────
-// 최초 진입 · 체크리스트 — 메뉴 개편안 v1.0 의 화면을 그대로 사용
-const OB = (id, label, img, marks, annotations) => ({ id, label, image: `screens/${img}.webp`, marks, annotations });
-const OB1 = { n: 1, x: 76.51, y: 1.05, w: 8.59, h: 6.32 };
-const OBH = T(1, { title: '헤더 · 체크리스트', lines: ['모든 화면 헤더에서 열 수 있으며, 필수 설정 진행 현황(완료 항목/3)을 표시'] });
-const ftOb = { id: 'ft-ob', tab: '최초 진입·체크리스트', icon: 'doc-check', title: '최초 진입·체크리스트', menuPath: '팬톡 > 응대 > 받은 문의 (최초 진입)', kind: 'new',
-  intro: ['팬톡 메뉴 구조 개편안 v1.0의 최초 진입·체크리스트 화면. 블로그페이에서 연동해 들어온 워크스페이스는 필수 설정 값이 자동 또는 추천값으로 채워진 상태로 시작'],
-  devices: { pc: { states: [
-    OB('first', '최초 진입', 'ft-ob-first', [OB1, { n: 2, x: 23.12, y: 8.42, w: 76.41, h: 90.53 }], [OBH, T(2, { title: '최초 진입 빈 상태', lines: ['연결된 채널이 없으면 문의 목록이 비어 있고, [체크리스트 열기] 버튼을 노출'] })]),
-    OB('open', '체크리스트 열기', 'ft-ob-open', [OB1, { n: 2, x: 72.19, y: 9.74, w: 26.53, h: 80.52 }], [OBH, T(2, { title: '체크리스트 패널', lines: ['필수 설정 3개와 AI 응대 설정(선택) 3개를 노출. 항목을 누르면 안내 화면으로 이동하고, 완료하면 체크됨', '[최소 설정을 마쳤어요] 버튼은 필수 3개를 완료하면 활성화'] })]),
-    OB('part', '필수 3개 완료', 'ft-ob-part', [OB1, { n: 2, x: 72.19, y: 9.74, w: 26.53, h: 80.52 }], [OBH, T(2, { title: '체크리스트 패널', lines: ['필수 3개를 완료하면 [최소 설정을 마쳤어요] 버튼이 활성화', '버튼을 누르면 헤더 체크리스트 버튼과 최초 진입 화면의 안내 버튼이 더 이상 표시되지 않으며, AI 응대 설정이 남아 있어도 동일'] })]),
-    OB('guide', '항목 안내', 'ft-ob-guide', [{ n: 1, x: 41.65, y: 47.76, w: 39.03, h: 50.26 }, { n: 2, x: 82.27, y: 48.95, w: 15.94, h: 28.16 }], [
-      T(1, { title: '강조 영역', lines: ['항목을 누르면 해당 설정 화면에 어두운 배경을 깔고, 설정해야 할 영역만 밝게 강조'] }), T(2, { title: '안내 카드', lines: ['설정할 내용을 안내하고, 우측 상단 X로 닫을 수 있음'] })]),
-  ] }, mobile: null }, annotations: [],
-  blocks: { policyHtml: 'policy/ft-ob.html', flow: null, questions: [
-    { k: '추천값 기준', v: '블로그페이 연동으로 들어온 워크스페이스의 **필수 설정 추천값 기준**(예 : 상점 운영시간을 상담원 응대 시간 추천값으로 쓸 수 있는지) 팬톡 확인 필요' },
-    { k: '상담원 연결 요청 받기', v: '현행 온보딩의 상담원 연결 요청 받기(메일·텔레그램·자동 배정)가 저장되는 **현행 설정 화면**을 개발에 확인해야 함' }] } };
-
-
 const FI = { W: 1568, q: 82, H: 760 };
 const ftIntQ = [
   { k: '블로그페이 연동 위치', v: '현행 연동 화면의 **연결된 앱** 영역에 블로그페이를 추가하는 안(페이앱 운영센터와 같은 형태)으로 제안함. 위치·명칭 확인 필요' },
@@ -377,12 +359,6 @@ const FULL_FLOW = [
     { label: '블로그페이 [팬톡AI 연동해제] 또는 팬톡 [연동 해제] 클릭', sheet: 'link-main', state: 'done', n: 3 },
     { label: '연동해제 확인 후 해제', sheet: 'link-main', state: 'revoke', n: 3 },
   ] },
-  { name: '팬톡 관리자 최초 진입', steps: [
-    { label: '팬톡 최초 진입 (응대 > 받은 문의)', sheet: 'ft-ob', state: 'first', n: 2 },
-    { label: '체크리스트 열기', sheet: 'ft-ob', state: 'open', n: 2 },
-    { label: '항목 선택 후 안내 화면에서 설정', sheet: 'ft-ob', state: 'guide', n: 1 },
-    { label: '필수 3개 완료 후 [최소 설정을 마쳤어요] 클릭', sheet: 'ft-ob', state: 'part', n: 2 },
-  ] },
   { name: '직접 처리 완료', steps: [
     { label: '처리 대기 건 확인 후 블로그페이 주문 상세에서 직접 처리', sheet: 'req-list', state: 'default', n: 7 },
     { label: '[처리 완료] 클릭 후 처리 완료 확인', sheet: 'req-list', state: 'done', n: 2 },
@@ -406,15 +382,14 @@ const FULL_FLOW = [
 // ───────── 조립: v1.1-1 spec 을 기반으로 ─────────
 fs.mkdirSync(`${V}/screens`, { recursive: true });
 fs.mkdirSync(`${V}/policy`, { recursive: true });
-for (const n of ['first', 'open', 'part', 'guide']) fs.copyFileSync(`${ROOT}/${MAT}/fantalk-src/ob-first-${n}.webp`, `${V}/screens/ft-ob-${n}.webp`);
 const spec = JSON.parse(fs.readFileSync(path.join(V11_1, 'spec.json'), 'utf8'));
 spec.version = '1.2'; spec.date = '2026-12-15';
-spec.revisions.unshift({ version: 'v1.2', date: '2026-12-15', reason: '처리 방식·요청 상태 개편, 팬톡 답변 및 현행 팬톡 화면 반영', changes: '처리 방식 3단계(사용 안함·요청 접수만·자동 처리), 요청 상태 3종(처리 대기·처리 완료·처리 불가), AI 업무 9줄 설정과 처리 범위 동의, 팬톡 연동 화면(블로그페이 연동 시작·해제) 및 최초 진입·체크리스트 화면 추가', author: '최수빈', reviewer: '-' });
+spec.revisions.unshift({ version: 'v1.2', date: '2026-12-15', reason: '처리 방식·요청 상태 개편, 팬톡 답변 및 현행 팬톡 화면 반영', changes: '처리 방식 3단계(사용 안함·요청 접수만·자동 처리), 요청 상태 3종(처리 대기·처리 완료·처리 불가), AI 업무 9줄 설정과 처리 범위 동의, 팬톡 연동 화면(블로그페이 연동 시작·해제) 및 ', author: '최수빈', reviewer: '-' });
 const byId = Object.fromEntries(spec.chapters.map((c) => [c.id, c]));
 byId['ch-admin'].sheets = [linkSheet, reqList, reqHist, reqDet];
 byId['ch-agent'].sheets = [agWs, agTask, agPrep, agTest, agDone];
 byId['ch-agent'].title = '팬톡 연동';
-spec.chapters.push({ id: 'ch-ft', title: '팬톡 관리자', icon: 'layout-split', divider: true, sheets: [ftOb, ftLink] });
+spec.chapters.push({ id: 'ch-ft', title: '팬톡 관리자', icon: 'layout-split', divider: true, sheets: [ftLink] });
 const buyer = byId['ch-shop'].sheets[0];
 for (const d of ['pc', 'mobile']) if (buyer.devices[d]) for (const st of buyer.devices[d].states) if (st.id === 'shop') {
   st.label = '챗봇 버튼 노출';
