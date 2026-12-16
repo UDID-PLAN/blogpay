@@ -28,13 +28,14 @@ SEC = lambda t, rows, extra='': f'<section class="min-w-0 space-y-2"><h2 class="
 
 
 TAGP, TAGO = 'border-transparent bg-primary text-primary-foreground', 'text-default border-line'
-def appcard(on, stop=False):
-    tg = ('<div class="inline-flex items-center whitespace-nowrap rounded-full border font-medium px-2.5 py-0.5 text-[10px] ' + (TAGO if stop else TAGP) + '">' + ('꺼짐' if stop else '연결됨') + '</div>') if on else ('<div class="inline-flex items-center whitespace-nowrap rounded-full border font-medium px-2.5 py-0.5 text-[10px] ' + TAGO + '">연결 안 됨</div>')
+def appcard(on, stop=False, prep=False):
+    tg = ('<div class="inline-flex items-center whitespace-nowrap rounded-full border font-medium px-2.5 py-0.5 text-[10px] ' + (TAGO if stop else TAGP) + '">' + ('꺼짐' if stop else ('연결됨' if prep else '사용 중')) + '</div>') if on else ('<div class="inline-flex items-center whitespace-nowrap rounded-full border font-medium px-2.5 py-0.5 text-[10px] ' + TAGO + '">연결 안 됨</div>')
     lines = ('<p class="text-sm text-muted-foreground">연결 상점 · 공구몰(sample)</p><p class="text-sm text-muted-foreground">sample.shop.blogpay.co.kr</p><p class="text-sm text-muted-foreground">연결 26. 12. 15. 오후 2:20</p>' if on
              else '<p class="text-sm text-muted-foreground">블로그페이 쇼핑몰의 주문 · 상품 정보를 팬톡 AI가 읽고, 주문 요청을 접수하거나 처리해요.</p>')
     box = ('<div class="space-y-1 rounded-lg border border-border/60 bg-muted/30 p-3" id="blogBox"><span class="min-w-0 break-words text-sm font-medium text-foreground">AI 업무 설정</span><p class="text-sm text-muted-foreground">AI가 처리할 업무와 처리 방식, 자동 처리 한도를 정해요. 저장하면 블로그페이 관리자에도 반영돼요.</p></div>') if on else ''
     onoff = (f'<button class="{BTN} flex-1 sm:flex-none" id="btnOn" style="background:#262626;color:#fff;border-color:#262626">팬톡AI 켜기</button>' if stop else f'<button class="{BTN} flex-1 sm:flex-none" id="btnOff">팬톡AI 끄기</button>')
-    btns = (onoff + f'<button class="{BTN} flex-1 text-destructive sm:flex-none" id="btnUnlink">연결 해제</button><button class="{BTN} flex-1 sm:flex-none" id="btnTask">AI 업무 설정</button><button class="{BTN} flex-1 sm:flex-none" id="btnTodo">해야 할 일</button>'
+    todo = '' if prep else f'<button class="{BTN} flex-1 sm:flex-none" id="btnTodo">해야 할 일</button>'
+    btns = (('' if prep else onoff) + f'<button class="{BTN} flex-1 text-destructive sm:flex-none" id="btnUnlink">연결 해제</button><button class="{BTN} flex-1 sm:flex-none" id="btnTask">AI 업무 설정</button>' + todo +
             f'<a class="inline-flex h-11 flex-1 items-center justify-center gap-1 whitespace-nowrap rounded-md px-3 text-sm font-medium text-foreground sm:flex-none" id="btnOpen">블로그페이 관리자{ic("ext","h-3.5 w-3.5")}</a>') if on else \
            f'<button class="{BTN} flex-1 sm:flex-none" id="btnBlog" style="background:#262626;color:#fff;border-color:#262626">연결하기</button>'
     return (f'<li class="flex flex-col justify-between gap-3 rounded-lg border border-border bg-background p-4" id="blogCard"><div class="flex min-w-0 items-start gap-3">'
@@ -42,10 +43,10 @@ def appcard(on, stop=False):
             f'<div class="min-w-0 flex-1 space-y-1"><div class="flex flex-wrap items-center gap-2"><span class="min-w-0 break-words font-medium text-foreground">블로그페이</span>{tg}</div>{lines}</div></div>{box}'
             f'<div class="flex flex-wrap gap-2">{btns}</div></li>')
 
-def page(on, custom=None, stop=False):
+def page(on, custom=None, stop=False, prep=False):
     secs = (f'<section class="space-y-3" id="apps"><div class="min-w-0"><h2 class="text-base font-semibold text-foreground md:text-lg">외부 서비스 연동하기</h2>'
             f'<p class="mt-0.5 text-sm text-muted-foreground">연결할 서비스를 선택해 팬톡과 연동해요.</p></div>'
-            f'<ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">{appcard(on, stop)}</ul></section>')
+            f'<ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">{appcard(on, stop, prep)}</ul></section>')
     if custom:
         secs = custom[1]
     crumb = f'<nav class="hidden md:flex items-center gap-2 text-sm mb-2"><a class="flex items-center gap-1.5 text-muted-foreground">{ic("gear","h-4 w-4")}<span class="font-medium">설정</span></a><div class="flex items-center gap-2">{ic("right","h-4 w-4 text-muted-foreground")}<a class="inline-flex min-h-10 items-center text-muted-foreground">워크스페이스</a></div><div class="flex items-center gap-2">{ic("right","h-4 w-4 text-muted-foreground")}<span class="text-foreground font-medium">연동</span></div></nav>'
@@ -69,7 +70,7 @@ def page(on, custom=None, stop=False):
     html = (f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><link rel="stylesheet" href="3bx.css"><style>html,body{{margin:0;padding:0}}body{{font-family:Pretendard,"Noto Sans KR","Noto Sans CJK KR",sans-serif;background:#efefef;color:#262626}}'
             f'html::-webkit-scrollbar,body::-webkit-scrollbar{{display:none}}#app{{display:flex;flex-direction:column;height:100vh}}#row{{display:flex;flex:1;min-height:0}}#row>main{{margin:0}}</style></head>'
             f'<body class="bg-surface"><div id="app">{top}<div id="row">{rail}{main}</div></div></body></html>')
-    (D / (custom[2] if custom else f'ft-int-{"stop" if stop else ("on" if on else "off")}.html')).write_text(html, encoding='utf-8')
+    (D / (custom[2] if custom else f'ft-int-{"stop" if stop else ("prep" if prep else ("on" if on else "off"))}.html')).write_text(html, encoding='utf-8')
 
 def todo():
     TH = 'px-3 py-2.5 text-left text-xs font-medium text-muted-foreground'
@@ -90,4 +91,4 @@ def todo():
            f'<div class="overflow-x-auto rounded-lg border border-line"><table class="w-full" id="tbl"><thead><tr class="bg-fill-lighter"><th class="{TH}">접수 일시</th><th class="{TH}">주문번호</th><th class="{TH}">업무</th><th class="{TH}">요청 내용</th><th class="{TH}">처리 방식</th><th class="{TH}">상태</th><th class="{TH}">처리</th></tr></thead><tbody>{rows}</tbody></table></div></section>')
     page(True, ('해야 할 일 · 블로그페이', tbl, 'ft-todo.html'))
 todo()
-page(True); page(False); page(True, None, True); print('ok')
+page(True); page(False); page(True, None, True); page(True, None, False, True); print('ok')

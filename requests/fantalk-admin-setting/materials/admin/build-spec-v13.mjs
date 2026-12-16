@@ -50,12 +50,12 @@ const LK = 'c-link-';
 const linkItems = (st) => {
   const linked = st === 'on' || st === 'off';
   return [
-  { sel: '#btnDash', title: '버튼 - 팬톡 대시보드', lines: ['클릭 시 팬톡의 해야 할 일 페이지를 새 탭으로 노출 (연결 전에는 비활성)', '팬톡에만 접수된 요청 · 완료 처리 · 이력은 팬톡에서 확인', go('새 탭 → ', { sheet: 'ft-todo', state: 'default', label: '해야 할 일' })] },
+  { sel: '#btnDash', title: '버튼 - 팬톡 대시보드', lines: ['클릭 시 팬톡의 해야 할 일 페이지를 새 탭으로 노출 ({{사용 중}} · {{꺼짐}}일 때만 활성)', '팬톡에만 접수된 요청 · 완료 처리 · 이력은 팬톡에서 확인', go('새 탭 → ', { sheet: 'ft-todo', state: 'default', label: '해야 할 일' })] },
   { sel: '#uState', title: '사용여부 - 사용 전 / 준비 중 / 사용 중 / 꺼짐', lines: [{ t: '4가지 상태로 노출', sub: ['{{사용 전}} : 동의 전, 또는 연결을 해제한 상태', '{{준비 중}} : 동의를 마쳤고 팬톡에서 [적용하기]를 누르기 전', '{{사용 중}} : 팬톡 AI가 쇼핑몰 문의에 응대하는 상태', '{{꺼짐}} : 블로그페이 또는 팬톡에서 끈 상태. 연결과 설정은 유지'] }, '어느 상태에서든 해제하면 {{사용 전}}으로 돌아가며, 해제 후에는 안내 한 줄을 함께 노출'],
     ...(st === 'before' ? { cases: [{ label: '처음' }, { label: '해제 후', name: LK + 'revoked', sel: '*#uState, #uNote' }] } : {}) },
   { sel: linked ? '#btnUnlink' : '#btnLink', title: '버튼 - 연동하기 / 연동해제', lines: linked ? ['클릭 시 연동해제 확인 알림 노출', go('알림 → ', { sheet: 'link-main', state: 'revoke', label: '연동해제 알림' })] : ['클릭 시 연동 약관 동의 팝업 노출', go('팝업 → ', { sheet: 'link-main', state: 'consent', label: '팬톡 AI 연동 동의' })] },
   { sel: linked ? '*#cState, #cRec, #btnTerms' : '#cState', title: '연동약관 - 미동의 / 동의완료', lines: linked || st === 'prep' ? ['약관 버전·시각 노출', '[약관 보기] 클릭 시 약관 팝업 노출', go('팝업 → ', { sheet: 'link-main', state: 'terms', label: '약관 보기' })] : ['약관 버전·시각 노출'] },
-  { sel: '#btnAgent', title: '버튼 - 설정 변경', lines: ['클릭 시 팬톡 AI 업무 설정 화면을 새 탭으로 노출 (연결 전에는 비활성)', go('새 탭 → ', { sheet: 'ag-chg', state: 'change', label: 'AI 업무 설정' })] },
+  { sel: '#btnAgent', title: '버튼 - 설정 변경', lines: ['클릭 시 팬톡 AI 업무 설정 화면을 새 탭으로 노출 ({{사용 중}} · {{꺼짐}}일 때만 활성)', go('새 탭 → ', { sheet: 'ag-chg', state: 'change', label: 'AI 업무 설정' })] },
   { sel: '#cAllow', title: 'AI 업무 설정', lines: ['팬톡에 저장된 AI 업무 설정을 읽기 전용으로 노출', 'AI 업무 9개마다 처리 방식을 노출', '처리 방식은 {{사용 안함}} · {{요청 접수만}} · {{자동 처리}} 3가지', '자동 처리 한도는 상점 전체에 같은 금액을 노출 (연결 전에는 {{미설정}})', '한도를 넘는 요청은 요청 접수로 처리'] },
   { sel: '#cHist', title: '연동 변경 이력', lines: ['연동·연동해제 이력 기록'] },
   ...(st === 'on' ? [{ sel: '#btnOff', title: '버튼 - 팬톡AI 끄기', lines: ['클릭 시 {{꺼짐}}으로 전환하고 팬톡에 알림', '꺼도 연결과 AI 업무 설정은 유지'] }] : []),
@@ -63,7 +63,7 @@ const linkItems = (st) => {
   ];
 };
 const linkQ = [
-  { k: '연동 상태 동기화', v: '블로그페이와 팬톡이 같은 연동 상태를 쓰도록 **끈 것 · 켠 것 · 해제를 서로 알리는 방법(알림 / 조회)** 확인 필요. 끄기 · 켜기 버튼 문구와 {{준비 중}}에서 버튼을 눌렀을 때의 동작도 확인 필요' },
+  { k: '연동 상태 동기화', v: '블로그페이와 팬톡이 같은 연동 상태를 쓰도록 **끈 것 · 켠 것 · 해제를 서로 알리는 방법(알림 / 조회)** 확인 필요. 끄기 · 켜기 버튼 문구도 확인 필요' },
   { k: '꺼짐 중 이미 접수된 요청', v: '꺼짐으로 바꾸기 전에 접수된 요청을 꺼짐 중에도 팬톡 해야 할 일에서 처리할 수 있는지 확인 필요' },
   { k: '꺼짐 중 연결 정보', v: '꺼짐 상태에서 [팬톡AI 켜기]만으로 다시 쓸 수 있는지(연결 정보를 그대로 보관), 다시 연결해야 하는지 확인 필요. 연동 인증 방식 협의 결과에 따라 달라질 수 있음' },
   { k: '연동 해제 후 미처리 요청', v: '연동 해제 후 팬톡 해야 할 일에 남은 **미처리 요청을 확인 · 처리할 수 있는지**와 블로그페이 이력 조회 범위 확인 필요' },
@@ -282,12 +282,12 @@ const ftIntQ = [
   { k: '여러 워크스페이스', v: '이 화면은 현재 워크스페이스 기준이므로 **같은 상점을 다른 워크스페이스에서 연동하려 할 때의 안내** 확인 필요' },
 ];
 const ftIntItems = (on, stop) => on ? [
-  { sel: '#blogCard', title: '블로그페이 연동 카드', lines: ['블로그페이 상점과 연결된 경우에만 노출', '연결 상태 · 연결 상점 · 쇼핑몰 주소 · 연결 일시를 노출'] },
+  { sel: '#blogCard', title: '블로그페이 연동 카드', lines: ['블로그페이 상점과 연결된 경우에만 노출', '연결 상태({{연결됨}} · {{사용 중}} · {{꺼짐}}) · 연결 상점 · 쇼핑몰 주소 · 연결 일시를 노출', '{{연결됨}}은 블로그페이 {{준비 중}}(상점 연결 뒤 [적용하기] 전)과 같은 상태'] },
   { sel: '#blogBox', title: 'AI 업무 설정 안내', lines: ['AI 업무 설정 변경이 블로그페이 관리자에도 반영된다는 안내'] },
   { sel: '#btnUnlink', title: '버튼 - 연동 해제', lines: ['클릭 시 연동 해제 확인 후 연결을 끊고 블로그페이에 해제를 알림'] },
   { sel: '#btnTask', title: '버튼 - AI 업무 설정', lines: ['클릭 시 AI 업무 설정 화면을 새 탭으로 노출', '저장하면 블로그페이 연동 설정에 반영', go('새 탭 → ', { sheet: 'ag-chg', state: 'change', label: 'AI 업무 설정' })] },
   { sel: '#btnOpen', title: '링크 - 블로그페이 관리자', lines: ['클릭 시 블로그페이 관리자를 새 탭으로 열기'] },
-  { sel: '#btnTodo', title: '버튼 - 해야 할 일', lines: ['클릭 시 블로그페이 요청 접수 건을 확인하는 해야 할 일 화면으로 이동', go('이동 화면 → ', { sheet: 'ft-todo', state: 'default', label: '해야 할 일' })] },
+  { sel: '#btnTodo', title: '버튼 - 해야 할 일', lines: ['{{사용 중}} · {{꺼짐}}에서만 노출', '클릭 시 블로그페이 요청 접수 건을 확인하는 해야 할 일 화면으로 이동', go('이동 화면 → ', { sheet: 'ft-todo', state: 'default', label: '해야 할 일' })] },
   stop ? { sel: '#btnOn', title: '버튼 - 팬톡AI 켜기', lines: ['{{꺼짐}} 상태에서만 노출', '클릭 시 동의 · 연결을 다시 하지 않고 {{사용 중}}으로 전환하고 블로그페이에 알림'] }
        : { sel: '#btnOff', title: '버튼 - 팬톡AI 끄기', lines: ['{{사용 중}} 상태에서만 노출', '클릭 시 {{꺼짐}}으로 전환하고 블로그페이에 알림', '꺼도 연결과 AI 업무 설정은 유지'] },
 ] : [
@@ -312,7 +312,7 @@ const ftTodo = { id: 'ft-todo', tab: '요청 이력', icon: 'doc-check', title: 
   blocks: { policyHtml: 'policy/ft-todo.html', flow: null, questions: ftTodoQ } };
 const ftLink = { id: 'ft-link', tab: '연동', icon: 'link', title: '연동 > 블로그페이', menuPath: '팬톡 > 설정 > 서비스 설정 > 연동 · fantalk.im/user/settings/integrations', kind: 'new',
   intro: ['현행 팬톡 서비스 설정 > 연동 화면의 연결된 앱 영역에서 블로그페이 연동을 시작하고 AI 업무 설정으로 이동하는 화면. 블로그페이에서 시작하는 연동과 같은 결과를 만듦'],
-  devices: { pc: { states: [mk('on', '연결됨', 'ft-int-on', FI, ftIntItems(true, false)), mk('stop', '꺼짐', 'ft-int-stop', FI, ftIntItems(true, true)), mk('off', '연결 안 됨', 'ft-int-off', FI, ftIntItems(false))] }, mobile: null }, annotations: [],
+  devices: { pc: { states: [mk('prep', '준비 중', 'ft-int-prep', FI, ftIntItems(true, false).filter(i => i.sel !== '#btnTodo' && i.sel !== '#btnOff')), mk('on', '사용 중', 'ft-int-on', FI, ftIntItems(true, false)), mk('stop', '꺼짐', 'ft-int-stop', FI, ftIntItems(true, true)), mk('off', '연결 안 됨', 'ft-int-off', FI, ftIntItems(false))] }, mobile: null }, annotations: [],
   blocks: { policyHtml: 'policy/ft-link.html', flow: null, questions: ftIntQ } };
 
 // ───────── 사용자 전체 흐름 ─────────
@@ -370,7 +370,7 @@ fs.mkdirSync(`${V}/policy`, { recursive: true });
 const spec = JSON.parse(fs.readFileSync(path.join(V11_1, 'spec.json'), 'utf8'));
 spec.version = '1.3'; spec.date = '2026-12-16';
 spec.revisions.unshift({ version: 'v1.2', date: '2026-12-16', reason: '팬톡 처리 방식·이력 구조 개편 및 팬톡 화면 추가', changes: '처리 방식 3단계(사용 안함·요청 접수만·자동 처리) 개편 및 연동 약관 일괄 동의·«꺼짐» 상태 추가\n블로그페이 요청 관리·처리 이력을 «AI 요청 내역»·«처리 기록»으로 바꾸고 조회 전용으로 변경(처리 기록은 열람·연동·설정 변경까지 확대, 이력번호 추가), «요청 접수만» 건은 팬톡 해야 할 일에서 처리\n팬톡 에이전트(업무 설정·자료 준비·설정 변경 등)와 팬톡 관리자(연동·해야 할 일) 화면 추가\n챗봇 버튼을 쇼핑몰 우측 하단 고정 노출로 변경', author: '최수빈', reviewer: '-' });
-spec.revisions.unshift({ version: 'v1.3', date: '2026-12-16', reason: '팬톡 확인 회신 반영', changes: '«AI 요청 내역» 삭제, «처리 내역»(구 처리 기록) 1개로 통합 · «요청 상세»는 «내역 상세»로 변경\n처리 내역 : 처리구분 · 처리결과 · 처리자 · 개인정보열람 컬럼 추가, 실행 오류 · 검증 거절 건 [!] 사유 확인 창 추가, 연동 · 동의 / 업무 설정 변경 함께 노출\n내역 상세 : 주문정보 · 처리정보로 정리, 변경 내용에 주문 상태 변경 전 · 후 추가, «처리 기록»을 «개인정보열람 기록»으로 변경\n팬톡 관리자 연동 화면에 [팬톡AI 끄기 / 켜기] 추가\n쇼핑몰 챗봇 버튼 위치를 v1.1-1 기준으로 되돌림', author: '최수빈', reviewer: '-' });
+spec.revisions.unshift({ version: 'v1.3', date: '2026-12-16', reason: '팬톡 확인 회신 반영', changes: '«AI 요청 내역» 삭제, «처리 내역»(구 처리 기록) 1개로 통합 · «요청 상세»는 «내역 상세»로 변경\n처리 내역 : 처리구분 · 처리결과 · 처리자 · 개인정보열람 컬럼 추가, 실행 오류 · 검증 거절 건 [!] 사유 확인 창 추가, 연동 · 동의 / 업무 설정 변경 함께 노출\n내역 상세 : 주문정보 · 처리정보로 정리, 변경 내용에 주문 상태 변경 전 · 후 추가, «처리 기록»을 «개인정보열람 기록»으로 변경\n팬톡 관리자 연동 화면에 [팬톡AI 끄기 / 켜기] 추가, 카드 상태를 블로그페이 상태값(준비 중 · 사용 중 · 꺼짐)과 맞춤\n쇼핑몰 챗봇 버튼 위치를 v1.1-1 기준으로 되돌림', author: '최수빈', reviewer: '-' });
 for (const r of spec.revisions) if (typeof r.changes === 'string' && r.changes.includes('\n')) r.changes = r.changes.split('\n');
 const byId = Object.fromEntries(spec.chapters.map((c) => [c.id, c]));
 byId['ch-admin'].sheets = [linkSheet, reqHist, reqDet];
