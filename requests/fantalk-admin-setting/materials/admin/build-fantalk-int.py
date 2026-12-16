@@ -80,7 +80,7 @@ def todo():
     b1 = f'<button class="{BTN} mr-1" id="bDone{{i}}">완료</button><button class="{BTN}" id="bSkip{{i}}">처리 안 함</button>'
     rows = (row(1, '26. 12. 15. 오후 3:02', '2026121500123', '주문 전체취소', '단순 변심으로 전체 취소 요청', '요청 접수만', chip('해야 할 일', WAIT), b1.format(i=1))
           + row(2, '26. 12. 15. 오후 2:41', '2026121500098', '주문 정보 변경', '배송지 주소 변경 요청', '요청 접수만', chip('해야 할 일', WAIT), b1.format(i=2))
-          + row(3, '26. 12. 15. 오전 11:20', '2026121500051', '환불 계좌 입력', '환불 계좌 등록 요청', '요청 접수만', chip('완료', DONE), '<span class="text-muted-foreground">판매자가 직접 완료</span>')
+          + row(3, '26. 12. 15. 오전 11:20', '2026121500051', '환불 계좌 입력', '환불 계좌 등록 요청', '자동 처리', chip('완료', DONE), '<span class="text-muted-foreground">자동 처리</span>')
           + row(4, '26. 12. 14. 오후 5:12', '2026121400210', '교환/반품 신청', '반품 신청 요청', '요청 접수만', chip('완료', DONE), '<span class="text-muted-foreground">주문 조회로 확인되어 자동 완료</span>')
           + row(5, '26. 12. 14. 오후 1:30', '2026121400077', '주문 부분취소', '일부 상품 취소 요청', '요청 접수만', chip('처리 안 함', SKIP), '<span class="text-muted-foreground">판매자 선택</span>'))
     tbl = (f'<section class="space-y-3"><div class="flex flex-wrap items-center gap-2" id="tabs"><span class="inline-flex h-9 items-center rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground">전체</span>'
