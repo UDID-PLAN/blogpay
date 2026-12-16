@@ -65,7 +65,7 @@ const linkItems = (st) => {
 const linkQ = [
   { k: '연동 상태 동기화', v: '블로그페이와 팬톡이 같은 연동 상태를 쓰도록 **끈 것 · 켠 것 · 해제를 서로 알리는 방법(알림 / 조회)** 확인 필요. 끄기 · 켜기 버튼 문구와 {{준비 중}}에서 버튼을 눌렀을 때의 동작도 확인 필요' },
   { k: '꺼짐 중 이미 접수된 요청', v: '꺼짐으로 바꾸기 전에 접수된 {{처리 대기}} 요청을 꺼짐 중에도 [처리 완료] · [처리 불가]로 입력할 수 있는지 확인 필요' },
-  { k: '챗봇 버튼 노출 방식', v: '{{사용 중}}인 쇼핑몰 하단에 블로그페이가 챗봇 버튼을 자동으로 띄우는 방식의 **개발 가능 여부와 적용 시점** 확인 필요' },
+  { k: '챗봇 버튼 노출 방식', v: '{{사용 중}}인 쇼핑몰의 우측 하단 고정 버튼 영역에 블로그페이가 챗봇 버튼을 자동으로 띄우는 방식의 **개발 가능 여부와 적용 시점** 확인 필요' },
   { k: '3차 API 오픈 일정', v: '3차 API가 열리는 시점에 따라 **AI 업무별 처리 방식이 실제로 동작하는 시점**이 달라지므로 일정 확인 필요' },
   { k: '팬톡 화면 여는 방식', v: '팬톡 화면은 **새 탭**으로 여는 안으로 작성함. 아이프레임 등 다른 방식 적용 여부 확인 필요' },
 ];
@@ -335,7 +335,7 @@ const FULL_FLOW = [
     { label: '[적용하기] 클릭', sheet: 'ag-test', state: 'q2', n: 6 },
     { label: '팬톡 AI 연동 완료 확인 후 [확인] 클릭', sheet: 'ag-done', state: 'default', n: 3 },
     { label: '블로그페이 연동 설정에 사용 중 표시', sheet: 'link-main', state: 'done', n: 2 },
-    { label: '사용 중이 되면 쇼핑몰 하단에 챗봇 버튼 자동 노출', sheet: 'buyer-chat', state: 'shop', n: 1 },
+    { label: '사용 중이 되면 쇼핑몰 우측 하단에 챗봇 버튼 자동 노출', sheet: 'buyer-chat', state: 'shop', n: 1 },
   ] },
   { name: '팬톡에서 연동', steps: [
     { label: '팬톡 [설정 > 워크스페이스 > 연동] 진입', sheet: 'ft-link', state: 'off', n: 2 },
@@ -391,7 +391,7 @@ spec.chapters.push({ id: 'ch-ft', title: '팬톡 관리자', icon: 'layout-split
 const buyer = byId['ch-shop'].sheets[0];
 for (const d of ['pc', 'mobile']) if (buyer.devices[d]) for (const st of buyer.devices[d].states) if (st.id === 'shop') {
   st.label = '챗봇 버튼 노출';
-  for (const a of st.annotations) if (a.n === 1) a.lines = ['연동 상태가 {{사용 중}}일 때만 쇼핑몰 화면 하단에 자동 노출', '{{사용 전}} · {{준비 중}} · {{꺼짐}}이거나 연동 해제 시 노출하지 않음', '클릭 시 쇼핑몰 챗봇 노출'];
+  for (const a of st.annotations) if (a.n === 1) a.lines = ['연동 상태가 {{사용 중}}일 때만 쇼핑몰 화면 우측 하단 고정 버튼 영역(최근 본 상품 · TOP 아래)에 자동 노출', '{{사용 전}} · {{준비 중}} · {{꺼짐}}이거나 연동 해제 시 노출하지 않음', '클릭 시 쇼핑몰 챗봇 노출'];
 }
 const setFlow = (o) => { if (Array.isArray(o)) o.forEach(setFlow); else if (o && typeof o === 'object') { for (const [k, v] of Object.entries(o)) { if (k === 'flow' && (Array.isArray(v) || v === null)) o[k] = FULL_FLOW; else setFlow(v); } } };
 setFlow(spec.chapters);
