@@ -67,6 +67,7 @@ const linkQ = [
   { k: '꺼짐 중 이미 접수된 요청', v: '꺼짐으로 바꾸기 전에 접수된 요청을 꺼짐 중에도 팬톡 해야 할 일에서 처리할 수 있는지 확인 필요' },
   { k: '팬톡 대시보드 이동 대상', v: '[팬톡 대시보드]가 여는 **해야 할 일 페이지 주소**는 팬톡이 추후 안내하기로 함. 대시보드 홈이 아닌 해야 할 일로 바로 이동하는 것이 맞는지, 버튼 문구를 바꿀지 확인 필요' },
   { k: '챗봇 버튼 노출 방식', v: '{{사용 중}}인 쇼핑몰의 우측 하단에 블로그페이가 챗봇 버튼을 자동으로 띄우는 방식의 **개발 가능 여부와 적용 시점** 확인 필요' },
+  { k: '연동 해제 후 미처리 요청', v: '연동 해제 후 팬톡 해야 할 일에 남은 **미처리 요청을 확인 · 처리할 수 있는지**와 블로그페이 이력 조회 범위 확인 필요' },
   { k: '3차 API 오픈 일정', v: '3차 API가 열리는 시점에 따라 **AI 업무별 처리 방식이 실제로 동작하는 시점**이 달라지므로 일정 확인 필요' },
   { k: '팬톡 화면 여는 방식', v: '팬톡 화면은 **새 탭**으로 여는 안으로 작성함. 아이프레임 등 다른 방식 적용 여부 확인 필요' },
 ];
@@ -106,6 +107,8 @@ const stc = (id) => `#${id} td:nth-child(7)`, who = (id) => `#${id} td:nth-child
 const listQ = [
   { k: '노출 대상', v: '블로그페이 API를 호출해 남은 건(자동 처리 · 접수 전용 API)만 노출하고, 팬톡에만 접수된 «요청 접수만» 건은 노출하지 않음. **접수 전용 API 대상 업무와 자동 처리 실패 건 노출 범위** 개발 확인 필요' },
   { k: '이력번호(historyIdx)', v: '팬톡이 블로그페이 처리 API 응답으로 받는 이력번호를 팬톡 건과 이어 보는 값으로 사용함. **번호 형식과 팬톡 화면 노출 여부** 개발 · 팬톡 확인 필요' },
+  { k: '접수 전용 API 범위', v: '블로그페이에 접수만 남기는 API는 현재 **교환/반품 신청 접수 · 주문 취소 접수(부분 취소)** 2개이며, 나머지 업무는 4차수 이후 협의 예정(팬톡 답변). 이 2개는 «자동 처리»일 때 접수를 남김' },
+  { k: '자동 처리 실패 건', v: '자동 처리에 실패한 {{처리 불가}} 건을 팬톡이 **해야 할 일로 전환해 판매자에게 알리는지** 팬톡 · 개발 확인 필요' },
   { k: '요청상태 표시', v: '접수 완료 · 자동 처리 완료 · 처리 불가 3종으로 가정한 안. **블로그페이에 저장되는 상태값과 명칭** 개발 확인 필요' },
 ];
 const listStates = [
@@ -191,6 +194,8 @@ const TTL = (title, desc) => ({ sel: '*#ttl, #sub', title: '제목 · 안내 문
 const taskQ = [
   { k: 'AI 업무 구성', v: '**블로그페이 3차 API 1개 = 1줄, 9줄**로 구성하며 순서는 블로그페이 연동 설정의 AI 업무 설정과 같음. 팬톡 내부 묶음 이름은 사용하지 않음' },
   { k: '설정 저장값 · 전달 방식', v: '선택한 처리 방식·금액 한도·설정 버전을 **블로그페이에 전달하는 API 형식과 거절 코드**는 협의 중' },
+  { k: '처리 동의 체크박스', v: '업무 설정 화면의 «(필수) 선택한 업무의 처리에 동의합니다» 체크를 **유지할지** 확인 필요. 팬톡 답변은 약관 일괄 동의로 처리 범위(consent.scope)를 따로 받지 않는다고 함' },
+  { k: '전체취소 접수 철회 API', v: '무통장 · 입금완료 접수 건의 **전체 취소 접수 철회 API**를 팬톡이 요청함. 제공 전까지 팬톡은 입금 뒤 무통장 전체취소를 «요청 접수만»으로 받음. 블로그페이 개발 가능 여부 확인 필요' },
   { k: '주문 전체취소·부분취소 범위', v: '자동 처리는 **미입금 무통장 주문만 바로 취소**하고 나머지는 요청 접수로 받는 안이 있음. 화면 문구 반영 여부 확인 필요' },
 ];
 const AGSTEP = STEPS('2 / 4 · 업무 설정');
@@ -311,6 +316,7 @@ const ftIntItems = (on) => on ? [
 ];
 const ftTodoQ = [
   { k: '화면 위치 · 명칭', v: '팬톡 내 메뉴 위치와 화면 명칭(요청 이력 / 해야 할 일)은 팬톡이 정함. 현재는 «해야 할 일 · 블로그페이»로 가정한 화면이며 확인 필요' },
+  { k: '자동 처리 이력 노출', v: '조건이 맞아 AI가 바로 처리한 건(자동 처리)의 이력도 이 화면에 노출하는지 팬톡 확인 필요. 현재는 요청 접수만 건 중심으로 작성함' },
   { k: '자동 완료 확인 시점', v: '팬톡이 주문 조회 API로 처리 여부를 다시 확인하는 시점(주기·조회 시점)과 확인 방식 확인 필요' },
   { k: '처리 안 함 이후', v: '«처리 안 함» 선택 시 구매자 안내 방식과 되돌릴 수 있는지 확인 필요' },
 ];
@@ -323,7 +329,7 @@ const ftTodoItems = [
   { sel: '#bSkip1', title: '버튼 - 처리 안 함', lines: ['{{해야 할 일}} 건에 노출', '판매자가 처리하지 않기로 한 건을 {{처리 안 함}}으로 변경'] },
 ];
 const ftTodo = { id: 'ft-todo', tab: '요청 이력', icon: 'doc-check', title: '해야 할 일 > 블로그페이', menuPath: '팬톡 > 해야 할 일 · 블로그페이 [팬톡 대시보드] 버튼으로 새 탭 진입 (주소 팬톡 안내 예정)', kind: 'new',
-  intro: ['블로그페이에서 «요청 접수만»으로 접수된 요청과 처리 이력을 확인하고 완료 처리하는 팬톡 화면', '블로그페이 API 호출로 남은 건(자동 처리 · 접수 전용 API)은 블로그페이 요청 관리 · 처리 이력에서 조회'],
+  intro: ['블로그페이에서 «요청 접수만»으로 접수된 요청의 처리 이력을 확인하고 완료 처리하는 팬톡 화면', '블로그페이 API 호출로 남은 건(자동 처리 · 접수 전용 API)은 블로그페이 요청 관리 · 처리 이력에서 조회'],
   devices: { pc: { states: [mk('default', '요청 이력', 'ft-todo', FI, ftTodoItems)] }, mobile: null }, annotations: [],
   blocks: { policyHtml: 'policy/ft-todo.html', flow: null, questions: ftTodoQ } };
 const ftLink = { id: 'ft-link', tab: '연동', icon: 'link', title: '연동 > 블로그페이', menuPath: '팬톡 > 설정 > 서비스 설정 > 연동 · fantalk.im/user/settings/integrations', kind: 'new',
@@ -385,7 +391,7 @@ fs.mkdirSync(`${V}/screens`, { recursive: true });
 fs.mkdirSync(`${V}/policy`, { recursive: true });
 const spec = JSON.parse(fs.readFileSync(path.join(V11_1, 'spec.json'), 'utf8'));
 spec.version = '1.2'; spec.date = '2026-12-15';
-spec.revisions.unshift({ version: 'v1.2', date: '2026-12-15', reason: '처리 방식·요청 상태 개편, 팬톡 연동 화면 추가', changes: '처리 방식 3단계(사용 안함·요청 접수만·자동 처리), 팬톡 «요청 접수만» 건은 팬톡 해야 할 일에서 확인 · 완료 처리, 블로그페이 API 호출 건은 요청 관리 · 처리 이력에서 조회(조회 전용), AI 업무 9줄 설정, 약관 일괄 동의, 팬톡 연동 화면(블로그페이 연동 시작·해제) 및 ', author: '최수빈', reviewer: '-' });
+spec.revisions.unshift({ version: 'v1.2', date: '2026-12-16', reason: '팬톡 처리 방식·이력 구조 개편 및 팬톡 화면 추가', changes: '① 처리 방식 3단계(사용 안함·요청 접수만·자동 처리), 최초 값 모두 요청 접수만 ② 약관 일괄 동의로 변경, 연동 상태 «꺼짐» 추가 ③ 요청 관리·처리 이력·요청 상세를 조회 전용으로 변경(승인·반려·직접 처리 삭제), 블로그페이 API 호출 건만 노출하고 이력번호 추가 ④ «요청 접수만» 건의 요청·완료 처리는 팬톡 해야 할 일에서 진행, 블로그페이 [팬톡 대시보드]로 새 탭 이동 ⑤ 팬톡 에이전트 화면 구성(워크스페이스·업무 설정·자료 준비·답변 테스트·연동 완료·설정 변경), 자료 준비를 상품 정보 가져오기·선택 AI 자료·필수 자료 4개 승인으로 개편 ⑥ 팬톡 관리자 화면 추가(연동·해야 할 일) ⑦ 챗봇 버튼 쇼핑몰 우측 하단 고정 노출', author: '최수빈', reviewer: '-' });
 const byId = Object.fromEntries(spec.chapters.map((c) => [c.id, c]));
 byId['ch-admin'].sheets = [linkSheet, reqList, reqHist, reqDet];
 byId['ch-agent'].sheets = [agWs, agTask, agPrep, agTest, agDone, agChg];
@@ -404,6 +410,6 @@ const used = new Set(); JSON.stringify(spec, (k, v) => { if (k === 'image' && ty
 JSON.stringify(spec, (k, v) => { if (k === 'image' && typeof v === 'string') used.add(path.basename(v)); return v; });
 for (const f of used) if (!fs.existsSync(`${V}/screens/${f}`) && fs.existsSync(`${V11_1}/screens/${f}`)) fs.copyFileSync(`${V11_1}/screens/${f}`, `${V}/screens/${f}`);
 for (const f of fs.readdirSync(`${V}/screens`)) if (!used.has(f)) fs.rmSync(`${V}/screens/${f}`);
-for (const f of ['agent-login', 'agent-ws', 'agent-prep', 'agent-test']) fs.copyFileSync(`${V11_1}/policy/${f}.html`, `${V}/policy/${f}.html`);
+for (const f of ['agent-ws', 'agent-test']) fs.copyFileSync(`${V11_1}/policy/${f}.html`, `${V}/policy/${f}.html`);
 fs.writeFileSync(path.join(V, 'spec.json'), JSON.stringify(spec, null, 1));
 console.log('spec.json', fs.statSync(path.join(V, 'spec.json')).size, 'images', used.size);
