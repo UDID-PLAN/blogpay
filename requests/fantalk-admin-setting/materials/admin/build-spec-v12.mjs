@@ -55,7 +55,7 @@ const linkItems = (st) => {
     ...(st === 'before' ? { cases: [{ label: '처음' }, { label: '해제 후', name: LK + 'revoked', sel: '*#uState, #uNote' }] } : {}) },
   { sel: linked ? '#btnUnlink' : '#btnLink', title: '버튼 - 연동하기 / 연동해제', lines: linked ? ['클릭 시 연동해제 확인 알림 노출', go('알림 → ', { sheet: 'link-main', state: 'revoke', label: '연동해제 알림' })] : ['클릭 시 연동 약관 동의 팝업 노출', go('팝업 → ', { sheet: 'link-main', state: 'consent', label: '팬톡 AI 연동 동의' })] },
   { sel: linked ? '*#cState, #cRec, #btnTerms' : '#cState', title: '연동약관 - 미동의 / 동의완료', lines: linked || st === 'prep' ? ['약관 버전·시각 노출', '[약관 보기] 클릭 시 약관 팝업 노출', go('팝업 → ', { sheet: 'link-main', state: 'terms', label: '약관 보기' })] : ['약관 버전·시각 노출'] },
-  { sel: '#btnAgent', title: '버튼 - 설정 변경', lines: ['클릭 시 팬톡 AI 업무 설정 화면을 새 탭으로 노출 (연결 전에는 비활성)', go('새 탭 → ', { sheet: 'ag-task', state: 'change', label: 'AI 업무 설정' })] },
+  { sel: '#btnAgent', title: '버튼 - 설정 변경', lines: ['클릭 시 팬톡 AI 업무 설정 화면을 새 탭으로 노출 (연결 전에는 비활성)', go('새 탭 → ', { sheet: 'ag-chg', state: 'change', label: 'AI 업무 설정' })] },
   { sel: '#cAllow', title: 'AI 업무 설정', lines: ['팬톡에 저장된 AI 업무 설정을 읽기 전용으로 노출', 'AI 업무 9개마다 처리 방식을 노출', '처리 방식은 {{사용 안함}} · {{요청 접수만}} · {{자동 처리}} 3가지', '자동 처리 한도는 상점 전체에 같은 금액을 노출 (연결 전에는 {{미설정}})', '한도를 넘는 요청은 요청 접수로 처리'] },
   { sel: '#cHist', title: '연동 변경 이력', lines: ['연동·연동해제 이력 기록'] },
   ...(st === 'on' ? [{ sel: '#btnOff', title: '버튼 - 팬톡AI 끄기', lines: ['클릭 시 {{꺼짐}}으로 전환하고 팬톡에 알림', '꺼도 연결과 AI 업무 설정은 유지'] }] : []),
@@ -108,7 +108,7 @@ const listQ = [
   { k: '직접 처리 후 상태 반영', v: '판매자가 블로그페이 주문 상세에서 주문을 직접 처리했을 때 요청 상태가 **자동으로 바뀌는지**, [처리 완료]를 눌러야만 바뀌는지 개발 확인 필요' },
 ];
 const listStates = [
-  mk('default', '목록', L + 'list', { ...ADM, H: 1900 }, [
+  mk('default', '목록', L + 'list', ADM, [
     { sel: '#sumBar', title: '상태별 건수', lines: [{ t: '상태별 건수를 노출', sub: ['총 요청건수', '처리 대기', '수동 처리 완료', '자동 처리 완료', '처리 불가'] }, '건수 클릭 시 해당 상태의 요청만 목록에 노출하며 총 요청건수 클릭 시 전체 요청 노출'] },
     { sel: '#search', title: '검색 조건', lines: ['요청 기간(기본 최근 1개월), 요청 유형, 처리 방식, 상태, 주문번호 · 접수번호 · 상품명으로 조회', '[검색] 클릭 시 조건에 맞는 요청만 노출'] },
     { sel: '#btnExcel', title: '버튼 - 엑셀 다운로드', lines: ['클릭 시 목록을 엑셀 파일로 내려받음', '연락처 · 상세주소 · 환불 계좌번호는 가림 처리 상태로 저장'] },
@@ -122,11 +122,11 @@ const listStates = [
     { sel: '#bDr1', title: '버튼 - 상세보기', lines: ['모든 건에 노출', '클릭 시 요청 상세 화면으로 이동', go('이동 화면 → ', { sheet: 'req-detail', state: 'default', label: '요청 상세' })] },
     { sel: '#r1 td:nth-child(3) a', title: '주문번호', lines: ['클릭 시 해당 주문의 주문 정보 화면으로 이동'] },
   ]),
-  mk('done', '처리 완료', L + 'done', { ...ADM, H: 1000 }, [
+  mk('done', '처리 완료', L + 'done', ADM, [
     { sel: '#mNo', title: '버튼 - 취소', lines: ['클릭 시 창만 닫힘'] },
     { sel: '#mYes', title: '버튼 - 확인', lines: ['클릭 시 요청이 {{수동 처리 완료}}로 변경되고 처리 주체가 판매자로 노출되어 목록에 반영', '이 버튼은 주문을 변경하지 않음'] },
   ]),
-  mk('unable', '처리 불가', L + 'unable', { ...ADM, H: 1000 }, [
+  mk('unable', '처리 불가', L + 'unable', ADM, [
     { sel: '#mSel', title: '사유 선택', lines: [{ t: '사유 목록 중 1개 선택', sub: ['이미 출고(송장 등록)됨', '취소 · 반품 불가 상품', '변경 주소 오류', '기타 판매자 거절'] }] },
     { sel: '#mTxt', title: '상세 안내', lines: ['필수 입력', '비워 두고 [처리 불가]를 누르면 사유를 입력하라는 안내가 노출되고 저장되지 않음', '입력한 사유는 처리 이력에 저장되고 주문자 안내에 사용'] },
     { sel: '#mNo', title: '버튼 - 취소', lines: ['클릭 시 창만 닫힘'] },
@@ -141,7 +141,7 @@ const reqList = { id: 'req-list', tab: '요청 관리', icon: 'layout', title: '
 const HL = 'd-hist-';
 const hc = (r, n) => `#${r} td:nth-child(${n})`;
 const histStates = [
-  mk('default', '목록', HL + 'list', { ...ADM, H: 1400 }, [
+  mk('default', '목록', HL + 'list', ADM, [
     { sel: '#search', title: '검색 조건', lines: ['요청 기간(기본 최근 1개월), 처리 주체, 열람 여부, 주문번호 · 접수번호 · 변경 항목으로 조회', '[검색] 클릭 시 조건에 맞는 이력만 노출'],
       cases: [{ label: '전체' }, { label: '열람', name: HL + 'read', sel: '#search' }] },
     { sel: '#btnExcel', title: '버튼 - 엑셀 다운로드', lines: ['클릭 시 처리 이력을 엑셀 파일로 내려받음', '연락처 · 상세주소 · 환불 계좌번호는 가림 처리 상태로 저장'] },
@@ -226,16 +226,21 @@ const taskStates = [
   mk('set', '선택 입력', 'ft-task-set', POP, [AGSTEP, { sel: '*#ttl, #sub', title: '제목 · 안내 문구', lines: [copy('AI 업무 설정\nAI에 맡길 업무와 업무별 처리 방식을 선택해 주세요.')] }, LEGI(), TBLI(), WARNI(),
     LIMI(6, ['자동 처리를 하나라도 선택하면 필수 입력 (예 : 50,000원)', '상점 전체에 같은 금액을 적용하며, 한도를 넘는 요청은 요청 접수로 처리']), AGRI(),
     { sel: '#btnNext', title: '버튼 - 다음', lines: ['클릭 시 설정을 저장하고 자료 준비 화면으로 이동'] }]),
+];
+const chgStates = [
   mk('change', '설정 변경', 'ft-task-change', POP, [{ sel: '*#ttl, #sub', title: '제목 · 안내 문구', lines: ['블로그페이 [설정 변경] 또는 팬톡 [AI 업무 설정]으로 진입하며 이 화면만 노출 (진행 단계 없음)'] }, LEGI(), TBLI(), WARNI(),
     LIMI(5, ['저장된 한도를 노출, 자동 처리 업무가 없으면 입력 불가']), AGRI(),
     { sel: '#btnCancel', title: '버튼 - 취소', lines: ['클릭 시 변경 내용을 버리고 탭을 닫음'] },
-    { sel: '#btnSave', title: '버튼 - 저장', lines: ['클릭 시 변경 내용을 저장하고 블로그페이 연동 설정의 AI 업무 설정에 반영', '다른 곳에서 설정이 먼저 바뀌었으면 알림 노출', go('알림 → ', { sheet: 'ag-task', state: 'conflict', label: '설정이 먼저 바뀐 경우' })] }]),
+    { sel: '#btnSave', title: '버튼 - 저장', lines: ['클릭 시 변경 내용을 저장하고 블로그페이 연동 설정의 AI 업무 설정에 반영', '다른 곳에서 설정이 먼저 바뀌었으면 알림 노출', go('알림 → ', { sheet: 'ag-chg', state: 'conflict', label: '설정이 먼저 바뀐 경우' })] }]),
   mk('conflict', '설정 충돌 알림', 'ft-task-conflict', POP, [
     { sel: '#cfMsg', title: '알림 문구', lines: [copy('설정 변경 안내\n최신 설정이 반영되어 입력하신 내용은 저장되지 않았습니다.\n변경된 설정을 확인한 후 다시 저장해 주세요.')] },
     { sel: '#cfOk', title: '버튼 - 확인', lines: ['클릭 시 알림이 닫히고 최신 설정으로 화면을 갱신 (입력하던 변경은 버림)'] }], { group: '알림' }),
 ];
+const agChg = { id: 'ag-chg', tab: '설정 변경', icon: 'layout', title: 'AI 업무 설정 변경', menuPath: '팬톡 에이전트 > AI 업무 설정 (연동 완료 후)', kind: 'new',
+  intro: ['연동 완료 후 AI 업무별 처리 방식과 자동 처리 한도를 바꾸는 화면', '블로그페이 [설정 변경]과 팬톡 관리자 [AI 업무 설정]에서 같은 화면을 새 탭으로 열며, 진행 단계 없이 저장만 함'],
+  devices: { pc: { states: chgStates }, mobile: null }, annotations: [], blocks: { policyHtml: 'policy/agent-task-change.html', flow: null, questions: [taskQ[1]] } };
 const agTask = { id: 'ag-task', tab: '업무 설정', icon: 'layout', title: 'AI 업무 설정', menuPath: '팬톡 에이전트 > AI 업무 설정', kind: 'new',
-  intro: ['AI가 처리할 업무 9개의 처리 방식과 자동 처리 한도를 정하는 화면', '연동 완료 후 블로그페이 [설정 변경]이나 팬톡 [AI 업무 설정]을 눌러도 이 화면이 열림'],
+  intro: ['AI가 처리할 업무 9개의 처리 방식과 자동 처리 한도를 정하는 화면', '연동 완료 후 설정 변경은 «설정 변경» 탭 참고'],
   devices: { pc: { states: taskStates }, mobile: null }, annotations: [], blocks: { policyHtml: 'policy/agent-task.html', flow: null, questions: taskQ } };
 
 
@@ -308,7 +313,7 @@ const ftIntItems = (on) => on ? [
   { sel: '#blogCard', title: '블로그페이 연동 카드', lines: ['블로그페이 상점과 연결된 경우에만 노출', '연결 상태 · 연결 상점 · 쇼핑몰 주소 · 연결 일시를 노출'] },
   { sel: '#blogBox', title: 'AI 업무 설정 안내', lines: ['AI 업무 설정 변경이 블로그페이 관리자에도 반영된다는 안내'] },
   { sel: '#btnUnlink', title: '버튼 - 연동 해제', lines: ['클릭 시 연동 해제 확인 후 연결을 끊고 블로그페이에 해제를 알림'] },
-  { sel: '#btnTask', title: '버튼 - AI 업무 설정', lines: ['클릭 시 AI 업무 설정 화면을 새 탭으로 노출', '저장하면 블로그페이 연동 설정에 반영', go('새 탭 → ', { sheet: 'ag-task', state: 'change', label: 'AI 업무 설정' })] },
+  { sel: '#btnTask', title: '버튼 - AI 업무 설정', lines: ['클릭 시 AI 업무 설정 화면을 새 탭으로 노출', '저장하면 블로그페이 연동 설정에 반영', go('새 탭 → ', { sheet: 'ag-chg', state: 'change', label: 'AI 업무 설정' })] },
   { sel: '#btnOpen', title: '링크 - 블로그페이 관리자', lines: ['클릭 시 블로그페이 관리자를 새 탭으로 열기'] },
 ] : [
   { sel: '#btnBlog', title: '버튼 - 연결하기', lines: ['클릭 시 블로그페이 연동 승인 화면(약관 동의)을 새 탭으로 노출', '연결된 블로그페이 상점이 없을 때만 노출', go('새 탭 → ', { sheet: 'link-main', state: 'approve', label: '블로그페이 연동 승인' })] },
@@ -349,9 +354,9 @@ const FULL_FLOW = [
   ] },
   { name: '업무 설정 변경', steps: [
     { label: '블로그페이 [설정 변경] 또는 팬톡 [AI 업무 설정] 클릭', sheet: 'link-main', state: 'done', n: 5 },
-    { label: 'AI 업무별 처리 방식 변경', sheet: 'ag-task', state: 'change', n: 3 },
-    { label: '[저장] 클릭', sheet: 'ag-task', state: 'change', n: 8 },
-    { label: '다른 곳에서 설정이 먼저 바뀐 경우 충돌 안내', sheet: 'ag-task', state: 'conflict', n: 1 },
+    { label: 'AI 업무별 처리 방식 변경', sheet: 'ag-chg', state: 'change', n: 3 },
+    { label: '[저장] 클릭', sheet: 'ag-chg', state: 'change', n: 8 },
+    { label: '다른 곳에서 설정이 먼저 바뀐 경우 충돌 안내', sheet: 'ag-chg', state: 'conflict', n: 1 },
   ] },
   { name: '연동 해제', steps: [
     { label: '블로그페이 [팬톡AI 연동해제] 또는 팬톡 [연동 해제] 클릭', sheet: 'link-main', state: 'done', n: 3 },
@@ -385,7 +390,7 @@ spec.version = '1.2'; spec.date = '2026-12-15';
 spec.revisions.unshift({ version: 'v1.2', date: '2026-12-15', reason: '처리 방식·요청 상태 개편, 팬톡 연동 화면 추가', changes: '처리 방식 3단계(사용 안함·요청 접수만·자동 처리), 요청 상태 4종(처리 대기·수동 처리 완료·자동 처리 완료·처리 불가), AI 업무 9줄 설정, 약관 일괄 동의, 팬톡 연동 화면(블로그페이 연동 시작·해제) 및 ', author: '최수빈', reviewer: '-' });
 const byId = Object.fromEntries(spec.chapters.map((c) => [c.id, c]));
 byId['ch-admin'].sheets = [linkSheet, reqList, reqHist, reqDet];
-byId['ch-agent'].sheets = [agWs, agTask, agPrep, agTest, agDone];
+byId['ch-agent'].sheets = [agWs, agTask, agPrep, agTest, agDone, agChg];
 byId['ch-agent'].title = '팬톡 에이전트'; byId['ch-agent'].divider = true;
 spec.chapters.push({ id: 'ch-ft', title: '팬톡 관리자', icon: 'layout-split', sheets: [ftLink] });
 spec.chapters.sort((a, b) => ['overview', 'ch-admin', 'ch-shop', 'ch-agent', 'ch-ft'].indexOf(a.id) - ['overview', 'ch-admin', 'ch-shop', 'ch-agent', 'ch-ft'].indexOf(b.id));
