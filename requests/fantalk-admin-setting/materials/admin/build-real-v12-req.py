@@ -337,7 +337,7 @@ def tl_recv(t, task):
 def DD(key, task, no, ord_, prod, st, q, **kw):
     t = '2026-12-14 15:10:00'
     tl = tl_recv(t, task) if st == 'recv' else (tl_auto(t, task) if st == 'done' else tl_auto(t, task, False, '이미 출고된 주문이라 취소할 수 없음'))
-    DET[key] = D(task, no, ord_, prod, '자동 처리', st, 'post' if st != 'fail' else 'nochg', t, '2026-12-14 15:08:40', tl, q=q, who='AI 자동' if st != 'fail' else '시스템', rsn='-' if st != 'fail' else '이미 출고된 주문이라 취소할 수 없음', **kw)
+    DET[key] = D(task, no, ord_, prod, '자동 처리', st, 'post' if st != 'fail' else 'nochg', t, '2026-12-14 15:08:40', tl, q=q, who='AI 자동', rsn='-' if st != 'fail' else '이미 출고된 주문이라 취소할 수 없음', **kw)
 DET = {}
 DD('recv-exch', '교환/반품 신청', 'H-20261214-007', '20261214-00841', '이니셜 각인 실버 반지 (주문제작) (39,000원)', 'recv', '"단순 변심으로 반품하고 싶어요."', pii=True)
 DD('recv-part', '주문 부분취소', 'H-20261214-006', '20261214-00799', '울 양말 세트 (그레이) (32,000원)', 'recv', '"같이 시킨 양말 주문은 취소해 주세요."')
@@ -359,25 +359,21 @@ def detail(key, unmask=False):
     s, main = base(2, '내역 상세', det_btns(d), 0)
     m = re.search(r'\(([^()]*원)\)$', d['prod'])
     amt = m.group(1).replace('월 ', ''); raw = d['prod'][:m.start()].strip()
-    items = next(v for k, v in PINFO.items() if raw.startswith(k))
-    ship = bool(d.get('ship'))
-    prow = ''.join(
-        f'<tr><td><span class="thumb sm"></span></td><td class="l"><div class="op_list"><strong>{n}</strong><p><em class="opt">옵션</em> {o}</p></div><span class="gray">{c}</span></td>'
-        f'<td>1</td><td>{pr}</td><td>{pr}</td><td>{"배송중" if ship else "결제완료"}</td><td>{"샘플택배 1234567890" if ship else "-"}</td></tr>' for n, o, c, pr in items)
-    ptab = ('<table class="nest"><tr><th>이미지</th><th>상품명</th><th>수량</th><th>가격</th><th>주문금액</th><th>주문상태</th><th>배송정보</th></tr>' + prow + '</table>')
     stv = f'<span class="fb {cls}">{lab}</span>'
     rsn = d.get('rsn') or '-'
-    rq = ('<table class="nest ky">'
+    od = ('<table class="nest ky">'
           f'<tr><th>주문번호</th><td><a class="ord" id="ordNo">{d["ord"]}</a></td></tr>'
+          f'<tr><th>상품정보</th><td id="goods">{raw}</td></tr>'
+          f'<tr><th>금액</th><td id="amt">{amt}</td></tr></table>')
+    rq = ('<table class="nest ky">'
           f'<tr><th>처리구분</th><td>{d["task"]}</td></tr>'
           f'<tr><th>처리결과</th><td id="stVal">{stv}</td></tr>'
           f'<tr><th>처리사유</th><td id="rsn">{rsn}</td></tr>'
-          '</table>')
+          f'<tr><th>처리 주체</th><td id="who">{d.get("who") or "-"}</td></tr></table>')
     info = ('<div class="table-wrap"><table class="tbw" id="cInfo"><colgroup><col width="14%"><col width="86%"></colgroup><tr><td class="sec" colspan="2">내역 정보</td></tr>'
             f'<tr><th>내역번호</th><td>{d["no"]}</td></tr>'
-            f'<tr><th>처리 정보</th><td>{rq}</td></tr>'
-            f'<tr><th>상품정보</th><td>{ptab}</td></tr>'
-            f'<tr><th>처리 주체</th><td id="who">{d.get("who") or "-"}</td></tr>'
+            f'<tr><th>주문정보</th><td>{od}</td></tr>'
+            f'<tr><th>처리정보</th><td>{rq}</td></tr>'
             f'<tr><th>처리일시</th><td>{d["at"]}</td></tr></table></div>')
     pii = ''
     if d.get('pii'):
