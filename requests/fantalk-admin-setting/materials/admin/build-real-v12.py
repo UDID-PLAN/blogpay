@@ -10,15 +10,18 @@ SRC = BASE.parents[2] / 'meta-product-sync' / 'materials' / 'admin' / 'sns_conne
 OUT = BASE / 'real'
 H = lambda h: BeautifulSoup(h, 'html.parser')
 
-GROUPS = [  # (업무 묶음, 포함하는 요청, 자동 처리 한도 적용, 설정키)
-    ('주문 취소', '주문 전체취소 · 주문 부분취소 · 주문 부분취소 철회', True, 'cancel'),
-    ('주문 정보 변경', '배송지 · 연락처 · 배송 요청사항 변경', False, 'info'),
-    ('교환·반품 접수', '교환 · 반품 신청', False, 'exch'),
-    ('환불 계좌 입력', '환불 계좌 등록 · 변경', False, 'acct'),
-    ('현금영수증', '현금영수증 발급 · 취소', False, 'rcpt'),
-    ('정기결제 구독 취소', '정기결제 구독 해지', False, 'sub')]
+GROUPS = [  # (AI 업무, 설명, 미사용, 설정키)  — 블로그페이 3차 API 1개 = 1줄 (팬톡 답변 12-15)
+    ('주문 정보 변경', '', False, 'info'),
+    ('주문 전체취소', '', False, 'cancel'),
+    ('주문 부분취소', '', False, 'part'),
+    ('주문 부분취소 철회', '', False, 'wd'),
+    ('교환/반품 신청', '', False, 'exch'),
+    ('환불 계좌 입력', '', False, 'acct'),
+    ('현금영수증 발급', '', False, 'rcpt'),
+    ('현금영수증 취소', '', False, 'rcptc'),
+    ('정기결제 구독 취소', '', False, 'sub')]
 MODE = {'OFF': ('사용 안함', 'label-default'), 'REQ': ('요청 접수만', 'label-warning'), 'AUTO': ('자동 처리', 'label-success')}
-CFG = {'cancel': 'AUTO', 'info': 'REQ', 'exch': 'REQ', 'acct': 'AUTO', 'rcpt': 'AUTO', 'sub': 'OFF'}
+CFG = {'info': 'REQ', 'cancel': 'AUTO', 'part': 'REQ', 'wd': 'OFF', 'exch': 'REQ', 'acct': 'AUTO', 'rcpt': 'AUTO', 'rcptc': 'OFF', 'sub': 'OFF'}
 TERMS = (BASE / 'terms-body.html').read_text(encoding='utf-8')
 
 CSS = """<style id="mockfix">
@@ -49,7 +52,7 @@ def sec(id_, title, right, body):
             f'<div class="down-wrap active"><span class="sec-tit">{title}</span><div class="float_r">{right}</div></div>'
             f'</td></tr><tr><td class="table-pt10 table-pb10">{body}</td></tr></tbody></table></div>')
 
-def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=None, limit=True, terms_modal=False):
+def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=None, limit=True, terms_modal=False, approve=False):
     """consent: 동의완료 여부 / linked: 연동완료 여부 / ver_txt: 연동 약관 행 우측 기록 문구"""
     s = BeautifulSoup(SRC.read_text(encoding='utf-8'), 'html.parser')
     for t in s.find_all('script'):
@@ -80,7 +83,7 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
     h2.append(H('<a href="javascript:;" class="btn btn-default btn-sm" id="btnList" style="position:absolute;right:0;top:50%;margin-top:-24px;float:none">요청 관리 바로가기</a>'))
     warn = ('<div class="alert alert-warning mb20" id="warn" style="line-height:1.9;margin-bottom:20px">'
             '- 팬톡 AI를 연동하면 쇼핑몰 고객 문의에 응대하고 설정에 따라 주문 관련 업무를 처리할 수 있습니다.<br>'
-            '- 업무 묶음별 처리 방식은 팬톡에서 변경할 수 있습니다.</div>')
+            '- AI 업무별 처리 방식은 팬톡에서 변경할 수 있습니다.</div>')
     # 카드 1 : 서비스 연동
     if linked:
         use = ('<span class="stt on" id="uState">연동완료</span>'
@@ -104,14 +107,13 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
     cells = ''
     for i, (name, inc, lim_on, k) in enumerate(GROUPS):
         m = MODE[CFG[k] if linked else 'OFF']
-        cells += (f'<tr id="r{i}"><td>{name}</td><td class="muted">{inc}</td>'
-                  f'<td class="text-center"><span class="label {m[1]}">{m[0]}</span></td>'
-                  f'<td class="text-center">{"적용" if lim_on else "-"}</td></tr>')
+        cells += (f'<tr id="r{i}"><td>{name}</td>'
+                  f'<td class="text-center"><span class="label {m[1]}">{m[0]}</span></td></tr>')
     lim = '50,000원' if linked else '미설정'
-    card2_body = ('<table class="table table-bordered al" id="lim" style="margin:0 0 10px"><colgroup><col width="15%"><col width=""></colgroup><tbody>'
-        f'<tr><th class="text-center">자동 처리 한도</th><td>{lim}<span class="muted" style="margin-left:10px">자동 처리를 선택한 업무 묶음 중 한도를 적용하는 묶음에서, 한도를 넘는 요청은 요청 접수로 처리합니다.</span></td></tr></tbody></table>'
-        '<table class="table table-bordered al" id="allow" style="margin:0"><colgroup><col width="20%"><col width="40%"><col width="20%"><col width="20%"></colgroup>'
-        '<thead><tr><th class="text-center">업무 묶음</th><th class="text-center">포함하는 요청</th><th class="text-center">처리 방식</th><th class="text-center">자동 처리 한도</th></tr></thead>'
+    card2_body = ('<table class="table table-bordered al" id="lim" style="margin:0 0 10px"><colgroup><col width="20%"><col width=""></colgroup><tbody>'
+        f'<tr><th class="text-center">자동 처리 한도</th><td>{lim}<span class="muted" style="margin-left:10px">자동 처리를 선택한 업무에서 주문 금액이 한도를 넘으면 요청 접수로 처리합니다.</span></td></tr></tbody></table>'
+        '<table class="table table-bordered al" id="allow" style="margin:0"><colgroup><col width="40%"><col width=""></colgroup>'
+        '<thead><tr><th class="text-center">AI 업무</th><th class="text-center">처리 방식</th></tr></thead>'
         f'<tbody>{cells}</tbody></table>')
     c2 = sec('cAllow', 'AI 업무 설정', bt, card2_body)
     # 카드 3 : 연동 변경 이력
@@ -128,16 +130,21 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
         n = consent_modal  # 체크된 개수 0 / 4(전체)
         cb = lambda on: f'<i class="ckb{" on" if on else ""}">{"✓" if on else ""}</i>'
         allon = n == 4
-        s.body.append(H('<div class="modal-backdrop fade in"></div><div class="modal fade in" style="display:block" id="mConsent"><div class="modal-dialog"><div class="modal-content">'
-            '<div class="modal-header"><button type="button" class="close" id="mClose"><span>×</span></button><h4 class="modal-title">팬톡 AI 연동 동의</h4></div>'
-            f'<div class="modal-body"><div id="tbox" style="height:210px;overflow-y:scroll;border:1px solid #cbd5e1;background:#fff;padding:12px 14px;font-size:12px;line-height:1.6">{TERMS}</div>'
+        rng = ''.join(f'<div style="display:inline-block;width:33%;padding:3px 0">{cb(allon)}{g[0]}</div>' for g in GROUPS)
+        rng_box = ('<div id="ckRange" style="border:1px solid #cbd5e1;border-radius:3px;margin-bottom:16px"><div style="padding:10px 14px;font-weight:700;border-bottom:1px solid #e2e8f0">'
+                   f'{cb(allon)}AI가 대신 처리할 일<span style="font-weight:400;color:#64748b;margin-left:8px">선택한 업무만 팬톡 AI가 접수할 수 있어요</span></div><div style="padding:8px 14px">{rng}</div></div>')
+        okt = '승인하고 연동하기' if approve else '동의하고 연동하기'
+        sub = ('<p id="apvNote" style="margin:0 0 14px;color:#475569">팬톡에서 시작한 연동 요청입니다. 처리할 업무를 확인하고 동의하면 연동이 진행됩니다.</p>' if approve else '')
+        s.body.append(H(f'<div class="modal-backdrop fade in"></div><div class="modal fade in" style="display:block" id="mConsent"><div class="modal-dialog"><div class="modal-content">'
+            f'<div class="modal-header"><button type="button" class="close" id="mClose"><span>×</span></button><h4 class="modal-title">{"팬톡 AI 연동 승인" if approve else "팬톡 AI 연동 동의"}</h4></div>'
+            f'<div class="modal-body">{sub}{rng_box}<div id="tbox" style="height:150px;overflow-y:scroll;border:1px solid #cbd5e1;background:#fff;padding:12px 14px;font-size:12px;line-height:1.6">{TERMS}</div>'
             '<div id="ckGroup" style="border:1px solid #cbd5e1;margin-top:20px;border-radius:3px">'
             f'<div id="ckAll" style="padding:11px 14px;font-weight:700;border-bottom:1px solid #e2e8f0">{cb(allon)}전체 동의합니다</div>'
             f'<div style="padding:9px 14px">{cb(allon)}<span style="color:#2563eb;font-weight:700">[필수]</span> 팬톡 AI 연동 이용약관 동의</div>'
             f'<div style="padding:9px 14px">{cb(allon)}<span style="color:#2563eb;font-weight:700">[필수]</span> 구매자 개인정보의 처리 위탁 동의</div>'
             f'<div style="padding:9px 14px" id="ckLast">{cb(allon)}<span style="color:#2563eb;font-weight:700">[필수]</span> 구매자 개인정보의 국외 이전 동의</div></div></div>'
             '<div class="modal-footer"><button type="button" class="btn btn-default" id="mCancelBtn">취소</button> '
-            f'<button type="button" class="btn btn-primary{"" if allon else " disabled"}" id="mOkBtn">동의하고 연동하기</button></div></div></div></div>'))
+            f'<button type="button" class="btn btn-primary{"" if allon else " disabled"}" id="mOkBtn">{okt}</button></div></div></div></div>'))
         s.body['class'] = (s.body.get('class') or []) + ['modal-open']
     if terms_modal:
         s.body.append(H('<div class="modal-backdrop fade in"></div><div class="modal fade in" style="display:block" id="mTerms"><div class="modal-dialog"><div class="modal-content">'
@@ -156,6 +163,7 @@ STATES = {
   'c-link-done':       dict(consent=True, linked=True, hist=HIST_DONE),
   'c-link-revoked':    dict(consent=False, linked=False, ver_txt='v3.0 2026-12-14 16:02 동의철회', hist=[('2026-12-14 16:02:11', '연동해제', 'label-danger', '관리자가 연동 해제, 약관 동의 철회')] + HIST_DONE),
   'c-link-consent':    dict(consent=False, linked=False, hist=[], consent_modal=0),
+  'c-link-approve':    dict(consent=False, linked=False, hist=[], consent_modal=4, approve=True),
   'c-link-consent-on': dict(consent=False, linked=False, hist=[], consent_modal=4),
   'c-link-terms':      dict(consent=True, linked=True, hist=HIST_DONE, terms_modal=True),
   'c-link-revoke':     dict(consent=True, linked=True, hist=HIST_DONE, revoke_alert=True),
