@@ -381,7 +381,7 @@ fs.mkdirSync(`${V}/screens`, { recursive: true });
 fs.mkdirSync(`${V}/policy`, { recursive: true });
 const spec = JSON.parse(fs.readFileSync(path.join(V11_1, 'spec.json'), 'utf8'));
 spec.version = '1.2'; spec.date = '2026-12-15';
-spec.revisions.unshift({ version: 'v1.2', date: '2026-12-16', reason: '팬톡 처리 방식·이력 구조 개편 및 팬톡 화면 추가', changes: '① 처리 방식 3단계(사용 안함·요청 접수만·자동 처리), 최초 값 모두 요청 접수만 ② 약관 일괄 동의로 변경, 연동 상태 «꺼짐» 추가 ③ 요청 관리·처리 이력·요청 상세를 조회 전용으로 변경(승인·반려·직접 처리 삭제), 블로그페이 API 호출 건만 노출하고 이력번호 추가 ④ «요청 접수만» 건의 요청·완료 처리는 팬톡 해야 할 일에서 진행, 블로그페이 [팬톡 대시보드]로 새 탭 이동 ⑤ 팬톡 에이전트 화면 구성(워크스페이스·업무 설정·자료 준비·답변 테스트·연동 완료·설정 변경), 자료 준비를 상품 정보 가져오기·선택 AI 자료·필수 자료 4개 승인으로 개편 ⑥ 팬톡 관리자 화면 추가(연동·해야 할 일) ⑦ 챗봇 버튼 쇼핑몰 우측 하단 고정 노출', author: '최수빈', reviewer: '-' });
+spec.revisions.unshift({ version: 'v1.2', date: '2026-12-16', reason: '팬톡 처리 방식·이력 구조 개편 및 팬톡 화면 추가', changes: '처리 방식 3단계(사용 안함·요청 접수만·자동 처리) 개편 및 연동 약관 일괄 동의·«꺼짐» 상태 추가\n블로그페이 요청 관리·처리 이력·요청 상세를 조회 전용으로 변경(이력번호 추가), «요청 접수만» 건은 팬톡 해야 할 일에서 처리\n팬톡 에이전트(업무 설정·자료 준비·설정 변경 등)와 팬톡 관리자(연동·해야 할 일) 화면 추가\n챗봇 버튼을 쇼핑몰 우측 하단 고정 노출로 변경', author: '최수빈', reviewer: '-' });
 const byId = Object.fromEntries(spec.chapters.map((c) => [c.id, c]));
 byId['ch-admin'].sheets = [linkSheet, reqList, reqHist, reqDet];
 byId['ch-agent'].sheets = [agWs, agTask, agPrep, agTest, agDone, agChg];
