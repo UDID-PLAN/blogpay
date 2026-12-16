@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""v1.2 (v1.1-1 기반) : 블로그페이 관리자 '팬톡 AI > 요청 관리 · 처리 이력 · 요청 상세' 화면 상태 가공.
+"""v1.2 (v1.1-1 기반) : 블로그페이 관리자 '팬톡 AI > 요청 관리 · 처리 이력 · 내역 상세' 화면 상태 가공.
 베이스는 v1.1 과 같은 실제 관리자 저장본이다. UI 배치는 실제 관리자 '전체주문관리'(건수 요약 → 기간·검색 조건표 → 총 N건 → 목록표)를 따른다.
 출력: real/d-*.html  (v1.1 · v1.1-1 의 a-* · b-* 산출물은 건드리지 않는다)
 """
@@ -130,7 +130,7 @@ def base(lnb, title, right='', badge=3):
     act = lambda i: ' class="active"' if i == lnb else ''
     side.append(H(f'<ul class="nav nav-sidebar" id="lnb"><li{act(1)} id="lnb1"><a href="javascript:;">연동 설정</a></li>'
                   f'<li{act(2)} id="lnb2"><a href="javascript:;">AI 요청 내역{bd}</a></li>'
-                  f'<li{act(3)} id="lnb3"><a href="javascript:;">처리 기록</a></li></ul>'))
+                  f'<li{act(3)} id="lnb3"><a href="javascript:;">처리 내역</a></li></ul>'))
     main = s.select_one('.main.clearfix')
     hdr = main.select_one('h2.page-header .pull-left')
     for e in list(main.children):
@@ -183,7 +183,7 @@ def list_row(r, no):
 
 def request_list(rows, badge=None, modal_html='', alert_html=''):
     cnt = lambda st: sum(1 for r in rows if r['st'] == st)
-    s, main = base(2, 'AI 요청 내역', '<a href="javascript:;" class="btn btn-default btn-sm" id="btnHist" style="float:none">처리 기록 바로가기</a>', 0)
+    s, main = base(2, 'AI 요청 내역', '<a href="javascript:;" class="btn btn-default btn-sm" id="btnHist" style="float:none">처리 내역 바로가기</a>', 0)
     cell = lambda t, n: f'<div class="counts"><span>{t}</span><strong>{n}</strong></div>'
     sumbar = ('<div class="top-summary top-state-wrap" id="sumBar"><div class="top-statebox">' + cell('총 요청건수', len(rows)) + cell('접수 완료', cnt('recv'))
               + cell('자동 처리 완료', cnt('done')) + cell('처리 불가', cnt('fail')) + '</div></div>')
@@ -202,7 +202,7 @@ def request_list(rows, badge=None, modal_html='', alert_html=''):
     main.append(H(f'<div class="fr">{sumbar}{sch}{tools}{head}{body}</tbody></table><div class="pg"><span class="on">1</span></div></div>'))
     return finish(s, modal_html + alert_html)
 
-# 요청 유형별 변경 내용 (3차 API 명세서 v3.9 요청 항목) — 요청 상세에서 쓴다
+# 요청 유형별 변경 내용 (3차 API 명세서 v3.9 요청 항목) — 내역 상세에서 쓴다
 def chg_rows(task, acct=True):
     T = {
       '주문 정보 변경': [('수령인 주소', '서울시 강남구 테헤란로 123, ***호', '서울시 구로구 디지털로 300, ***호'), ('배송 요청사항', '문 앞에 놓아주세요', '1층 안내데스크에 맡겨주세요')],
@@ -237,7 +237,7 @@ STATES = {}
 R = lambda k: next(r for r in ROWS if r['k'] == k)
 STATES['d-req-list'] = lambda: request_list(ROWS)
 
-# ───────── 처리 기록 ─────────
+# ───────── 처리 내역 ─────────
 def AI(k, no, at, ord_, type_, summ, st, who, rsn='', sent=True):
     return dict(k=k, kind='AI 요청 처리', no=no, at=at, ord=ord_, body=f'{type_} · {summ}', st=st, who=who, rsn=rsn, sent=sent)
 def EV(k, kind, at, ord_, body, who):
@@ -276,7 +276,7 @@ def history(show_read=False, empty=False, none=False):
         rows = [r for r in rows if r['kind'] == '개인정보 열람']
     if empty:
         rows = []
-    s, main = base(3, '처리 기록', '', 3)
+    s, main = base(3, '처리 내역', '', 3)
     sch = ('<table class="sch" id="search"><tr id="period"><th>기록 기간</th><td><span class="inp">2026-11-14</span> ~ <span class="inp">2026-12-14</span> '
            '<span class="pbtn">당일</span><span class="pbtn">3일</span><span class="pbtn">일주일</span><span class="pbtn on">1개월</span></td>'
            '<td class="go" rowspan="2"><span class="bgo" id="btnSearch">검색</span></td></tr>'
@@ -291,7 +291,7 @@ def history(show_read=False, empty=False, none=False):
     if rows:
         tbl = head + ''.join(hist_row(r, len(rows) - i) for i, r in enumerate(rows)) + '</tbody></table><div class="pg"><span class="on">1</span></div>'
     else:
-        msg = '조건에 맞는 처리 기록이 없습니다.' if not none else '아직 처리 기록이 없습니다.'
+        msg = '조건에 맞는 처리 내역이 없습니다.' if not none else '아직 처리 내역이 없습니다.'
         tbl = head + '</tbody></table>' + f'<div class="empty" id="emptyMsg">{msg}</div>'
     main.append(H(f'<div class="fr">{sch}{tools}{tbl}</div>'))
     return finish(s)
@@ -301,7 +301,7 @@ STATES['d-hist-read'] = lambda: history(show_read=True)
 STATES['d-hist-empty'] = lambda: history(empty=True)
 STATES['d-hist-none'] = lambda: history(none=True)
 
-# ───────── 요청 상세 ─────────
+# ───────── 내역 상세 ─────────
 # 실제 관리자 '주문 정보' 화면(h2 page-header + 흰 카드형 표 + 변경기록 표 + 하단 목록 버튼)을 따른다.
 PINFO = {
  '캐시미어': [('캐시미어 블렌드 니트', '컬러 : 아이보리 / 사이즈 : M', 'GD-10231', '54,000원'), ('울 머플러', '컬러 : 그레이', 'GD-10232', '20,000원')],
@@ -350,7 +350,7 @@ def det_btns(d):
 def detail(key, unmask=False):
     d = DET[key]
     lab, cls = stinfo(d['st'], d.get('who'))
-    s, main = base(2, '요청 상세', det_btns(d), 0)
+    s, main = base(2, '내역 상세', det_btns(d), 0)
     m = re.search(r'\(([^()]*원)\)$', d['prod'])
     amt = m.group(1).replace('월 ', ''); raw = d['prod'][:m.start()].strip()
     items = next(v for k, v in PINFO.items() if raw.startswith(k))
