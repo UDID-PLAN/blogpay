@@ -76,7 +76,7 @@ def shell(step, pct, inner, bar=True):
 
 def overlay(body_html):
     return (f'<div id="ovl" style="position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:999"></div>'
-            f'<div id="dlg" style="position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:420px;background:#fff;border-radius:16px;padding:24px;z-index:1000;box-shadow:0 8px 32px rgba(0,0,0,.25)">{body_html}</div>')
+            f'<div id="dlg" style="position:absolute;left:50%;top:150px;margin-left:-210px;width:420px;background:#fff;border-radius:16px;padding:24px;z-index:1000;box-shadow:0 8px 32px rgba(0,0,0,.25)">{body_html}</div>')
 
 
 # ───────── 가입 · 로그인 (실제 화면 + 블로그페이 진입 안내) ─────────

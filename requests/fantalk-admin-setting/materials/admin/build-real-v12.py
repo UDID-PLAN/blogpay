@@ -140,14 +140,11 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
         n = consent_modal  # 체크된 개수 0 / 4(전체)
         cb = lambda on: f'<i class="ckb{" on" if on else ""}">{"✓" if on else ""}</i>'
         allon = n == 4
-        rng = ''.join(f'<div style="display:inline-block;width:33%;padding:3px 0">{cb(allon)}{g[0]}</div>' for g in GROUPS)
-        rng_box = ('<div id="ckRange" style="border:1px solid #cbd5e1;border-radius:3px;margin-bottom:16px"><div style="padding:10px 14px;font-weight:700;border-bottom:1px solid #e2e8f0">'
-                   f'{cb(allon)}AI가 대신 처리할 일<span style="font-weight:400;color:#64748b;margin-left:8px">선택한 업무만 팬톡 AI가 접수할 수 있어요</span></div><div style="padding:8px 14px">{rng}</div></div>')
         okt = '승인하고 연동하기' if approve else '동의하고 연동하기'
-        sub = ('<p id="apvNote" style="margin:0 0 14px;color:#475569">팬톡에서 시작한 연동 요청입니다. 처리할 업무를 확인하고 동의하면 연동이 진행됩니다.</p>' if approve else '')
+        sub = ('<p id="apvNote" style="margin:0 0 14px;color:#475569">팬톡에서 시작한 연동 요청입니다. 약관을 확인하고 동의하면 연동이 진행됩니다.</p>' if approve else '')
         s.body.append(H(f'<div class="modal-backdrop fade in"></div><div class="modal fade in" style="display:block" id="mConsent"><div class="modal-dialog"><div class="modal-content">'
             f'<div class="modal-header"><button type="button" class="close" id="mClose"><span>×</span></button><h4 class="modal-title">{"팬톡 AI 연동 승인" if approve else "팬톡 AI 연동 동의"}</h4></div>'
-            f'<div class="modal-body">{sub}{rng_box}<div id="tbox" style="height:150px;overflow-y:scroll;border:1px solid #cbd5e1;background:#fff;padding:12px 14px;font-size:12px;line-height:1.6">{TERMS}</div>'
+            f'<div class="modal-body">{sub}<div id="tbox" style="height:220px;overflow-y:scroll;border:1px solid #cbd5e1;background:#fff;padding:12px 14px;font-size:12px;line-height:1.6">{TERMS}</div>'
             '<div id="ckGroup" style="border:1px solid #cbd5e1;margin-top:20px;border-radius:3px">'
             f'<div id="ckAll" style="padding:11px 14px;font-weight:700;border-bottom:1px solid #e2e8f0">{cb(allon)}전체 동의합니다</div>'
             f'<div style="padding:9px 14px">{cb(allon)}<span style="color:#2563eb;font-weight:700">[필수]</span> 팬톡 AI 연동 이용약관 동의</div>'

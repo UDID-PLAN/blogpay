@@ -86,7 +86,7 @@ CSS2 = """<style id="mockfix2">
 
 # ───────── 샘플 데이터 (가상 · 실제 고객 정보 없음) ─────────
 LIMIT = '50,000원'
-# 요청상태 3종: wait 처리 대기 / done 처리 완료 / fail 처리 불가
+# 요청상태 4종: wait 처리 대기 / done 수동 처리 완료(판매자 직접) · 자동 처리 완료(AI 자동) / fail 처리 불가
 # who(처리 주체): AI 자동 / 판매자 직접(관리자 아이디 일부) / 시스템(실행 실패)  ·  rsn(사유): 처리 대기·처리 불가에만 표시
 ROWS = [
   dict(k='r1', no='FT-20261214-005', at='2026-12-14 14:20', ord='20261214-00841', prod='캐시미어 블렌드 니트 외 1건', code='GD-10231', type='주문 정보 변경', mode='요청 접수만',
@@ -117,6 +117,10 @@ OPT = {'r1': '컬러 : 아이보리 / 사이즈 : M', 'r2': '컬러 : 차콜 / �
 for _r in ROWS:
     _r['opt'] = OPT[_r['k']]
 ST = {'wait': ('처리 대기', 'wait'), 'done': ('처리 완료', 'done'), 'fail': ('처리 불가', 'fail')}
+def stinfo(st, who):
+    if st == 'done':
+        return ('자동 처리 완료', 'done') if str(who).startswith('AI') else ('수동 처리 완료', 'done')
+    return ST[st]
 
 def base(lnb, title, right='', badge=3):
     s = BeautifulSoup(SRC.read_text(encoding='utf-8'), 'html.parser')
@@ -181,7 +185,7 @@ def btns(r):
     return f'<div class="btn-group-vertical btn-group-sm" id="ab{k}">{d}{more}</div>'
 
 def list_row(r, no):
-    lab, cls = ST[r['st']]
+    lab, cls = stinfo(r['st'], r['who'])
     sub = f'<div class="sub">{r["rsn"]}</div>' if r.get('rsn') else ''
     return (f'<tr id="{r["k"]}"><td>{no}</td>'
             f'<td>{r["no"]}<div class="sub">{r["at"]}</div></td>'
@@ -199,7 +203,7 @@ def request_list(rows, badge=None, modal_html='', alert_html=''):
     s, main = base(2, '요청 관리', '<a href="javascript:;" class="btn btn-default btn-sm" id="btnHist" style="float:none">처리 이력 바로가기</a>', badge)
     cell = lambda t, n: f'<div class="counts"><span>{t}</span><strong>{n}</strong></div>'
     sumbar = ('<div class="top-summary top-state-wrap" id="sumBar"><div class="top-statebox">' + cell('총 요청건수', len(rows)) + cell('처리 대기', cnt('wait'))
-              + cell('처리 완료', cnt('done')) + cell('처리 불가', cnt('fail')) + '</div></div>')
+              + cell('수동 처리 완료', sum(1 for r in rows if r['st'] == 'done' and not r['who'].startswith('AI'))) + cell('자동 처리 완료', sum(1 for r in rows if r['st'] == 'done' and r['who'].startswith('AI'))) + cell('처리 불가', cnt('fail')) + '</div></div>')
     sch = ('<table class="sch" id="search"><tr id="period"><th>요청 기간</th><td><span class="inp">2026-11-14</span> ~ <span class="inp">2026-12-14</span> '
            '<span class="pbtn">당일</span><span class="pbtn">3일</span><span class="pbtn">일주일</span><span class="pbtn on">1개월</span></td>'
            '<td class="go" rowspan="2"><span class="bgo" id="btnSearch">검색</span></td></tr>'
@@ -271,7 +275,7 @@ HIST = [
 ]
 
 def hist_row(r, n):
-    lab, cls = ST[r['st']]
+    lab, cls = stinfo(r['st'], r['who'])
     sent = '<span class="fb done">전송 완료</span>' if r['sent'] else '<span class="fb wait0">전송 대기</span>'
     pii = {'mask': '<span class="fb wait0">미열람</span>', 'read': '<span class="fb view">열람</span>', None: '-'}[r['pii']]
     return (f'<tr id="{r["k"]}"><td>{n}</td><td><span class="no">{r["no"]}</span><div class="sub">{r["at"]}</div></td>'
@@ -338,11 +342,11 @@ DET = {
         [('2026-12-14 13:52:30', '팬톡 AI', '요청 접수 : 주문 전체취소 건이 접수됨'), ('2026-12-14 13:52:30', '시스템', '처리 대기 : 요청 금액 189,000원이 자동 처리 한도 50,000원을 넘어 요청 접수로 전환됨')],
         q='"사이즈를 잘못 주문해서 전체 취소 부탁드려요."', over=True, acct=False, who='-', rsn='자동 처리 한도 초과'),
   'done-auto': D('주문 부분취소', 'FT-20261214-003', '20261214-00612', '울 양말 세트 (그레이) (32,000원)', '자동 처리', 'done', 'post', '2026-12-14 12:07:45', '2026-12-14 12:05:27',
-        [('2026-12-14 12:07:45', '팬톡 AI', '요청 접수 : 주문 부분취소 건이 접수됨'), ('2026-12-14 12:07:46', '시스템', '자동 처리 : 설정(자동 처리)에 따라 요청이 자동으로 처리됨'),
+        [('2026-12-14 12:07:45', '팬톡 AI', '요청 접수 : 주문 부분취소 건이 접수됨'), ('2026-12-14 12:07:46', '시스템', '자동 처리 완료 : 설정(자동 처리)에 따라 요청이 자동으로 처리됨'),
          SEND('2026-12-14 12:07:47')], q='"같이 시킨 양말 주문은 취소해 주세요."', who='AI 자동', rsn='-'),
   'done-seller': D('주문 정보 변경', 'FT-20261214-005', '20261214-00841', '캐시미어 블렌드 니트 외 1건 (74,000원)', '요청 접수만', 'done', 'post', T0, '2026-12-14 14:18:19',
         [(T0, '팬톡 AI', '요청 접수 : 본인인증 후 주문 정보 변경 요청이 접수됨'), (T0, '시스템', '처리 대기 : 설정(요청 접수만)에 따라 판매자가 직접 처리하도록 대기함'),
-         ('2026-12-14 14:31:07', 'sam***', '처리 완료 : 판매자가 주문을 직접 처리하고 처리 완료로 입력함'), SEND('2026-12-14 14:31:08')], q=Q, pii=True, who='판매자 직접 (sam***)', rsn='-'),
+         ('2026-12-14 14:31:07', 'sam***', '수동 처리 완료 : 판매자가 주문을 직접 처리하고 처리 완료로 입력함'), SEND('2026-12-14 14:31:08')], q=Q, pii=True, who='판매자 직접 (sam***)', rsn='-'),
   'fail-ship': D('주문 전체취소', 'FT-20261212-004', '20261212-02988', '스웨이드 로퍼 (브라운/250) (29,000원)', '자동 처리', 'fail', 'nochg', '2026-12-12 17:45:05', '2026-12-12 17:44:18',
         [('2026-12-12 17:45:05', '팬톡 AI', '요청 접수 : 주문 전체취소 건이 접수됨'), ('2026-12-12 17:45:06', '시스템', '처리 불가 : 자동 처리 중 주문 상태 확인에서 이미 송장이 등록되어 취소하지 않음'),
          SEND('2026-12-12 17:45:07')], q='"주문 취소해 주세요."', acct=False, who='시스템', rsn='실행 실패 (이미 출고)', ship=True),
@@ -366,7 +370,7 @@ def det_btns(d):
 
 def detail(key, unmask=False):
     d = DET[key]
-    lab, cls = ST[d['st']]
+    lab, cls = stinfo(d['st'], d.get('who'))
     s, main = base(2, '요청 상세', det_btns(d), 3)
     m = re.search(r'\(([^()]*원)\)$', d['prod'])
     amt = m.group(1).replace('월 ', ''); raw = d['prod'][:m.start()].strip()
