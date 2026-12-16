@@ -60,11 +60,13 @@ const linkItems = (st) => {
   { sel: '#cHist', title: '연동 변경 이력', lines: ['연동·연동해제 이력 기록'] },
   ...(st === 'on' ? [{ sel: '#btnOff', title: '버튼 - 팬톡AI 끄기', lines: ['클릭 시 {{꺼짐}}으로 전환하고 팬톡에 알림', '꺼도 연결과 AI 업무 설정은 유지'] }] : []),
   ...(st === 'off' ? [{ sel: '#btnOn', title: '버튼 - 팬톡AI 켜기', lines: ['클릭 시 동의·연결을 다시 하지 않고 {{사용 중}}으로 전환하고 팬톡에 알림'] }] : []),
+  { sel: '#btnList', title: '버튼 - 팬톡 요청 이력', lines: ['클릭 시 팬톡의 요청 이력(해야 할 일) 화면을 새 탭으로 노출 (연결 전에는 비활성)', '요청 접수 · 처리 확인 · 완료 처리와 이력은 팬톡에서 함'] },
   ];
 };
 const linkQ = [
   { k: '연동 상태 동기화', v: '블로그페이와 팬톡이 같은 연동 상태를 쓰도록 **끈 것 · 켠 것 · 해제를 서로 알리는 방법(알림 / 조회)** 확인 필요. 끄기 · 켜기 버튼 문구와 {{준비 중}}에서 버튼을 눌렀을 때의 동작도 확인 필요' },
-  { k: '꺼짐 중 이미 접수된 요청', v: '꺼짐으로 바꾸기 전에 접수된 {{처리 대기}} 요청을 꺼짐 중에도 [처리 완료] · [처리 불가]로 입력할 수 있는지 확인 필요' },
+  { k: '꺼짐 중 이미 접수된 요청', v: '꺼짐으로 바꾸기 전에 접수된 요청을 꺼짐 중에도 팬톡 요청 이력에서 처리할 수 있는지 확인 필요' },
+  { k: '팬톡 요청 이력 화면 주소', v: '[팬톡 요청 이력]이 여는 **팬톡 화면의 주소**는 팬톡 화면이 준비되면 전달받을 예정. 화면 명칭(요청 이력 / 해야 할 일)도 확인 필요' },
   { k: '챗봇 버튼 노출 방식', v: '{{사용 중}}인 쇼핑몰의 우측 하단 고정 버튼 영역에 블로그페이가 챗봇 버튼을 자동으로 띄우는 방식의 **개발 가능 여부와 적용 시점** 확인 필요' },
   { k: '3차 API 오픈 일정', v: '3차 API가 열리는 시점에 따라 **AI 업무별 처리 방식이 실제로 동작하는 시점**이 달라지므로 일정 확인 필요' },
   { k: '팬톡 화면 여는 방식', v: '팬톡 화면은 **새 탭**으로 여는 안으로 작성함. 아이프레임 등 다른 방식 적용 여부 확인 필요' },
@@ -98,110 +100,6 @@ const linkStates = [
 const linkSheet = { id: 'link-main', tab: '연동 설정', icon: 'link', title: '연동 설정', menuPath: '팬톡 AI > 연동 설정 · /controller/fantalk/integration', kind: 'new',
   intro: ['연동 · 약관 동의를 관리하고, 팬톡에서 정한 AI 업무 설정을 읽기 전용으로 확인하는 화면'], devices: { pc: { states: linkStates }, mobile: null }, annotations: [],
   blocks: { policyHtml: 'policy/link.html', flow: null, questions: linkQ } };
-
-// ───────── 요청 관리 ─────────
-const L = 'd-req-';
-const stc = (id) => `#${id} td:nth-child(7)`, who = (id) => `#${id} td:nth-child(8)`;
-const listQ = [
-  { k: '요청 상태 4종 저장', v: '승인 단계가 없어 {{승인 대기}} · {{반려됨}} 없이 **처리 대기 · 수동 처리 완료 · 자동 처리 완료 · 처리 불가 4종 + 처리 주체 + 사유**로 사용함. **저장 방식과 팬톡에 전달하는 값** 개발 확인 필요' },
-  { k: '요청 관리 · 처리 이력 위치', v: '현재 요청 관리 · 처리 이력 · 요청 상세는 **블로그페이 관리자에만** 둠. 팬톡 «해야 할 일»에서의 완료 처리 방식과 **양쪽에서 같은 요청 · 처리 이력을 볼 수 있는 구조인지** 팬톡 확인 필요' },
-  { k: '직접 처리 후 상태 반영', v: '판매자가 블로그페이 주문 상세에서 주문을 직접 처리했을 때 요청 상태가 **자동으로 바뀌는지**, [처리 완료]를 눌러야만 바뀌는지 개발 확인 필요' },
-];
-const listStates = [
-  mk('default', '목록', L + 'list', ADM, [
-    { sel: '#sumBar', title: '상태별 건수', lines: [{ t: '상태별 건수를 노출', sub: ['총 요청건수', '처리 대기', '수동 처리 완료', '자동 처리 완료', '처리 불가'] }, '건수 클릭 시 해당 상태의 요청만 목록에 노출하며 총 요청건수 클릭 시 전체 요청 노출'] },
-    { sel: '#search', title: '검색 조건', lines: ['요청 기간(기본 최근 1개월), 요청 유형, 처리 방식, 상태, 주문번호 · 접수번호 · 상품명으로 조회', '[검색] 클릭 시 조건에 맞는 요청만 노출'] },
-    { sel: '#btnExcel', title: '버튼 - 엑셀 다운로드', lines: ['클릭 시 목록을 엑셀 파일로 내려받음', '연락처 · 상세주소 · 환불 계좌번호는 가림 처리 상태로 저장'] },
-    { sel: '#selSort', title: '정렬', lines: [{ t: '선택한 기준으로 목록 순서 변경', sub: ['접수일시 최신순 · 접수일시 오래된순', '주문번호 최신순 · 주문번호 오래된순'] }, '기본은 {{접수일시 최신순}}'] },
-    { sel: stc('r1'), title: '요청상태', lines: ['요청의 처리 상태를 태그로 노출하고 태그 아래에 사유를 노출', '{{처리 대기}} : 판매자가 직접 처리하기를 기다리는 건. 사유는 {{요청 접수만}} 또는 {{자동 처리 한도 초과}}', '{{수동 처리 완료}} : 판매자가 직접 처리하고 [처리 완료]로 입력한 건', '{{자동 처리 완료}} : AI가 설정(자동 처리)에 따라 자동으로 처리한 건', '{{처리 불가}} : 처리할 수 없어 끝난 건. 사유는 {{실행 실패}} 또는 {{판매자 거절}}'],
-      cases: [{ label: '처리 대기' }, { label: '한도 초과', sel: stc('r2') }, { label: '자동 처리 완료', sel: stc('r3') }, { label: '수동 처리 완료', sel: stc('r7') }, { label: '처리 불가 - 실행 실패', sel: stc('r10') }, { label: '처리 불가 - 판매자 거절', sel: stc('r11') }] },
-    { sel: who('r1'), title: '처리 주체', lines: ['요청을 처리한 주체를 노출하며 처리 전 건은 -로 노출', '{{AI 자동}} : 자동 처리한 건', '{{관리자 아이디 일부}} : 판매자가 [처리 완료] · [처리 불가]로 처리한 건', '{{시스템}} : 자동 처리 중 주문 상태 확인에서 처리하지 못한 건'],
-      cases: [{ label: '-' }, { label: 'AI 자동', sel: who('r3') }, { label: '판매자', sel: who('r7') }, { label: '시스템', sel: who('r10') }] },
-    { sel: '#bCr1', title: '버튼 - 처리 완료', lines: ['처리 대기 건에만 노출', '클릭 시 처리 완료 확인 창 노출', go('확인 창 → ', { sheet: 'req-list', state: 'done', label: '처리 완료 확인' })] },
-    { sel: '#bUr1', title: '버튼 - 처리 불가', lines: ['처리 대기 건에만 노출', '클릭 시 처리 불가 사유 입력 창 노출', go('입력 창 → ', { sheet: 'req-list', state: 'unable', label: '처리 불가 등록' })] },
-    { sel: '#bDr1', title: '버튼 - 상세보기', lines: ['모든 건에 노출', '클릭 시 요청 상세 화면으로 이동', go('이동 화면 → ', { sheet: 'req-detail', state: 'default', label: '요청 상세' })] },
-    { sel: '#r1 td:nth-child(3) a', title: '주문번호', lines: ['클릭 시 해당 주문의 주문 정보 화면으로 이동'] },
-  ]),
-  mk('done', '처리 완료', L + 'done', ADM, [
-    { sel: '#mNo', title: '버튼 - 취소', lines: ['클릭 시 창만 닫힘'] },
-    { sel: '#mYes', title: '버튼 - 확인', lines: ['클릭 시 요청이 {{수동 처리 완료}}로 변경되고 처리 주체가 판매자로 노출되어 목록에 반영', '이 버튼은 주문을 변경하지 않음'] },
-  ]),
-  mk('unable', '처리 불가', L + 'unable', ADM, [
-    { sel: '#mSel', title: '사유 선택', lines: [{ t: '사유 목록 중 1개 선택', sub: ['이미 출고(송장 등록)됨', '취소 · 반품 불가 상품', '변경 주소 오류', '기타 판매자 거절'] }] },
-    { sel: '#mTxt', title: '상세 안내', lines: ['필수 입력', '비워 두고 [처리 불가]를 누르면 사유를 입력하라는 안내가 노출되고 저장되지 않음', '입력한 사유는 처리 이력에 저장되고 주문자 안내에 사용'] },
-    { sel: '#mNo', title: '버튼 - 취소', lines: ['클릭 시 창만 닫힘'] },
-    { sel: '#mYes', title: '버튼 - 처리 불가', lines: ['클릭 시 요청이 {{처리 불가}}로 변경되고 사유가 {{판매자 거절}}로 노출되어 목록에 반영', '주문은 변경되지 않음'] },
-  ]),
-];
-const reqList = { id: 'req-list', tab: '요청 관리', icon: 'layout', title: '요청 관리', menuPath: '팬톡 AI > 요청 관리 · /controller/fantalk/actionRequests', kind: 'new',
-  intro: ['팬톡 AI가 접수한 주문 관련 요청을 판매자가 확인하고 직접 처리하는 화면'], devices: { pc: { states: listStates }, mobile: null }, annotations: [],
-  blocks: { policyHtml: 'policy/req-list.html', flow: null, questions: listQ } };
-
-// ───────── 처리 이력 ─────────
-const HL = 'd-hist-';
-const hc = (r, n) => `#${r} td:nth-child(${n})`;
-const histStates = [
-  mk('default', '목록', HL + 'list', ADM, [
-    { sel: '#search', title: '검색 조건', lines: ['요청 기간(기본 최근 1개월), 처리 주체, 열람 여부, 주문번호 · 접수번호 · 변경 항목으로 조회', '[검색] 클릭 시 조건에 맞는 이력만 노출'],
-      cases: [{ label: '전체' }, { label: '열람', name: HL + 'read', sel: '#search' }] },
-    { sel: '#btnExcel', title: '버튼 - 엑셀 다운로드', lines: ['클릭 시 처리 이력을 엑셀 파일로 내려받음', '연락처 · 상세주소 · 환불 계좌번호는 가림 처리 상태로 저장'] },
-    { sel: '#selSort', title: '정렬', lines: [{ t: '선택한 기준으로 목록 순서 변경', sub: ['처리일시 최신순 · 처리일시 오래된순', '주문번호 최신순 · 주문번호 오래된순'] }, '기본은 {{처리일시 최신순}}'] },
-    { sel: hc('h1', 6), title: '요청상태', lines: ['요청의 처리 상태를 태그로 노출하고 태그 아래에 사유를 노출', '{{처리 대기}} · {{수동 처리 완료}} · {{자동 처리 완료}} · {{처리 불가}} 4가지'],
-      cases: [{ label: '처리 대기' }, { label: '자동 처리 완료', sel: hc('h3', 6) }, { label: '수동 처리 완료', sel: hc('h6', 6) }, { label: '처리 불가', sel: hc('h7', 6) }] },
-    { sel: hc('h1', 7), title: '처리 주체', lines: ['요청을 처리한 주체를 노출', '처리 대기 건은 {{-}}로 노출', '시스템이 판단해 처리 불가로 종료한 건은 {{시스템}}으로 노출'],
-      cases: [{ label: '-' }, { label: 'AI 자동', sel: hc('h3', 7) }, { label: '판매자', sel: hc('h6', 7) }] },
-    { sel: hc('h1', 8), title: '결과전송', lines: ['팬톡에 처리 결과를 보냈는지 노출'],
-      cases: [{ label: '전송 대기' }, { label: '전송 완료', sel: hc('h3', 8) }] },
-    { sel: hc('h1', 9), title: '개인정보 열람', lines: ['개인정보가 포함된 요청에 노출', '관리자가 요청 상세에서 [개인정보 보기]를 누른 건은 {{열람}}, 누르지 않은 건은 {{미열람}}으로 노출'],
-      cases: [{ label: '미열람' }, { label: '열람', sel: hc('h5', 9) }] },
-    { sel: '#tblList', title: '이력 목록', lines: ['접수 건별 최근 처리 결과를 처리일시 최신순으로 노출'],
-      cases: [{ label: '이력 있음' }, { label: '검색 결과 없음', name: HL + 'empty', sel: '#emptyMsg' }, { label: '이력 없음', name: HL + 'none', sel: '#emptyMsg' }] },
-    { sel: '#bDh1', title: '버튼 - 상세보기', lines: ['클릭 시 요청 상세 화면으로 이동', go('이동 화면 → ', { sheet: 'req-detail', state: 'default', label: '요청 상세' })] },
-  ]),
-];
-const reqHist = { id: 'req-hist', tab: '처리 이력', icon: 'doc-check', title: '처리 이력', menuPath: '팬톡 AI > 처리 이력 · /controller/fantalk/auditLogs', kind: 'new',
-  intro: ['자동 처리를 포함한 모든 요청의 처리 결과와 개인정보 열람 이력을 확인하는 화면'], devices: { pc: { states: histStates }, mobile: null }, annotations: [],
-  blocks: { policyHtml: 'policy/req-hist.html', flow: null, questions: [] } };
-
-// ───────── 요청 상세 ─────────
-const DL = 'd-det-';
-const autoH = (name) => { const m = measure(name, { 1: ['#btnBack'] }, { ...ADM, H: 2400 })[0]; return Math.ceil((m.y + m.h) / 100 * 2400) + 70; };
-const dO = (k) => ({ ...ADM, H: autoH(DL + k) });
-const typeCases = [
-  { label: '주문 정보 변경' },
-  ...[['주문 전체취소', 'wait-cancel'], ['주문 부분취소', 'wait-part'], ['주문 부분취소 철회', 'wait-withdraw'], ['교환/반품 신청', 'wait-exch'],
-    ['환불 계좌 입력', 'wait-acct'], ['현금영수증 발급', 'wait-rcpt'], ['현금영수증 취소', 'wait-rcptc'], ['정기결제 구독 취소', 'wait-sub']].map(([label, k]) => ({ label, name: DL + k, sel: '#cChg', o: dO(k) })),
-];
-const PIIB = { sel: '#btnPii', title: '버튼 - 개인정보 보기', lines: ['연락처 · 상세주소 · 환불 계좌번호 · 신분확인번호가 포함된 요청에만 노출', '클릭 시 가림 처리된 값을 원래 값으로 노출하고 버튼 문구가 {{개인정보 숨기기}}로 변경', '[개인정보 숨기기] 클릭 시 다시 가림 처리', '열람한 관리자 · 일시는 처리 이력에 기록'],
-  cases: [{ label: '기본' }, { label: '열람 후', name: DL + 'wait-info-open', sel: '#btnPii', o: dO('wait-info-open') }] };
-const TLN = { sel: '#cTl', title: '처리 이력', lines: ['요청 접수부터 자동 처리 · 직접 처리 · 결과 전송 · 개인정보 열람까지 처리자 · 처리일시 · 처리내용을 시간순으로 노출'] };
-const BACK = { sel: '#btnBack', title: '버튼 - 목록', lines: ['클릭 시 진입한 목록(요청 관리 또는 처리 이력)으로 돌아감'] };
-const WHO = { sel: '#who', title: '처리 주체', lines: ['요청을 처리한 주체를 노출', '{{AI 자동}} · {{판매자 직접(관리자 아이디 일부)}} · {{시스템}}', '처리 전 건은 {{-}}로 노출'] };
-const detStates = [
-  mk('default', '처리 대기', DL + 'wait-info', dO('wait-info'), [
-    { sel: '#btnUnable', title: '버튼 - 처리 불가', lines: ['클릭 시 처리 불가 정보 입력 창 노출', go('입력 창 → ', { sheet: 'req-list', state: 'unable', label: '처리 불가' })] },
-    { sel: '#btnDone', title: '버튼 - 처리 완료', lines: ['클릭 시 처리 완료 확인 창 노출', go('확인 창 → ', { sheet: 'req-list', state: 'done', label: '처리 완료' })] },
-    { sel: '#ordNo', title: '주문번호', lines: ['클릭 시 해당 주문의 주문 정보 화면으로 이동', '판매자는 이 주문 화면에서 요청 내용을 직접 처리'] },
-    { sel: '#stVal', title: '요청상태', lines: ['요청의 현재 처리 상태를 노출', '자동 처리 한도를 넘은 건은 {{자동 처리 한도 초과}} 태그를 함께 노출'],
-      cases: [{ label: '처리 대기', }, { label: '한도 초과', name: DL + 'wait-over', sel: '#stVal', o: dO('wait-over') }] },
-    { ...WHO, lines: ['요청을 처리한 주체를 노출', '처리 대기 건은 {{-}}로 노출'] },
-    { sel: '#cChg', title: '변경 내용', lines: ['요청 유형별로 항목 / 변경 전 / 변경 요청 내용을 노출'], cases: typeCases },
-    PIIB, TLN, BACK,
-  ]),
-  mk('result', '처리 결과', DL + 'done-seller', dO('done-seller'), [
-    { sel: '#stVal', title: '요청상태', lines: ['{{수동 처리 완료}} · {{자동 처리 완료}} · {{처리 불가}} 중 처리 결과를 노출'],
-      cases: [{ label: '수동 처리 완료 - 판매자 직접' }, { label: '자동 처리 완료 - AI 자동', name: DL + 'done-auto', o: dO('done-auto') },
-        { label: '처리 불가 - 실행 실패', name: DL + 'fail-ship', o: dO('fail-ship'), map: { 1: ['#stVal'], 2: ['#rsn'], 3: ['#who'] } },
-        { label: '처리 불가 - 판매자 거절', name: DL + 'fail-seller', o: dO('fail-seller'), map: { 1: ['#stVal'], 2: ['#rsn'], 3: ['#who'] } }] },
-    { sel: '#rsn', title: '처리사유', lines: ['{{처리 불가}} 건은 시스템이 판단한 사유 또는 판매자가 입력한 사유를 노출', '그 외 상태는 -로 노출'], showCase: '1:2' },
-    { ...WHO, lines: ['{{AI 자동}} · {{판매자 직접(관리자 아이디 일부)}} · {{시스템}} 중 처리한 주체를 노출'], showCase: '1:2' },
-    { ...PIIB, cases: undefined, lines: ['개인정보가 포함된 요청에 노출', '클릭 시 가림 처리된 값을 원래 값으로 노출하며 열람한 관리자 · 일시는 처리 이력에 기록'] },
-    TLN, BACK,
-  ]),
-];
-const reqDet = { id: 'req-detail', tab: '요청 상세', icon: 'layout-split', title: '요청 상세', menuPath: '팬톡 AI > 요청 관리 · 처리 이력 > 요청 상세 · /controller/fantalk/actionDetail/{접수번호}', kind: 'new',
-  intro: ['요청 관리 · 처리 이력 목록에서 건을 눌러 열리는 화면. 변경 내용 · 처리 이력을 확인하고 처리 대기 건은 여기서 처리'], devices: { pc: { states: detStates }, mobile: null }, annotations: [],
-  blocks: { policyHtml: '', flow: null, questions: [] } };
 
 // ───────── 팬톡 연동 화면 (새 탭, 현행 팬톡 화면 기준) ─────────
 // ───────── 팬톡 에이전트 팝업 ─────────
@@ -362,23 +260,9 @@ const FULL_FLOW = [
     { label: '블로그페이 [팬톡AI 연동해제] 또는 팬톡 [연동 해제] 클릭', sheet: 'link-main', state: 'done', n: 3 },
     { label: '연동해제 확인 후 해제', sheet: 'link-main', state: 'revoke', n: 3 },
   ] },
-  { name: '직접 처리 완료', steps: [
-    { label: '처리 대기 건 확인 후 블로그페이 주문 상세에서 직접 처리', sheet: 'req-list', state: 'default', n: 7 },
-    { label: '[처리 완료] 클릭 후 처리 완료 확인', sheet: 'req-list', state: 'done', n: 2 },
-  ] },
-  { name: '처리 불가 등록', steps: [
-    { label: '처리 대기 건에서 [처리 불가] 클릭', sheet: 'req-list', state: 'default', n: 8 },
-    { label: '처리 불가 사유 입력 후 [처리 불가] 클릭', sheet: 'req-list', state: 'unable', n: 4 },
-  ] },
-  { name: '요청 상세 확인', steps: [
-    { label: '요청 관리 목록에서 [상세보기] 클릭', sheet: 'req-list', state: 'default', n: 9 },
-    { label: '요청 상세에서 변경 내용 · 처리 이력 확인', sheet: 'req-detail', state: 'default', n: 6 },
-    { label: '[목록] 클릭 후 요청 관리 목록으로 이동', sheet: 'req-detail', state: 'default', n: 9 },
-  ] },
-  { name: '처리 이력 확인', steps: [
-    { label: '[팬톡AI > 처리 이력] 진입 후 조건을 입력해 처리 이력 조회', sheet: 'req-hist', state: 'default', n: 1 },
-    { label: '처리 이력에서 [상세보기] 클릭', sheet: 'req-hist', state: 'default', n: 9 },
-    { label: '요청 상세 확인 후 [처리 이력] 목록으로 이동', sheet: 'req-detail', state: 'default', n: 9 },
+  { name: '요청 처리 확인', steps: [
+    { label: '블로그페이 [팬톡 요청 이력] 클릭', sheet: 'link-main', state: 'done', n: 9 },
+    { label: '팬톡 요청 이력(새 탭)에서 접수된 요청 확인 · 완료 처리', sheet: 'link-main', state: 'done', n: 9 },
   ] },
 ];
 
@@ -387,9 +271,9 @@ fs.mkdirSync(`${V}/screens`, { recursive: true });
 fs.mkdirSync(`${V}/policy`, { recursive: true });
 const spec = JSON.parse(fs.readFileSync(path.join(V11_1, 'spec.json'), 'utf8'));
 spec.version = '1.2'; spec.date = '2026-12-15';
-spec.revisions.unshift({ version: 'v1.2', date: '2026-12-15', reason: '처리 방식·요청 상태 개편, 팬톡 연동 화면 추가', changes: '처리 방식 3단계(사용 안함·요청 접수만·자동 처리), 요청 상태 4종(처리 대기·수동 처리 완료·자동 처리 완료·처리 불가), AI 업무 9줄 설정, 약관 일괄 동의, 팬톡 연동 화면(블로그페이 연동 시작·해제) 및 ', author: '최수빈', reviewer: '-' });
+spec.revisions.unshift({ version: 'v1.2', date: '2026-12-15', reason: '처리 방식·요청 상태 개편, 팬톡 연동 화면 추가', changes: '처리 방식 3단계(사용 안함·요청 접수만·자동 처리), 요청 · 처리 이력 확인은 팬톡 요청 이력으로 이동(블로그페이는 이동 버튼만), AI 업무 9줄 설정, 약관 일괄 동의, 팬톡 연동 화면(블로그페이 연동 시작·해제) 및 ', author: '최수빈', reviewer: '-' });
 const byId = Object.fromEntries(spec.chapters.map((c) => [c.id, c]));
-byId['ch-admin'].sheets = [linkSheet, reqList, reqHist, reqDet];
+byId['ch-admin'].sheets = [linkSheet];
 byId['ch-agent'].sheets = [agWs, agTask, agPrep, agTest, agDone, agChg];
 byId['ch-agent'].title = '팬톡 에이전트'; byId['ch-agent'].divider = true;
 spec.chapters.push({ id: 'ch-ft', title: '팬톡 관리자', icon: 'layout-split', sheets: [ftLink] });

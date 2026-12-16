@@ -69,9 +69,7 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
     side = s.select_one('.sidebar .menusub1')
     side.clear()
     side.append(H('<h4 class="lnb_title">팬톡 AI</h4>'))
-    side.append(H('<ul class="nav nav-sidebar" id="lnb"><li class="active" id="lnb1"><a href="javascript:;">연동 설정</a></li>'
-                  '<li id="lnb2"><a href="javascript:;">요청 관리<span class="fai-badge">4</span></a></li>'
-                  '<li id="lnb3"><a href="javascript:;">처리 이력</a></li></ul>'))
+    side.append(H('<ul class="nav nav-sidebar" id="lnb"><li class="active" id="lnb1"><a href="javascript:;">연동 설정</a></li></ul>'))
     main = s.select_one('.main.clearfix')
     hdr = main.select_one('h2.page-header .pull-left')
     for e in list(main.children):
@@ -80,7 +78,7 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
     hdr.string = '연동 설정'
     h2 = hdr.parent
     h2['style'] = 'position:relative'
-    h2.append(H('<a href="javascript:;" class="btn btn-default btn-sm" id="btnList" style="position:absolute;right:0;top:50%;margin-top:-24px;float:none">요청 관리 바로가기</a>'))
+    h2.append(H('<a href="javascript:;" class="btn btn-default btn-sm' + ('' if linked else ' disabled') + '" id="btnList" style="position:absolute;right:0;top:50%;margin-top:-24px;float:none">팬톡 요청 이력 ↗</a>'))
     warn = ('<div class="alert alert-warning mb20" id="warn" style="line-height:1.9;margin-bottom:20px">'
             '- 팬톡 AI를 연동하면 쇼핑몰 고객 문의에 응대하고 설정에 따라 주문 관련 업무를 처리할 수 있습니다.<br>'
             '- AI 업무별 처리 방식은 팬톡에서 변경할 수 있습니다.</div>')
