@@ -176,7 +176,7 @@ def list_row(r, no):
             f'<td>{r["no"]}<div class="sub">{r["at"]}</div></td>'
             f'<td><a class="ord">{r["ord"]}</a></td>'
             f'<td class="pc">{prod_cell(r["prod"], r["opt"], r["code"])}</td>'
-            f'<td>{r["type"]}</td><td>{r["mode"]}</td>'
+            f'<td>{r["type"]}</td>'
             f'<td><span class="fb {cls}">{lab}</span>{sub}</td>'
             f'<td>{r["who"] or "-"}</td>'
             f'<td>{btns(r)}</td></tr>')
@@ -190,13 +190,13 @@ def request_list(rows, badge=None, modal_html='', alert_html=''):
     sch = ('<table class="sch" id="search"><tr id="period"><th>요청 기간</th><td><span class="inp">2026-11-14</span> ~ <span class="inp">2026-12-14</span> '
            '<span class="pbtn">당일</span><span class="pbtn">3일</span><span class="pbtn">일주일</span><span class="pbtn on">1개월</span></td>'
            '<td class="go" rowspan="2"><span class="bgo" id="btnSearch">검색</span></td></tr>'
-           '<tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:160px">요청 유형 전체</span><span class="inp sel" style="width:130px">처리 방식 전체</span>'
+           '<tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:160px">요청 유형 전체</span>'
            '<span class="inp sel" style="width:120px">전체 상태</span><span class="inp ph" style="width:300px">주문번호, 이력번호, 상품명</span></td></tr></table>')
     tools = (f'<div class="total" id="total">총 <b>{len(rows)}</b>건</div>'
              '<div class="tableheadbt clearfix table-action" id="tbAct"><div class="r"><a class="btn btn-default btn-sm" id="btnExcel">엑셀 다운로드</a> <span class="inp sel" id="selSort" style="width:150px;margin:0 0 0 4px">접수일시 최신순</span>'
              '<span class="inp sel" id="selSize" style="width:100px;margin:0 0 0 4px">50개씩</span></div></div>')
-    head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="12%"><col width="11%"><col width="19%"><col width="12%"><col width="10%"><col width="11%"><col width="9%"><col width="11%"></colgroup>'
-            '<thead><tr><th>번호</th><th>이력번호<br>접수일시</th><th>주문번호</th><th>상품정보<br>상품코드</th><th>요청유형</th><th>처리방식</th><th>요청상태</th><th>처리 주체</th><th>관리</th></tr></thead><tbody>')
+    head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="13%"><col width="12%"><col width="22%"><col width="13%"><col width="12%"><col width="10%"><col width="13%"></colgroup>'
+            '<thead><tr><th>번호</th><th>이력번호<br>접수일시</th><th>주문번호</th><th>상품정보<br>상품코드</th><th>요청유형</th><th>요청상태</th><th>처리 주체</th><th>관리</th></tr></thead><tbody>')
     show = sorted(rows, key=lambda r: r['at'], reverse=True)
     body = ''.join(list_row(r, len(show) - i) for i, r in enumerate(show))
     main.append(H(f'<div class="fr">{sumbar}{sch}{tools}{head}{body}</tbody></table><div class="pg"><span class="on">1</span></div></div>'))
