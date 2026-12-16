@@ -203,19 +203,23 @@ def request_list(rows, badge=None, modal_html='', alert_html=''):
     return finish(s, modal_html + alert_html)
 
 # 요청 유형별 변경 내용 (3차 API 명세서 v3.9 요청 항목) — 내역 상세에서 쓴다
-def chg_rows(task, acct=True):
+def chg_rows(task, acct=True, fail=False):
+    ST_ = {'주문 전체취소': ('결제완료', '전체 취소'), '주문 부분취소': ('결제완료', '부분 취소'), '주문 부분취소 철회': ('부분 취소', '결제완료')}
     T = {
       '주문 정보 변경': [('수령인 주소', '서울시 강남구 테헤란로 123, ***호', '서울시 구로구 디지털로 300, ***호'), ('배송 요청사항', '문 앞에 놓아주세요', '1층 안내데스크에 맡겨주세요')],
-      '주문 전체취소': [('주문 상태', '결제완료', '전체 취소')] + ([('환불 계좌', '-', '신한은행 / 박*수 / 110-***-***')] if acct else []),
-      '주문 부분취소': [('주문 상태', '결제완료', '부분 취소'), ('취소 사유', '-', '같이 시킨 양말 주문은 취소해 주세요.')],
-      '주문 부분취소 철회': [('주문 상태', '부분 취소', '부분 취소 철회')],
+      '주문 전체취소': ([('환불 계좌', '-', '신한은행 / 박*수 / 110-***-***')] if acct else []),
+      '주문 부분취소': [('취소 사유', '-', '같이 시킨 양말 주문은 취소해 주세요.')],
+      '주문 부분취소 철회': [],
       '교환/반품 신청': [('교환·반품 구분', '-', '반품'), ('신청 사유', '-', '단순 변심')],
       '환불 계좌 입력': [('환불 계좌', '미등록', '신한은행 / 박*수 / 110-***-***'), ('변경 사유', '-', '무통장 환불 계좌 등록')],
       '현금영수증 발급': [('현금영수증', '미발급', '발급 신청'), ('발급 구분', '-', '개인 (소득공제)'), ('신분확인번호', '-', '010-****-5678')],
       '현금영수증 취소': [('현금영수증', '발급됨', '취소')],
       '정기결제 구독 취소': [('정기결제 구독', '이용 중', '구독 취소')],
     }
-    return T[task]
+    bf, af = ST_.get(task, ('결제완료', '결제완료'))
+    if fail:
+        return [('주문 상태', bf, '-')]
+    return [('주문 상태', bf, af)] + T[task]
 
 def m_info(r):
     return (f'<div class="sec-tit">요청 정보</div><table class="kvm"><tr><th>접수번호</th><td>{r["no"]}</td></tr>'
@@ -378,8 +382,8 @@ def detail(key, unmask=False):
     pii = ''
     if d.get('pii'):
         pii = '<a class="btn btn-default btn-sm" id="btnPii" style="float:none">' + ('개인정보 숨기기' if unmask else '개인정보 보기') + '</a>'
-    hdc = '변경 요청 내용'
-    rows = chg_rows(d['task'], d.get('acct', True))
+    hdc = '변경 후'
+    rows = chg_rows(d['task'], d.get('acct', True), d['st'] == 'fail')
     if unmask:
         rows = [(a, b.replace('***호', '402호'), c.replace('서울시 구로구 디지털로 300, ***호', '서울시 구로구 디지털로 300, 5층 501호').replace('신한은행 / 박*수 / 110-***-***', '신한은행 / 박지수 / 110-234-567890').replace('010-****-5678', '010-1234-5678')) for a, b, c in rows]
     chg = ('<div class="table-wrap"><table class="tbw" id="cChg"><colgroup><col width="14%"><col width="43%"><col width="43%"></colgroup>'

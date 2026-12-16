@@ -156,7 +156,7 @@ const detStates = [
     { sel: '#amt', title: '금액', lines: ['요청 대상 금액을 노출'] },
     { sel: '#stVal', title: '처리결과', lines: ['{{성공}} · {{실행 오류}} · {{검증 거절}} 중 API 처리 결과를 노출', '이 화면에서는 결과를 바꾸지 않음'] },
     WHO,
-    { sel: '#cChg', title: '변경 내용', lines: ['처리구분별로 항목 / 변경 전 / 변경 요청 내용을 노출'], cases: typeCases },
+    { sel: '#cChg', title: '변경 내용', lines: ['처리구분별로 항목 / 변경 전 / 변경 후를 노출', '첫 행에 {{주문 상태}}의 변경 전 · 후를 노출', '{{실행 오류}} · {{검증 거절}}은 변경 후를 -로 노출'], cases: typeCases },
     PIIB, RDL, BACK,
   ]),
   mk('result', '실행 오류', DL + 'fail-ship', dO('fail-ship'), [
@@ -167,7 +167,9 @@ const detStates = [
 ];
 const reqDet = { id: 'req-detail', tab: '내역 상세', icon: 'layout-split', title: '내역 상세', menuPath: '팬톡 AI > 처리 내역 > 내역 상세 · /controller/fantalk/actionDetail/{내역번호}', kind: 'new',
   intro: ['처리 내역 목록에서 API 종류의 건을 눌러 열리는 조회 화면. 내역 정보 · 변경 내용 · 개인정보열람 기록을 확인함'], devices: { pc: { states: detStates }, mobile: null }, annotations: [],
-  blocks: { policyHtml: '', flow: null, questions: [] } };
+  blocks: { policyHtml: '', flow: null, questions: [
+    { k: '주문 상태 변경 전 · 후', v: '처리구분별로 어떤 주문 상태 값이 남는지(특히 교환/반품 신청 · 부분 취소 접수) **개발 확인** 필요' },
+  ] } };
 
 // ───────── 팬톡 연동 화면 (새 탭, 현행 팬톡 화면 기준) ─────────
 // ───────── 팬톡 에이전트 팝업 ─────────
@@ -366,7 +368,7 @@ fs.mkdirSync(`${V}/policy`, { recursive: true });
 const spec = JSON.parse(fs.readFileSync(path.join(V11_1, 'spec.json'), 'utf8'));
 spec.version = '1.3'; spec.date = '2026-12-16';
 spec.revisions.unshift({ version: 'v1.2', date: '2026-12-16', reason: '팬톡 처리 방식·이력 구조 개편 및 팬톡 화면 추가', changes: '처리 방식 3단계(사용 안함·요청 접수만·자동 처리) 개편 및 연동 약관 일괄 동의·«꺼짐» 상태 추가\n블로그페이 요청 관리·처리 이력을 «AI 요청 내역»·«처리 기록»으로 바꾸고 조회 전용으로 변경(처리 기록은 열람·연동·설정 변경까지 확대, 이력번호 추가), «요청 접수만» 건은 팬톡 해야 할 일에서 처리\n팬톡 에이전트(업무 설정·자료 준비·설정 변경 등)와 팬톡 관리자(연동·해야 할 일) 화면 추가\n챗봇 버튼을 쇼핑몰 우측 하단 고정 노출로 변경', author: '최수빈', reviewer: '-' });
-spec.revisions.unshift({ version: 'v1.3', date: '2026-12-16', reason: '팬톡 확인 회신 반영', changes: '«AI 요청 내역» 메뉴 삭제, «처리 내역»(구 처리 기록) 1개로 통합 · «요청 상세»는 «내역 상세»로 변경\n처리 내역 목록 컬럼 변경 : 처리구분 · 처리결과(성공 / 실행 오류 / 검증 거절) · 처리 주체 · 개인정보열람 추가, 팬톡 전달 삭제\n실행 오류 · 검증 거절 건에 [!] 아이콘과 «사유 확인» 창 추가\n연동 · 동의, 업무 설정 변경 내역을 처리 내역에 함께 노출\n내역 상세 : 주문정보(주문번호 · 상품정보 · 금액)와 처리정보(처리구분 · 처리결과 · 처리사유 · 처리 주체)로 정리, 요청내용 · 본인인증일시 · 처리방식 · 상품 표 삭제, «처리 기록»을 «개인정보열람 기록»으로 변경\n쇼핑몰 챗봇 버튼 위치를 v1.2의 «우측 하단 고정 노출»에서 v1.1-1 기준(«최근 본 상품» 아래, 카카오톡 버튼 자리)으로 되돌림', author: '최수빈', reviewer: '-' });
+spec.revisions.unshift({ version: 'v1.3', date: '2026-12-16', reason: '팬톡 확인 회신 반영', changes: '«AI 요청 내역» 메뉴 삭제, «처리 내역»(구 처리 기록) 1개로 통합 · «요청 상세»는 «내역 상세»로 변경\n처리 내역 목록 컬럼 변경 : 처리구분 · 처리결과(성공 / 실행 오류 / 검증 거절) · 처리 주체 · 개인정보열람 추가, 팬톡 전달 삭제\n실행 오류 · 검증 거절 건에 [!] 아이콘과 «사유 확인» 창 추가\n연동 · 동의, 업무 설정 변경 내역을 처리 내역에 함께 노출\n내역 상세 : 주문정보(주문번호 · 상품정보 · 금액)와 처리정보(처리구분 · 처리결과 · 처리사유 · 처리 주체)로 정리, 요청내용 · 본인인증일시 · 처리방식 · 상품 표 삭제, 변경 내용에 주문 상태 변경 전 · 후 추가, «처리 기록»을 «개인정보열람 기록»으로 변경\n쇼핑몰 챗봇 버튼 위치를 v1.2의 «우측 하단 고정 노출»에서 v1.1-1 기준(«최근 본 상품» 아래, 카카오톡 버튼 자리)으로 되돌림', author: '최수빈', reviewer: '-' });
 for (const r of spec.revisions) if (typeof r.changes === 'string' && r.changes.includes('\n')) r.changes = r.changes.split('\n');
 const byId = Object.fromEntries(spec.chapters.map((c) => [c.id, c]));
 byId['ch-admin'].sheets = [linkSheet, reqHist, reqDet];
