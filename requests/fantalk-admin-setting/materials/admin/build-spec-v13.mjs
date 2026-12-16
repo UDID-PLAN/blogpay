@@ -103,7 +103,7 @@ const HL = 'd-hist-';
 const hc = (r, n) => `#${r} td:nth-child(${n})`;
 const histStates = [
   mk('default', '목록', HL + 'list', ADM, [
-    { sel: '#search', title: '검색 조건', lines: ['처리 기간(기본 최근 1개월), 처리구분, 처리주체, 개인정보열람 여부, 주문번호 · 내역번호 · 처리내용으로 조회', '[검색] 클릭 시 조건에 맞는 내역만 노출'],
+    { sel: '#search', title: '검색 조건', lines: ['처리 기간(기본 최근 1개월), 처리구분, 처리자, 개인정보열람 여부, 주문번호 · 내역번호 · 처리내용으로 조회', '[검색] 클릭 시 조건에 맞는 내역만 노출'],
       cases: [{ label: '전체' }, { label: '개인정보열람', name: HL + 'read', sel: '#search' }] },
     { sel: '#btnExcel', title: '버튼 - 엑셀 다운로드', lines: ['클릭 시 처리 내역을 엑셀 파일로 내려받음', '연락처 · 상세주소 · 환불 계좌번호는 가림 처리 상태로 저장'] },
     { sel: '#selSort', title: '정렬', lines: [{ t: '선택한 기준으로 목록 순서 변경', sub: ['처리일시 최신순 · 처리일시 오래된순', '주문번호 최신순 · 주문번호 오래된순'] }, '기본은 {{처리일시 최신순}}'] },
@@ -112,7 +112,7 @@ const histStates = [
     { sel: hc('h1', 6), title: '처리결과', lines: ['API 종류에만 노출하며 연동 · 동의, 업무 설정은 -', '{{성공}} : 요청을 처리함. 교환/반품 신청 · 부분 취소처럼 접수만 남기는 API도 호출에 성공하면 {{성공}}', '{{실행 오류}} : 요청을 받았으나 처리 중 오류로 처리하지 못한 건', '{{검증 거절}} : 요청 내용 확인(주문 상태 · 금액 등)에서 거절한 건'],
       cases: [{ label: '성공' }, { label: '검증 거절', sel: hc('h7', 6) }, { label: '실행 오류', sel: hc('h6', 6) }] },
     { sel: '#bEh6', title: '아이콘 - 사유 확인', lines: ['{{실행 오류}} · {{검증 거절}} 건에만 노출', '클릭 시 사유 확인 창을 열어 오류 · 거절 사유를 노출', go('열림 화면 → ', { sheet: 'req-hist', state: 'err', label: '사유 확인' })] },
-    { sel: hc('h1', 7), title: '처리주체', lines: ['API 종류는 {{AI 자동}} : 팬톡 AI가 API를 호출한 건', '연동 · 동의, 업무 설정은 변경한 관리자 아이디 또는 팬톡 사용자 아이디로 노출'],
+    { sel: hc('h1', 7), title: '처리자', lines: ['API 종류는 {{AI 자동}} : 팬톡 AI가 API를 호출한 건', '연동 · 동의, 업무 설정은 변경한 사람을 «관리자(아이디)» 또는 «팬톡(사용자 아이디)»로 노출'],
       cases: [{ label: 'AI 자동' }, { label: '관리자 아이디', sel: hc('e4', 7) }, { label: '팬톡 사용자', sel: hc('e1', 7) }] },
     { sel: hc('h3', 8), title: '개인정보열람', lines: ['관리자가 내역 상세에서 [개인정보 보기]를 눌러 연락처 · 상세주소 · 환불 계좌번호를 연 건에 {{열람}} 태그를 노출', '열람하지 않았거나 해당 없는 건은 -'],
       cases: [{ label: '열람' }, { label: '-', sel: hc('h1', 8) }] },
@@ -148,7 +148,7 @@ const PIIB = { sel: '#btnPii', title: '버튼 - 개인정보 보기', lines: ['�
 const RDL = { sel: '#cRead', title: '개인정보열람 기록', lines: ['개인정보가 포함된 건에만 노출', '관리자가 [개인정보 보기]로 연 열람자 · 열람일시를 시간순으로 노출', '열람 기록이 없으면 «열람 기록이 없습니다.» 노출'],
   cases: [{ label: '열람 기록 없음' }, { label: '열람 후', name: DL + 'done-info-open', sel: '#cRead', o: dO('done-info-open') }] };
 const BACK = { sel: '#btnBack', title: '버튼 - 목록', lines: ['클릭 시 처리 내역 목록으로 돌아감'] };
-const WHO = { sel: '#who', title: '처리주체', lines: ['{{AI 자동}} : 팬톡 AI가 API를 호출한 건'] };
+const WHO = { sel: '#who', title: '처리자', lines: ['{{AI 자동}} : 팬톡 AI가 API를 호출한 건'] };
 const detStates = [
   mk('default', '성공', DL + 'recv-exch', dO('recv-exch'), [
     { sel: '#ordNo', title: '주문번호', lines: ['클릭 시 해당 주문의 주문 정보 화면으로 이동'] },
@@ -370,7 +370,7 @@ fs.mkdirSync(`${V}/policy`, { recursive: true });
 const spec = JSON.parse(fs.readFileSync(path.join(V11_1, 'spec.json'), 'utf8'));
 spec.version = '1.3'; spec.date = '2026-12-16';
 spec.revisions.unshift({ version: 'v1.2', date: '2026-12-16', reason: '팬톡 처리 방식·이력 구조 개편 및 팬톡 화면 추가', changes: '처리 방식 3단계(사용 안함·요청 접수만·자동 처리) 개편 및 연동 약관 일괄 동의·«꺼짐» 상태 추가\n블로그페이 요청 관리·처리 이력을 «AI 요청 내역»·«처리 기록»으로 바꾸고 조회 전용으로 변경(처리 기록은 열람·연동·설정 변경까지 확대, 이력번호 추가), «요청 접수만» 건은 팬톡 해야 할 일에서 처리\n팬톡 에이전트(업무 설정·자료 준비·설정 변경 등)와 팬톡 관리자(연동·해야 할 일) 화면 추가\n챗봇 버튼을 쇼핑몰 우측 하단 고정 노출로 변경', author: '최수빈', reviewer: '-' });
-spec.revisions.unshift({ version: 'v1.3', date: '2026-12-16', reason: '팬톡 확인 회신 반영', changes: '«AI 요청 내역» 삭제, «처리 내역»(구 처리 기록) 1개로 통합 · «요청 상세»는 «내역 상세»로 변경\n처리 내역 : 처리구분 · 처리결과 · 처리주체 · 개인정보열람 컬럼 추가, 실행 오류 · 검증 거절 건 [!] 사유 확인 창 추가, 연동 · 동의 / 업무 설정 변경 함께 노출\n내역 상세 : 주문정보 · 처리정보로 정리, 변경 내용에 주문 상태 변경 전 · 후 추가, «처리 기록»을 «개인정보열람 기록»으로 변경\n팬톡 관리자 연동 화면에 [팬톡AI 끄기 / 켜기] 추가\n쇼핑몰 챗봇 버튼 위치를 v1.1-1 기준으로 되돌림', author: '최수빈', reviewer: '-' });
+spec.revisions.unshift({ version: 'v1.3', date: '2026-12-16', reason: '팬톡 확인 회신 반영', changes: '«AI 요청 내역» 삭제, «처리 내역»(구 처리 기록) 1개로 통합 · «요청 상세»는 «내역 상세»로 변경\n처리 내역 : 처리구분 · 처리결과 · 처리자 · 개인정보열람 컬럼 추가, 실행 오류 · 검증 거절 건 [!] 사유 확인 창 추가, 연동 · 동의 / 업무 설정 변경 함께 노출\n내역 상세 : 주문정보 · 처리정보로 정리, 변경 내용에 주문 상태 변경 전 · 후 추가, «처리 기록»을 «개인정보열람 기록»으로 변경\n팬톡 관리자 연동 화면에 [팬톡AI 끄기 / 켜기] 추가\n쇼핑몰 챗봇 버튼 위치를 v1.1-1 기준으로 되돌림', author: '최수빈', reviewer: '-' });
 for (const r of spec.revisions) if (typeof r.changes === 'string' && r.changes.includes('\n')) r.changes = r.changes.split('\n');
 const byId = Object.fromEntries(spec.chapters.map((c) => [c.id, c]));
 byId['ch-admin'].sheets = [linkSheet, reqHist, reqDet];
