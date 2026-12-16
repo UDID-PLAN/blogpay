@@ -214,7 +214,7 @@ const chgStates = [
 ];
 const agChg = { id: 'ag-chg', tab: '설정 변경', icon: 'layout', title: 'AI 업무 설정 변경', menuPath: '팬톡 에이전트 > AI 업무 설정 (연동 완료 후)', kind: 'new',
   intro: ['연동 완료 후 AI 업무별 처리 방식과 자동 처리 한도를 바꾸는 화면', '블로그페이 [설정 변경]과 팬톡 관리자 [AI 업무 설정]에서 같은 화면을 새 탭으로 열며, 진행 단계 없이 저장만 함'],
-  devices: { pc: { states: chgStates }, mobile: null }, annotations: [], blocks: { policyHtml: 'policy/agent-task-change.html', flow: null, questions: [taskQ[1]] } };
+  devices: { pc: { states: chgStates }, mobile: null }, annotations: [], blocks: { policyHtml: 'policy/agent-task-change.html', flow: null, questions: [] } };
 const agTask = { id: 'ag-task', tab: '업무 설정', icon: 'layout', title: 'AI 업무 설정', menuPath: '팬톡 에이전트 > AI 업무 설정', kind: 'new',
   intro: ['AI가 처리할 업무 9개의 처리 방식과 자동 처리 한도를 정하는 화면', '연동 완료 후 설정 변경은 «설정 변경» 탭 참고'],
   devices: { pc: { states: taskStates }, mobile: null }, annotations: [], blocks: { policyHtml: 'policy/agent-task.html', flow: null, questions: taskQ } };
