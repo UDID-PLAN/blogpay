@@ -72,6 +72,7 @@ CSS2 = """<style id="mockfix2">
 .fr table.tbw td.sec{padding:12px 16px;border:1px solid #e2e8f0;font-size:14px;font-weight:700;color:#334155}.fr table.tbw td.sec .sr{float:right;font-weight:400}
 .fr table.tbw th{background:#f8fafc;color:#334155;font-size:13px;font-weight:600;padding:12px 16px;border:1px solid #e2e8f0;text-align:center;vertical-align:middle}
 .fr table.tbw td{color:#475569;font-size:13px;padding:12px 16px;border:1px solid #e2e8f0;vertical-align:middle}.fr table.tbw td.c{text-align:center}
+.fr .ier{display:inline-block;width:18px;height:18px;line-height:16px;border-radius:50%;border:1px solid #dc2626;color:#dc2626;font-size:12px;font-weight:700;text-align:center;margin-left:5px;vertical-align:middle;background:#fff}
 .fr .foot{text-align:center;margin:0 0 30px}.fr .foot .btn{min-width:64px;height:40px;line-height:26px}
 .mdl .modal-body{padding:22px 28px 8px}
 .mdl .sec-tit{margin:0 0 10px;font-size:15px;font-weight:700;color:#334155}.mdl .sec-tit:before{content:"✔";margin-right:8px;font-size:13px;color:#ef4444}
@@ -106,7 +107,7 @@ ROWS = [
 OPT = {'r1': '컬러 : 아이보리 / 사이즈 : M', 'r2': '컬러 : 차콜 / 사이즈 : L', 'r3': '컬러 : 그레이', 'r4': '컬러 : 블랙', 'r5': '컬러 : 네이비 / 사이즈 : M', 'r6': '컬러 : 인디고 / 사이즈 : L', 'r7': '컬러 : 브라운 / 사이즈 : 250'}
 for _r in ROWS:
     _r['opt'] = OPT[_r['k']]
-ST = {'recv': ('접수 완료', 'view'), 'done': ('자동 처리 완료', 'done'), 'fail': ('처리 불가', 'fail')}
+ST = {'recv': ('성공', 'done'), 'done': ('성공', 'done'), 'fail': ('실행 오류', 'fail')}
 def stinfo(st, who=None):
     return ST[st]
 
@@ -129,8 +130,7 @@ def base(lnb, title, right='', badge=3):
     bd = ''
     act = lambda i: ' class="active"' if i == lnb else ''
     side.append(H(f'<ul class="nav nav-sidebar" id="lnb"><li{act(1)} id="lnb1"><a href="javascript:;">연동 설정</a></li>'
-                  f'<li{act(2)} id="lnb2"><a href="javascript:;">AI 요청 내역{bd}</a></li>'
-                  f'<li{act(3)} id="lnb3"><a href="javascript:;">처리 내역</a></li></ul>'))
+                  f'<li{act(2)} id="lnb2"><a href="javascript:;">처리 내역</a></li></ul>'))
     main = s.select_one('.main.clearfix')
     hdr = main.select_one('h2.page-header .pull-left')
     for e in list(main.children):
@@ -235,71 +235,77 @@ def m_unable(r):
 
 STATES = {}
 R = lambda k: next(r for r in ROWS if r['k'] == k)
-STATES['d-req-list'] = lambda: request_list(ROWS)
 
 # ───────── 처리 내역 ─────────
-def AI(k, no, at, ord_, type_, summ, st, who, rsn='', sent=True):
-    return dict(k=k, kind='AI 요청 처리', no=no, at=at, ord=ord_, body=f'{type_} · {summ}', st=st, who=who, rsn=rsn, sent=sent)
-def EV(k, kind, at, ord_, body, who):
-    return dict(k=k, kind=kind, no='', at=at, ord=ord_, body=body, st=None, who=who, rsn='', sent=None)
+RES = {'ok': ('성공', 'done'), 'err': ('실행 오류', 'fail'), 'rej': ('검증 거절', 'rej')}
+def AI(k, no, at, ord_, kind, body, res, rsn='', view=False):
+    return dict(k=k, kind=kind, no=no, at=at, ord=ord_, body=body, res=res, who='AI 자동', rsn=rsn, view=view)
+def EV(k, kind, at, body, who):
+    return dict(k=k, kind=kind, no='', at=at, ord='', body=body, res=None, who=who, rsn='', view=False)
 HIST = [
-  EV('e1', 'AI 업무 설정', '2026-12-14 15:02', '', '주문 전체취소 처리 방식 변경 (요청 접수만 → 자동 처리)', '판매자'),
-  EV('e2', '개인정보 열람', '2026-12-14 14:55', '20261214-00612', '환불 계좌번호 열람', '관리자 admin01'),
-  AI('h1', 'H-20261214-007', '2026-12-14 14:20', '20261214-00841', '교환/반품 신청', '접수', 'recv', 'AI 자동'),
-  AI('h2', 'H-20261214-006', '2026-12-14 13:52', '20261214-00799', '주문 부분취소', '접수 (32,000원)', 'recv', 'AI 자동'),
-  AI('h3', 'H-20261214-005', '2026-12-14 12:07', '20261214-00612', '환불 계좌 입력', '신한은행 / 박*수', 'done', 'AI 자동'),
-  EV('e3', '개인정보 열람', '2026-12-14 10:30', '20261213-09122', '연락처 열람', '관리자 admin01'),
-  AI('h4', 'H-20261214-004', '2026-12-14 10:12', '20261213-09122', '현금영수증 발급', '소득공제 신청 (65,000원)', 'done', 'AI 자동'),
-  AI('h5', 'H-20261214-003', '2026-12-14 09:41', '20261213-08810', '주문 전체취소', '29,000원', 'done', 'AI 자동'),
-  AI('h6', 'H-20261212-001', '2026-12-12 17:45', '20261212-02988', '주문 전체취소', '29,000원', 'fail', '시스템', rsn='실행 실패 (이미 출고)', sent=False),
-  EV('e4', '연동 · 동의', '2026-12-12 09:10', '', '팬톡 AI 연동 시작 · 약관 동의 (v1.2)', '관리자 admin01'),
+  EV('e1', '업무 설정', '2026-12-14 15:02', '주문 전체취소 처리 방식 변경 (요청 접수만 → 자동 처리)', '팬톡 · seller01'),
+  AI('h1', 'H-20261214-007', '2026-12-14 14:20', '20261214-00841', '교환/반품 신청', '접수', 'ok'),
+  AI('h2', 'H-20261214-006', '2026-12-14 13:52', '20261214-00799', '주문 부분취소', '접수 (32,000원)', 'ok'),
+  AI('h3', 'H-20261214-005', '2026-12-14 12:07', '20261214-00612', '환불 계좌 입력', '신한은행 / 박*수', 'ok', view=True),
+  AI('h4', 'H-20261214-004', '2026-12-14 10:12', '20261213-09122', '현금영수증 발급', '소득공제 신청 (65,000원)', 'ok', view=True),
+  AI('h5', 'H-20261214-003', '2026-12-14 09:41', '20261213-08810', '주문 전체취소', '29,000원', 'ok'),
+  AI('h7', 'H-20261213-001', '2026-12-13 17:20', '20261213-08811', '주문 부분취소', '50,000원', 'rej', rsn='취소 가능 금액(32,000원)을 초과함'),
+  AI('h6', 'H-20261212-001', '2026-12-12 17:45', '20261212-02988', '주문 전체취소', '29,000원', 'err', rsn='이미 출고된 주문이라 취소할 수 없음'),
+  EV('e4', '연동 · 동의', '2026-12-12 09:10', '팬톡 AI 연동 시작 · 약관 동의 (v1.2)', '관리자 admin01'),
 ]
 
 def hist_row(r, n):
-    ai = r['kind'] == 'AI 요청 처리'
-    if ai:
-        lab, cls = stinfo(r['st'], r['who'])
-        res = f'<span class="fb {cls}">{lab}</span>' + (f'<div class="sub">{r["rsn"]}</div>' if r.get('rsn') else '')
-        sent = '<span class="fb done">전송 완료</span>' if r['sent'] else '<span class="fb wait0">전송 대기</span>'
+    if r['res']:
+        lab, cls = RES[r['res']]
+        res = f'<span class="fb {cls}">{lab}</span>' + (f'<a class="ier" id="bE{r["k"]}">!</a>' if r['res'] != 'ok' else '')
         act = f'<div class="btn-group-vertical"><a class="btn btn-default btn-sm" id="bD{r["k"]}">상세보기</a></div>'
         no = f'<span class="no">{r["no"]}</span>'
     else:
-        res, sent, act, no = '-', '-', '-', ''
+        res, act, no = '-', '-', '-'
     ordc = f'<a class="ord">{r["ord"]}</a>' if r['ord'] else '-'
-    return (f'<tr id="{r["k"]}"><td>{n}</td><td>{no}<div class="sub">{r["at"]}</div></td>'
-            f'<td>{r["kind"]}</td><td>{ordc}</td><td class="pc">{r["body"]}</td>'
-            f'<td>{res}</td><td>{r["who"]}</td><td>{sent}</td><td>{act}</td></tr>')
+    view = '<span class="tag y">열람</span>' if r['view'] else '-'
+    return (f'<tr id="{r["k"]}"><td>{n}</td><td>{no}</td><td>{ordc}</td><td>{r["kind"]}</td><td class="pc">{r["body"]}</td>'
+            f'<td>{res}</td><td>{r["who"]}</td><td>{view}</td><td>{r["at"]}</td><td>{act}</td></tr>')
 
-def history(show_read=False, empty=False, none=False):
+def err_modal(k):
+    r = next(x for x in HIST if x['k'] == k); lab, cls = RES[r['res']]
+    body = ('<div class="fr"><table class="nest ky"><tr><th>내역번호</th><td>' + r['no'] + '</td></tr><tr><th>주문번호</th><td>' + r['ord'] + '</td></tr>'
+            '<tr><th>처리구분</th><td>' + r['kind'] + '</td></tr><tr><th>처리결과</th><td><span class="fb ' + cls + '">' + lab + '</span></td></tr>'
+            '<tr><th>사유</th><td id="errRsn">' + r['rsn'] + '</td></tr></table></div>')
+    return modal('mErr', '사유 확인', body, '<button type="button" class="btn btn-primary" id="mOk">확인</button>')
+
+def history(show_read=False, empty=False, none=False, err=None):
     rows = HIST if not none else []
     if show_read:
-        rows = [r for r in rows if r['kind'] == '개인정보 열람']
+        rows = [r for r in rows if r['view']]
     if empty:
         rows = []
-    s, main = base(3, '처리 내역', '', 3)
-    sch = ('<table class="sch" id="search"><tr id="period"><th>기록 기간</th><td><span class="inp">2026-11-14</span> ~ <span class="inp">2026-12-14</span> '
+    s, main = base(2, '처리 내역', '', 3)
+    sch = ('<table class="sch" id="search"><tr id="period"><th>처리 기간</th><td><span class="inp">2026-11-14</span> ~ <span class="inp">2026-12-14</span> '
            '<span class="pbtn">당일</span><span class="pbtn">3일</span><span class="pbtn">일주일</span><span class="pbtn on">1개월</span></td>'
            '<td class="go" rowspan="2"><span class="bgo" id="btnSearch">검색</span></td></tr>'
-           '<tr id="cond"><th>검색 조건</th><td><span class="inp sel" id="selKind" style="width:140px">' + ('개인정보 열람' if show_read else '구분 전체') + '</span><span class="inp sel" style="width:130px">처리 주체 전체</span>'
-           '<span class="inp ph" style="width:300px">주문번호, 이력번호, 내용</span></td></tr></table>')
+           '<tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:140px">처리구분 전체</span><span class="inp sel" style="width:130px">처리 주체 전체</span>'
+           '<span class="inp sel" id="selView" style="width:150px">' + ('개인정보 열람 : 열람' if show_read else '개인정보 열람 전체') + '</span>'
+           '<span class="inp ph" style="width:280px">주문번호, 내역번호, 처리내용</span></td></tr></table>')
     tools = (f'<div class="total" id="total">총 <b>{len(rows)}</b>건</div>'
              '<div class="tableheadbt clearfix table-action" id="tbAct"><div class="r"><a class="btn btn-default btn-sm" id="btnExcel">엑셀 다운로드</a>'
-             '<span class="inp sel" id="selSort" style="width:150px;margin:0 0 0 4px">발생일시 최신순</span>'
+             '<span class="inp sel" id="selSort" style="width:150px;margin:0 0 0 4px">처리일시 최신순</span>'
              '<span class="inp sel" id="selSize" style="width:100px;margin:0 0 0 4px">50개씩</span></div></div>')
-    head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="13%"><col width="10%"><col width="11%"><col width="22%"><col width="10%"><col width="10%"><col width="9%"><col width="10%"></colgroup>'
-            '<thead><tr><th>번호</th><th>이력번호<br>발생일시</th><th>구분</th><th>주문번호</th><th>내용</th><th>결과</th><th>처리 주체</th><th>팬톡 전달</th><th>관리</th></tr></thead><tbody>')
+    head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="11%"><col width="11%"><col width="11%"><col width="19%"><col width="11%"><col width="8%"><col width="7%"><col width="10%"><col width="7%"></colgroup>'
+            '<thead><tr><th>번호</th><th>내역번호</th><th>주문번호</th><th>처리구분</th><th>처리내용</th><th>처리결과</th><th>처리 주체</th><th>개인정보<br>열람</th><th>처리일시</th><th>관리</th></tr></thead><tbody>')
     if rows:
         tbl = head + ''.join(hist_row(r, len(rows) - i) for i, r in enumerate(rows)) + '</tbody></table><div class="pg"><span class="on">1</span></div>'
     else:
         msg = '조건에 맞는 처리 내역이 없습니다.' if not none else '아직 처리 내역이 없습니다.'
         tbl = head + '</tbody></table>' + f'<div class="empty" id="emptyMsg">{msg}</div>'
     main.append(H(f'<div class="fr">{sch}{tools}{tbl}</div>'))
-    return finish(s)
+    return finish(s, err_modal(err) if err else '')
 
 STATES['d-hist-list'] = lambda: history()
 STATES['d-hist-read'] = lambda: history(show_read=True)
 STATES['d-hist-empty'] = lambda: history(empty=True)
 STATES['d-hist-none'] = lambda: history(none=True)
+STATES['d-hist-err'] = lambda: history(err='h6')
 
 # ───────── 내역 상세 ─────────
 # 실제 관리자 '주문 정보' 화면(h2 page-header + 흰 카드형 표 + 변경기록 표 + 하단 목록 버튼)을 따른다.
@@ -330,8 +336,8 @@ def tl_recv(t, task):
     return [(t, '팬톡 AI', f'요청 접수 : {task} 요청이 접수됨'), (t, '시스템', '접수 완료 : 접수 전용 처리 API로 요청이 접수됨'), (t, '시스템', '결과 전송 : 접수 결과와 이력번호를 팬톡에 전송함 (전송 완료)')]
 def DD(key, task, no, ord_, prod, st, q, **kw):
     t = '2026-12-14 15:10:00'
-    tl = tl_recv(t, task) if st == 'recv' else (tl_auto(t, task) if st == 'done' else tl_auto(t, task, False, '자동 처리 중 주문 상태 확인에서 이미 송장이 등록되어 취소하지 않음'))
-    DET[key] = D(task, no, ord_, prod, '자동 처리', st, 'post' if st != 'fail' else 'nochg', t, '2026-12-14 15:08:40', tl, q=q, who='AI 자동' if st != 'fail' else '시스템', rsn='-' if st != 'fail' else '실행 실패 (이미 출고)', **kw)
+    tl = tl_recv(t, task) if st == 'recv' else (tl_auto(t, task) if st == 'done' else tl_auto(t, task, False, '이미 출고된 주문이라 취소할 수 없음'))
+    DET[key] = D(task, no, ord_, prod, '자동 처리', st, 'post' if st != 'fail' else 'nochg', t, '2026-12-14 15:08:40', tl, q=q, who='AI 자동' if st != 'fail' else '시스템', rsn='-' if st != 'fail' else '이미 출고된 주문이라 취소할 수 없음', **kw)
 DET = {}
 DD('recv-exch', '교환/반품 신청', 'H-20261214-007', '20261214-00841', '이니셜 각인 실버 반지 (주문제작) (39,000원)', 'recv', '"단순 변심으로 반품하고 싶어요."', pii=True)
 DD('recv-part', '주문 부분취소', 'H-20261214-006', '20261214-00799', '울 양말 세트 (그레이) (32,000원)', 'recv', '"같이 시킨 양말 주문은 취소해 주세요."')
@@ -363,18 +369,17 @@ def detail(key, unmask=False):
     rsn = d.get('rsn') or '-'
     rq = ('<table class="nest ky">'
           f'<tr><th>주문번호</th><td><a class="ord" id="ordNo">{d["ord"]}</a></td></tr>'
-          f'<tr><th>요청유형</th><td>{d["task"]}</td></tr>'
-          f'<tr><th>요청상태</th><td id="stVal">{stv}</td></tr>'
-          f'<tr><th>요청내용</th><td>{d["q"].strip(chr(34))}</td></tr>'
-          f'<tr><th>처리사유</th><td id="rsn">{rsn}</td></tr></table>')
-    info = ('<div class="table-wrap"><table class="tbw" id="cInfo"><colgroup><col width="14%"><col width="86%"></colgroup><tr><td class="sec" colspan="2">요청 정보</td></tr>'
-            f'<tr><th>이력번호</th><td>{d["no"]}</td></tr>'
-            f'<tr><th>요청정보</th><td>{rq}</td></tr>'
+          f'<tr><th>처리구분</th><td>{d["task"]}</td></tr>'
+          f'<tr><th>처리결과</th><td id="stVal">{stv}</td></tr>'
+          f'<tr><th>처리사유</th><td id="rsn">{rsn}</td></tr>'
+          f'<tr><th>요청내용</th><td>{d["q"].strip(chr(34))}</td></tr></table>')
+    info = ('<div class="table-wrap"><table class="tbw" id="cInfo"><colgroup><col width="14%"><col width="86%"></colgroup><tr><td class="sec" colspan="2">내역 정보</td></tr>'
+            f'<tr><th>내역번호</th><td>{d["no"]}</td></tr>'
+            f'<tr><th>처리 정보</th><td>{rq}</td></tr>'
             f'<tr><th>상품정보</th><td>{ptab}</td></tr>'
-            f'<tr><th>처리방식</th><td>{d["mode"]}</td></tr>'
             f'<tr><th>처리 주체</th><td id="who">{d.get("who") or "-"}</td></tr>'
             f'<tr><th>본인인증일시</th><td>{d["otp"]}</td></tr>'
-            f'<tr><th>접수일시</th><td>{d["at"]}</td></tr></table></div>')
+            f'<tr><th>처리일시</th><td>{d["at"]}</td></tr></table></div>')
     pii = ''
     if d.get('pii'):
         pii = '<a class="btn btn-default btn-sm" id="btnPii" style="float:none">' + ('개인정보 숨기기' if unmask else '개인정보 보기') + '</a>'
@@ -385,12 +390,12 @@ def detail(key, unmask=False):
     chg = ('<div class="table-wrap"><table class="tbw" id="cChg"><colgroup><col width="14%"><col width="43%"><col width="43%"></colgroup>'
            f'<tr><td class="sec" colspan="3">변경 내용<span class="sr">{pii}</span></td></tr><tr><th>항목</th><th>변경 전</th><th>{hdc}</th></tr>'
            + ''.join(f'<tr><th>{a}</th><td>{b}</td><td>{c}</td></tr>' for a, b, c in rows) + '</table></div>')
-    tl = list(d['tl'])
-    if unmask:
-        tl.append(('2026-12-14 15:02:30', 'sam***', '개인정보 열람 : 변경 내용의 상세주소를 열람함'))
-    hist = ('<div class="table-wrap"><table class="tbw" id="cTl"><colgroup><col width="14%"><col width="22%"><col width="64%"></colgroup>'
-            '<tr><td class="sec" colspan="3">처리 기록</td></tr><tr><th>처리자</th><th>처리일시</th><th>처리내용</th></tr>'
-            + ''.join(f'<tr><td class="c">{w}</td><td class="c">{t}</td><td>{c}</td></tr>' for t, w, c in tl) + '</table></div>')
+    hist = ''
+    if d.get('pii'):
+        rd = [('admin01', '2026-12-14 15:02:30', '상세주소')] if unmask else []
+        body = ''.join(f'<tr><td class="c">{w}</td><td class="c">{t}</td><td class="c">{c}</td></tr>' for w, t, c in rd) or '<tr><td class="c" colspan="3" id="noRead">열람 기록이 없습니다.</td></tr>'
+        hist = ('<div class="table-wrap"><table class="tbw" id="cRead"><colgroup><col width="25%"><col width="35%"><col width="40%"></colgroup>'
+                '<tr><td class="sec" colspan="3">개인정보 열람 기록</td></tr><tr><th>열람자</th><th>열람일시</th><th>열람 항목</th></tr>' + body + '</table></div>')
     foot = '<div class="foot"><a class="btn btn-default" id="btnBack">목록</a></div>'
     main.append(H(f'<div class="fr">{info}{chg}{hist}{foot}</div>'))
     return finish(s)

@@ -1,8 +1,10 @@
 <div class="plist">
-<div class="plist-row"><span class="plist-k">기록 대상</span><div class="plist-v"><strong>AI 요청 처리</strong> · <strong>개인정보 열람</strong> · <strong>연동 · 동의</strong> · <strong>AI 업무 설정</strong> 4가지를 발생일시 최신순으로 함께 노출함</div></div>
-<div class="plist-row"><span class="plist-k">AI 요청 처리</span><div class="plist-v">팬톡 요청으로 블로그페이에 남은 <strong>접수 완료 · 자동 처리 완료 · 처리 불가</strong> 건의 결과와 팬톡 전달 여부를 노출함. 건마다 이력번호가 있으며 [상세보기]로 내역 상세를 열 수 있음</div></div>
-<div class="plist-row"><span class="plist-k">개인정보 열람</span><div class="plist-v">관리자가 내역 상세에서 [개인정보 보기]를 눌러 연락처 · 상세주소 · 환불 계좌번호를 연 기록을 관리자 아이디와 일시로 남김</div></div>
+<div class="plist-row"><span class="plist-k">처리 내역</span><div class="plist-v">팬톡 AI가 블로그페이 API를 호출해 처리한 <strong>API 종류</strong>의 내역과 <strong>연동 · 동의</strong> · <strong>업무 설정</strong> 변경을 처리일시 최신순으로 함께 노출함. 팬톡에만 접수된 «요청 접수만» 건은 노출하지 않음</div></div>
+<div class="plist-row"><span class="plist-k">API 종류</span><div class="plist-v">건마다 <strong>내역번호</strong>가 생기며 처리결과를 <strong>성공 · 실행 오류 · 검증 거절</strong> 3가지로 노출함. 교환/반품 신청 · 부분 취소처럼 접수만 남기는 API도 호출에 성공하면 <strong>성공</strong>으로 노출함. [상세보기]로 내역 상세를 열 수 있음</div></div>
+<div class="plist-row"><span class="plist-k">실행 오류 · 검증 거절</span><div class="plist-v">처리결과 옆 <strong>[!]</strong>를 누르면 사유 확인 창에서 사유를 볼 수 있음. 내역 상세에도 처리사유로 노출함</div></div>
 <div class="plist-row"><span class="plist-k">연동 · 동의</span><div class="plist-v">팬톡 AI 연동 시작 · 해제, 약관 동의 · 철회를 약관 버전, 일시, 처리 관리자와 함께 남김</div></div>
-<div class="plist-row"><span class="plist-k">AI 업무 설정</span><div class="plist-v">팬톡에서 AI 업무별 처리 방식 · 자동 처리 한도를 바꾼 기록을 변경 내용과 일시로 남김</div></div>
-<div class="plist-row"><span class="plist-k">조회 전용</span><div class="plist-v">기록은 추가만 되며 수정 · 삭제할 수 없음. 완료 처리 등 상태 변경 기능은 없음</div></div>
+<div class="plist-row"><span class="plist-k">업무 설정</span><div class="plist-v">팬톡에서 AI 업무별 처리 방식 · 자동 처리 한도를 바꾼 내역을 변경 내용, 일시, 변경한 사람과 함께 남김</div></div>
+<div class="plist-row"><span class="plist-k">처리 주체</span><div class="plist-v">API 종류는 <strong>AI 자동</strong>, 연동 · 동의와 업무 설정은 변경한 관리자 또는 팬톡 사용자 아이디로 노출함</div></div>
+<div class="plist-row"><span class="plist-k">개인정보 열람</span><div class="plist-v">관리자가 내역 상세에서 [개인정보 보기]를 눌러 연락처 · 상세주소 · 환불 계좌번호를 연 건은 <strong>열람</strong> 태그로 노출하고, 열람자 · 일시는 내역 상세의 개인정보 열람 기록에 남김</div></div>
+<div class="plist-row"><span class="plist-k">조회 전용</span><div class="plist-v">내역은 추가만 되며 수정 · 삭제할 수 없음. 완료 처리 등 상태 변경 기능은 없음</div></div>
 </div>

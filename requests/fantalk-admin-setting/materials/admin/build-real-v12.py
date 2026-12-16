@@ -70,8 +70,7 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
     side.clear()
     side.append(H('<h4 class="lnb_title">팬톡 AI</h4>'))
     side.append(H('<ul class="nav nav-sidebar" id="lnb"><li class="active" id="lnb1"><a href="javascript:;">연동 설정</a></li>'
-                  '<li id="lnb2"><a href="javascript:;">AI 요청 내역</a></li>'
-                  '<li id="lnb3"><a href="javascript:;">처리 기록</a></li></ul>'))
+                  '<li id="lnb2"><a href="javascript:;">처리 내역</a></li></ul>'))
     main = s.select_one('.main.clearfix')
     hdr = main.select_one('h2.page-header .pull-left')
     for e in list(main.children):
