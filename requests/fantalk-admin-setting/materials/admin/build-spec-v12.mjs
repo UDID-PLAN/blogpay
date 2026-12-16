@@ -250,7 +250,7 @@ const prepStates = [
     { sel: '#btnAll', title: '버튼 - 모두 승인', lines: ['클릭 시 {{확인 전}} 자료를 모두 {{승인됨}}으로 변경'] },
     { sel: '#btnTest', title: '버튼 - 답변 테스트하기', lines: ['필수 자료 4개를 모두 승인해야 활성', '클릭 시 AI 답변 테스트 화면으로 이동', go('이동 화면 → ', { sheet: 'ag-test', state: 'default', label: 'AI 답변 테스트' })] }]),
 ];
-const agPrep = { id: 'ag-prep', tab: '자료 준비', icon: 'book', title: 'AI 답변 자료 준비', menuPath: '팬톡 에이전트 > AI 답변 자료 준비', kind: 'new',
+const agPrep = { id: 'ag-prep', tabBadge: { label: '제안', tone: 'red' }, tab: '자료 준비', icon: 'book', title: 'AI 답변 자료 준비', menuPath: '팬톡 에이전트 > AI 답변 자료 준비', kind: 'new',
   intro: ['블로그페이 상품 정보를 가져오고, 선택에 따라 AI 지식 자료를 만든 뒤 필수 자료 4개를 승인하는 화면'], devices: { pc: { states: prepStates }, mobile: null }, annotations: [],
   blocks: { policyHtml: 'policy/agent-prep.html', flow: null, questions: [
     { k: '상품 일괄 가져오기', v: '상점의 상품을 **한 번에 가져오는 방식과 상품 수 한도** 확인 필요' },
@@ -268,7 +268,7 @@ const testStates = [
   mk('q1', '일반 문의', 'ft-test-1', { ...POP, hSel: '#foot', pad: 60 }, testItems(['준비된 자료를 바탕으로 한 AI 답변을 노출'])),
   mk('q2', '교환·환불', 'ft-test-2', { ...POP, hSel: '#foot', pad: 60 }, testItems(['교환·환불 문의는 AI가 처리하지 않고 담당자에게 전달한다고 답변', '담당자 전달 상태를 {{상담원 확인 필요}} 태그로 노출'])),
 ];
-const agTest = { id: 'ag-test', tab: '답변 테스트', icon: 'layout-split', title: 'AI 답변 테스트', menuPath: '팬톡 에이전트 > AI 답변 테스트', kind: 'new',
+const agTest = { id: 'ag-test', tabBadge: { label: '제안', tone: 'red' }, tab: '답변 테스트', icon: 'layout-split', title: 'AI 답변 테스트', menuPath: '팬톡 에이전트 > AI 답변 테스트', kind: 'new',
   intro: ['준비된 자료로 AI가 어떻게 답하는지 질문해 보고 연동을 적용하는 화면'], devices: { pc: { states: testStates }, mobile: null }, annotations: [],
   blocks: { policyHtml: 'policy/agent-test.html', flow: null, questions: [] } };
 
@@ -381,7 +381,7 @@ const byId = Object.fromEntries(spec.chapters.map((c) => [c.id, c]));
 byId['ch-admin'].sheets = [linkSheet, reqList, reqHist, reqDet];
 byId['ch-agent'].sheets = [agWs, agTask, agPrep, agTest, agDone, agChg];
 byId['ch-agent'].title = '팬톡 에이전트'; byId['ch-agent'].divider = true;
-spec.chapters.push({ id: 'ch-ft', title: '팬톡 관리자', icon: 'layout-split', sheets: [ftLink, ftTodo] });
+spec.chapters.push({ id: 'ch-ft', title: '팬톡 관리자', icon: 'layout-split', badge: { label: '제안', tone: 'red' }, sheets: [ftLink, ftTodo] });
 spec.chapters.sort((a, b) => ['overview', 'ch-admin', 'ch-shop', 'ch-agent', 'ch-ft'].indexOf(a.id) - ['overview', 'ch-admin', 'ch-shop', 'ch-agent', 'ch-ft'].indexOf(b.id));
 const buyer = byId['ch-shop'].sheets[0];
 for (const d of ['pc', 'mobile']) if (buyer.devices[d]) for (const st of buyer.devices[d].states) if (st.id === 'shop') {

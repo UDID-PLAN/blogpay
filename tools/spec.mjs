@@ -220,7 +220,7 @@ ${drawers}${bar}</section>`;
   const body = chapters.map((c, i) => {
     uniq(c.id);
     const sheets = c.sheets || [];
-    const subtabs = sheets.length > 1 ? `<div class="tabs sub">${sheets.map((s, j) => `<button type="button" class="tab${j === 0 ? ' active' : ''}${s.tabSub ? ' two' : ''}" data-sheet-btn="${esc(s.id)}">${icon(s.icon)}${s.tabSub ? `<span class="tab-index">${esc(s.tab || s.title)}</span><span>${esc(s.tabSub)}</span>` : esc(s.tab || s.title)}</button>`).join('')}</div>` : '';
+    const subtabs = sheets.length > 1 ? `<div class="tabs sub">${sheets.map((s, j) => `<button type="button" class="tab${j === 0 ? ' active' : ''}${s.tabSub ? ' two' : ''}" data-sheet-btn="${esc(s.id)}">${icon(s.icon)}${s.tabSub ? `<span class="tab-index">${esc(s.tab || s.title)}</span><span>${esc(s.tabSub)}</span>` : esc(s.tab || s.title)}${s.tabBadge ? badge(s.tabBadge) : ''}</button>`).join('')}</div>` : '';
     const noteF = c.noteHtml ? path.resolve(dir, c.noteHtml) : null;
     if (noteF && !fs.existsSync(noteF)) fail(`챕터 안내 파일이 없습니다: ${c.noteHtml}`);
     const note = noteF ? `<div class="chapter-note">${fs.readFileSync(noteF, 'utf8')}</div>` : '';

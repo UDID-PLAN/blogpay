@@ -54,8 +54,6 @@ def shell(step, pct, inner, bar=True):
     hdr = s.find('header', attrs={'data-testid': 'onboarding-shell-header'})
     for p in hdr.find_all('p'):
         p.string = step
-        if '자료 준비' in step or '답변 테스트' in step:
-            p.append(H('<span style="margin-left:8px;display:inline-block;padding:1px 8px;border-radius:999px;background:#fee2e2;color:#dc2626;font-size:11px;font-weight:700;vertical-align:middle">제안</span>'))
     acts = hdr.find('div', attrs={'data-testid': 'onboarding-header-actions'})
     acts.find_all('button', recursive=False)[0].decompose()
     pb = s.find(attrs={'data-testid': 'onboarding-progress-bar'})

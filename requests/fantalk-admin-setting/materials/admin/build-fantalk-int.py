@@ -55,7 +55,7 @@ def page(on, custom=None):
     def grp(t): return f'<div class="flex min-h-9 items-center gap-1 px-1 pt-2 text-sm font-medium text-strong">{t}{ic("down","size-4 text-light")}</div>'
     lnb = (f'<aside id="lnb" style="width:290px;flex:none;padding:18px 12px 12px 8px;background:#fff"><h2 class="px-2 text-desk-title text-strong" style="font-size:20px;font-weight:700;margin-bottom:10px">워크스페이스 설정</h2>'
            + li('홈') + grp('채팅 운영') + li('채널') + li('웹챗 설치') + li('인사말·운영시간') + li('상담원 배정') + li('워크스페이스 정보')
-           + grp('운영 관리') + li('웹챗 화면') + li('연동 <span style="margin-left:6px;display:inline-block;padding:1px 8px;border-radius:999px;background:#fee2e2;color:#dc2626;font-size:11px;font-weight:700">제안</span>', not custom) + li('자동화') + li('대화 태그') + '</aside>')
+           + grp('운영 관리') + li('웹챗 화면') + li('연동', not custom) + li('자동화') + li('대화 태그') + '</aside>')
     main = (f'<main class="flex min-h-0 min-w-0 flex-1 overflow-hidden rounded-card border border-line bg-surface-high" id="mainBox" style="background:#fff;border-radius:16px 0 0 0">{lnb}'
             f'<div class="min-w-0 flex-1"><div class="mx-auto max-w-5xl px-6 pt-5 pb-10" style="padding-left:40px"><div id="crumbBox">{crumb}</div><div class="space-y-6"><div>{head}</div>{secs}</div></div></div></main>')
     tabs = ''.join(f'<span style="padding:9px 22px;border-radius:999px;font-size:15px;{"background:#e8e8e8;font-weight:600;color:#262626" if i == 3 else "color:#777"}">{t}</span>' for i, t in enumerate(['응대', '지식관리', '팬톡AI', '설정']))
