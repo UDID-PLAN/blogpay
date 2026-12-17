@@ -6,7 +6,7 @@
 import re, pathlib
 from bs4 import BeautifulSoup
 import os
-V15 = os.environ.get('FT_V15') == '1'  # v1.5 : 연동 설정의 [팬톡 대시보드] 삭제 · 메뉴명 AI 업무 내역
+V15 = os.environ.get('FT_V15') == '1'  # v1.5 : 연동 설정의 [팬톡 대시보드] 삭제 · 메뉴명 AI 업무 목록
 V14 = os.environ.get('FT_V14') == '1'  # v1.4 빌드에서만 켬 (v1.3 산출물 재생성 시 기존 모양 유지)
 BASE = pathlib.Path(__file__).resolve().parent
 SRC = BASE.parents[2] / 'meta-product-sync' / 'materials' / 'admin' / 'sns_connect.html'
@@ -73,7 +73,7 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
     side.clear()
     side.append(H('<h4 class="lnb_title">팬톡 AI</h4>'))
     side.append(H('<ul class="nav nav-sidebar" id="lnb"><li class="active" id="lnb1"><a href="javascript:;">연동 설정</a></li>'
-                  '<li id="lnb2"><a href="javascript:;">' + ('AI 업무 내역' if V15 else '처리 내역') + '</a></li></ul>'))
+                  '<li id="lnb2"><a href="javascript:;">' + ('AI 업무 목록' if V15 else '처리 내역') + '</a></li></ul>'))
     main = s.select_one('.main.clearfix')
     hdr = main.select_one('h2.page-header .pull-left')
     for e in list(main.children):

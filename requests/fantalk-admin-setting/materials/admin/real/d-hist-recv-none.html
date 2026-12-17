@@ -137,8 +137,6 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}#tbox::-webkit-scro
 .mdl .mbox{height:38px;line-height:36px;padding:0 12px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#334155}.mdl .mbox i{float:right;font-style:normal;color:#64748b}
 .mdl .mbox.h{height:88px;line-height:1.6;padding-top:8px;color:#94a3b8}.mdl .mq{margin:0 0 16px;font-size:14px;color:#334155}
 .mdl .modal-dialog{margin-top:70px;width:640px}
-.fr .ban{background:#fff4e0;border:1px solid #fbd9a5;border-radius:6px;padding:14px 20px;margin:0 0 16px;color:#7c4a03;font-size:13px;line-height:1.9}
-.fr .ban p{margin:0}
 .fr .ftabs{display:flex;margin:0 0 16px}
 .fr .ftabs a{display:block;width:170px;height:44px;line-height:42px;text-align:center;border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:14px;font-weight:600}
 .fr .ftabs a:first-child{border-radius:6px 0 0 6px}.fr .ftabs a:last-child{border-radius:0 6px 6px 0;border-left:0}
@@ -967,8 +965,8 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}#tbox::-webkit-scro
 
 
 <h2 class="page-header clearfix" style="position:relative">
-<div class="pull-left">AI 업무 내역</div>
-<div style="position:absolute;right:0;top:50%;margin-top:-24px"><a class="btn btn-primary btn-sm" href="javascript:;" id="btnTodo" style="float:none">팬톡 해야 할 일 ↗</a></div></h2>
+<div class="pull-left">AI 업무 목록</div>
+</h2>
 
 
 
@@ -976,10 +974,10 @@ html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}#tbox::-webkit-scro
 
 <!-- //Modal 카카오톡 친구에게 알리기 -->
 
-<div class="fr"><div class="ban" id="banner"><p>- 팬톡 AI가 블로그페이 API를 호출해 접수하거나 처리한 건을 확인하는 화면입니다.</p><p>- [접수 내역] : 교환/반품 신청 · 주문 부분취소로 접수된 건을 모아서 볼 수 있습니다.</p><p>- [처리 이력] : 팬톡 AI가 호출한 모든 API의 처리 결과(성공 · 실행 오류 · 검증 거절)를 볼 수 있습니다.</p><p>- «요청 접수만»으로 설정한 업무는 블로그페이에 남지 않으므로 [팬톡 해야 할 일]에서 확인해 주세요.</p></div><div class="ftabs" id="tabs"><a class="on" id="tabRecv">접수 내역</a><a id="tabHist">처리 이력</a></div><table class="sch" id="search"><tr id="period"><th>접수 기간</th><td><span class="inp">2026-11-14</span> ~ <span class="inp">2026-12-14</span> <span class="pbtn">당일</span><span class="pbtn">3일</span><span class="pbtn">일주일</span><span class="pbtn on">1개월</span></td><td class="go" rowspan="2"><span class="bgo" id="btnSearch">검색</span></td></tr><tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:140px">접수구분 전체</span><span class="inp ph" style="width:280px">주문번호, 내역번호</span></td></tr></table><div class="total" id="total">총 <b>0</b>건</div><table class="ol" id="tblList"><colgroup><col width="6%"/><col width="15%"/><col width="15%"/><col width="15%"/><col width="23%"/><col width="16%"/><col width="10%"/></colgroup><thead><tr><th>번호</th><th>내역번호</th><th>주문번호</th><th>접수구분</th><th>접수내용</th><th>접수일시</th><th>관리</th></tr></thead><tbody></tbody></table><div class="empty" id="emptyMsg">아직 접수 내역이 없습니다.</div></div></div><!-- //main -->
+<div class="fr"><div class="ftabs" id="tabs"><a class="on" id="tabRecv">접수 리스트</a><a id="tabHist">처리 이력</a></div></div><div class="alert alert-warning mb20" id="banner" style="line-height:1.9;margin-bottom:20px"><a class="btn btn-primary btn-sm" href="javascript:;" id="btnTodo" style="float:right">팬톡 해야 할 일 ↗</a>- 팬톡 AI가 블로그페이 API로 접수한 교환/반품 신청 · 주문 부분취소 건을 모아서 볼 수 있습니다.<br/>- «요청 접수만»으로 설정한 업무는 블로그페이에 남지 않으므로 팬톡 해야 할 일에서 확인해 주세요.</div><div class="fr"><table class="sch" id="search"><tr id="period"><th>접수 기간</th><td><span class="inp">2026-11-14</span> ~ <span class="inp">2026-12-14</span> <span class="pbtn">당일</span><span class="pbtn">3일</span><span class="pbtn">일주일</span><span class="pbtn on">1개월</span></td><td class="go" rowspan="2"><span class="bgo" id="btnSearch">검색</span></td></tr><tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:140px">접수구분 전체</span><span class="inp ph" style="width:280px">주문번호, 내역번호</span></td></tr></table><div class="total" id="total">총 <b>0</b>건</div><table class="ol" id="tblList"><colgroup><col width="5%"/><col width="12%"/><col width="12%"/><col width="24%"/><col width="12%"/><col width="15%"/><col width="12%"/><col width="8%"/></colgroup><thead><tr><th>번호</th><th>내역번호</th><th>주문번호</th><th>상품정보<br/>상품코드</th><th>접수구분</th><th>접수내용</th><th>접수일시</th><th>관리</th></tr></thead><tbody></tbody></table><div class="empty" id="emptyMsg">아직 접수된 건이 없습니다.</div></div></div><!-- //main -->
 </div>
 <div class="sidebar">
-<div class="menusub1"><h4 class="lnb_title">팬톡 AI</h4><ul class="nav nav-sidebar" id="lnb"><li id="lnb1"><a href="javascript:;">연동 설정</a></li><li class="active" id="lnb2"><a href="javascript:;">AI 업무 내역</a></li></ul></div>
+<div class="menusub1"><h4 class="lnb_title">팬톡 AI</h4><ul class="nav nav-sidebar" id="lnb"><li id="lnb1"><a href="javascript:;">연동 설정</a></li><li class="active" id="lnb2"><a href="javascript:;">AI 업무 목록</a></li></ul></div>
 <div class="nav nav-sidebar-2">
 <div class="sidebar-btn bttn btn-left-m sidebar-btn01">
 <a href="https://sample.shop.blogpay.co.kr/controller/information/sns_connect#" onclick="window.open('https://sample.shop.blogpay.co.kr','new','scrollbars=yes resizable=no width=400 height=700');return false" style="">MY 모바일 쇼핑몰</a>
