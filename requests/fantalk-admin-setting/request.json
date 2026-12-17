@@ -14,11 +14,6 @@
       "url": "https://flow.team/l/Qo1pG"
     },
     {
-      "label": "팬톡 AI 연동 약관 고지 v1.0",
-      "url": "requests/fantalk-rest-api/v1.0/fantalk-rest-api_v1.0.html",
-      "group": "기획 자료"
-    },
-    {
       "label": "팬톡 AI 대메뉴·3차수 처리 화면명세서",
       "url": "requests/fantalk-admin-setting/materials/blogpay-fantalk-ai.html",
       "group": "기획 자료"
@@ -27,6 +22,11 @@
       "label": "팬톡 메뉴 구조 개편안 v1.0",
       "url": "https://udid-plan.github.io/udid/requests/fantalk-menu-restructure/v1.0/fantalk-menu-restructure_v1.0.html",
       "group": "기획 자료"
+    },
+    {
+      "label": "팬톡 에이전트 설정 화면정의서 (12/03)",
+      "url": "https://drive.google.com/file/d/1FQDmOa6KPQ8BXtjLSEXk_Agajzej94LV/view?usp=drivesdk",
+      "group": "팬톡 공유 자료"
     },
     {
       "label": "블로그페이 팬톡 개발분담표",
@@ -39,23 +39,18 @@
       "group": "팬톡 공유 자료"
     },
     {
-      "label": "팬톡 에이전트 설정 화면정의서 (12/03)",
-      "url": "https://drive.google.com/file/d/1FQDmOa6KPQ8BXtjLSEXk_Agajzej94LV/view?usp=drivesdk",
-      "group": "팬톡 공유 자료"
-    },
-    {
       "label": "블로그페이 질문 답변 · 화면정의 보완 (12/15)",
       "url": "https://drive.google.com/file/d/108Ev-6f5kqrg3YPeaykql7DIsTEpUNba/view?usp=drivesdk",
       "group": "팬톡 공유 자료"
     },
     {
-      "label": "팬톡 ERD (fantalk_v2.0)",
-      "url": "https://drive.google.com/file/d/1g79CjgwpPq7a93Sxef6TsUsVVaiBKSkC/view?usp=drivesdk",
+      "label": "블로그페이 팬톡연동 문의사항",
+      "url": "https://docs.google.com/spreadsheets/d/1lq1GNZGpu6J849xsnCUdqmmzX7ZgdvBJMz5GNFMgXpk/edit?usp=drivesdk",
       "group": "팬톡 공유 자료"
     },
     {
-      "label": "블로그페이 팬톡연동 문의사항",
-      "url": "https://docs.google.com/spreadsheets/d/1lq1GNZGpu6J849xsnCUdqmmzX7ZgdvBJMz5GNFMgXpk/edit?usp=drivesdk",
+      "label": "팬톡 ERD (fantalk_v2.0)",
+      "url": "https://drive.google.com/file/d/1g79CjgwpPq7a93Sxef6TsUsVVaiBKSkC/view?usp=drivesdk",
       "group": "팬톡 공유 자료"
     }
   ],
