@@ -111,6 +111,8 @@ const histStates = [
   mk('default', '접수 리스트', HL + 'recv', ADM, [
     tabsItem(), ...bannerItems,
     { sel: '#search', title: '검색 조건', lines: ['접수 기간(기본 최근 1개월), 접수구분, 주문번호 · 내역번호로 조회', '[검색] 클릭 시 조건에 맞는 내역만 노출'] },
+    { sel: '#btnExcel', title: '버튼 - 엑셀 다운로드', lines: ['클릭 시 접수 리스트를 엑셀 파일로 내려받음'] },
+    { sel: '#selSort', title: '정렬', lines: [{ t: '선택한 기준으로 목록 순서 변경', sub: ['접수일시 최신순 · 접수일시 오래된순', '주문번호 최신순 · 주문번호 오래된순'] }, '기본은 {{접수일시 최신순}}'] },
     { sel: hc('h1', 4), title: '상품정보', lines: ['기존 주문 목록의 상품정보와 같은 형태로 노출'] },
     { sel: hc('h1', 5), title: '접수구분', lines: ['팬톡 AI가 접수한 업무의 종류를 노출', '{{교환/반품 신청}} · {{주문 전체취소}} · {{주문 부분취소}} · {{주문 부분취소 철회}}'] },
     { sel: '#tblList', title: '접수 리스트 목록', lines: ['팬톡 AI가 접수한 건을 접수일시 최신순으로 노출', '내역은 추가만 되며 수정 · 삭제할 수 없음'],
@@ -183,7 +185,6 @@ const cancelSheet = { id: 'cancel-list', tab: '취소/환불', icon: 'doc-check'
   ])] }, mobile: null }, annotations: [],
   blocks: { policyHtml: '', flow: null, questions: [
     { k: '부분 취소 접수 · 철회', v: '주문 부분취소 접수 · 철회 건의 구분 값 표기 **확인 필요**' },
-    { k: '반품/교환 관리', v: '반품/교환 관리 화면에는 구분 컬럼이 없어 팬톡 AI 접수 건의 표시 위치 **확인 필요**' },
   ] } };
 
 // ───────── 조립: v1.4 spec 을 기반으로 (변경한 시트만 교체) ─────────

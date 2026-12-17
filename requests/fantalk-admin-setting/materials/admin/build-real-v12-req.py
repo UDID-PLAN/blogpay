@@ -348,7 +348,10 @@ def receipt(none=False):
            '<td class="go" rowspan="2"><span class="bgo" id="btnSearch">검색</span></td></tr>'
            '<tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:140px">접수구분 전체</span>'
            '<span class="inp ph" style="width:280px">주문번호, 내역번호</span></td></tr></table>')
-    total = f'<div class="total" id="total">총 <b>{len(rows)}</b>건</div>'
+    total = (f'<div class="total" id="total">총 <b>{len(rows)}</b>건</div>'
+             '<div class="tableheadbt clearfix table-action" id="tbAct"><div class="r"><a class="btn btn-default btn-sm" id="btnExcel">엑셀 다운로드</a>'
+             '<span class="inp sel" id="selSort" style="width:150px;margin:0 0 0 4px">접수일시 최신순</span>'
+             '<span class="inp sel" id="selSize" style="width:100px;margin:0 0 0 4px">50개씩</span></div></div>')
     head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="12%"><col width="12%"><col width="24%"><col width="12%"><col width="15%"><col width="12%"><col width="8%"></colgroup>'
             '<thead><tr><th>번호</th><th>내역번호</th><th>주문번호</th><th>상품정보</th><th>접수구분</th><th>접수내용</th><th>접수일시</th><th>관리</th></tr></thead><tbody>')
     if rows:
