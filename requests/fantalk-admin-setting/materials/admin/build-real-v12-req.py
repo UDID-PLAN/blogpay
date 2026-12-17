@@ -294,8 +294,8 @@ def tabs15(active):
             '<a id="tabHist"' + (' class="on"' if active == 'hist' else '') + '>처리 이력</a></div></div>')
 # 접수 리스트 안내 배너 : 연동 설정 화면과 같은 alert alert-warning 마크업
 BAN15 = ('<div class="alert alert-warning mb20" id="banner" style="line-height:1.9;margin-bottom:20px">'
-         '- 팬톡 AI가 접수한 교환/반품 신청과 주문 취소 건을 모아서 볼 수 있습니다.<br/>'
-         '- 요청 접수만으로 설정한 업무는 블로그페이에 접수되지 않으므로 팬톡 해야 할 일에서 확인해 주세요.'
+         '- 팬톡 AI를 통해 접수된 교환/반품 신청과 주문 취소 접수 이력을 모아서 볼 수 있습니다.<br/>'
+         '- &#39;요청 접수만&#39;으로 설정한 업무는 블로그페이에 접수되지 않으므로 팬톡에서 확인해 주세요.'
          '<div style="margin-top:8px"><a href="javascript:;" class="btn btn-primary btn-sm" id="btnTodo">팬톡 해야 할 일 ↗</a></div></div>')
 
 def hist_row(r, n):

@@ -101,7 +101,7 @@ const linkSheet = { id: 'link-main', tab: '연동 설정', icon: 'link', title: 
 // ───────── AI 업무 목록 (조회 전용 · 접수 리스트 / 처리 이력 2개 탭) ─────────
 const HL = 'd-hist-';
 const hc = (r, n) => `#${r} td:nth-child(${n})`;
-const BANNER_TXT = '- 팬톡 AI가 접수한 교환/반품 신청과 주문 취소 건을 모아서 볼 수 있습니다.\n- 요청 접수만으로 설정한 업무는 블로그페이에 접수되지 않으므로 팬톡 해야 할 일에서 확인해 주세요.';
+const BANNER_TXT = "- 팬톡 AI를 통해 접수된 교환/반품 신청과 주문 취소 접수 이력을 모아서 볼 수 있습니다.\n- '요청 접수만'으로 설정한 업무는 블로그페이에 접수되지 않으므로 팬톡에서 확인해 주세요.";
 const tabsItem = () => ({ sel: '#tabs', title: '탭 - 접수 리스트 / 처리 이력', lines: ['탭을 누르면 해당 목록으로 전환'] });
 const bannerItems = [
   { sel: '#banner', title: '안내 배너', lines: [copy(BANNER_TXT)] },
