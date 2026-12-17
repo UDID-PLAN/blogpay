@@ -191,7 +191,7 @@ fs.mkdirSync(`${V}/screens`, { recursive: true });
 fs.mkdirSync(`${V}/policy`, { recursive: true });
 const spec = JSON.parse(fs.readFileSync(path.join(PREV, 'spec.json'), 'utf8'));
 spec.version = '1.5'; spec.date = '2026-12-17';
-spec.revisions.unshift({ version: 'v1.5', date: '2026-12-17', reason: '접수 건 조회 구조 개편', changes: '처리 내역 → AI 업무 목록 : 메뉴명을 변경하고 «접수 리스트» · «처리 이력» 2개 탭으로 개편, 접수 리스트에 안내 배너와 [팬톡 해야 할 일] 버튼 추가\n연동 설정 : [팬톡 대시보드] 버튼 삭제 (AI 업무 목록으로 이동)\n화면명 변경 : 내역 상세 → AI 업무 상세\n취소/환불 : 구분 값 팬톡AI전체취소 추가', author: '최수빈', reviewer: '-' });
+spec.revisions.unshift({ version: 'v1.5', date: '2026-12-17', reason: '접수 건 조회 구조 개편', changes: 'AI 업무 목록 : 처리 내역을 접수 리스트 · 처리 이력 탭으로 개편\nAI 업무 상세 : 내역\u00a0상세에서 명칭 변경\n연동 설정 : [팬톡 대시보드] 버튼 삭제\n취소/환불 : 구분 값 팬톡AI전체취소 추가', author: '최수빈', reviewer: '-' });
 for (const r of spec.revisions) if (typeof r.changes === 'string' && r.changes.includes('\n')) r.changes = r.changes.split('\n');
 // 연동 설정 마커 1(팬톡 대시보드) 삭제로 번호가 1씩 당겨짐 : 다른 시트의 이동 링크 · 흐름 번호 보정
 const shift = (o) => { if (Array.isArray(o)) o.forEach(shift); else if (o && typeof o === 'object') {
