@@ -355,7 +355,7 @@ def detail(key, unmask=False):
     s, main = base(2, '내역 상세', det_btns(d), 0)
     m = re.search(r'\(([^()]*원)\)$', d['prod'])
     amt = m.group(1).replace('월 ', ''); raw = d['prod'][:m.start()].strip()
-    stv = f'<span class="fb {cls}">{lab}</span>'
+    stv = f'<span class="fb {cls}">{lab}</span>' + (f' <span style="margin-left:6px">{d["rsn"]}</span>' if d.get('rsn') and d['rsn'] != '-' else '')
     rsn = d.get('rsn') or '-'
     od = ('<table class="nest ky">'
           f'<tr><th>주문번호</th><td><a class="ord" id="ordNo">{d["ord"]}</a></td></tr>'
@@ -364,7 +364,6 @@ def detail(key, unmask=False):
     rq = ('<table class="nest ky">'
           f'<tr><th>처리구분</th><td>{d["task"]}</td></tr>'
           f'<tr><th>처리결과</th><td id="stVal">{stv}</td></tr>'
-          f'<tr><th>처리사유</th><td id="rsn">{rsn}</td></tr>'
           f'<tr><th>처리자</th><td id="who">{d.get("who") or "-"}</td></tr></table>')
     info = ('<div class="table-wrap"><table class="tbw" id="cInfo"><colgroup><col width="14%"><col width="86%"></colgroup><tr><td class="sec" colspan="2">내역 정보</td></tr>'
             f'<tr><th>내역번호</th><td>{d["no"]}</td></tr>'

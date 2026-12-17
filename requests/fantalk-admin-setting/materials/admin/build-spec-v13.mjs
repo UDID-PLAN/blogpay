@@ -154,8 +154,7 @@ const detStates = [
     PIIB, RDL, BACK,
   ]),
   mk('result', '실행 오류', DL + 'fail-ship', dO('fail-ship'), [
-    { sel: '#stVal', title: '처리결과', lines: ['{{실행 오류}} : 요청을 받았으나 처리 중 오류로 처리하지 못한 건'] },
-    { sel: '#rsn', title: '처리사유', lines: ['{{실행 오류}} · {{검증 거절}} 건은 오류 · 거절 사유를 노출', '{{성공}}은 -로 노출'] },
+    { sel: '#stVal', title: '처리결과', lines: ['{{실행 오류}} : 요청을 받았으나 처리 중 오류로 처리하지 못한 건', '{{실행 오류}} · {{검증 거절}} 건은 배지 오른쪽에 오류 · 거절 사유를 함께 노출'] },
     WHO, BACK,
   ]),
 ];
@@ -171,7 +170,7 @@ const HDR = '[data-testid="onboarding-header-journey"]';
 const STEPS = (name) => ({ sel: HDR, title: '진행 단계', lines: [`워크스페이스 → 업무 설정 → 자료 준비 → 답변 테스트 4단계 중 현재 단계(${name})를 상단에 노출`] });
 const TTL = (title, desc) => ({ sel: '*#ttl, #sub', title: '제목 · 안내 문구', lines: [copy(title + '\n' + desc)] });
 const taskQ = [
-  { k: '처리 동의', v: '처리 동의를 처리 방식과 관계없이 **항상 필수**로 받는 것은 우리 제안이며, 팬톡 12/15 보완 문서(한 줄이라도 사용 안함이 아니면 체크)와 달라 **팬톡 확인 필요**' },
+  { k: '처리 동의', v: '모든 업무가 «사용 안함»이어도 처리 동의를 필수로 받는 것이 맞는지 **팬톡 확인** 필요' },
 ];
 const AGSTEP = STEPS('2 / 4 · 업무 설정');
 const LEGI = () => ({ sel: '#legend', title: '처리 방식 안내', lines: ['처리 방식 3가지를 안내', '{{사용 안함}} : AI의 해당 업무 처리 제한', '{{요청 접수만}} : 요청 접수까지만 수행', '{{자동 처리}} : 조건이 맞으면 AI가 바로 처리'] });
@@ -364,7 +363,7 @@ fs.mkdirSync(`${V}/policy`, { recursive: true });
 const spec = JSON.parse(fs.readFileSync(path.join(V11_1, 'spec.json'), 'utf8'));
 spec.version = '1.3'; spec.date = '2026-12-16';
 spec.revisions.unshift({ version: 'v1.2', date: '2026-12-16', reason: '팬톡 처리 방식·이력 구조 개편 및 팬톡 화면 추가', changes: '처리 방식 3단계(사용 안함·요청 접수만·자동 처리) 개편 및 연동 약관 일괄 동의·«꺼짐» 상태 추가\n블로그페이 요청 관리·처리 이력을 «AI 요청 내역»·«처리 기록»으로 바꾸고 조회 전용으로 변경(처리 기록은 열람·연동·설정 변경까지 확대, 이력번호 추가), «요청 접수만» 건은 팬톡 해야 할 일에서 처리\n팬톡 에이전트(업무 설정·자료 준비·설정 변경 등)와 팬톡 관리자(연동·해야 할 일) 화면 추가\n챗봇 버튼을 쇼핑몰 우측 하단 고정 노출로 변경', author: '최수빈', reviewer: '-' });
-spec.revisions.unshift({ version: 'v1.3', date: '2026-12-16', reason: '개발팀 확인 반영', changes: '«AI 요청 내역» 삭제, «처리 내역»(구 처리 기록) 1개로 통합 · «요청 상세»는 «내역 상세»로 변경\n처리 내역 : 처리구분 · 처리결과 · 처리자 · 개인정보열람 컬럼 추가, 업무 설정 변경 함께 노출\n내역 상세 : 주문정보 · 처리정보로 정리, 변경 내용에 주문 상태 변경 전 · 후 추가, «처리 기록»을 «개인정보열람 기록»으로 변경\n팬톡 관리자 연동 화면에 [팬톡AI 끄기 / 켜기] 추가, 카드 상태를 블로그페이 상태값(준비 중 · 사용 중 · 꺼짐)과 맞춤\nAI 업무 설정 : 처리 동의를 처리 방식과 관계없이 항상 필수로 변경\n쇼핑몰 챗봇 버튼 위치를 v1.1.1 기준으로 되돌림', author: '최수빈', reviewer: '-' });
+spec.revisions.unshift({ version: 'v1.3', date: '2026-12-16', reason: '개발팀 확인 반영', changes: '«AI 요청 내역» 삭제, «처리 내역»(구 처리 기록) 1개로 통합 · «요청 상세»는 «내역 상세»로 변경\n처리 내역 : 처리구분 · 처리결과 · 처리자 · 개인정보열람 컬럼 추가, 업무 설정 변경 함께 노출\n내역 상세 : 주문정보 · 처리정보로 정리, 변경 내용에 주문 상태 변경 전 · 후 추가, «처리 기록»을 «개인정보열람 기록»으로 변경\n팬톡 관리자 연동 화면에 [팬톡AI 끄기 / 켜기] 추가, 카드 상태를 블로그페이 상태값(준비 중 · 사용 중 · 꺼짐)과 맞춤\n쇼핑몰 챗봇 버튼 위치를 v1.1.1 기준으로 되돌림', author: '최수빈', reviewer: '-' });
 for (const r of spec.revisions) if (typeof r.changes === 'string' && r.changes.includes('\n')) r.changes = r.changes.split('\n');
 const byId = Object.fromEntries(spec.chapters.map((c) => [c.id, c]));
 byId['ch-admin'].sheets = [linkSheet, reqHist, reqDet];
