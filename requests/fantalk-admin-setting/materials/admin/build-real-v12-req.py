@@ -3,7 +3,8 @@
 베이스는 v1.1 과 같은 실제 관리자 저장본이다. UI 배치는 실제 관리자 '전체주문관리'(건수 요약 → 기간·검색 조건표 → 총 N건 → 목록표)를 따른다.
 출력: real/d-*.html  (v1.1 · v1.1.1 의 a-* · b-* 산출물은 건드리지 않는다)
 """
-import re, pathlib, copy
+import re, pathlib, copy, os
+V14 = os.environ.get('FT_V14') == '1'  # v1.4 빌드에서만 켬 (v1.3 산출물 재생성 시 기존 모양 유지)
 from bs4 import BeautifulSoup
 BASE = pathlib.Path(__file__).resolve().parent
 SRC = BASE.parents[2] / 'meta-product-sync' / 'materials' / 'admin' / 'sns_connect.html'
@@ -281,7 +282,7 @@ def history(show_read=False, empty=False, none=False, err=None):
            '<td class="go" rowspan="2"><span class="bgo" id="btnSearch">검색</span></td></tr>'
            '<tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:140px">처리구분 전체</span>'
            '<span class="inp sel" id="selView" style="width:150px">' + ('개인정보열람 : 열람' if show_read else '개인정보열람 전체') + '</span>'
-           '<span class="inp ph" style="width:280px">주문번호, 내역번호, 처리내용</span></td></tr></table>')
+           '<span class="inp ph" style="width:280px">' + ('주문번호, 내역번호' if V14 else '주문번호, 내역번호, 처리내용') + '</span></td></tr></table>')
     tools = (f'<div class="total" id="total">총 <b>{len(rows)}</b>건</div>'
              '<div class="tableheadbt clearfix table-action" id="tbAct"><div class="r"><a class="btn btn-default btn-sm" id="btnExcel">엑셀 다운로드</a>'
              '<span class="inp sel" id="selSort" style="width:150px;margin:0 0 0 4px">처리일시 최신순</span>'

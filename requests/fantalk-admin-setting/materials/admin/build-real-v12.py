@@ -5,6 +5,8 @@
 """
 import re, pathlib
 from bs4 import BeautifulSoup
+import os
+V14 = os.environ.get('FT_V14') == '1'  # v1.4 빌드에서만 켬 (v1.3 산출물 재생성 시 기존 모양 유지)
 BASE = pathlib.Path(__file__).resolve().parent
 SRC = BASE.parents[2] / 'meta-product-sync' / 'materials' / 'admin' / 'sns_connect.html'
 OUT = BASE / 'real'
@@ -113,15 +115,30 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
     bt = ('<a href="javascript:;" class="btn btn-primary btn-sm" id="btnAgent">설정 변경 ↗</a>' if linked
           else '<a href="javascript:;" class="btn btn-default btn-sm disabled" id="btnAgent">설정 변경 ↗</a>')
     cells = ''
-    for i, (name, inc, lim_on, k) in enumerate(GROUPS):
-        m = MODE[CFG[k] if linked else 'OFF']
-        cells += (f'<tr id="r{i}"><td>{name}</td>'
-                  f'<td class="text-center"><span class="label {m[1]}">{m[0]}</span></td></tr>')
+    if V14:  # v1.4 : 9개 업무를 좌우 2열(5행 + 4행)로 배치 (v1.1.1 과 같은 방식)
+        half = (len(GROUPS) + 1) // 2
+        for i in range(half):
+            row = ''
+            for j in (i, i + half):
+                if j < len(GROUPS):
+                    name, inc, lim_on, k = GROUPS[j]
+                    m = MODE[CFG[k] if linked else 'OFF']
+                    row += f'<td>{name}</td><td class="text-center"><span class="label {m[1]}">{m[0]}</span></td>'
+                else:
+                    row += '<td></td><td></td>'
+            cells += f'<tr id="r{i}">{row}</tr>'
+    else:
+        for i, (name, inc, lim_on, k) in enumerate(GROUPS):
+            m = MODE[CFG[k] if linked else 'OFF']
+            cells += (f'<tr id="r{i}"><td>{name}</td>'
+                      f'<td class="text-center"><span class="label {m[1]}">{m[0]}</span></td></tr>')
     lim = '50,000원' if linked else '미설정'
     card2_body = ('<table class="table table-bordered al" id="lim" style="margin:0 0 10px"><colgroup><col width="20%"><col width=""></colgroup><tbody>'
         f'<tr><th class="text-center">자동 처리 한도</th><td>{lim}<span class="muted" style="margin-left:10px">자동 처리를 선택한 업무에서 주문 금액이 한도를 넘으면 요청 접수로 처리합니다.</span></td></tr></tbody></table>'
-        '<table class="table table-bordered al" id="allow" style="margin:0"><colgroup><col width="40%"><col width=""></colgroup>'
-        '<thead><tr><th class="text-center">AI 업무</th><th class="text-center">처리 방식</th></tr></thead>'
+        + ('<table class="table table-bordered al" id="allow" style="margin:0"><colgroup><col width="28%"><col width="22%"><col width="28%"><col width="22%"></colgroup>'
+           '<thead><tr><th class="text-center">AI 업무</th><th class="text-center">처리 방식</th><th class="text-center">AI 업무</th><th class="text-center">처리 방식</th></tr></thead>' if V14 else
+           '<table class="table table-bordered al" id="allow" style="margin:0"><colgroup><col width="40%"><col width=""></colgroup>'
+           '<thead><tr><th class="text-center">AI 업무</th><th class="text-center">처리 방식</th></tr></thead>') +
         f'<tbody>{cells}</tbody></table>')
     c2 = sec('cAllow', 'AI 업무 설정', bt, card2_body)
     # 카드 3 : 연동 변경 이력
