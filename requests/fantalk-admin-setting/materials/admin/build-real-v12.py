@@ -126,7 +126,7 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
     c2 = sec('cAllow', 'AI 업무 설정', bt, card2_body)
     # 카드 3 : 연동 변경 이력
     if hist:
-        rows = ''.join(f'<tr><td class="text-center">{a}</td><td class="text-center">v3.0</td><td class="text-center"><span class="label {c}">{b}</span></td><td class="text-center">sam***</td><td>{d}</td></tr>' for a, b, c, d in hist)
+        rows = ''.join(f'<tr><td class="text-center">{h[0]}</td><td class="text-center">v3.0</td><td class="text-center"><span class="label {h[2]}">{h[1]}</span></td><td class="text-center">{h[4] if len(h) > 4 else "sam***"}</td><td>{h[3]}</td></tr>' for h in hist)
     else:
         rows = '<tr id="histEmpty"><td colspan="5" class="text-center" style="padding:30px 0;color:#64748b">변경 이력이 없습니다.</td></tr>'
     card3_body = ('<table class="table table-bordered al" id="hist" style="margin:0"><thead><tr><th class="text-center" width="18%">변경 일시</th><th class="text-center" width="10%">약관 버전</th>'
@@ -162,7 +162,8 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
                         '<div class="b"><span id="mOk">확인</span><span class="c" id="mCancel">취소</span></div></div>'))
     return str(s)
 
-HIST_DONE = [('2026-12-14 14:20:18', '연동', 'label-success', '약관 동의 및 AI 업무 설정 후 연동 완료')]
+HIST_DONE = [('2026-12-14 15:02:40', '업무 설정', 'label-info', '주문 전체취소 처리 방식 변경 (요청 접수만 → 자동 처리)', '팬톡(sel***)'),
+             ('2026-12-14 14:20:18', '연동', 'label-success', '약관 동의 및 AI 업무 설정 후 연동 완료')]
 STATES = {
   'c-link-before':     dict(consent=False, linked=False, hist=[]),
   'c-link-done':       dict(consent=True, linked=True, hist=HIST_DONE),

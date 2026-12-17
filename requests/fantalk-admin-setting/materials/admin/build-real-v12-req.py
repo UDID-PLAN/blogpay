@@ -247,7 +247,6 @@ def AI(k, no, at, ord_, kind, body, res, rsn='', view=False):
 def EV(k, kind, at, body, who):
     return dict(k=k, kind=kind, no='', at=at, ord='', body=body, res=None, who=who, rsn='', view=False)
 HIST = [
-  EV('e1', '업무 설정', '2026-12-14 15:02', '주문 전체취소 처리 방식 변경 (요청 접수만 → 자동 처리)', '팬톡(seller01)'),
   AI('h1', 'H-20261214-007', '2026-12-14 14:20', '20261214-00841', '교환/반품 신청', '접수', 'ok'),
   AI('h2', 'H-20261214-006', '2026-12-14 13:52', '20261214-00799', '주문 부분취소', '접수 (32,000원)', 'ok'),
   AI('h3', 'H-20261214-005', '2026-12-14 12:07', '20261214-00612', '환불 계좌 입력', '신한은행 / 박*수', 'ok', view=True),
@@ -255,7 +254,6 @@ HIST = [
   AI('h5', 'H-20261214-003', '2026-12-14 09:41', '20261213-08810', '주문 전체취소', '29,000원', 'ok'),
   AI('h7', 'H-20261213-001', '2026-12-13 17:20', '20261213-08811', '주문 부분취소', '50,000원', 'rej', rsn='취소 가능 금액(32,000원)을 초과함'),
   AI('h6', 'H-20261212-001', '2026-12-12 17:45', '20261212-02988', '주문 전체취소', '29,000원', 'err', rsn='이미 출고된 주문이라 취소할 수 없음'),
-  EV('e2', '업무 설정', '2026-12-12 09:10', '교환/반품 신청 처리 방식 변경 (사용 안함 → 요청 접수만)', '관리자(admin01)'),
 ]
 
 def hist_row(r, n):
@@ -269,7 +267,7 @@ def hist_row(r, n):
     ordc = f'<a class="ord">{r["ord"]}</a>' if r['ord'] else '-'
     view = '<span class="tag y">열람</span>' if r['view'] else '-'
     return (f'<tr id="{r["k"]}"><td>{n}</td><td>{no}</td><td>{ordc}</td><td>{r["kind"]}</td><td class="pc">{r["body"]}</td>'
-            f'<td>{res}</td><td>{r["who"]}</td><td>{view}</td><td>{r["at"]}</td><td>{act}</td></tr>')
+            f'<td>{res}</td><td>{view}</td><td>{r["at"]}</td><td>{act}</td></tr>')
 
 def history(show_read=False, empty=False, none=False, err=None):
     rows = HIST if not none else []
@@ -281,15 +279,15 @@ def history(show_read=False, empty=False, none=False, err=None):
     sch = ('<table class="sch" id="search"><tr id="period"><th>처리 기간</th><td><span class="inp">2026-11-14</span> ~ <span class="inp">2026-12-14</span> '
            '<span class="pbtn">당일</span><span class="pbtn">3일</span><span class="pbtn">일주일</span><span class="pbtn on">1개월</span></td>'
            '<td class="go" rowspan="2"><span class="bgo" id="btnSearch">검색</span></td></tr>'
-           '<tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:140px">처리구분 전체</span><span class="inp sel" style="width:130px">처리자 전체</span>'
+           '<tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:140px">처리구분 전체</span>'
            '<span class="inp sel" id="selView" style="width:150px">' + ('개인정보열람 : 열람' if show_read else '개인정보열람 전체') + '</span>'
            '<span class="inp ph" style="width:280px">주문번호, 내역번호, 처리내용</span></td></tr></table>')
     tools = (f'<div class="total" id="total">총 <b>{len(rows)}</b>건</div>'
              '<div class="tableheadbt clearfix table-action" id="tbAct"><div class="r"><a class="btn btn-default btn-sm" id="btnExcel">엑셀 다운로드</a>'
              '<span class="inp sel" id="selSort" style="width:150px;margin:0 0 0 4px">처리일시 최신순</span>'
              '<span class="inp sel" id="selSize" style="width:100px;margin:0 0 0 4px">50개씩</span></div></div>')
-    head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="11%"><col width="11%"><col width="11%"><col width="19%"><col width="11%"><col width="8%"><col width="7%"><col width="10%"><col width="7%"></colgroup>'
-            '<thead><tr><th>번호</th><th>내역번호</th><th>주문번호</th><th>처리구분</th><th>처리내용</th><th>처리결과</th><th>처리자</th><th style="white-space:nowrap">개인정보열람</th><th>처리일시</th><th>관리</th></tr></thead><tbody>')
+    head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="11%"><col width="11%"><col width="11%"><col width="27%"><col width="11%"><col width="7%"><col width="10%"><col width="7%"></colgroup>'
+            '<thead><tr><th>번호</th><th>내역번호</th><th>주문번호</th><th>처리구분</th><th>처리내용</th><th>처리결과</th><th style="white-space:nowrap">개인정보열람</th><th>처리일시</th><th>관리</th></tr></thead><tbody>')
     if rows:
         tbl = head + ''.join(hist_row(r, len(rows) - i) for i, r in enumerate(rows)) + '</tbody></table><div class="pg"><span class="on">1</span></div>'
     else:
@@ -364,7 +362,7 @@ def detail(key, unmask=False):
     rq = ('<table class="nest ky">'
           f'<tr><th>처리구분</th><td>{d["task"]}</td></tr>'
           f'<tr><th>처리결과</th><td id="stVal">{stv}</td></tr>'
-          f'<tr><th>처리자</th><td id="who">{d.get("who") or "-"}</td></tr></table>')
+          '</table>')
     info = ('<div class="table-wrap"><table class="tbw" id="cInfo"><colgroup><col width="14%"><col width="86%"></colgroup><tr><td class="sec" colspan="2">내역 정보</td></tr>'
             f'<tr><th>내역번호</th><td>{d["no"]}</td></tr>'
             f'<tr><th>주문정보</th><td>{od}</td></tr>'
