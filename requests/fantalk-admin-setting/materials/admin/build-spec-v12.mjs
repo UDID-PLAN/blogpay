@@ -1,4 +1,4 @@
-// v1.2 spec.json 생성: v1.1-1 spec.json 을 기반으로 처리 방식 3단계 · 요청 상태 3종 · 업무 묶음 · 팬톡 관리자 화면을 반영한다 (v1.1 · v1.1-1 산출물은 수정하지 않음).
+// v1.2 spec.json 생성: v1.1.1 spec.json 을 기반으로 처리 방식 3단계 · 요청 상태 3종 · 업무 묶음 · 팬톡 관리자 화면을 반영한다 (v1.1 · v1.1.1 산출물은 수정하지 않음).
 // 실행: (cwd = materials/admin) python3 build-real-v12.py && python3 build-real-v12-req.py && python3 build-fantalk-v12.py && node build-spec-v12.mjs
 import fs from 'node:fs';
 import path from 'node:path';
@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process';
 const ROOT = path.resolve('../../../..');
 const REQ = path.resolve('../..');
 const V = path.join(REQ, 'v1.2');
-const V11_1 = path.join(REQ, 'v1.1-1');
+const V11_1 = path.join(REQ, 'v1.1.1');
 const MAT = 'requests/fantalk-admin-setting/materials/admin';
 fs.mkdirSync(path.join(V, 'screens'), { recursive: true }); fs.mkdirSync(path.join(V, 'policy'), { recursive: true });
 const sh = (c, a, env = {}) => spawnSync(c, a, { encoding: 'utf8', cwd: ROOT, maxBuffer: 1 << 26, env: { ...process.env, ...env } });
@@ -376,7 +376,7 @@ const FULL_FLOW = [
   ] },
 ];
 
-// ───────── 조립: v1.1-1 spec 을 기반으로 ─────────
+// ───────── 조립: v1.1.1 spec 을 기반으로 ─────────
 fs.mkdirSync(`${V}/screens`, { recursive: true });
 fs.mkdirSync(`${V}/policy`, { recursive: true });
 const spec = JSON.parse(fs.readFileSync(path.join(V11_1, 'spec.json'), 'utf8'));

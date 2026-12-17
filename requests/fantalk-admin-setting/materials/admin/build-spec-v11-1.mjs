@@ -1,11 +1,11 @@
-// v1.1-1 spec.json 생성: v1.1 spec.json 을 기반으로 요청 관리 · 처리 이력 · 요청 상세 시트를 추가한다 (v1.1 산출물은 수정하지 않음).
+// v1.1.1 spec.json 생성: v1.1 spec.json 을 기반으로 요청 관리 · 처리 이력 · 요청 상세 시트를 추가한다 (v1.1 산출물은 수정하지 않음).
 // 실행: (cwd = materials/admin) python3 build-real-v11-1.py && node build-spec-v11-1.mjs
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 const ROOT = path.resolve('../../../..');
 const REQ = path.resolve('../..');
-const V = path.join(REQ, 'v1.1-1');
+const V = path.join(REQ, 'v1.1.1');
 const V11 = path.join(REQ, 'v1.1');
 const sh = (c, a) => spawnSync(c, a, { encoding: 'utf8', cwd: ROOT, maxBuffer: 1 << 26, env: { ...process.env, SHOW_SCROLLBARS: '1' } });
 const html = (name) => `requests/fantalk-admin-setting/materials/admin/real/${name}.html`;
@@ -203,7 +203,7 @@ const reqDet = sheet({ id: 'req-detail', tab: '요청 상세', icon: 'layout-spl
 // ───────── 조립: v1.1 spec 을 기반으로 ─────────
 const spec = JSON.parse(fs.readFileSync(path.join(V11, 'spec.json'), 'utf8'));
 spec.version = '1.1-1'; spec.date = '2026-12-14';
-spec.revisions.unshift({ version: 'v1.1-1', date: '2026-12-14', reason: '요청 처리 화면 보완', changes: '요청 관리, 처리 이력 및 요청 상세 화면 추가', author: '최수빈', reviewer: '-' });
+spec.revisions.unshift({ version: 'v1.1.1', date: '2026-12-14', reason: '요청 처리 화면 보완', changes: '요청 관리, 처리 이력 및 요청 상세 화면 추가', author: '최수빈', reviewer: '-' });
 const adm = spec.chapters.find(c => c.id === 'ch-admin');
 adm.sheets.push(reqList, reqHist, reqDet);
 // 사용자 흐름: 기존(v1.1) 흐름 뒤에 새 흐름을 덧붙여 모든 시트가 같은 전체 흐름을 노출
