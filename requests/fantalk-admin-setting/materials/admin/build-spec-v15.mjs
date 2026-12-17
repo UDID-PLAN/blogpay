@@ -101,26 +101,24 @@ const linkSheet = { id: 'link-main', tab: '연동 설정', icon: 'link', title: 
 // ───────── AI 업무 목록 (조회 전용 · 접수 리스트 / 처리 이력 2개 탭) ─────────
 const HL = 'd-hist-';
 const hc = (r, n) => `#${r} td:nth-child(${n})`;
-const BANNER_TXT = '- 팬톡 AI가 블로그페이 API로 접수한 교환/반품 신청 · 주문 부분취소 건을 모아서 볼 수 있습니다.\n- «요청 접수만»으로 설정한 업무는 블로그페이에 남지 않으므로 팬톡 해야 할 일에서 확인해 주세요.';
-const tabsItem = (tab) => ({ sel: '#tabs', title: '탭 - 접수 리스트 / 처리 이력', lines: tab === 'recv'
-  ? ['메뉴에 진입하면 {{접수 리스트}} 탭이 먼저 열림', '탭을 누르면 해당 목록으로 전환', go('처리 이력 → ', { sheet: 'req-hist', state: 'hist', label: '처리 이력' })]
-  : ['{{처리 이력}} 탭이 선택된 상태', go('접수 리스트 → ', { sheet: 'req-hist', state: 'default', label: '접수 리스트' })] });
+const BANNER_TXT = '- 팬톡 AI가 접수한 교환/반품 신청과 주문 취소 건을 모아서 볼 수 있습니다.\n- 요청 접수만으로 설정한 업무는 블로그페이에 접수되지 않으므로 팬톡 해야 할 일에서 확인해 주세요.';
+const tabsItem = () => ({ sel: '#tabs', title: '탭 - 접수 리스트 / 처리 이력', lines: ['탭을 누르면 해당 목록으로 전환'] });
 const bannerItems = [
-  { sel: '#banner', title: '안내 배너', lines: ['{{접수 리스트}} 탭에만 노출', copy(BANNER_TXT)] },
+  { sel: '#banner', title: '안내 배너', lines: [copy(BANNER_TXT)] },
   { sel: '#btnTodo', title: '버튼 - 팬톡 해야 할 일', lines: ['클릭 시 팬톡의 해야 할 일 페이지를 새 탭으로 노출 ({{사용 중}} · {{꺼짐}}일 때만 활성)', '팬톡에만 접수된 요청 · 완료 처리 · 이력은 팬톡에서 확인', go('새 탭 → ', { sheet: 'ft-todo', state: 'default', label: '해야 할 일' })] },
 ];
 const histStates = [
   mk('default', '접수 리스트', HL + 'recv', ADM, [
-    tabsItem('recv'), ...bannerItems,
+    tabsItem(), ...bannerItems,
     { sel: '#search', title: '검색 조건', lines: ['접수 기간(기본 최근 1개월), 접수구분, 주문번호 · 내역번호로 조회', '[검색] 클릭 시 조건에 맞는 내역만 노출'] },
-    { sel: hc('h1', 4), title: '상품정보', lines: ['접수된 주문의 상품명 · 옵션 · 상품코드를 노출 (상품이 여러 개이면 «상품명 외 N건»)'] },
-    { sel: hc('h1', 5), title: '접수구분', lines: ['팬톡 AI가 호출한 접수형 API의 종류를 노출', '{{교환/반품 신청}} · {{주문 부분취소}}'] },
-    { sel: '#tblList', title: '접수 리스트 목록', lines: ['팬톡 AI가 접수형 API로 접수한 건을 접수일시 최신순으로 노출', '접수된 건의 이후 처리 여부는 노출하지 않음', '내역은 추가만 되며 수정 · 삭제할 수 없음'],
+    { sel: hc('h1', 4), title: '상품정보', lines: ['기존 주문 목록의 상품정보와 같은 형태로 노출'] },
+    { sel: hc('h1', 5), title: '접수구분', lines: ['팬톡 AI가 접수한 업무의 종류를 노출', '{{교환/반품 신청}} · {{주문 전체취소}} · {{주문 부분취소}} · {{주문 부분취소 철회}}'] },
+    { sel: '#tblList', title: '접수 리스트 목록', lines: ['팬톡 AI가 접수한 건을 접수일시 최신순으로 노출', '내역은 추가만 되며 수정 · 삭제할 수 없음'],
       cases: [{ label: '내역 있음' }, { label: '내역 없음', name: HL + 'recv-none', sel: '#emptyMsg' }] },
     { sel: '#bDh1', title: '버튼 - 상세보기', lines: ['클릭 시 내역 상세 화면으로 이동', go('이동 화면 → ', { sheet: 'req-detail', state: 'default', label: '내역 상세' })] },
   ]),
   mk('hist', '처리 이력', HL + 'list', ADM, [
-    tabsItem('hist'),
+    tabsItem(),
     { sel: '#search', title: '검색 조건', lines: ['처리 기간(기본 최근 1개월), 처리구분, 개인정보열람 여부, 주문번호 · 내역번호로 조회', '[검색] 클릭 시 조건에 맞는 내역만 노출'],
       cases: [{ label: '전체' }, { label: '개인정보열람', name: HL + 'read', sel: '#search' }] },
     { sel: '#btnExcel', title: '버튼 - 엑셀 다운로드', lines: ['클릭 시 처리 이력을 엑셀 파일로 내려받음', '연락처 · 상세주소 · 환불 계좌번호 · 신분확인번호는 가림 처리 상태로 저장'] },
@@ -140,7 +138,7 @@ const reqHist = { id: 'req-hist', tab: 'AI 업무 목록', icon: 'doc-check', ti
   blocks: { policyHtml: 'policy/req-hist.html', flow: null, questions: [
     { k: '개인정보열람 기록', v: '«개인정보열람» 열과 내역 상세의 열람 기록(열람자 · 열람일시)을 남길 수 있는지 **개발 확인** 필요' },
     { k: '기록 보관 기간', v: '내역 종류별 보관 기간과 기간이 지난 내역의 처리 방법 확인 필요' },
-    { k: '접수 리스트 조회', v: '접수형 API(교환/반품 신청 · 주문 부분취소)로 접수된 건만 따로 모아 조회할 수 있는지 **개발 확인** 필요' },
+    { k: '접수 리스트 조회', v: '접수 4종(교환/반품 신청 · 주문 전체취소 · 부분취소 · 부분취소 철회)으로 접수된 건만 따로 모아 조회할 수 있는지 **개발 확인** 필요' },
   ] } };
 
 // ───────── 내역 상세 ─────────
@@ -178,12 +176,22 @@ const reqDet = { id: 'req-detail', tab: '내역 상세', icon: 'layout-split', t
   ] } };
 
 
+// ───────── 취소/환불 (기존 화면 · 구분 값 추가) ─────────
+const cancelSheet = { id: 'cancel-list', tab: '취소/환불', icon: 'doc-check', title: '취소/환불', menuPath: '주문관리 > 취소/환불 · /controller/order/orderlist_cancelnew?sOrderState=32', kind: 'extend',
+  intro: ['기존 취소/환불 목록의 구분 컬럼에 팬톡 AI 접수 건의 구분 값을 추가'], devices: { pc: { states: [mk('default', '취소/환불', 'd-cancel', ADM, [
+    { sel: '#cDiv1', title: '구분', lines: ['팬톡 AI가 접수한 주문 전체취소 건은 {{팬톡AI전체취소}}로 노출', '그 외 구분은 기존과 같음'] },
+  ])] }, mobile: null }, annotations: [],
+  blocks: { policyHtml: '', flow: null, questions: [
+    { k: '부분 취소 접수 · 철회', v: '주문 부분취소 접수 · 철회 건의 구분 값 표기 **확인 필요**' },
+    { k: '반품/교환 관리', v: '반품/교환 관리 화면에는 구분 컬럼이 없어 팬톡 AI 접수 건의 표시 위치 **확인 필요**' },
+  ] } };
+
 // ───────── 조립: v1.4 spec 을 기반으로 (변경한 시트만 교체) ─────────
 fs.mkdirSync(`${V}/screens`, { recursive: true });
 fs.mkdirSync(`${V}/policy`, { recursive: true });
 const spec = JSON.parse(fs.readFileSync(path.join(PREV, 'spec.json'), 'utf8'));
 spec.version = '1.5'; spec.date = '2026-12-17';
-spec.revisions.unshift({ version: 'v1.5', date: '2026-12-17', reason: '접수 건 조회 구조 개편', changes: '처리 내역 → AI 업무 목록 : 메뉴명을 변경하고 «접수 리스트» · «처리 이력» 2개 탭으로 개편, 접수 리스트에 안내 배너와 [팬톡 해야 할 일] 버튼 추가\n연동 설정 : [팬톡 대시보드] 버튼 삭제 (AI 업무 목록으로 이동)', author: '최수빈', reviewer: '-' });
+spec.revisions.unshift({ version: 'v1.5', date: '2026-12-17', reason: '접수 건 조회 구조 개편', changes: '처리 내역 → AI 업무 목록 : 메뉴명을 변경하고 «접수 리스트» · «처리 이력» 2개 탭으로 개편, 접수 리스트에 안내 배너와 [팬톡 해야 할 일] 버튼 추가\n연동 설정 : [팬톡 대시보드] 버튼 삭제 (AI 업무 목록으로 이동)\n화면명 변경 : 내역 상세 → AI 업무 상세\n취소/환불 : 구분 값 팬톡AI전체취소 추가', author: '최수빈', reviewer: '-' });
 for (const r of spec.revisions) if (typeof r.changes === 'string' && r.changes.includes('\n')) r.changes = r.changes.split('\n');
 // 연동 설정 마커 1(팬톡 대시보드) 삭제로 번호가 1씩 당겨짐 : 다른 시트의 이동 링크 · 흐름 번호 보정
 const shift = (o) => { if (Array.isArray(o)) o.forEach(shift); else if (o && typeof o === 'object') {
@@ -202,13 +210,16 @@ FLOW.splice(FLOW.indexOf(chk), 0, { name: '접수 건 확인', steps: [
   { label: '[상세보기] 클릭 후 변경 내용 확인', sheet: 'req-detail', state: 'default', n: 5 },
 ] });
 shift(spec.chapters.filter((c) => c.id !== 'ch-admin'));
-byId['ch-admin'].sheets = [linkSheet, reqHist, reqDet];
+byId['ch-admin'].sheets = [linkSheet, reqHist, reqDet, cancelSheet];
 const swap = (o) => { if (Array.isArray(o)) o.forEach(swap); else if (o && typeof o === 'object') { for (const [k, v] of Object.entries(o)) {
   if (typeof v === 'string') o[k] = v.replace('블로그페이 [팬톡 대시보드] 버튼으로 새 탭 진입', '블로그페이 AI 업무 목록의 [팬톡 해야 할 일] 버튼으로 새 탭 진입').replace('블로그페이 처리 내역에도 남음', '블로그페이 AI 업무 목록에도 남음');
   else swap(v); } } };
 swap(spec.chapters);
 const setFlow = (o) => { if (Array.isArray(o)) o.forEach(setFlow); else if (o && typeof o === 'object') { for (const [k, v] of Object.entries(o)) { if (k === 'flow' && (Array.isArray(v) || v === null)) o[k] = FLOW; else setFlow(v); } } };
 setFlow(spec.chapters);
+const clean = (o) => { if (Array.isArray(o)) o.forEach((x, i) => { if (typeof x === 'string') o[i] = fixS(x); else clean(x); }); else if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) { if (typeof v === 'string') o[k] = fixS(v); else clean(v); } };
+const fixS = (s) => s.replace(/내역 상세/g, 'AI 업무 상세').replace(/[«»]/g, '');
+clean(spec);
 const used = new Set(); JSON.stringify(spec, (k, v) => { if (k === 'image' && typeof v === 'string') used.add(path.basename(v)); return v; });
 for (const f of used) if (!fs.existsSync(`${V}/screens/${f}`)) throw new Error('missing screen ' + f);
 for (const f of fs.readdirSync(`${V}/screens`)) if (!used.has(f)) fs.rmSync(`${V}/screens/${f}`);

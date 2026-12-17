@@ -117,7 +117,7 @@ ST = {'recv': ('성공', 'done'), 'done': ('성공', 'done'), 'fail': ('실행 �
 def stinfo(st, who=None):
     return ST[st]
 
-def base(lnb, title, right='', badge=3):
+def base(lnb, title, right='', badge=3, menu='ai'):
     s = BeautifulSoup(SRC.read_text(encoding='utf-8'), 'html.parser')
     for t in s.find_all('script'):
         t.decompose()
@@ -129,14 +129,23 @@ def base(lnb, title, right='', badge=3):
         li['class'] = [c for c in (li.get('class') or []) if c != 'active']
         if li.a and li.a.get_text(strip=True).startswith('부가서비스'):
             anchor = li
-    anchor.insert_after(H('<li class="active" id="gnbAi"><a href="javascript:;">팬톡 AI<span class="fai-new">NEW</span></a></li>'))
+    anchor.insert_after(H('<li' + (' class="active"' if menu == 'ai' else '') + ' id="gnbAi"><a href="javascript:;">팬톡 AI<span class="fai-new">NEW</span></a></li>'))
+    if menu == 'order':
+        for li in ul.find_all('li', recursive=False):
+            if li.a and li.a.get_text(strip=True).startswith('주문관리'):
+                li['class'] = (li.get('class') or []) + ['active']
     side = s.select_one('.sidebar .menusub1')
     side.clear()
-    side.append(H('<h4 class="lnb_title">팬톡 AI</h4>'))
-    bd = ''
-    act = lambda i: ' class="active"' if i == lnb else ''
-    side.append(H(f'<ul class="nav nav-sidebar" id="lnb"><li{act(1)} id="lnb1"><a href="javascript:;">연동 설정</a></li>'
-                  f'<li{act(2)} id="lnb2"><a href="javascript:;">' + ('AI 업무 목록' if V15 else '처리 내역') + '</a></li></ul>'))
+    if menu == 'order':
+        side.append(H('<h4 class="lnb_title">주문관리</h4>'))
+        items = ['전체주문관리', '상품별 주문관리', '미입금확인', '무통장 입금내역', '신규주문', '배송준비', '합배송', '배송중', '배송완료', '배송예약', '반품/교환', '취소/환불', '금액별 취소', '옵션별 취소', '엑셀다운로드설정', '현금영수증 발급현황', '메모관리']
+        side.append(H('<ul class="nav nav-sidebar" id="lnb">' + ''.join(f'<li{" class=\"active\"" if x == "취소/환불" else ""}><a href="javascript:;">{x}</a></li>' for x in items) + '</ul>'))
+    else:
+        side.append(H('<h4 class="lnb_title">팬톡 AI</h4>'))
+        bd = ''
+        act = lambda i: ' class="active"' if i == lnb else ''
+        side.append(H(f'<ul class="nav nav-sidebar" id="lnb"><li{act(1)} id="lnb1"><a href="javascript:;">연동 설정</a></li>'
+                      f'<li{act(2)} id="lnb2"><a href="javascript:;">' + ('AI 업무 목록' if V15 else '처리 내역') + '</a></li></ul>'))
     main = s.select_one('.main.clearfix')
     hdr = main.select_one('h2.page-header .pull-left')
     for e in list(main.children):
@@ -268,17 +277,26 @@ if V15:  # 접수 리스트 탭용 샘플: 접수형 API(교환/반품 신청 ·
         if _r['k'] == 'h2': _r['body'] = '부분 취소 (32,000원)'
     HIST.insert(6, AI('h8', 'H-20261213-003', '2026-12-13 15:30', '20261212-04201', '교환/반품 신청', '교환 신청', 'ok'))
     HIST.append(AI('h9', 'H-20261212-002', '2026-12-12 11:05', '20261211-07702', '주문 부분취소', '부분 취소 (15,000원)', 'ok'))
+    HIST.insert(3, AI('h10', 'H-20261214-008', '2026-12-14 11:30', '20261213-08811', '주문 부분취소 철회', '부분 취소 철회 (32,000원)', 'ok'))
+    for _r in HIST:
+        if _r['k'] == 'h5': _r['body'] = '전체 취소 (65,000원)'
 
-PROD15 = {'h1': ('이니셜 각인 실버 반지', '각인 문구 : H&K', 'GD-10520'), 'h2': ('울 양말 세트', '컬러 : 그레이', 'GD-10074'),
+RCV15 = ('교환/반품 신청', '주문 전체취소', '주문 부분취소', '주문 부분취소 철회')
+PROD15 = {'h5': ('레더 미니 크로스백', '컬러 : 블랙', 'GD-10412'), 'h10': ('울 양말 세트', '컬러 : 그레이', 'GD-10074'), 'h1': ('이니셜 각인 실버 반지', '각인 문구 : H&K', 'GD-10520'), 'h2': ('울 양말 세트', '컬러 : 그레이', 'GD-10074'),
           'h8': ('린넨 와이드 팬츠', '컬러 : 네이비 / 사이즈 : M', 'GD-10156'), 'h9': ('레더 미니 크로스백', '컬러 : 블랙', 'GD-10412')}
+def prod15(k):
+    nm, opt, _ = PROD15[k]
+    return ('<div style="display:flex;align-items:flex-start;gap:8px;text-align:left"><span class="thumb" style="margin:0;flex:none"></span>'
+            f'<div><strong>{nm}/ 1개</strong><br><em class="opt">옵션</em> {opt} (1개)</div></div>')
+
 def tabs15(active):
     return ('<div class="fr"><div class="ftabs" id="tabs"><a id="tabRecv"' + (' class="on"' if active == 'recv' else '') + '>접수 리스트</a>'
             '<a id="tabHist"' + (' class="on"' if active == 'hist' else '') + '>처리 이력</a></div></div>')
 # 접수 리스트 안내 배너 : 연동 설정 화면과 같은 alert alert-warning 마크업
 BAN15 = ('<div class="alert alert-warning mb20" id="banner" style="line-height:1.9;margin-bottom:20px">'
-         '<a href="javascript:;" class="btn btn-primary btn-sm" id="btnTodo" style="float:right">팬톡 해야 할 일 ↗</a>'
-         '- 팬톡 AI가 블로그페이 API로 접수한 교환/반품 신청 · 주문 부분취소 건을 모아서 볼 수 있습니다.<br/>'
-         '- «요청 접수만»으로 설정한 업무는 블로그페이에 남지 않으므로 팬톡 해야 할 일에서 확인해 주세요.</div>')
+         '- 팬톡 AI가 접수한 교환/반품 신청과 주문 취소 건을 모아서 볼 수 있습니다.<br/>'
+         '- 요청 접수만으로 설정한 업무는 블로그페이에 접수되지 않으므로 팬톡 해야 할 일에서 확인해 주세요.'
+         '<div style="margin-top:8px"><a href="javascript:;" class="btn btn-primary btn-sm" id="btnTodo">팬톡 해야 할 일 ↗</a></div></div>')
 
 def hist_row(r, n):
     if r['res']:
@@ -323,7 +341,7 @@ def history(show_read=False, empty=False, none=False, err=None):
     return finish(s, '')
 
 def receipt(none=False):
-    rows = [] if none else sorted([r for r in HIST if r['res'] == 'ok' and r['kind'] in ('교환/반품 신청', '주문 부분취소')], key=lambda r: r['at'], reverse=True)
+    rows = [] if none else sorted([r for r in HIST if r['res'] == 'ok' and r['kind'] in RCV15], key=lambda r: r['at'], reverse=True)
     s, main = base(2, 'AI 업무 목록', '', 3)
     sch = ('<table class="sch" id="search"><tr id="period"><th>접수 기간</th><td><span class="inp">2026-11-14</span> ~ <span class="inp">2026-12-14</span> '
            '<span class="pbtn">당일</span><span class="pbtn">3일</span><span class="pbtn">일주일</span><span class="pbtn on">1개월</span></td>'
@@ -332,9 +350,9 @@ def receipt(none=False):
            '<span class="inp ph" style="width:280px">주문번호, 내역번호</span></td></tr></table>')
     total = f'<div class="total" id="total">총 <b>{len(rows)}</b>건</div>'
     head = ('<table class="ol" id="tblList"><colgroup><col width="5%"><col width="12%"><col width="12%"><col width="24%"><col width="12%"><col width="15%"><col width="12%"><col width="8%"></colgroup>'
-            '<thead><tr><th>번호</th><th>내역번호</th><th>주문번호</th><th>상품정보<br>상품코드</th><th>접수구분</th><th>접수내용</th><th>접수일시</th><th>관리</th></tr></thead><tbody>')
+            '<thead><tr><th>번호</th><th>내역번호</th><th>주문번호</th><th>상품정보</th><th>접수구분</th><th>접수내용</th><th>접수일시</th><th>관리</th></tr></thead><tbody>')
     if rows:
-        body = ''.join(f'<tr id="{r["k"]}"><td>{len(rows) - i}</td><td><span class="no">{r["no"]}</span></td><td><a class="ord">{r["ord"]}</a></td><td class="pc">{prod_cell(PROD15[r["k"]][0], PROD15[r["k"]][1], PROD15[r["k"]][2])}</td><td>{r["kind"]}</td><td class="pc">{r["body"]}</td><td>{r["at"]}</td>'
+        body = ''.join(f'<tr id="{r["k"]}"><td>{len(rows) - i}</td><td><span class="no">{r["no"]}</span></td><td><a class="ord">{r["ord"]}</a></td><td class="pc">{prod15(r["k"])}</td><td>{r["kind"]}</td><td class="pc">{r["body"]}</td><td>{r["at"]}</td>'
                        f'<td><div class="btn-group-vertical"><a class="btn btn-default btn-sm" id="bD{r["k"]}">상세보기</a></div></td></tr>' for i, r in enumerate(rows))
         tbl = head + body + '</tbody></table><div class="pg"><span class="on">1</span></div>'
     else:
@@ -343,10 +361,33 @@ def receipt(none=False):
     main.append(H(f'<div class="fr">{sch}{total}{tbl}</div>'))
     return finish(s, '')
 
+def cancel_list():
+    s, main = base(0, '취소/환불', '', 0, menu='order')
+    ban = ('<div class="alert alert-warning mb20" id="warn" style="line-height:1.9;margin-bottom:20px">- 휴대폰결제의 경우 금액부분취소가 불가능하여 부분취소 실행 시 전체금액이 취소처리 됩니다.<br/>'
+           "- 옵션별 취소건은 '옵션별 취소'탭에서만 처리가 가능합니다.</div>")
+    sel = lambda w, x: f'<span class="inp sel" style="width:{w}px">{x}</span>'
+    sch = ('<table class="sch" id="search"><tr><th>기간</th><td colspan="3"><span class="inp">2026-10-17</span> ~ <span class="inp">2026-12-17</span> '
+           '<span class="pbtn">당일</span><span class="pbtn">3일</span><span class="pbtn">일주일</span><span class="pbtn">1개월</span><span class="pbtn on">2개월</span><span class="pbtn">3개월</span><span class="pbtn">6개월</span></td>'
+           '<td class="go" rowspan="5"><span class="bgo" id="btnSearch">검색</span></td></tr>'
+           f'<tr><th>검색어</th><td>{sel(100, "전체")}<span class="inp" style="width:280px"></span></td><th>휴대폰 번호</th><td><span class="inp" style="width:300px"></span></td></tr>'
+           f'<tr><th>처리상태</th><td>{sel(130, "전체")} 취소완료 제외</td><th>결제방식</th><td>{sel(300, "전체")}</td></tr>'
+           f'<tr><th>상품구분</th><td>{sel(130, "전체")}{sel(130, "전체")}</td><th>결제금액</th><td><span class="inp" style="width:120px"></span> 원 ~ <span class="inp" style="width:120px"></span> 원</td></tr>'
+           f'<tr><th>환불수단</th><td>{sel(300, "전체")}</td><th>정렬순위</th><td>{sel(130, "선택")}{sel(130, "선택")}</td></tr></table>')
+    row = lambda i, d, who, od, rec: (f'<tr><td>{od}</td><td>{rec}</td><td id="cDiv{i}">{d}</td><td>{who}</td><td>신용카드</td><td>2026121420-1a2b3c<br>{od[:10].replace("-", "")}-1a2b3c{i}</td>'
+        '<td class="pc"><strong>테스트상품(무배)</strong><br>8개 - 800원</td><td class="pc">테스트상품(무배) 8개 - 800원</td><td>취소완료</td><td>2026-12-14<br>20:26:26</td><td><span class="fb done">취소처리완료</span></td><td></td>'
+        '<td><div class="btn-group-vertical"><a class="btn btn-default btn-sm">상세보기</a><a class="btn btn-default btn-sm">메모수정</a></div></td>'
+        '<td><span class="inp sel" style="width:90px;margin:0">환불수단</span><br><a class="btn btn-warning btn-sm">환불정보확인</a></td></tr>')
+    head = ('<table class="ol" id="tblList"><thead><tr><th>주문일</th><th>접수일</th><th>구분</th><th>주문자</th><th>결제방식</th><th>장바구니 주문번호<br>주문번호</th><th>주문상품</th><th>부분/취소상품</th><th>주문상태</th><th>취소 완료일</th><th>처리상태</th><th>추가금</th><th>관리</th><th>환불관리</th></tr></thead><tbody>'
+            + row(1, '팬톡AI전체취소', '홍길동(sample)', '2026-12-14 20:25:39', '2026-12-14 20:26:21')
+            + row(2, '관리자전체취소', '홍길동(sample)', '2026-12-13 18:02:10', '2026-12-13 18:03:41') + '</tbody></table>')
+    main.append(H(f'<div class="fr">{ban}{sch}<div class="total">총 <b>2</b>건</div>{head}</div>'))
+    return finish(s, '')
+
 STATES['d-hist-list'] = lambda: history()
 STATES['d-hist-read'] = lambda: history(show_read=True)
 STATES['d-hist-empty'] = lambda: history(empty=True)
 STATES['d-hist-none'] = lambda: history(none=True)
+STATES['d-cancel'] = lambda: cancel_list()
 if V15:
     STATES['d-hist-recv'] = lambda: receipt()
     STATES['d-hist-recv-none'] = lambda: receipt(none=True)
@@ -400,7 +441,7 @@ def det_btns(d):
 def detail(key, unmask=False):
     d = DET[key]
     lab, cls = stinfo(d['st'], d.get('who'))
-    s, main = base(2, '내역 상세', det_btns(d), 0)
+    s, main = base(2, 'AI 업무 상세' if V15 else '내역 상세', det_btns(d), 0)
     m = re.search(r'\(([^()]*원)\)$', d['prod'])
     amt = m.group(1).replace('월 ', ''); raw = d['prod'][:m.start()].strip()
     stv = f'<span class="fb {cls}">{lab}</span>' + (f' <span style="margin-left:6px">{d["rsn"]}</span>' if d.get('rsn') and d['rsn'] != '-' else '')
