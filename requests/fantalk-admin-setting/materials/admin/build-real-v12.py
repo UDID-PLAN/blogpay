@@ -169,7 +169,7 @@ STATES = {
   'c-link-done':       dict(consent=True, linked=True, hist=HIST_DONE),
   'c-link-off':        dict(consent=True, linked=True, hist=HIST_DONE, ust='off'),
   'c-link-prep':       dict(consent=True, linked=False, hist=[], ust='prep'),
-  'c-link-revoked':    dict(consent=False, linked=False, ver_txt='v3.0 2026-12-14 16:02 동의철회', hist=[('2026-12-14 16:02:11', '연동해제', 'label-danger', '관리자가 연동 해제, 약관 동의 철회')] + HIST_DONE, notice=True),
+  'c-link-revoked':    dict(consent=False, linked=False, ver_txt='v3.0 2026-12-14 16:02 동의철회', hist=[('2026-12-14 16:02:11', '연동해제', 'label-danger', '관리자가 연동 해제, 약관 동의 철회')] + HIST_DONE),
   'c-link-consent':    dict(consent=False, linked=False, hist=[], consent_modal=0),
   'c-link-approve':    dict(consent=False, linked=False, hist=[], consent_modal=4, approve=True),
   'c-link-consent-on': dict(consent=False, linked=False, hist=[], consent_modal=4),
