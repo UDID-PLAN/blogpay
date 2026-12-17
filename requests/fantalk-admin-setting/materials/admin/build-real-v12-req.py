@@ -4,6 +4,7 @@
 출력: real/d-*.html  (v1.1 · v1.1.1 의 a-* · b-* 산출물은 건드리지 않는다)
 """
 import re, pathlib, copy, os
+V15 = os.environ.get('FT_V15') == '1'  # v1.5 : 처리 내역 → AI 업무 내역(접수 내역 · 처리 이력 탭)
 V14 = os.environ.get('FT_V14') == '1'  # v1.4 빌드에서만 켬 (v1.3 산출물 재생성 시 기존 모양 유지)
 from bs4 import BeautifulSoup
 BASE = pathlib.Path(__file__).resolve().parent
@@ -84,6 +85,12 @@ CSS2 = """<style id="mockfix2">
 .mdl .mbox{height:38px;line-height:36px;padding:0 12px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#334155}.mdl .mbox i{float:right;font-style:normal;color:#64748b}
 .mdl .mbox.h{height:88px;line-height:1.6;padding-top:8px;color:#94a3b8}.mdl .mq{margin:0 0 16px;font-size:14px;color:#334155}
 .mdl .modal-dialog{margin-top:70px;width:640px}
+.fr .ban{background:#fff4e0;border:1px solid #fbd9a5;border-radius:6px;padding:14px 20px;margin:0 0 16px;color:#7c4a03;font-size:13px;line-height:1.9}
+.fr .ban p{margin:0}
+.fr .ftabs{display:flex;margin:0 0 16px}
+.fr .ftabs a{display:block;width:170px;height:44px;line-height:42px;text-align:center;border:1px solid #cbd5e1;background:#fff;color:#334155;font-size:14px;font-weight:600}
+.fr .ftabs a:first-child{border-radius:6px 0 0 6px}.fr .ftabs a:last-child{border-radius:0 6px 6px 0;border-left:0}
+.fr .ftabs a.on{background:#3b82f6;border-color:#3b82f6;color:#fff}
 </style>"""
 
 # ───────── 샘플 데이터 (가상 · 실제 고객 정보 없음) ─────────
@@ -131,7 +138,7 @@ def base(lnb, title, right='', badge=3):
     bd = ''
     act = lambda i: ' class="active"' if i == lnb else ''
     side.append(H(f'<ul class="nav nav-sidebar" id="lnb"><li{act(1)} id="lnb1"><a href="javascript:;">연동 설정</a></li>'
-                  f'<li{act(2)} id="lnb2"><a href="javascript:;">처리 내역</a></li></ul>'))
+                  f'<li{act(2)} id="lnb2"><a href="javascript:;">' + ('AI 업무 내역' if V15 else '처리 내역') + '</a></li></ul>'))
     main = s.select_one('.main.clearfix')
     hdr = main.select_one('h2.page-header .pull-left')
     for e in list(main.children):
@@ -257,6 +264,24 @@ HIST = [
   AI('h6', 'H-20261212-001', '2026-12-12 17:45', '20261212-02988', '주문 전체취소', '29,000원', 'err', rsn='이미 출고된 주문이라 취소할 수 없음'),
 ]
 
+if V15:  # 접수 내역 탭용 샘플: 접수형 API(교환/반품 신청 · 부분 취소) 호출 성공 건이 처리 이력에도 함께 남음
+    for _r in HIST:
+        if _r['k'] == 'h1': _r['body'] = '반품 신청'
+        if _r['k'] == 'h2': _r['body'] = '부분 취소 (32,000원)'
+    HIST.insert(6, AI('h8', 'H-20261213-003', '2026-12-13 15:30', '20261212-04201', '교환/반품 신청', '교환 신청', 'ok'))
+    HIST.append(AI('h9', 'H-20261212-002', '2026-12-12 11:05', '20261211-07702', '주문 부분취소', '부분 취소 (15,000원)', 'ok'))
+
+TODO15 = '<a href="javascript:;" class="btn btn-primary btn-sm" id="btnTodo" style="float:none">팬톡 해야 할 일 ↗</a>'
+def top15(active):
+    ban = ('<div class="ban" id="banner">'
+           '<p>- 팬톡 AI가 블로그페이 API를 호출해 접수하거나 처리한 건을 확인하는 화면입니다.</p>'
+           '<p>- [접수 내역] : 교환/반품 신청 · 주문 부분취소로 접수된 건을 모아서 볼 수 있습니다.</p>'
+           '<p>- [처리 이력] : 팬톡 AI가 호출한 모든 API의 처리 결과(성공 · 실행 오류 · 검증 거절)를 볼 수 있습니다.</p>'
+           '<p>- «요청 접수만»으로 설정한 업무는 블로그페이에 남지 않으므로 [팬톡 해야 할 일]에서 확인해 주세요.</p></div>')
+    tabs = ('<div class="ftabs" id="tabs"><a id="tabRecv"' + (' class="on"' if active == 'recv' else '') + '>접수 내역</a>'
+            '<a id="tabHist"' + (' class="on"' if active == 'hist' else '') + '>처리 이력</a></div>')
+    return ban + tabs
+
 def hist_row(r, n):
     if r['res']:
         lab, cls = RES[r['res']]
@@ -276,7 +301,7 @@ def history(show_read=False, empty=False, none=False, err=None):
         rows = [r for r in rows if r['view']]
     if empty:
         rows = []
-    s, main = base(2, '처리 내역', '', 3)
+    s, main = base(2, 'AI 업무 내역' if V15 else '처리 내역', TODO15 if V15 else '', 3)
     sch = ('<table class="sch" id="search"><tr id="period"><th>처리 기간</th><td><span class="inp">2026-11-14</span> ~ <span class="inp">2026-12-14</span> '
            '<span class="pbtn">당일</span><span class="pbtn">3일</span><span class="pbtn">일주일</span><span class="pbtn on">1개월</span></td>'
            '<td class="go" rowspan="2"><span class="bgo" id="btnSearch">검색</span></td></tr>'
@@ -294,13 +319,36 @@ def history(show_read=False, empty=False, none=False, err=None):
     else:
         msg = '조건에 맞는 처리 내역이 없습니다.' if not none else '아직 처리 내역이 없습니다.'
         tbl = head + '</tbody></table>' + f'<div class="empty" id="emptyMsg">{msg}</div>'
-    main.append(H(f'<div class="fr">{sch}{tools}{tbl}</div>'))
+    main.append(H(f'<div class="fr">{top15("hist") if V15 else ""}{sch}{tools}{tbl}</div>'))
+    return finish(s, '')
+
+def receipt(none=False):
+    rows = [] if none else sorted([r for r in HIST if r['res'] == 'ok' and r['kind'] in ('교환/반품 신청', '주문 부분취소')], key=lambda r: r['at'], reverse=True)
+    s, main = base(2, 'AI 업무 내역', TODO15, 3)
+    sch = ('<table class="sch" id="search"><tr id="period"><th>접수 기간</th><td><span class="inp">2026-11-14</span> ~ <span class="inp">2026-12-14</span> '
+           '<span class="pbtn">당일</span><span class="pbtn">3일</span><span class="pbtn">일주일</span><span class="pbtn on">1개월</span></td>'
+           '<td class="go" rowspan="2"><span class="bgo" id="btnSearch">검색</span></td></tr>'
+           '<tr id="cond"><th>검색 조건</th><td><span class="inp sel" style="width:140px">접수구분 전체</span>'
+           '<span class="inp ph" style="width:280px">주문번호, 내역번호</span></td></tr></table>')
+    total = f'<div class="total" id="total">총 <b>{len(rows)}</b>건</div>'
+    head = ('<table class="ol" id="tblList"><colgroup><col width="6%"><col width="15%"><col width="15%"><col width="15%"><col width="23%"><col width="16%"><col width="10%"></colgroup>'
+            '<thead><tr><th>번호</th><th>내역번호</th><th>주문번호</th><th>접수구분</th><th>접수내용</th><th>접수일시</th><th>관리</th></tr></thead><tbody>')
+    if rows:
+        body = ''.join(f'<tr id="{r["k"]}"><td>{len(rows) - i}</td><td><span class="no">{r["no"]}</span></td><td><a class="ord">{r["ord"]}</a></td><td>{r["kind"]}</td><td class="pc">{r["body"]}</td><td>{r["at"]}</td>'
+                       f'<td><div class="btn-group-vertical"><a class="btn btn-default btn-sm" id="bD{r["k"]}">상세보기</a></div></td></tr>' for i, r in enumerate(rows))
+        tbl = head + body + '</tbody></table><div class="pg"><span class="on">1</span></div>'
+    else:
+        tbl = head + '</tbody></table><div class="empty" id="emptyMsg">아직 접수 내역이 없습니다.</div>'
+    main.append(H(f'<div class="fr">{top15("recv")}{sch}{total}{tbl}</div>'))
     return finish(s, '')
 
 STATES['d-hist-list'] = lambda: history()
 STATES['d-hist-read'] = lambda: history(show_read=True)
 STATES['d-hist-empty'] = lambda: history(empty=True)
 STATES['d-hist-none'] = lambda: history(none=True)
+if V15:
+    STATES['d-hist-recv'] = lambda: receipt()
+    STATES['d-hist-recv-none'] = lambda: receipt(none=True)
 
 # ───────── 내역 상세 ─────────
 # 실제 관리자 '주문 정보' 화면(h2 page-header + 흰 카드형 표 + 변경기록 표 + 하단 목록 버튼)을 따른다.

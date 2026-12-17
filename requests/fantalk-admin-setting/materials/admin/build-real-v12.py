@@ -6,6 +6,7 @@
 import re, pathlib
 from bs4 import BeautifulSoup
 import os
+V15 = os.environ.get('FT_V15') == '1'  # v1.5 : 연동 설정의 [팬톡 대시보드] 삭제 · 메뉴명 AI 업무 내역
 V14 = os.environ.get('FT_V14') == '1'  # v1.4 빌드에서만 켬 (v1.3 산출물 재생성 시 기존 모양 유지)
 BASE = pathlib.Path(__file__).resolve().parent
 SRC = BASE.parents[2] / 'meta-product-sync' / 'materials' / 'admin' / 'sns_connect.html'
@@ -72,7 +73,7 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
     side.clear()
     side.append(H('<h4 class="lnb_title">팬톡 AI</h4>'))
     side.append(H('<ul class="nav nav-sidebar" id="lnb"><li class="active" id="lnb1"><a href="javascript:;">연동 설정</a></li>'
-                  '<li id="lnb2"><a href="javascript:;">처리 내역</a></li></ul>'))
+                  '<li id="lnb2"><a href="javascript:;">' + ('AI 업무 내역' if V15 else '처리 내역') + '</a></li></ul>'))
     main = s.select_one('.main.clearfix')
     hdr = main.select_one('h2.page-header .pull-left')
     for e in list(main.children):
@@ -108,8 +109,8 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
     card1_body = ('<table class="table table-bordered al" style="margin:0"><colgroup><col width="15%"><col width=""></colgroup><tbody>'
         f'<tr id="rUse"><th class="text-center">팬톡 AI 사용 여부</th><td>{use}</td></tr>'
         f'<tr id="rConsent"><th class="text-center">연동 약관</th><td>{cons}</td></tr></tbody></table>')
-    dash = ('<a href="javascript:;" class="btn btn-primary btn-sm" id="btnDash">팬톡 대시보드 ↗</a>' if linked
-            else '<a href="javascript:;" class="btn btn-default btn-sm disabled" id="btnDash">팬톡 대시보드 ↗</a>')
+    dash = ('' if V15 else ('<a href="javascript:;" class="btn btn-primary btn-sm" id="btnDash">팬톡 대시보드 ↗</a>' if linked
+            else '<a href="javascript:;" class="btn btn-default btn-sm disabled" id="btnDash">팬톡 대시보드 ↗</a>'))
     c1 = sec('cBase', '서비스 연동', dash, card1_body)
     # 카드 2 : AI 업무 설정 (읽기 전용 표)
     bt = ('<a href="javascript:;" class="btn btn-primary btn-sm" id="btnAgent">설정 변경 ↗</a>' if linked
