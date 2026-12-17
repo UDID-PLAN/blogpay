@@ -146,7 +146,7 @@ const WHO = { sel: '#who', title: '처리자', lines: ['{{AI 자동}} : 팬톡 A
 const detStates = [
   mk('default', '성공', DL + 'done-info', dO('done-info'), [
     { sel: '#ordNo', title: '주문번호', lines: ['클릭 시 해당 주문의 주문 정보 화면으로 이동'] },
-    { sel: '#goods', title: '상품정보', lines: ['요청을 접수한 시점의 상품명을 노출', '상품이 여러 개이면 «상품명 외 N건»으로 노출'] },
+    { sel: '#goods', title: '상품정보', lines: ['상품명을 노출 (상품이 여러 개이면 «상품명 외 N건»)'] },
     { sel: '#amt', title: '금액', lines: ['요청 대상 금액을 노출'] },
     { sel: '#stVal', title: '처리결과', lines: ['{{성공}} · {{실행 오류}} · {{검증 거절}} 중 API 처리 결과를 노출', '이 화면에서는 결과를 바꾸지 않음'] },
     WHO,
@@ -301,7 +301,7 @@ const ftTodoItems = [
   { sel: '#bSkip1', title: '버튼 - 처리 안 함', lines: ['{{해야 할 일}} 건에 노출', '판매자가 처리하지 않기로 한 건을 {{처리 안 함}}으로 변경'] },
 ];
 const ftTodo = { id: 'ft-todo', tab: '요청 이력', icon: 'doc-check', title: '해야 할 일 > 블로그페이', menuPath: '팬톡 > 해야 할 일 · 블로그페이 [팬톡 대시보드] 버튼으로 새 탭 진입 (주소 팬톡 안내 예정)', kind: 'new',
-  intro: ['블로그페이에서 «요청 접수만»으로 접수된 요청의 처리 이력을 확인하고 완료 처리하는 팬톡 화면', '자동 처리로 설정한 업무의 건은 블로그페이 처리 내역에서 조회'],
+  intro: ['블로그페이에서 «요청 접수만»으로 접수된 요청의 처리 이력을 확인하고 완료 처리하는 팬톡 화면', '«자동 처리»로 처리한 건의 이력도 함께 조회하며, 자동 처리 건은 블로그페이 처리 내역에도 남음'],
   devices: { pc: { states: [mk('default', '요청 이력', 'ft-todo', FI, ftTodoItems)] }, mobile: null }, annotations: [],
   blocks: { policyHtml: 'policy/ft-todo.html', flow: null, questions: ftTodoQ } };
 const ftLink = { id: 'ft-link', tab: '연동', icon: 'link', title: '연동 > 블로그페이', menuPath: '팬톡 > 설정 > 서비스 설정 > 연동 · fantalk.im/user/settings/integrations', kind: 'new',
@@ -378,7 +378,7 @@ for (const d of ['pc', 'mobile']) if (buyer.devices[d]) for (const st of buyer.d
   for (const a of st.annotations) if (a.n === 1) a.lines = ['연동 상태가 {{사용 중}}일 때만 쇼핑몰 화면에 노출', '{{사용 전}} · {{준비 중}} · {{꺼짐}}이거나 연동 해제 시 노출하지 않음', '클릭 시 쇼핑몰 챗봇 노출'];
 }
 buyer.blocks = buyer.blocks || {};
-buyer.blocks.questions = [...(buyer.blocks.questions || []), { k: '챗봇 버튼 삽입 위치', v: '쇼핑몰 챗봇 버튼을 쇼핑몰의 **퀵메뉴(quick-menu) 영역에 삽입하는 방식**으로 적용할 수 있는지 팬톡 확인 필요' }];
+buyer.blocks.questions = [...(buyer.blocks.questions || []), { k: '챗봇 버튼 삽입 위치', v: '쇼핑몰 챗봇 버튼을 **PC는 left-float 영역, 모바일은 퀵메뉴(quick-menu) 영역에 삽입하는 방식**으로 적용할 수 있는지 팬톡 확인 필요' }];
 const setFlow = (o) => { if (Array.isArray(o)) o.forEach(setFlow); else if (o && typeof o === 'object') { for (const [k, v] of Object.entries(o)) { if (k === 'flow' && (Array.isArray(v) || v === null)) o[k] = FULL_FLOW; else setFlow(v); } } };
 setFlow(spec.chapters);
 const used = new Set(); JSON.stringify(spec, (k, v) => { if (k === 'image' && typeof v === 'string') used.add(path.basename(v)); return v; });
