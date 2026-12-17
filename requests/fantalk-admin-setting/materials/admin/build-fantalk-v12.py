@@ -228,7 +228,7 @@ def prep_page(kind):
     def rowc(t, body, ok):
         chip = f'<span class="{CHIP_OK}">승인됨</span>' if ok else f'<span class="{CHIP_GR}">확인 전</span>'
         btn = '' if ok else f'<a class="{BTN_P} !min-h-9 !px-4" id="bAp">승인</a>'
-        return (f'<li class="flex items-start gap-3 rounded-lg border border-border/60 px-4 py-3"><span class="min-w-0 flex-1 text-left text-sm font-medium break-keep">{t}'
+        return (f'<li class="flex items-center gap-3 rounded-lg border border-border/60 px-4 py-3"><span class="min-w-0 flex-1 text-left text-sm font-medium break-keep">{t}'
                 f'<span class="block text-xs font-normal text-light">{body}</span></span>{chip}<a class="{BTN_S} !min-h-9 !px-4" id="bEd">수정</a>{btn}</li>')
     items = (rowc('배송 안내', '배송비 3,000원, 5만 원 이상 무료배송. 결제 후 2~3일 이내 출고', True) + rowc('교환·반품 안내', '수령 후 7일 이내 신청, 단순 변심 시 왕복 배송비 부담', True)
              + rowc('결제 안내', '카드 · 무통장입금 · 간편결제 이용 가능', False) + rowc('상품 정보', '블로그페이 상품 128개의 이름 · 가격 · 옵션', False))

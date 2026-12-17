@@ -261,7 +261,7 @@ HIST = [
 def hist_row(r, n):
     if r['res']:
         lab, cls = RES[r['res']]
-        res = f'<span class="fb {cls}">{lab}</span>' + (f'<a class="ier" id="bE{r["k"]}">!</a>' if r['res'] != 'ok' else '')
+        res = f'<span class="fb {cls}">{lab}</span>' 
         act = f'<div class="btn-group-vertical"><a class="btn btn-default btn-sm" id="bD{r["k"]}">상세보기</a></div>'
         no = f'<span class="no">{r["no"]}</span>'
     else:
@@ -270,13 +270,6 @@ def hist_row(r, n):
     view = '<span class="tag y">열람</span>' if r['view'] else '-'
     return (f'<tr id="{r["k"]}"><td>{n}</td><td>{no}</td><td>{ordc}</td><td>{r["kind"]}</td><td class="pc">{r["body"]}</td>'
             f'<td>{res}</td><td>{r["who"]}</td><td>{view}</td><td>{r["at"]}</td><td>{act}</td></tr>')
-
-def err_modal(k):
-    r = next(x for x in HIST if x['k'] == k); lab, cls = RES[r['res']]
-    body = ('<div class="fr"><table class="nest ky"><tr><th>내역번호</th><td>' + r['no'] + '</td></tr><tr><th>주문번호</th><td>' + r['ord'] + '</td></tr>'
-            '<tr><th>처리구분</th><td>' + r['kind'] + '</td></tr><tr><th>처리결과</th><td><span class="fb ' + cls + '">' + lab + '</span></td></tr>'
-            '<tr><th>사유</th><td id="errRsn">' + r['rsn'] + '</td></tr></table></div>')
-    return modal('mErr', '사유 확인', body, '<button type="button" class="btn btn-primary" id="mOk">확인</button>')
 
 def history(show_read=False, empty=False, none=False, err=None):
     rows = HIST if not none else []
@@ -303,13 +296,12 @@ def history(show_read=False, empty=False, none=False, err=None):
         msg = '조건에 맞는 처리 내역이 없습니다.' if not none else '아직 처리 내역이 없습니다.'
         tbl = head + '</tbody></table>' + f'<div class="empty" id="emptyMsg">{msg}</div>'
     main.append(H(f'<div class="fr">{sch}{tools}{tbl}</div>'))
-    return finish(s, err_modal(err) if err else '')
+    return finish(s, '')
 
 STATES['d-hist-list'] = lambda: history()
 STATES['d-hist-read'] = lambda: history(show_read=True)
 STATES['d-hist-empty'] = lambda: history(empty=True)
 STATES['d-hist-none'] = lambda: history(none=True)
-STATES['d-hist-err'] = lambda: history(err='h6')
 
 # ───────── 내역 상세 ─────────
 # 실제 관리자 '주문 정보' 화면(h2 page-header + 흰 카드형 표 + 변경기록 표 + 하단 목록 버튼)을 따른다.
