@@ -183,7 +183,7 @@ const agConn = { id: 'ag-conn', tab: '연결', icon: 'link', title: '블로그�
 // ───────── 취소/환불 (기존 화면 · 구분 값 추가) ─────────
 const cancelSheet = { id: 'cancel-list', tab: '취소/환불', icon: 'doc-check', title: '취소/환불', menuPath: '주문관리 > 취소/환불 · /controller/order/orderlist_cancelnew?sOrderState=32', kind: 'extend',
   intro: ['기존 취소/환불 목록의 구분 컬럼에 팬톡 AI 접수 건의 구분 값을 추가'], devices: { pc: { states: [mk('default', '취소/환불', 'd-cancel', ADM, [
-    { sel: '#cDiv1', title: '구분', lines: ['팬톡 AI에서 접수된 건은 구분에 {{팬톡AI~}}로 남김'] },
+    { sel: '#cDiv1', title: '구분', lines: ['팬톡 AI에서 접수된 건은 구분에 {{팬톡AI}} 표시'] },
   ])] }, mobile: null }, annotations: [],
   blocks: { policyHtml: '', flow: null, questions: [] } };
 
