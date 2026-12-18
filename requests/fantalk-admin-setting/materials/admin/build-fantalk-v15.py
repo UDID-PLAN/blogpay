@@ -14,8 +14,9 @@ def term_row(i, t):
 def conn_page(err=False):
     ok = not err
     all_chk = ('<span class="flex size-4 shrink-0 items-center justify-center rounded border border-foreground bg-foreground text-background text-[10px]">✓</span>')
-    terms = (f'<div class="{CARD}" id="agree" style="margin-top:16px"><div class="flex items-center gap-2 text-sm font-semibold text-strong" id="agAll">{all_chk}<span>전체 동의</span></div><div class="space-y-2" style="margin-top:8px">'
-             + term_row(1, '팬톡 AI 연동 이용약관 동의') + term_row(2, '구매자 개인정보의 처리 위탁 동의') + term_row(3, '구매자 개인정보의 국외 이전 동의') + '</div></div>')
+    terms = (f'<div class="{CARD}" id="agree" style="margin-top:16px"><div class="space-y-2">'
+             + term_row(1, '팬톡 AI 상담 연동 서비스 이용약관 동의') + '</div>'
+             '<p class="text-xs text-light" id="tmNote" style="margin-top:8px">이 약관에는 AI 상담 제공을 위한 개인정보 처리 위탁과 재위탁 승인이 포함돼 있어요.</p></div>')
     errbox = ('<p id="err" class="text-xs" style="margin-top:8px;color:#dc2626">블로그페이 아이디 또는 비밀번호가 맞지 않습니다. 다시 입력해 주세요.</p>' if err else '')
     form = (f'<div id="frmConn"><label class="{LBL}" for="inId">블로그페이 아이디</label><input id="inId" value="sample_admin" style="{INP}">'
             f'<label class="{LBL}" for="inPw" style="margin-top:14px">비밀번호</label><input id="inPw" type="password" value="password12" style="{INP}{";border-color:#dc2626" if err else ""}">{errbox}'

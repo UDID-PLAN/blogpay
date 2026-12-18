@@ -167,16 +167,16 @@ const reqDet = { id: 'req-detail', tab: '내역 상세', icon: 'layout-split', t
 // ───────── 팬톡 : 블로그페이 연결 (약관 동의) ─────────
 const CO = { ...POP, hSel: '#btnOk', pad: 60 };
 const agConn = { id: 'ag-conn', tab: '연결', icon: 'link', title: '블로그페이 연결', menuPath: '팬톡 에이전트 > 블로그페이 연결', kind: 'new',
-  intro: ['블로그페이 관리자 계정으로 연결하고, 필수 약관 3종에 동의하는 화면. 블로그페이에서 시작해도 팬톡에서 시작해도 이 화면부터 같은 흐름'],
+  intro: ['블로그페이 관리자 계정으로 연결하고, 필수 약관에 동의하는 화면. 블로그페이에서 시작해도 팬톡에서 시작해도 이 화면부터 같은 흐름'],
   devices: { pc: { states: [mk('default', '입력', 'ft-conn', CO, [
     { sel: '*#ttl, #sub', title: '제목 · 안내 문구', lines: [copy('블로그페이 연결\n블로그페이 관리자 계정으로 연결해 주세요. 연결하면 쇼핑몰의 고객 문의를 팬톡 AI가 응대해요.')] },
     { sel: '#inId', title: '블로그페이 아이디', lines: ['연결할 블로그페이 관리자 계정의 아이디 입력'] },
     { sel: '#inPw', title: '블로그페이 비밀번호', lines: ['연결할 블로그페이 관리자 계정의 비밀번호 입력', '인증에 실패하면 입력란 아래에 오류 안내를 노출하고 다시 입력'],
       cases: [{ label: '기본' }, { label: '인증 실패', name: 'ft-conn-err', sel: '#inPw', map: { 3: ['#inPw', '#err'] } }] },
     { sel: '#pwNote', title: '비밀번호 처리 안내', lines: [copy('비밀번호는 연결을 확인하는 데만 사용하고 저장하지 않아요.')] },
-    { sel: '#agree', title: '체크박스 - 동의', lines: ['필수 약관 3종 : 팬톡 AI 연동 이용약관 · 구매자 개인정보의 처리 위탁 · 구매자 개인정보의 국외 이전', '[전체 동의] 체크 시 3종이 모두 체크됨', '[보기] 클릭 시 해당 약관 본문 노출'] },
+    { sel: '#agree', title: '체크박스 - 동의', lines: ['필수 약관 : 팬톡 AI 상담 연동 서비스 이용약관', '[보기] 클릭 시 약관 본문 노출', copy('이 약관에는 AI 상담 제공을 위한 개인정보 처리 위탁과 재위탁 승인이 포함돼 있어요.')] },
     { sel: '#btnCancel', title: '버튼 - 취소', lines: ['클릭 시 아무것도 저장하지 않고 이전 화면으로 돌아감'] },
-    { sel: '#btnOk', title: '버튼 - 동의하고 연동하기', lines: ['아이디 · 비밀번호 입력과 필수 약관 3종 동의 시 활성', '클릭 시 블로그페이 인증 후 성공하면 연동하고, 동의 이력을 블로그페이에 전달', go('블로그페이에서 시작한 경우 → ', { sheet: 'ag-ws', state: 'default', label: '워크스페이스 선택' }), go('팬톡에서 시작한 경우 → ', { sheet: 'ag-task', state: 'first', label: 'AI 업무 설정' })] },
+    { sel: '#btnOk', title: '버튼 - 동의하고 연동하기', lines: ['아이디 · 비밀번호 입력과 필수 약관 동의 시 활성', '클릭 시 블로그페이 인증 후 성공하면 연동하고, 동의 이력을 블로그페이에 전달', go('블로그페이에서 시작한 경우 → ', { sheet: 'ag-ws', state: 'default', label: '워크스페이스 선택' }), go('팬톡에서 시작한 경우 → ', { sheet: 'ag-task', state: 'first', label: 'AI 업무 설정' })] },
   ])] }, mobile: null }, annotations: [],
   blocks: { policyHtml: 'policy/agent-conn.html', flow: null, questions: [] } };
 
@@ -216,10 +216,10 @@ byId['ch-agent'].sheets.unshift(agConn);
 for (const c of spec.chapters) for (const sh of c.sheets || []) if (sh.id === 'buyer-chat') sh.blocks.questions = (sh.blocks.questions || []).filter((q) => q.k !== '챗봇 버튼 삽입 위치');
 const fa = fl('블로그페이에서 연동');
 Object.assign(fa.steps[1], { label: '[팬톡AI 연동하기] 클릭 (팬톡 새 탭이 열리고, 로그인되어 있지 않으면 기존 팬톡 로그인·가입)' });
-Object.assign(fa.steps[2], { label: '블로그페이 아이디 · 비밀번호 입력, 필수 약관 3종 동의 후 [동의하고 연동하기] 클릭', sheet: 'ag-conn', state: 'default', n: 7 });
+Object.assign(fa.steps[2], { label: '블로그페이 아이디 · 비밀번호 입력, 필수 약관 동의 후 [동의하고 연동하기] 클릭', sheet: 'ag-conn', state: 'default', n: 7 });
 const fb = fl('팬톡에서 연동');
 Object.assign(fb.steps[1], { label: '블로그페이 [연결하기] 클릭 (팬톡 새 탭으로 연결 화면 노출)' });
-Object.assign(fb.steps[2], { label: '블로그페이 아이디 · 비밀번호 입력, 필수 약관 3종 동의 후 [동의하고 연동하기] 클릭', sheet: 'ag-conn', state: 'default', n: 7 });
+Object.assign(fb.steps[2], { label: '블로그페이 아이디 · 비밀번호 입력, 필수 약관 동의 후 [동의하고 연동하기] 클릭', sheet: 'ag-conn', state: 'default', n: 7 });
 const ftl = byId['ch-ft'].sheets.find((x) => x.id === 'ft-link').devices.pc.states.find((x) => x.id === 'off').annotations.find((a) => a.n === 1);
 ftl.lines = ['클릭 시 블로그페이 연결 화면(약관 동의)을 새 탭으로 노출', '연결된 블로그페이 상점이 없을 때만 노출', go('새 탭 → ', { sheet: 'ag-conn', state: 'default', label: '블로그페이 연결' })];
 const swap = (o) => { if (Array.isArray(o)) o.forEach(swap); else if (o && typeof o === 'object') { for (const [k, v] of Object.entries(o)) {
