@@ -147,6 +147,7 @@ Vercel DESIGN.md의 색상 토큰만 사용하며, 규칙은 `src/doc.css` 상�
   - `intro` 항목은 문자열, `{ t, warn: true }`(노란 주의 배너) 또는 `{ t, tryHtml }` — `tryHtml`은 같은 버전 폴더의 예시 HTML을 내장해 "직접 입력해 보기" 링크로 새 탭에서 엽니다. (예: 추가 회원정보 입력)
   - 한 기기만 있는 화면(예: 카카오 동의 화면은 모바일만)은 없는 기기 버튼이 비활성됩니다.
   - 비어 있는 블록은 탭이 비활성화됩니다. "해당 없음"을 쓰지 않습니다.
+- 확인 필요 디스크립션: 주석에 `check: true`를 주면 그 행 전체가 빨간 배경(`--error-soft`)으로 나옵니다. 법무·정보보호(ISMS)·상대 서비스 확인이 필요한 항목에만 쓰며, 제목에 [ISMS] 같은 태그를 붙이지 않습니다.
 - 상태(`states[]`): `{ id, label, icon?, alt?, image, group?, marks[{ n, x, y, w, h, opens?, pin? }], annotations?[], overlays?[{ id, label, image, box:{ x, y, w } }] }`
   - `pin: "right"` — 번호 배지를 박스 우상단에 둡니다. 화면 왼쪽 끝에 붙은 요소(LNB 등)라 배지가 잘리거나 글자를 가릴 때 사용합니다. 이미지에 여백을 덧붙이지 않습니다.
   - `html: "pages/xxx.html"` + `css: "pages/xxx.css"` — 이미지 대신 화면 영역에 글·표 중심 HTML(약관·방침 등)을 넣습니다(`image`와 함께 쓰지 않음, PC 화면만). 내용은 shadow DOM에 격리되어 문서 템플릿 스타일과 서로 섞이지 않으므로, 내용 스타일은 요청 건 폴더의 css 파일에 직접 적습니다(`:host`가 영역 루트, 디자인 토큰은 값 그대로 사용). 템플릿(`src/doc.css`)은 영역 틀과 마커(`@mark` 블록)만 제공합니다. 마크는 파일 안에서 `class="mark in" data-n="N"` 요소 + `<span class="n">N</span>` 배지로 적고, 설명 번호와 일치해야 빌드가 통과합니다. PC 화면은 최소 16:9(1920×1080) 높이로 잡힙니다.
