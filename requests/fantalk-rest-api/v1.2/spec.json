@@ -249,7 +249,6 @@
         {
           "id": "ft-admin",
           "tab": "팬톡 관리자",
-          "icon": "link",
           "title": "팬톡 블로그페이 연동",
           "menuPath": "설정 > 워크스페이스 > 연동 (메뉴개편 기준)",
           "kind": "extend",
@@ -481,8 +480,7 @@
                 ]
               }
             ]
-          },
-          "icon": "doc-check"
+          }
         },
         {
           "id": "bp-terms",
