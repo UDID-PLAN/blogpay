@@ -381,7 +381,7 @@ def cancel_list():
         '<td><div class="btn-group-vertical"><a class="btn btn-default btn-sm">상세보기</a><a class="btn btn-default btn-sm">메모수정</a></div></td>'
         '<td><span class="inp sel" style="width:90px;margin:0">환불수단</span><br><a class="btn btn-warning btn-sm">환불정보확인</a></td></tr>')
     head = ('<table class="ol" id="tblList"><thead><tr><th>주문일</th><th>접수일</th><th>구분</th><th>주문자</th><th>결제방식</th><th>장바구니 주문번호<br>주문번호</th><th>주문상품</th><th>부분/취소상품</th><th>주문상태</th><th>취소 완료일</th><th>처리상태</th><th>추가금</th><th>관리</th><th>환불관리</th></tr></thead><tbody>'
-            + row(1, '팬톡AI', '홍길동(sample)', '2026-12-14 20:25:39', '2026-12-14 20:26:21')
+            + row(1, '팬톡AI전체취소', '홍길동(sample)', '2026-12-14 20:25:39', '2026-12-14 20:26:21')
             + row(2, '관리자전체취소', '홍길동(sample)', '2026-12-13 18:02:10', '2026-12-13 18:03:41') + '</tbody></table>')
     main.append(H(f'<div class="fr">{ban}{sch}<div class="total">총 <b>2</b>건</div>{head}</div>'))
     return finish(s, '')
