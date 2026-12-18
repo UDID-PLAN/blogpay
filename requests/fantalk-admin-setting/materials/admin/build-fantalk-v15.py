@@ -19,7 +19,7 @@ def conn_page(err=False):
     errbox = ('<p id="err" class="text-xs" style="margin-top:8px;color:#dc2626">블로그페이 아이디 또는 비밀번호가 맞지 않습니다. 다시 입력해 주세요.</p>' if err else '')
     form = (f'<div id="frmConn"><label class="{LBL}" for="inId">블로그페이 아이디</label><input id="inId" value="sample_admin" style="{INP}">'
             f'<label class="{LBL}" for="inPw" style="margin-top:14px">비밀번호</label><input id="inPw" type="password" value="password12" style="{INP}{";border-color:#dc2626" if err else ""}">{errbox}'
-            '<p class="text-xs text-light" id="pwNote" style="margin-top:8px">입력한 비밀번호는 연동 확인에만 사용하고 확인 직후 삭제해요. 팬톡에는 저장되지 않아요.</p></div>')
+            '<p class="text-xs text-light" id="pwNote" style="margin-top:8px">비밀번호는 연결을 확인하는 데만 사용하고 저장하지 않아요.</p></div>')
     btns = (f'<div class="flex gap-2" style="margin-top:20px"><span class="{BTN_S}" id="btnCancel" style="flex:1">취소</span>'
             f'<span class="{BTN_P}" id="btnOk" style="flex:1">동의하고 연동하기</span></div>')
     inner = heading('블로그페이 연결', '블로그페이 관리자 계정으로 연결해 주세요. 연결하면 쇼핑몰의 고객 문의를 팬톡 AI가 응대해요.') + form + terms + btns

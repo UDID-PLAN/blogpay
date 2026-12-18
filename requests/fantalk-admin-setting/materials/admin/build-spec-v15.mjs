@@ -127,7 +127,6 @@ const reqHist = { id: 'req-hist', tab: 'AI 업무 목록', icon: 'doc-check', ti
   blocks: { policyHtml: 'policy/req-hist.html', flow: null, questions: [
     { k: '개인정보열람 기록', v: '«개인정보열람» 열과 내역 상세의 열람 기록(열람자 · 열람일시)을 남길 수 있는지 **개발 확인** 필요' },
     { k: '기록 보관 기간', v: '내역 종류별 보관 기간과 기간이 지난 내역의 처리 방법 확인 필요' },
-    { k: '접수 리스트 조회', v: '접수 4종(교환/반품 신청 · 주문 전체취소 · 부분취소 · 부분취소 철회)으로 접수된 건만 따로 모아 조회할 수 있는지 **개발 확인** 필요' },
   ] } };
 
 // ───────── 내역 상세 ─────────
@@ -174,21 +173,17 @@ const agConn = { id: 'ag-conn', tab: '연결', icon: 'link', title: '블로그�
     { sel: '#inId', title: '블로그페이 아이디', lines: ['연결할 블로그페이 관리자 계정의 아이디 입력'] },
     { sel: '#inPw', title: '블로그페이 비밀번호', lines: ['연결할 블로그페이 관리자 계정의 비밀번호 입력', '인증에 실패하면 입력란 아래에 오류 안내를 노출하고 다시 입력'],
       cases: [{ label: '기본' }, { label: '인증 실패', name: 'ft-conn-err', sel: '#inPw', map: { 3: ['#inPw', '#err'] } }] },
-    { sel: '#pwNote', title: '비밀번호 처리 안내', lines: [copy('입력한 비밀번호는 연동 확인에만 사용하고 확인 직후 삭제해요. 팬톡에는 저장되지 않아요.')] },
+    { sel: '#pwNote', title: '비밀번호 처리 안내', lines: [copy('비밀번호는 연결을 확인하는 데만 사용하고 저장하지 않아요.')] },
     { sel: '#agree', title: '체크박스 - 동의', lines: ['필수 약관 3종 : 팬톡 AI 연동 이용약관 · 구매자 개인정보의 처리 위탁 · 구매자 개인정보의 국외 이전', '[전체 동의] 체크 시 3종이 모두 체크됨', '[보기] 클릭 시 해당 약관 본문 노출'] },
     { sel: '#btnCancel', title: '버튼 - 취소', lines: ['클릭 시 아무것도 저장하지 않고 이전 화면으로 돌아감'] },
     { sel: '#btnOk', title: '버튼 - 동의하고 연동하기', lines: ['아이디 · 비밀번호 입력과 필수 약관 3종 동의 시 활성', '클릭 시 블로그페이 인증 후 성공하면 연동하고, 동의 이력을 블로그페이에 전달', go('블로그페이에서 시작한 경우 → ', { sheet: 'ag-ws', state: 'default', label: '워크스페이스 선택' }), go('팬톡에서 시작한 경우 → ', { sheet: 'ag-task', state: 'first', label: 'AI 업무 설정' })] },
   ])] }, mobile: null }, annotations: [],
-  blocks: { policyHtml: 'policy/agent-conn.html', flow: null, questions: [
-    { k: '계정 권한 확인', v: '입력한 계정이 연동 권한이 있는 관리자인지 확인할 수 있는지(getToken의 계정 권한 구분) **개발 확인** 필요' },
-    { k: '비밀번호 전송 · 로그', v: '비밀번호 전송 구간 암호화와 로그 마스킹 **개발 확인** 필요' },
-    { k: '토큰 삭제', v: '연동 해제 시 팬톡의 토큰 삭제와 삭제 기록을 남기는 방법 **개발 확인** 필요' },
-  ] } };
+  blocks: { policyHtml: 'policy/agent-conn.html', flow: null, questions: [] } };
 
 // ───────── 취소/환불 (기존 화면 · 구분 값 추가) ─────────
 const cancelSheet = { id: 'cancel-list', tab: '취소/환불', icon: 'doc-check', title: '취소/환불', menuPath: '주문관리 > 취소/환불 · /controller/order/orderlist_cancelnew?sOrderState=32', kind: 'extend',
   intro: ['기존 취소/환불 목록의 구분 컬럼에 팬톡 AI 접수 건의 구분 값을 추가'], devices: { pc: { states: [mk('default', '취소/환불', 'd-cancel', ADM, [
-    { sel: '#cDiv1', title: '구분', lines: ['팬톡 AI가 접수한 주문 전체취소 건은 {{팬톡AI전체취소}}로 노출', '그 외 구분은 기존과 같음'] },
+    { sel: '#cDiv1', title: '구분', lines: ['팬톡 AI로 접수된 취소 건은 {{팬톡AI}}로 노출', '그 외 구분은 기존과 같음'] },
   ])] }, mobile: null }, annotations: [],
   blocks: { policyHtml: '', flow: null, questions: [
     { k: '부분 취소 접수 · 철회', v: '주문 부분취소 접수 · 철회 건의 구분 값 표기 **확인 필요**' },
@@ -199,7 +194,7 @@ fs.mkdirSync(`${V}/screens`, { recursive: true });
 fs.mkdirSync(`${V}/policy`, { recursive: true });
 const spec = JSON.parse(fs.readFileSync(path.join(PREV, 'spec.json'), 'utf8'));
 spec.version = '1.5'; spec.date = '2026-12-17';
-spec.revisions.unshift({ version: 'v1.5', date: '2026-12-17', reason: '접수 건 조회 구조 개편', changes: 'AI 업무 목록 : 처리 내역을 접수 리스트 · 처리 이력 탭으로 개편\nAI 업무 상세 : 내역\u00a0상세에서 명칭 변경\n연동 설정 : [팬톡 대시보드] 버튼 삭제\n취소/환불 : 구분 값 팬톡AI전체취소 추가\n연동 : 약관 동의를 팬톡 블로그페이 연결 화면으로 이동, 블로그페이 연동 동의 팝업 삭제', author: '최수빈', reviewer: '-' });
+spec.revisions.unshift({ version: 'v1.5', date: '2026-12-17', reason: '접수 건 조회 구조 개편', changes: 'AI 업무 목록 : 처리 내역을 접수 리스트 · 처리 이력 탭으로 개편\nAI 업무 상세 : 내역\u00a0상세에서 명칭 변경\n연동 설정 : [팬톡 대시보드] 버튼 삭제\n취소/환불 : 구분 값 팬톡AI 추가\n연동 : 약관 동의를 팬톡 블로그페이 연결 화면으로 이동, 블로그페이 연동 동의 팝업 삭제', author: '최수빈', reviewer: '-' });
 for (const r of spec.revisions) if (typeof r.changes === 'string' && r.changes.includes('\n')) r.changes = r.changes.split('\n');
 // 연동 설정 마커 1(팬톡 대시보드) 삭제로 번호가 1씩 당겨짐 : 다른 시트의 이동 링크 · 흐름 번호 보정
 const shift = (o) => { if (Array.isArray(o)) o.forEach(shift); else if (o && typeof o === 'object') {
@@ -220,6 +215,7 @@ FLOW.splice(FLOW.indexOf(chk), 0, { name: '접수 건 확인', steps: [
 shift(spec.chapters.filter((c) => c.id !== 'ch-admin'));
 byId['ch-admin'].sheets = [linkSheet, reqHist, reqDet, cancelSheet];
 byId['ch-agent'].sheets.unshift(agConn);
+for (const c of spec.chapters) for (const sh of c.sheets || []) if (sh.id === 'buyer-chat') sh.blocks.questions = (sh.blocks.questions || []).filter((q) => q.k !== '챗봇 버튼 삽입 위치');
 const fa = fl('블로그페이에서 연동');
 Object.assign(fa.steps[1], { label: '[팬톡AI 연동하기] 클릭 (팬톡 새 탭이 열리고, 로그인되어 있지 않으면 기존 팬톡 로그인·가입)' });
 Object.assign(fa.steps[2], { label: '블로그페이 아이디 · 비밀번호 입력, 필수 약관 3종 동의 후 [동의하고 연동하기] 클릭', sheet: 'ag-conn', state: 'default', n: 7 });
