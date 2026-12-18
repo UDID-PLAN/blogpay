@@ -191,8 +191,8 @@ const cancelSheet = { id: 'cancel-list', tab: '취소/환불', icon: 'doc-check'
 fs.mkdirSync(`${V}/screens`, { recursive: true });
 fs.mkdirSync(`${V}/policy`, { recursive: true });
 const spec = JSON.parse(fs.readFileSync(path.join(PREV, 'spec.json'), 'utf8'));
-spec.version = '1.5'; spec.date = '2026-12-17';
-spec.revisions.unshift({ version: 'v1.5', date: '2026-12-17', reason: '접수 건 조회 구조 개편, 연동 약관 동의 이동', changes: 'AI 업무 목록 : 처리 내역을 접수 리스트 · 처리 이력 탭으로 개편\nAI 업무 상세 : 내역\u00a0상세에서 명칭 변경\n연동 설정 : [팬톡 대시보드] 버튼 삭제\n취소/환불 : 구분에 팬톡AI 값 추가\n연동 : 약관 동의를 팬톡 블로그페이 연결 화면으로 이동, 블로그페이 연동 동의 팝업 삭제', author: '최수빈', reviewer: '-' });
+spec.version = '1.5'; spec.date = '2026-12-18';
+spec.revisions.unshift({ version: 'v1.5', date: '2026-12-18', reason: '접수 건 조회 구조 개편, 연동 약관 동의 이동', changes: 'AI 업무 목록 : 처리 내역을 접수 리스트 · 처리 이력 탭으로 개편\nAI 업무 상세 : 내역\u00a0상세에서 명칭 변경\n연동 설정 : [팬톡 대시보드] 버튼 삭제\n취소/환불 : 구분에 팬톡AI 값 추가\n연동 : 약관 동의를 팬톡 블로그페이 연결 화면으로 이동, 블로그페이 연동 동의 팝업 삭제', author: '최수빈', reviewer: '-' });
 for (const r of spec.revisions) if (typeof r.changes === 'string' && r.changes.includes('\n')) r.changes = r.changes.split('\n');
 // 연동 설정 마커 1(팬톡 대시보드) 삭제로 번호가 1씩 당겨짐 : 다른 시트의 이동 링크 · 흐름 번호 보정
 const shift = (o) => { if (Array.isArray(o)) o.forEach(shift); else if (o && typeof o === 'object') {
