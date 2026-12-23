@@ -106,13 +106,13 @@
             {
               "title": "개정이력",
               "kind": "revisions",
-              "open": true
+              "open": false
             },
             {
               "title": "공통 정책",
               "kind": "html",
               "htmlFile": "policy/common.html",
-              "open": false
+              "open": true
             }
           ]
         }
