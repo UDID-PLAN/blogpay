@@ -7,6 +7,17 @@ import re, pathlib, copy, os
 V15 = os.environ.get('FT_V15') == '1'  # v1.5 : 처리 내역 → AI 업무 목록(접수 리스트 · 처리 이력 탭)
 V14 = os.environ.get('FT_V14') == '1'  # v1.4 빌드에서만 켬 (v1.3 산출물 재생성 시 기존 모양 유지)
 from bs4 import BeautifulSoup
+
+V17 = os.environ.get('FT_V17') == '1'  # v1.7 : GNB [AI 관리] 통합 대메뉴 · LNB 팬톡 AI / 게시판 AI 상담 묶음
+V17_CSS = '<style id="v17menu">.sidebar .lnb_grp{padding:14px 14px 5px;font-size:12px;font-weight:600;color:#7b8794;background:#fff}.sidebar .lnb_grp+ul.nav-sidebar{margin-top:0}</style>'
+def v17_lnb(active):
+    """active: 1=연동 설정, 2=AI 업무 목록, 0=없음"""
+    a = lambda i: ' class="active"' if i == active else ''
+    return ('<h4 class="lnb_title">AI 관리</h4>'
+            '<div class="lnb_grp">팬톡 AI</div>'
+            f'<ul class="nav nav-sidebar" id="lnb"><li{a(1)} id="lnb1"><a href="javascript:;">연동 설정</a></li><li{a(2)} id="lnb2"><a href="javascript:;">AI 업무 목록</a></li></ul>'
+            '<div class="lnb_grp">게시판 AI 상담</div>'
+            '<ul class="nav nav-sidebar" id="lnb_b"><li><a href="javascript:;">기본 · 상담 설정</a></li><li><a href="javascript:;">연동 · 인증 관리</a></li><li><a href="javascript:;">답변 이력 · 확인 필요</a></li></ul>')
 BASE = pathlib.Path(__file__).resolve().parent
 SRC = BASE.parents[2] / 'meta-product-sync' / 'materials' / 'admin' / 'sns_connect.html'
 OUT = BASE / 'real'
@@ -129,7 +140,7 @@ def base(lnb, title, right='', badge=3, menu='ai'):
         li['class'] = [c for c in (li.get('class') or []) if c != 'active']
         if li.a and li.a.get_text(strip=True).startswith('부가서비스'):
             anchor = li
-    anchor.insert_after(H('<li' + (' class="active"' if menu == 'ai' else '') + ' id="gnbAi"><a href="javascript:;">팬톡 AI<span class="fai-new">NEW</span></a></li>'))
+    anchor.insert_after(H('<li' + (' class="active"' if menu == 'ai' else '') + ' id="gnbAi"><a href="javascript:;">' + ('AI 관리' if V17 else '팬톡 AI') + '<span class="fai-new">NEW</span></a></li>'))
     if menu == 'order':
         for li in ul.find_all('li', recursive=False):
             if li.a and li.a.get_text(strip=True).startswith('주문관리'):
@@ -141,11 +152,15 @@ def base(lnb, title, right='', badge=3, menu='ai'):
         items = ['전체주문관리', '상품별 주문관리', '미입금확인', '무통장 입금내역', '신규주문', '배송준비', '합배송', '배송중', '배송완료', '배송예약', '반품/교환', '취소/환불', '금액별 취소', '옵션별 취소', '엑셀다운로드설정', '현금영수증 발급현황', '메모관리']
         side.append(H('<ul class="nav nav-sidebar" id="lnb">' + ''.join(f'<li{" class=\"active\"" if x == "취소/환불" else ""}><a href="javascript:;">{x}</a></li>' for x in items) + '</ul>'))
     else:
-        side.append(H('<h4 class="lnb_title">팬톡 AI</h4>'))
         bd = ''
         act = lambda i: ' class="active"' if i == lnb else ''
-        side.append(H(f'<ul class="nav nav-sidebar" id="lnb"><li{act(1)} id="lnb1"><a href="javascript:;">연동 설정</a></li>'
-                      f'<li{act(2)} id="lnb2"><a href="javascript:;">' + ('AI 업무 목록' if V15 else '처리 내역') + '</a></li></ul>'))
+        if V17:
+            s.head.append(H(V17_CSS))
+            side.append(H(v17_lnb(lnb)))
+        else:
+            side.append(H('<h4 class="lnb_title">팬톡 AI</h4>'))
+            side.append(H(f'<ul class="nav nav-sidebar" id="lnb"><li{act(1)} id="lnb1"><a href="javascript:;">연동 설정</a></li>'
+                          f'<li{act(2)} id="lnb2"><a href="javascript:;">' + ('AI 업무 목록' if V15 else '처리 내역') + '</a></li></ul>'))
     main = s.select_one('.main.clearfix')
     hdr = main.select_one('h2.page-header .pull-left')
     for e in list(main.children):
