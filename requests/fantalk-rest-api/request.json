@@ -30,38 +30,8 @@
       "group": "기획 자료"
     },
     {
-      "label": "1차 API 명세서",
-      "url": "https://drive.google.com/file/d/1rtm1k6SxdfQpIQJceWyF_1WU6-RlMayI/view?usp=drivesdk",
-      "group": "API 명세·Postman"
-    },
-    {
-      "label": "2차 API 명세서",
-      "url": "https://drive.google.com/file/d/14KpVYzrWsXTjsp4sTS027Olw2Ztlj_5t/view?usp=drivesdk",
-      "group": "API 명세·Postman"
-    },
-    {
-      "label": "3차 API 명세서",
-      "url": "https://drive.google.com/file/d/1ZQ1dKjbxxgHry0Fr_z3f9-ugrmUHzdDk/view?usp=drivesdk",
-      "group": "API 명세·Postman"
-    },
-    {
-      "label": "Postman 1차",
-      "url": "https://drive.google.com/file/d/1DHkqfw_b8VFwrJHKrK9kW4zGrCT1MJRi/view?usp=drivesdk",
-      "group": "API 명세·Postman"
-    },
-    {
-      "label": "Postman 2차",
-      "url": "https://drive.google.com/file/d/1CuR1BUm7L-fuo0pp_3LfYpTjd65ZETj6/view?usp=drivesdk",
-      "group": "API 명세·Postman"
-    },
-    {
-      "label": "Postman 3차",
-      "url": "https://drive.google.com/file/d/105N834Lbmp3LMpm5UpgM-qs2ZEoDvWyR/view?usp=drivesdk",
-      "group": "API 명세·Postman"
-    },
-    {
-      "label": "Postman 환경",
-      "url": "https://drive.google.com/file/d/1kIoZnV1BjtVZkI0597DUmRqdtE1eG_mp/view?usp=drivesdk",
+      "label": "API 명세서 · Postman 폴더",
+      "url": "https://drive.google.com/drive/folders/1K19TFkkwPWuFIUKHdSjlnOBBiTVOGBIY?usp=drive_link",
       "group": "API 명세·Postman"
     },
     {
