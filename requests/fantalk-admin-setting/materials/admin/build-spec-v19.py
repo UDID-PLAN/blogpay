@@ -60,8 +60,8 @@ for sid in ('default', 'prep', 'done', 'off'):
 rv = lm['revoke']['annotations']
 rv[0]['lines'] = [CP('팬톡 AI 연동을 해제하시겠습니까?\nAI 상담 및 주문 처리가 중단되며 약관 및 OpenAPI 사용 동의도 철회됩니다.')]; rv[0]['rev'] = '1.9'
 # ── 계정 인증 (신규)
-W = 1440; Ah = lambda n: round(bottom(f'{M}/real/{n}.html', '.card', W)) + 48
-SEL = {1: ['#hd'], 2: ['#api'], 3: ['#ck'], 4: ['#inId'], 5: ['#inPw'], 6: ['#pwNote'], 7: ['#btnCancel'], 8: ['#btnOk']}
+W = 1100; Ah = lambda n: round(bottom(f'{M}/real/{n}.html', '.loginBox', W)) + 68
+SEL = {1: ['#hd'], 2: ['#api'], 3: ['#ck'], 4: ['#inId'], 5: ['#inPw'], 6: ['#pwNote'], 7: ['#btnOk'], 8: ['#btnCancel']}
 hs = {n: Ah(n) for n in ('bp-auth', 'bp-auth-login', 'bp-auth-err')}; hs['bp-auth-done'] = Ah('bp-auth-done')
 for n, h in hs.items(): shot(f'{M}/real/{n}.html', n, W, h)
 mk = lambda n, sel: meas(f'{M}/real/{n}.html', sel, W, hs[n])
@@ -75,8 +75,8 @@ auth = {'id': 'bp-auth', 'tab': '계정 인증', 'icon': 'user-plus', 'title': '
       A(4, '아이디', ['블로그페이에 로그인된 상태면 로그인한 아이디를 노출하고 수정 불가', '로그인되어 있지 않으면 직접 입력'], cases=[{'label': '로그인 상태'}, {'label': '로그인 안 됨', 'image': 'screens/bp-auth-login.webp', 'marks': mk('bp-auth-login', {4: ['#inId']})}]),
       A(5, '비밀번호', ['로그인 상태여도 비밀번호를 입력해야 인증 가능', '인증에 실패하면 입력란 아래에 오류 안내를 노출하고 다시 입력'], cases=[{'label': '기본'}, {'label': '인증 실패', 'image': 'screens/bp-auth-err.webp', 'marks': mk('bp-auth-err', {5: ['#inPw', '#err']})}]),
       A(6, '비밀번호 처리 안내', [CP('비밀번호는 블로그페이에서만 확인하며 팬톡에 전달하지 않습니다.')]),
-      A(7, '버튼 - 취소', ['클릭 시 아무것도 저장하지 않고 탭을 닫음']),
-      A(8, '버튼 - 동의하고 인증하기', ['아이디 · 비밀번호 입력과 필수 동의 시 활성', '클릭 시 계정을 확인하고, 성공하면 OpenAPI 토큰을 발급해 팬톡에 전달', {'t': '인증 성공 → ', 'go': {'sheet': 'bp-auth', 'state': 'done', 'label': '인증 완료'}}])]},
+      A(7, '버튼 - 동의하고 인증하기', ['아이디 · 비밀번호 입력과 필수 동의 시 활성', '클릭 시 계정을 확인하고, 성공하면 OpenAPI 토큰을 발급해 팬톡에 전달', {'t': '인증 성공 → ', 'go': {'sheet': 'bp-auth', 'state': 'done', 'label': '인증 완료'}}]),
+      A(8, '버튼 - 취소', ['클릭 시 아무것도 저장하지 않고 탭을 닫음'])]},
     {'id': 'done', 'label': '인증 완료', 'image': 'screens/bp-auth-done.webp', 'marks': mk('bp-auth-done', {1: ['#hd'], 2: ['#btnGo']}), 'annotations': [
       A(1, '완료 안내 문구', ['안내 노출 후 같은 탭에서 팬톡으로 자동 이동', CP('계정이 확인되었습니다\n팬톡으로 이동해 약관 동의와 AI 설정을 이어서 진행합니다.')]),
       A(2, '버튼 - 팬톡으로 이동', ['자동으로 이동하지 않을 때 클릭하면 팬톡으로 이동', '팬톡에 로그인되어 있지 않으면 기존 팬톡 로그인 · 가입 후 이어서 진행', {'t': '이동 화면 → ', 'go': {'sheet': 'ag-conn', 'state': 'default', 'label': '블로그페이 연결'}}])]}]}, 'mobile': None},
@@ -108,7 +108,7 @@ for x in SH['ft-link']['devices']['pc']['states']:
 ad = next(c for c in s['chapters'] if c['id'] == 'ch-admin')
 auth['blocks']['flow'] = copy.deepcopy(SH['link-main']['blocks']['flow'])
 ad['sheets'].insert(1, auth)
-S_AUTH = {'label': 'OpenAPI 사용 동의, 비밀번호 입력 후 [동의하고 인증하기] 클릭', 'sheet': 'bp-auth', 'state': 'default', 'n': 8}
+S_AUTH = {'label': 'OpenAPI 사용 동의, 비밀번호 입력 후 [동의하고 인증하기] 클릭', 'sheet': 'bp-auth', 'state': 'default', 'n': 7}
 S_DONE = {'label': '인증 완료 후 팬톡으로 자동 이동 (로그인되어 있지 않으면 기존 팬톡 로그인 · 가입)', 'sheet': 'bp-auth', 'state': 'done', 'n': 2}
 S_CONN = {'label': '필수 약관 동의 후 [동의하고 연동하기] 클릭', 'sheet': 'ag-conn', 'state': 'default', 'n': 5}
 cnt = 0
