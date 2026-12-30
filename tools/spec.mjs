@@ -39,7 +39,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
   const ids = new Set();
   const uniq = (id) => { if (ids.has(id)) fail(`spec.json에 중복 id가 있습니다: ${id}`); ids.add(id); return id; };
   const badge = (b) => `<span class="tag ${b.tone ? 'tone-' + esc(b.tone) : ''}">${esc(b.label ?? b)}</span>`;
-  // 버전 변경 표시: 이번 버전(spec.version)에서 바뀐 문구만 형광펜으로 칠하고, 제목·정책 항목·탭에 버전 태그를 자동으로 붙인다.
+  // 버전 변경 표시: 이번 버전(spec.version)에서 바뀐 문구만 형광펜으로 칠하고, 디스크립션 제목·정책 항목·아코디언·정책 탭에 버전 태그를 자동으로 붙인다.
   // spec.json 문구는 [[1.8|바뀐 문구]], HTML 본문은 <mark data-rev="1.8">바뀐 문구</mark>. 다른 버전 번호는 일반 글자로 나온다(버전을 복사해 올리면 이전 표시는 사라진다)
   const VER = String(spec.version ?? '').replace(/^v/i, '');
   const revTag = `<span class="tag tone-amber rev-tag">v${esc(VER)}</span>`;
@@ -231,8 +231,9 @@ ${drawers}${bar}</section>`;
     uniq(c.id);
     const sheets = c.sheets || [];
     const htmls = sheets.map((s, j) => (s.type === 'document' ? docSheet(s, j === 0) : s.type === 'step' ? stepSheet(s, j === 0) : screenSheet(s, j === 0, c)));
-    const shRev = sheets.map((s, j) => isRev(s.rev) || hasRev(htmls[j]));
-    chRev[i] = isRev(c.rev) || shRev.some(Boolean);
+    // 1차·2차 탭 태그는 화면 구성 자체가 바뀐 경우에만 rev로 직접 지정한다(안의 문구 변경만으로는 붙이지 않음)
+    const shRev = sheets.map((s) => isRev(s.rev));
+    chRev[i] = isRev(c.rev);
     const subtabs = sheets.length > 1 ? `<div class="tabs sub">${sheets.map((s, j) => `<button type="button" class="tab${j === 0 ? ' active' : ''}${s.tabSub ? ' two' : ''}" data-sheet-btn="${esc(s.id)}">${icon(s.icon)}${s.tabSub ? `<span class="tab-index">${esc(s.tab || s.title)}</span><span>${esc(s.tabSub)}</span>` : esc(s.tab || s.title)}${s.tabBadge ? badge(s.tabBadge) : ''}${shRev[j] ? revTag : ''}</button>`).join('')}</div>` : '';
     const noteF = c.noteHtml ? path.resolve(dir, c.noteHtml) : null;
     if (noteF && !fs.existsSync(noteF)) fail(`챕터 안내 파일이 없습니다: ${c.noteHtml}`);
