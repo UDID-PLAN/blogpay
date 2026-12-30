@@ -9,6 +9,7 @@ import os
 V15 = os.environ.get('FT_V15') == '1'  # v1.5 : 연동 설정의 [팬톡 대시보드] 삭제 · 메뉴명 AI 업무 목록
 V14 = os.environ.get('FT_V14') == '1'  # v1.4 빌드에서만 켬 (v1.3 산출물 재생성 시 기존 모양 유지)
 
+V19 = os.environ.get('FT_V19') == '1'  # v1.9 : 연동 변경 이력에 OpenAPI 사용 동의 추가 · 해제 시 함께 철회
 V17 = os.environ.get('FT_V17') == '1'  # v1.7 : GNB [AI 관리] 통합 대메뉴 · LNB 팬톡 AI / 게시판 AI 상담 묶음
 V17_CSS = '<style id="v17menu">.sidebar .lnb_grp{padding:14px 14px 5px;font-size:12px;font-weight:600;color:#7b8794;background:#fff}.sidebar .lnb_grp+ul.nav-sidebar{margin-top:0}</style>'
 def v17_lnb(active):
@@ -159,7 +160,7 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
     c2 = sec('cAllow', 'AI 업무 설정', bt, card2_body)
     # 카드 3 : 연동 변경 이력
     if hist:
-        rows = ''.join(f'<tr><td class="text-center">{h[0]}</td><td class="text-center">v3.0</td><td class="text-center"><span class="label {h[2]}">{h[1]}</span></td><td class="text-center">{h[4] if len(h) > 4 else "sam***"}</td><td>{h[3]}</td></tr>' for h in hist)
+        rows = ''.join(f'<tr><td class="text-center">{h[0]}</td><td class="text-center">{h[5] if len(h) > 5 else "v3.0"}</td><td class="text-center"><span class="label {h[2]}">{h[1]}</span></td><td class="text-center">{h[4] if len(h) > 4 else "sam***"}</td><td>{h[3]}</td></tr>' for h in hist)
     else:
         rows = '<tr id="histEmpty"><td colspan="5" class="text-center" style="padding:30px 0;color:#64748b">변경 이력이 없습니다.</td></tr>'
     card3_body = ('<table class="table table-bordered al" id="hist" style="margin:0"><thead><tr><th class="text-center" width="18%">변경 일시</th><th class="text-center" width="10%">약관 버전</th>'
@@ -191,7 +192,7 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
             '<div class="modal-footer"><button type="button" class="btn btn-default" id="tCloseBtn">닫기</button></div></div></div></div>'))
         s.body['class'] = (s.body.get('class') or []) + ['modal-open']
     if revoke_alert:
-        s.body.append(H('<div id="nAlert"><h4>sample.shop.blogpay.co.kr 내용:</h4><p id="nMsg">팬톡 AI 연동을 해제하시겠습니까?<br>AI 상담 및 주문 처리가 중단되며 약관 동의도 철회됩니다.</p>'
+        s.body.append(H('<div id="nAlert"><h4>sample.shop.blogpay.co.kr 내용:</h4><p id="nMsg">팬톡 AI 연동을 해제하시겠습니까?<br>AI 상담 및 주문 처리가 중단되며 ' + ('약관 및 OpenAPI 사용 동의도' if V19 else '약관 동의도') + ' 철회됩니다.</p>'
                         '<div class="b"><span id="mOk">확인</span><span class="c" id="mCancel">취소</span></div></div>'))
     return str(s)
 
@@ -199,12 +200,18 @@ HIST_DONE = [('2026-12-14 15:02:40', '업무 설정', 'label-info', '주문 전�
              ('2026-12-14 14:20:18', '연동', 'label-success', '약관 동의 및 AI 업무 설정 후 연동 완료')]
 V18 = os.environ.get('FT_V18') == '1'  # v1.8 : 준비 중 화면의 연동 변경 이력에 약관 동의 1줄
 HIST_PREP = [('2026-12-14 14:20:18', '약관 동의', 'label-info', '팬톡 연결 화면에서 약관 동의', '팬톡(sel***)')] if V18 else []
+REVOKE_ROW = '관리자가 연동 해제, 약관 동의 철회'
+if V19:
+    HIST_API = ('2026-12-14 14:18:05', 'OpenAPI 동의', 'label-info', '블로그페이 계정 인증 화면에서 OpenAPI 사용 동의', 'sam***', '-')
+    HIST_PREP = HIST_PREP + [HIST_API]
+    HIST_DONE = [HIST_DONE[0], ('2026-12-14 14:35:40', '연동', 'label-success', 'AI 업무 설정 후 연동 완료', '팬톡(sel***)')] + HIST_PREP
+    REVOKE_ROW = '관리자가 연동 해제, 약관 및 OpenAPI 사용 동의 철회'
 STATES = {
   'c-link-before':     dict(consent=False, linked=False, hist=[]),
   'c-link-done':       dict(consent=True, linked=True, hist=HIST_DONE),
   'c-link-off':        dict(consent=True, linked=True, hist=HIST_DONE, ust='off'),
   'c-link-prep':       dict(consent=True, linked=False, hist=HIST_PREP, ust='prep'),
-  'c-link-revoked':    dict(consent=False, linked=False, ver_txt='v3.0 2026-12-14 16:02 동의철회', hist=[('2026-12-14 16:02:11', '연동해제', 'label-danger', '관리자가 연동 해제, 약관 동의 철회')] + HIST_DONE),
+  'c-link-revoked':    dict(consent=False, linked=False, ver_txt='v3.0 2026-12-14 16:02 동의철회', hist=[('2026-12-14 16:02:11', '연동해제', 'label-danger', REVOKE_ROW)] + HIST_DONE),
   'c-link-consent':    dict(consent=False, linked=False, hist=[], consent_modal=0),
   'c-link-approve':    dict(consent=False, linked=False, hist=[], consent_modal=4, approve=True),
   'c-link-consent-on': dict(consent=False, linked=False, hist=[], consent_modal=4),

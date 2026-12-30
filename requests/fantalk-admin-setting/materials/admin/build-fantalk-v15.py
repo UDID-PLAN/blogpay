@@ -5,6 +5,7 @@ import pathlib
 TERMS = '팬톡AI 연동 서비스 이용약관' if os.environ.get('FT_V18') == '1' else '팬톡 AI 상담 연동 서비스 이용약관'  # v1.8 : 약관 기획서와 이름 통일
 _src = (pathlib.Path(__file__).resolve().parent / 'build-fantalk-v12.py').read_text(encoding='utf-8')
 exec(_src[:_src.index('auth(\'login\'')].replace("'''", "'''"))
+V19 = os.environ.get('FT_V19') == '1'  # v1.9 : 계정 입력은 블로그페이 계정 인증 화면으로 이동, 약관 동의만 받음
 INP = 'margin-top:6px;width:100%;box-sizing:border-box;height:44px;border:1px solid #e5e5e5;border-radius:10px;padding:0 12px;font-size:14px;background:#fff'
 
 
@@ -25,10 +26,16 @@ def conn_page(err=False):
             '<p class="text-xs text-light" id="pwNote" style="margin-top:8px">비밀번호는 연결을 확인하는 데만 사용하고 저장하지 않아요.</p></div>')
     btns = (f'<div class="flex gap-2" style="margin-top:20px"><span class="{BTN_S}" id="btnCancel" style="flex:1">취소</span>'
             f'<span class="{BTN_P}" id="btnOk" style="flex:1">동의하고 연동하기</span></div>')
-    inner = heading('블로그페이 연결', '블로그페이 관리자 계정으로 연결해 주세요. 연결하면 쇼핑몰의 고객 문의를 팬톡 AI가 응대해요.') + form + terms + btns
+    sub = '블로그페이 관리자 계정으로 연결해 주세요. 연결하면 쇼핑몰의 고객 문의를 팬톡 AI가 응대해요.'
+    if V19:
+        sub = '쇼핑몰을 확인하고 약관에 동의해 주세요. 연결하면 쇼핑몰의 고객 문의를 팬톡 AI가 응대해요.'
+        form = (f'<div class="{CARD}" id="shop"><p class="text-xs text-light">연결할 쇼핑몰</p><p class="text-sm font-semibold text-strong" style="margin-top:4px">{SHOP}</p>'
+                f'<p class="text-xs text-light" style="margin-top:2px">{URL}</p></div>')
+    inner = heading('블로그페이 연결', sub) + form + terms + btns
     s = shell('블로그페이 연결', 0, inner, bar=False)
     dump(s, 'conn-err' if err else 'conn')
 
 
 conn_page(False)
-conn_page(True)
+if not V19:
+    conn_page(True)
