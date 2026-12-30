@@ -12,12 +12,17 @@
     {
       "label": "CS API 요청서",
       "url": "https://docs.google.com/document/d/1kyKOQE_0Q7yn1X0yENSt4rx-aUSGYqNNLh0oAD25Vog/edit?usp=sharing",
-      "group": "요청·가이드"
+      "group": "API 자료"
     },
     {
       "label": "API 연동 가이드",
       "url": "https://docs.google.com/document/d/1TU15anQZnxseBaJHMj8QOWfSS8GMWV8L/edit?usp=drive_link&ouid=107355833966066135700&rtpof=true&sd=true",
-      "group": "요청·가이드"
+      "group": "API 자료"
+    },
+    {
+      "label": "API 명세서 · Postman 폴더",
+      "url": "https://drive.google.com/drive/folders/1K19TFkkwPWuFIUKHdSjlnOBBiTVOGBIY?usp=drive_link",
+      "group": "API 자료"
     },
     {
       "label": "AI 연동 동의·에이전트 설정 기획서",
@@ -28,11 +33,6 @@
       "label": "AI 연동·약관 검토안",
       "url": "requests/fantalk-rest-api/materials/ai_v1_3.html",
       "group": "기획 자료"
-    },
-    {
-      "label": "API 명세서 · Postman 폴더",
-      "url": "https://drive.google.com/drive/folders/1K19TFkkwPWuFIUKHdSjlnOBBiTVOGBIY?usp=drive_link",
-      "group": "API 명세·Postman"
     },
     {
       "label": "라이트페이 방침 (수집항목)",
