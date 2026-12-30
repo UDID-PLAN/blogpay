@@ -197,11 +197,13 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
 
 HIST_DONE = [('2026-12-14 15:02:40', '업무 설정', 'label-info', '주문 전체취소 처리 방식 변경 (요청 접수만 → 자동 처리)', '팬톡(sel***)'),
              ('2026-12-14 14:20:18', '연동', 'label-success', '약관 동의 및 AI 업무 설정 후 연동 완료')]
+V18 = os.environ.get('FT_V18') == '1'  # v1.8 : 준비 중 화면의 연동 변경 이력에 약관 동의 1줄
+HIST_PREP = [('2026-12-14 14:20:18', '약관 동의', 'label-info', '팬톡 연결 화면에서 약관 동의', '팬톡(sel***)')] if V18 else []
 STATES = {
   'c-link-before':     dict(consent=False, linked=False, hist=[]),
   'c-link-done':       dict(consent=True, linked=True, hist=HIST_DONE),
   'c-link-off':        dict(consent=True, linked=True, hist=HIST_DONE, ust='off'),
-  'c-link-prep':       dict(consent=True, linked=False, hist=[], ust='prep'),
+  'c-link-prep':       dict(consent=True, linked=False, hist=HIST_PREP, ust='prep'),
   'c-link-revoked':    dict(consent=False, linked=False, ver_txt='v3.0 2026-12-14 16:02 동의철회', hist=[('2026-12-14 16:02:11', '연동해제', 'label-danger', '관리자가 연동 해제, 약관 동의 철회')] + HIST_DONE),
   'c-link-consent':    dict(consent=False, linked=False, hist=[], consent_modal=0),
   'c-link-approve':    dict(consent=False, linked=False, hist=[], consent_modal=4, approve=True),

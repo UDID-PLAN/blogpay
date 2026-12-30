@@ -39,9 +39,19 @@ export function renderSpec(spec, { dir, fail, warn }) {
   const ids = new Set();
   const uniq = (id) => { if (ids.has(id)) fail(`spec.json에 중복 id가 있습니다: ${id}`); ids.add(id); return id; };
   const badge = (b) => `<span class="tag ${b.tone ? 'tone-' + esc(b.tone) : ''}">${esc(b.label ?? b)}</span>`;
-  const inline = (t) => esc(t).replace(/\{\{(.+?)\}\}/g, '<span class="ref">$1</span>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+  // 버전 변경 표시: 이번 버전(spec.version)에서 바뀐 문구만 형광펜으로 칠하고, 제목·정책 항목·탭에 버전 태그를 자동으로 붙인다.
+  // spec.json 문구는 [[1.8|바뀐 문구]], HTML 본문은 <mark data-rev="1.8">바뀐 문구</mark>. 다른 버전 번호는 일반 글자로 나온다(버전을 복사해 올리면 이전 표시는 사라진다)
+  const VER = String(spec.version ?? '').replace(/^v/i, '');
+  const revTag = `<span class="tag tone-amber rev-tag">v${esc(VER)}</span>`;
+  const hasRev = (html) => /<mark class="rev">|class="tag tone-amber rev-tag"/.test(html);
+  const revHtml = (html) => html.replace(/<mark data-rev="v?([\d.]+)">([^]*?)<\/mark>/g, (m, v, x) => (v === VER ? `<mark class="rev">${x}</mark>` : x))
+    .replace(/(<span class="plist-k">)([^]*?)(<\/span>)(\s*<div class="plist-v">[^]*?)(?=<div class="plist-row"|$)/g, (m, a, k, c, v) => (hasRev(v) ? `${a}${k} ${revTag}${c}${v}` : m));
+  const revText = (s) => s.replace(/\[\[v?([\d.]+)\|(.+?)\]\]/g, (m, v, x) => (v === VER ? `<mark class="rev">${x}</mark>` : x));
+  const revStrip = (s) => String(s).replace(/\[\[v?[\d.]+\|(.+?)\]\]/g, '$1');
+  const isRev = (v) => v != null && String(v).replace(/^v/i, '') === VER;
+  const inline = (t) => revText(esc(t)).replace(/\{\{(.+?)\}\}/g, '<span class="ref">$1</span>').replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
   // {t, copy:"문구"}: 안내 배너·알림처럼 긴 문구는 본문 대신 [복사] 버튼만 표시. 누르면 토스트 알림({{}} 강조는 복사 시 제거)
-  const copyBox = (l) => `${l.t ? inline(l.t) : ''}<button type="button" class="fchip copy-btn" data-copy="${esc(l.copy.replace(/\{\{(.+?)\}\}/g, '$1').replace(/\*\*(.+?)\*\*/g, '$1'))}">${ico('copy')}복사</button>`;
+  const copyBox = (l) => `${l.t ? inline(l.t) : ''}<button type="button" class="fchip copy-btn" data-copy="${esc(revStrip(l.copy).replace(/\{\{(.+?)\}\}/g, '$1').replace(/\*\*(.+?)\*\*/g, '$1'))}">${ico('copy')}복사</button>`;
   // {t, link:"URL", label?}: 이동할 페이지가 있을 때 [이동] 버튼 표시. 새 탭으로 연다
   const linkBox = (l) => `${l.t ? inline(l.t) : ''}<a class="fchip copy-btn link-btn" href="${esc(l.link)}" target="_blank" rel="noopener noreferrer">${icon('external')}${esc(l.label || '이동')}</a>`;
   // {t, go:{label?, sheet, state?, n?}}: 문구 뒤에 밑줄 링크. 누르면 해당 화면으로 이동 (다른 챕터 가능)
@@ -67,13 +77,13 @@ export function renderSpec(spec, { dir, fail, warn }) {
     const f = path.resolve(dir, s.htmlFile || '');
     if (!s.htmlFile || !fs.existsSync(f)) fail(`문서 시트 본문 파일이 없습니다: ${s.htmlFile}`);
     // 본문 안의 상대경로 <img src="screens/..."> 는 빌드 시 내장(data URI)한다
-    return fs.readFileSync(f, 'utf8').replace(/(<img\b[^>]*?\ssrc=")(?!data:|https?:|\/\/)([^"]+)"/g, (m, pre, rel) => `${pre}${imgData(rel, `${s.title} 본문`)}"`);
+    return revHtml(fs.readFileSync(f, 'utf8')).replace(/(<img\b[^>]*?\ssrc=")(?!data:|https?:|\/\/)([^"]+)"/g, (m, pre, rel) => `${pre}${imgData(rel, `${s.title} 본문`)}"`);
   };
   const docSheet = (sh, first) => {
     uniq(sh.id);
     const secs = sh.sections || [{ title: sh.title, kind: sh.kind, htmlFile: sh.htmlFile, open: true }];
     // plain:true 섹션은 아코디언 없이 본문만 펼쳐 둔다 (예: 이용매뉴얼 STEP 카드)
-    const body = secs.map((s) => (s.plain ? `<div class="doc-plain">${sectionBody(s)}</div>` : `<details class="acc"${s.open === false ? '' : ' open'}><summary>${esc(s.title)}</summary><div class="acc-body">${sectionBody(s)}</div></details>`)).join('\n');
+    const body = secs.map((s) => (s.plain ? `<div class="doc-plain">${sectionBody(s)}</div>` : `<details class="acc"${s.open === false ? '' : ' open'}><summary>${esc(s.title)}@@REV@@</summary><div class="acc-body">${sectionBody(s)}</div></details>`)).map((h) => h.replace('@@REV@@', hasRev(h) ? ` ${revTag}` : '')).join('\n');
     return `<section class="spec-sheet${first ? ' on' : ''}" data-sheet="${esc(sh.id)}"><div class="spec-doc">${body}</div></section>`;
   };
 
@@ -116,7 +126,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
     if (sh.kind && !KIND[sh.kind]) fail(`sheet.kind는 new(신설) 또는 extend(확장)만 가능합니다: ${sh.kind}`);
     const kindTag = sh.kind ? badge(KIND[sh.kind]) : '';
     const stateChips = (states) => {
-      const chip = (x, i) => `<button type="button" class="fchip${i === 0 ? ' active' : ''}" data-state-btn="${esc(x.id)}" data-state-devs="${(x.devs || []).join(' ')}">${icon(x.icon)}${esc(x.label)}</button>`;
+      const chip = (x, i) => `<button type="button" class="fchip${i === 0 ? ' active' : ''}" data-state-btn="${esc(x.id)}" data-state-devs="${(x.devs || []).join(' ')}">${icon(x.icon)}${esc(x.label)}${isRev(x.rev) ? revTag : ''}</button>`;
       const out = [];
       for (let i = 0; i < states.length; i++) {
         const g = states[i].group;
@@ -154,14 +164,14 @@ export function renderSpec(spec, { dir, fail, warn }) {
       return `<button type="button" class="fchip go-btn" data-go-sheet="${esc(g.sheet)}"${g.state ? ` data-go-state="${esc(g.state)}"` : ''}${g.n ? ` data-go-n="${g.n}"` : ''} data-flow-key="${esc(g.label)}">${esc(g.label)}</button>`;
     }).join('');
     // note:true → 마커와 연결하지 않는 공통 확인 행(연한 빨강 배경, 호버·클릭 없음). 디스크립션 맨 위에 둔다
-    const annoLi = (a) => a.note ? `<li class="note"><span class="n">${esc(a.n)}</span><div><strong>${esc(a.title)}</strong>${a.lines && a.lines.length ? list(a.lines) : ''}</div></li>` : `<li${a.check || /\[ISMS\]/.test(a.title) ? ' class="isms"' : ''} data-n="${a.n}"${a.opens ? ` data-opens="${esc(a.opens)}"` : ''}${a.showCase ? ` data-showcase="${esc(a.showCase)}"` : ''}><span class="n">${a.n}</span><div><strong>${esc(a.title)}</strong>${a.lines && a.lines.length ? list(a.lines) : ''}${caseBtns(a)}${a.go ? `<div class="cases">${goBtns(a)}</div>` : ''}</div></li>`;
+    const annoLi = (a) => a.note ? `<li class="note"><span class="n">${esc(a.n)}</span><div><strong>${esc(a.title)}</strong>${a.lines && a.lines.length ? list(a.lines) : ''}</div></li>` : `<li${a.check || /\[ISMS\]/.test(a.title) ? ' class="isms"' : ''} data-n="${a.n}"${a.opens ? ` data-opens="${esc(a.opens)}"` : ''}${a.showCase ? ` data-showcase="${esc(a.showCase)}"` : ''}><span class="n">${a.n}</span><div><strong>${esc(a.title)}${isRev(a.rev) || hasRev(list(a.lines || [])) ? ` ${revTag}` : ''}</strong>${a.lines && a.lines.length ? list(a.lines) : ''}${caseBtns(a)}${a.go ? `<div class="cases">${goBtns(a)}</div>` : ''}</div></li>`;
     const firstState = devs[d0]?.states?.[0]?.id;
     const ownLists = keys.filter((k) => devs[k]).flatMap((k) => devs[k].states).filter((s, i, a) => s.annotations && a.findIndex((x) => x.id === s.id) === i);
     const annos = `<ol class="annos${ownLists.some((s) => s.id === firstState) ? '' : ' on'}" data-for="*">${(sh.annotations || []).map(annoLi).join('')}</ol>`
       + ownLists.map((s) => `<ol class="annos${s.id === firstState ? ' on' : ''}" data-for="${esc(s.id)}">${s.annotations.map(annoLi).join('')}</ol>`).join('');
     const b = sh.blocks || {};
     const policyFile = b.policyHtml ?? ch.policyHtml;
-    const policyBody = policyFile ? (() => { const f = path.resolve(dir, policyFile); if (!fs.existsSync(f)) fail(`정책 본문 파일이 없습니다: ${policyFile}`); return fs.readFileSync(f, 'utf8'); })() : (b.policy && b.policy.length ? list(b.policy) : '');
+    const policyBody = policyFile ? (() => { const f = path.resolve(dir, policyFile); if (!fs.existsSync(f)) fail(`정책 본문 파일이 없습니다: ${policyFile}`); return revHtml(fs.readFileSync(f, 'utf8')); })() : (b.policy && b.policy.length ? list(b.policy) : '');
     const rowsIn = b.flow ?? ch.flow ?? [];
     // 흐름은 단계 배열 하나, 단계 배열의 배열, 또는 이름 있는 흐름 [{ name, steps }] 모두 가능
     const flows = !rowsIn.length ? [] : (rowsIn[0] && rowsIn[0].steps ? rowsIn : (Array.isArray(rowsIn[0]) ? rowsIn : [rowsIn]).map((r) => ({ steps: r })));
@@ -192,7 +202,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
     // 하단 독: 정책·사용자 흐름·확인 필요 — 아이콘·개수(정책·확인 필요 = 행 수, 흐름 = 단계 수)를 함께 보여준다
     const count = (html, re) => (html.match(re) || []).length;
     const panels = [['policy', '정책', policyBody, 'policy', count(policyBody, /class="plist-row"/g) || count(policyBody, /<li>/g), '개'], ['flow', '사용자 흐름', flowBody, 'flow', count(flowBody, /class="plist-row/g), '단계'], ['questions', '확인 필요', qBody, 'help', count(qBody, /class="plist-row"/g), '개']];
-    const bar = `<div class="tabs bar">${panels.map(([k, l, body, ic, n, u]) => `<button type="button" class="tab" data-panel-btn="${k}" aria-expanded="false"${body ? '' : ' disabled'}>${icon(ic)}<span class="dock-label">${l}</span>${body ? `<span class="dock-count">${n}<span class="dock-unit">${u}</span></span>` : ''}</button>`).join('')}</div>`;
+    const bar = `<div class="tabs bar">${panels.map(([k, l, body, ic, n, u]) => `<button type="button" class="tab" data-panel-btn="${k}" aria-expanded="false"${body ? '' : ' disabled'}>${icon(ic)}<span class="dock-label">${l}</span>${body && hasRev(body) ? revTag : ''}${body ? `<span class="dock-count">${n}<span class="dock-unit">${u}</span></span>` : ''}</button>`).join('')}</div>`;
     const drawers = panels.filter(([, , body]) => body).map(([k, , body]) => `<div class="spec-drawer" data-panel="${k}">${body}</div>`).join('');
     const zoom = zoomTools(allStates.some((x) => !x.html));
     return `<section class="spec-sheet${first ? ' on' : ''}" data-sheet="${esc(sh.id)}">
@@ -216,16 +226,20 @@ ${drawers}${bar}</section>`;
   };
 
   const chapters = spec.chapters || [];
-  const nav = chapters.map((c, i) => `${c.divider ? '<hr class="tab-div" aria-hidden="true">' : ''}<button type="button" class="tab${i === 0 ? ' active' : ''}" data-chapter-btn="${esc(c.id)}">${icon(c.icon)}<span class="tab-label">${esc(c.title)}</span>${c.badge ? badge(c.badge) : ''}</button>`).join('');
+  const chRev = [];
   const body = chapters.map((c, i) => {
     uniq(c.id);
     const sheets = c.sheets || [];
-    const subtabs = sheets.length > 1 ? `<div class="tabs sub">${sheets.map((s, j) => `<button type="button" class="tab${j === 0 ? ' active' : ''}${s.tabSub ? ' two' : ''}" data-sheet-btn="${esc(s.id)}">${icon(s.icon)}${s.tabSub ? `<span class="tab-index">${esc(s.tab || s.title)}</span><span>${esc(s.tabSub)}</span>` : esc(s.tab || s.title)}${s.tabBadge ? badge(s.tabBadge) : ''}</button>`).join('')}</div>` : '';
+    const htmls = sheets.map((s, j) => (s.type === 'document' ? docSheet(s, j === 0) : s.type === 'step' ? stepSheet(s, j === 0) : screenSheet(s, j === 0, c)));
+    const shRev = sheets.map((s, j) => isRev(s.rev) || hasRev(htmls[j]));
+    chRev[i] = isRev(c.rev) || shRev.some(Boolean);
+    const subtabs = sheets.length > 1 ? `<div class="tabs sub">${sheets.map((s, j) => `<button type="button" class="tab${j === 0 ? ' active' : ''}${s.tabSub ? ' two' : ''}" data-sheet-btn="${esc(s.id)}">${icon(s.icon)}${s.tabSub ? `<span class="tab-index">${esc(s.tab || s.title)}</span><span>${esc(s.tabSub)}</span>` : esc(s.tab || s.title)}${s.tabBadge ? badge(s.tabBadge) : ''}${shRev[j] ? revTag : ''}</button>`).join('')}</div>` : '';
     const noteF = c.noteHtml ? path.resolve(dir, c.noteHtml) : null;
     if (noteF && !fs.existsSync(noteF)) fail(`챕터 안내 파일이 없습니다: ${c.noteHtml}`);
     const note = noteF ? `<div class="chapter-note">${fs.readFileSync(noteF, 'utf8')}</div>` : '';
-    return `<div class="spec-chapter${i === 0 ? ' on' : ''}" data-chapter="${esc(c.id)}">${note}${subtabs}${sheets.map((s, j) => (s.type === 'document' ? docSheet(s, j === 0) : s.type === 'step' ? stepSheet(s, j === 0) : screenSheet(s, j === 0, c))).join('\n')}</div>`;
+    return `<div class="spec-chapter${i === 0 ? ' on' : ''}" data-chapter="${esc(c.id)}">${note}${subtabs}${htmls.join('\n')}</div>`;
   }).join('\n');
+  const nav = chapters.map((c, i) => `${c.divider ? '<hr class="tab-div" aria-hidden="true">' : ''}<button type="button" class="tab${i === 0 ? ' active' : ''}" data-chapter-btn="${esc(c.id)}">${icon(c.icon)}<span class="tab-label">${esc(c.title)}</span>${c.badge ? badge(c.badge) : ''}${chRev[i] ? revTag : ''}</button>`).join('');
 
   const script = `(function(){
 var $=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};

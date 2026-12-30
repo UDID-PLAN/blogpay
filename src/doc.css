@@ -208,6 +208,9 @@ td ul, td ol { margin: 0; }
 .tag.tone-red, .tag.check { color: var(--error); border-color: var(--error); background: var(--surface); }
 .tag.tone-gray { color: var(--body); border-color: var(--hairline); background: var(--hairline); }
 .tag.tone-mute { color: var(--body); border-color: var(--hairline); background: var(--surface); }
+/* 이번 버전에서 바뀐 문구 */
+mark.rev { background: var(--warning-soft); color: inherit; }
+.fchip .rev-tag { margin-left: var(--sp-1); }
 
 /* 화면 캡처 */
 figure { margin: 0 0 var(--sp-4); }
