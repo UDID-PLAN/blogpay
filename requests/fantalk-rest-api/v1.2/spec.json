@@ -705,9 +705,37 @@
                       "n": 1,
                       "title": "동의 안내 문구",
                       "lines": [
-                        "동의 문구에 **{{수집 항목·목적·보유 기간·거부 안내}}** 추가 필요"
+                        "팬톡 동의 문구에 **{{수집 항목·목적·보유 기간·거부 안내}}** 추가 필요"
                       ],
-                      "check": true
+                      "check": true,
+                      "cases": [
+                        {
+                          "label": "현재 문구"
+                        },
+                        {
+                          "label": "추천 문구",
+                          "image": "screens/f-chat-a-consent-new.webp",
+                          "marks": [
+                            {
+                              "n": 1,
+                              "x": 11.13,
+                              "y": 27.4,
+                              "w": 79.3,
+                              "h": 38.2
+                            }
+                          ],
+                          "imageMobile": "screens/f-chat-a-consent-new.webp",
+                          "marksMobile": [
+                            {
+                              "n": 1,
+                              "x": 11.13,
+                              "y": 27.4,
+                              "w": 79.3,
+                              "h": 38.2
+                            }
+                          ]
+                        }
+                      ]
                     },
                     {
                       "n": 2,
