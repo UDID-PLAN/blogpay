@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """v1.5 : 팬톡 블로그페이 연결 화면(ft-conn) 목업. build-fantalk-v12.py 의 공통 조각만 불러와 이 화면만 새로 만든다."""
+import os
 import pathlib
+TERMS = '팬톡AI 연동 서비스 이용약관' if os.environ.get('FT_V18') == '1' else '팬톡 AI 상담 연동 서비스 이용약관'  # v1.8 : 약관 기획서와 이름 통일
 _src = (pathlib.Path(__file__).resolve().parent / 'build-fantalk-v12.py').read_text(encoding='utf-8')
 exec(_src[:_src.index('auth(\'login\'')].replace("'''", "'''"))
 INP = 'margin-top:6px;width:100%;box-sizing:border-box;height:44px;border:1px solid #e5e5e5;border-radius:10px;padding:0 12px;font-size:14px;background:#fff'
@@ -15,7 +17,7 @@ def conn_page(err=False):
     ok = not err
     all_chk = ('<span class="flex size-4 shrink-0 items-center justify-center rounded border border-foreground bg-foreground text-background text-[10px]">✓</span>')
     terms = (f'<div class="{CARD}" id="agree" style="margin-top:16px"><div class="space-y-2">'
-             + term_row(1, '팬톡 AI 상담 연동 서비스 이용약관 동의') + '</div>'
+             + term_row(1, f'{TERMS} 동의') + '</div>'
              '<p class="text-xs text-light" id="tmNote" style="margin-top:8px">이 약관에는 AI 상담 제공을 위한 개인정보 처리 위탁과 재위탁 승인이 포함돼 있어요.</p></div>')
     errbox = ('<p id="err" class="text-xs" style="margin-top:8px;color:#dc2626">블로그페이 아이디 또는 비밀번호가 맞지 않습니다. 다시 입력해 주세요.</p>' if err else '')
     form = (f'<div id="frmConn"><label class="{LBL}" for="inId">블로그페이 아이디</label><input id="inId" value="sample_admin" style="{INP}">'
