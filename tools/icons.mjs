@@ -11,6 +11,7 @@ const P = {
   login: '<path d="M13 3h6a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-6M3 12h12m-5-5 5 5-5 5"/>',
   'user-plus': '<circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 5 3m4-6v6m-3-3h6"/>',
   'doc-check': '<path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5m-12 6 3 3 5-6"/>',
+  modal: '<rect x="2.5" y="3.5" width="19" height="17" rx="2"/><path d="M7 8.5h10v7.5H7zM7 11h10"/>',
   bell: '<path d="M18 8a6 6 0 0 0-12 0c0 6-3 7-3 9h18c0-2-3-3-3-9ZM10 20a2.3 2.3 0 0 0 4 0"/>',
   monitor: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/>',
   phone: '<rect x="6.5" y="2" width="11" height="20" rx="2.5"/><path d="M11 18.7h2"/>',

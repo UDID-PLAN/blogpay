@@ -9,6 +9,9 @@
 //                                        devices: { pc: {states:[state]}, mobile: null|{…} },
 //                                        annotations[]: { n, title, lines: (string | {t, ref?:true, sub?:[…]})[], opens?, showCase?: '번호:케이스순번'(설명 클릭 시 해당 케이스 화면으로 전환), cases?: [{label, image?, marks?, imageMobile?, marksMobile?}] },   // cases: 첫 항목=현재 화면, 이후 image로 화면 전체를 바꿔 보여줌. 해당 번호 마커만 표시(marks로 위치 지정)
 //                                        blocks: { policy[], policyHtml, flow, questions[] } }   // 비어 있으면 해당 탭은 비활성
+//   state.request = true             : 이 상태에서 설명 패널 제목을 "확인요청사항"(연한 빨강)으로 표시. annotations가 있는 상태에만 적용
+//   state.caseOf / cases[].state     : HTML 화면의 작은 차이를 상태 칩 없이 디스크립션 케이스 버튼으로 전환
+//   state.fit(px)                    : HTML 화면을 이 폭으로 그린 뒤 화면 영역에 맞춰 축소
 //   state                            : { id, label, image, group?, marks[{n,x,y,w,h,opens?}], annotations?[], overlays?[{id,label,image,box:{x,y,w}}] }
 //                                      group = 같은 값끼리 상태 칩 하나(드롭다운)로 묶임 / annotations = 이 상태에서만 보이는 설명
 //                                      html = image 대신 화면 영역에 넣는 HTML 파일(버전 폴더 기준 경로, 글·표 중심 화면). css? = 그 HTML에만 쓰는 CSS 파일(문자열|배열).
@@ -89,6 +92,8 @@ export function renderSpec(spec, { dir, fail, warn }) {
 
   // 화면 HTML은 shadow DOM 안에 둔다: 이 문서(doc.css)의 스타일이 들어가지 않고, 안의 CSS도 밖으로 나가지 않는다.
   // 안에서는 doc.css의 마커 블록(@mark:begin ~ @mark:end)만 그대로 복사해 쓴다. 토큰(var(--…))은 shadow 경계를 넘어 상속된다.
+  // state.fit(px): HTML을 이 폭으로 그린 뒤 화면 영역 폭에 맞춰 축소한다. 최상위 요소에 class="fit"을 준다. 번호 배지는 축소하지 않는다
+  const FIT_CSS = (w) => `.fit{width:${w}px;zoom:var(--fit,1)}.fit .mark .n{zoom:calc(1 / var(--fit,1))}\n`;
   const MARK_CSS = (() => { try { const t = fs.readFileSync(new URL('../src/doc.css', import.meta.url), 'utf8'); const m = /\/\* @mark:begin[^]*?\*\/([^]*?)\/\* @mark:end \*\//.exec(t); return m ? m[1].trim() : ''; } catch { return ''; } })();
   const cssOf = (st, label) => [].concat(st.css || []).map((c) => { const f = path.resolve(dir, c); if (!fs.existsSync(f)) fail(`화면 CSS 파일이 없습니다: ${c} (${label})`); return fs.readFileSync(f, 'utf8').replace(/url\((['"]?)(?!data:|https?:|\/\/)([^)'"]+)\1\)/g, (m, q, rel) => `url("${imgData(rel, label)}")`); }).join('\n');
   // state.html: 화면 캡처 대신 실제 페이지의 HTML 구조를 그대로 재현해 넣는다(약관·방침처럼 글이 중심인 화면).
@@ -104,7 +109,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
 
   const ovlHtml = (st, sid, dev) => (st.overlays || []).map((o) => `<div class="ovl" data-ovl="${esc(o.id)}" hidden><img alt="${esc(o.label || o.id)}" style="left:${o.box.x}%;top:${o.box.y}%;width:${o.box.w}%" src="${imgData(o.image, `${sid} ${dev} ${o.id}`)}"><span class="ovl-close">닫기 ✕</span></div>`).join('');
   const view = (sid, dev, st, first) => {
-    if (st.html) return `<div class="spec-view${first ? ' on' : ''}" data-dev="${dev}" data-state="${esc(st.id)}"><div class="canvas is-html"><div class="page-html"><template shadowrootmode="open"><style>${MARK_CSS}\n${cssOf(st, `${sid} ${dev} ${st.id}`)}</style>${htmlOf(st, `${sid} ${dev} ${st.id}`)}</template></div>${ovlHtml(st, sid, dev)}</div></div>`;
+    if (st.html) return `<div class="spec-view${first ? ' on' : ''}" data-dev="${dev}" data-state="${esc(st.id)}"><div class="canvas is-html"><div class="page-html"${st.fit ? ` data-fit="${Number(st.fit)}"` : ''}><template shadowrootmode="open"><style>${MARK_CSS}\n${st.fit ? FIT_CSS(Number(st.fit)) : ''}${cssOf(st, `${sid} ${dev} ${st.id}`)}</style>${htmlOf(st, `${sid} ${dev} ${st.id}`)}</template></div>${ovlHtml(st, sid, dev)}</div></div>`;
     // 이미지 대체 텍스트: state.alt(없으면 상태 이름)
     const marks = (st.marks || []).map((m) => `<div class="mark${m.pin === 'right' ? ' pin-r' : ''}" data-n="${m.n}"${m.opens ? ` data-opens="${esc(m.opens)}"` : ''} style="left:${m.x}%;top:${m.y}%;width:${m.w}%;height:${m.h}%"><span class="n">${m.n}</span></div>`).join('');
     const ovls = ovlHtml(st, sid, dev);
@@ -140,14 +145,14 @@ export function renderSpec(spec, { dir, fail, warn }) {
     };
     // 상태 칩은 PC·모바일 상태를 id 기준으로 합쳐 한 줄로 보여 준다(칩을 누르면 해당 상태가 있는 기기로 전환)
     const merged = [];
-    keys.filter((k) => devs[k]).forEach((k) => (devs[k].states || []).forEach((x) => { const m = merged.find((y) => y.id === x.id); if (m) m.devs.push(k); else merged.push({ ...x, devs: [k] }); }));
+    keys.filter((k) => devs[k]).forEach((k) => (devs[k].states || []).filter((x) => !x.caseOf).forEach((x) => { const m = merged.find((y) => y.id === x.id); if (m) m.devs.push(k); else merged.push({ ...x, devs: [k] }); }));
     const tools = `<div class="stage-tools">
 <div class="seg" role="group" aria-label="화면 상태">${stateChips(merged)}</div>
 <div class="seg dev" role="group" aria-label="디바이스">${keys.map((k) => `<button type="button" class="fchip${k === d0 ? ' active' : ''}" data-dev-btn="${k}"${devs[k] ? '' : ` disabled title="${k === 'pc' ? 'PC' : '모바일'} 화면 없음"`}>${icon(k === 'pc' ? 'monitor' : 'phone')}${k === 'pc' ? 'PC 화면' : '모바일 화면'}</button>`).join('')}</div></div>`;
     const allStates = keys.filter((k) => devs[k]).flatMap((k) => devs[k].states);
     const targets = new Set(allStates.flatMap((x) => [x.id, ...(x.overlays || []).map((o) => o.id)]));
     [...allStates.flatMap((x) => x.marks || []), ...(sh.annotations || [])].forEach((x) => { if (x.opens && !targets.has(x.opens)) fail(`${sh.id}: opens가 가리키는 상태·팝업이 없습니다: ${x.opens}`); if (x.opens && !allStates.some((y) => (y.overlays || []).some((o) => o.id === x.opens))) console.warn(`⚠ ${sh.id}: opens는 더 이상 다른 화면으로 이동하지 않습니다(${x.opens}). 화면 이동은 lines의 go 링크로 연결하세요.`); });
-    allStates.forEach((x) => { const own = new Set((x.annotations || sh.annotations || []).map((a) => a.n)); stMarks(x).forEach((m) => { if (!own.has(m.n)) fail(`${sh.id}/${x.id}: 마크 ${m.n}번에 대응하는 설명이 없습니다`); }); });
+    allStates.forEach((x) => { const src = x.caseOf ? allStates.find((y) => y.id === x.caseOf) : x; if (!src) fail(`${sh.id}/${x.id}: caseOf 상태가 없습니다: ${x.caseOf}`); const own = new Set((src.annotations || sh.annotations || []).map((a) => a.n)); stMarks(x).forEach((m) => { if (!own.has(m.n)) fail(`${sh.id}/${x.id}: 마크 ${m.n}번에 대응하는 설명이 없습니다`); }); });
     const views = keys.filter((k) => devs[k]).flatMap((k) => devs[k].states.map((s, i) => view(sh.id, k, s, k === d0 && i === 0))).join('');
     // intro 항목: 문자열 또는 {t, tryHtml} — tryHtml은 직접 입력해 볼 수 있는 예시 HTML(같은 폴더 파일)을 새 탭으로 연다
     const tryHtml = (x) => { const f = path.resolve(dir, x.tryHtml); if (!fs.existsSync(f)) fail(`예시 HTML 파일이 없습니다: ${x.tryHtml}`); return `<button type="button" class="fchip try-link" data-try-html="${Buffer.from(fs.readFileSync(f)).toString('base64')}">${icon('external')}${esc(String(x.t).replace(/\s*↗\s*$/, ''))}</button>`; };
@@ -157,7 +162,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
     const intro = (sh.intro || []).length ? `<div class="side-note">${plainIntro.map((x) => inline(typeof x === 'string' ? x : x.t)).join('<br>')}${warnIntro}${sh.intro.filter((x) => x && x.tryHtml).map(tryHtml).join('')}</div>` : '';
     // 케이스 전환: 같은 화면에서 조건에 따라 달라지는 모습(예: 사용함/사용안함, 사업자/개인)을 디스크립션 버튼으로 전환. 첫 번째 케이스는 현재 화면(image 생략)
     // 케이스 전환 시 해당 번호 마커만 남긴다. case.marks로 케이스 이미지의 위치를 지정(생략하면 기본 위치)
-    const caseBtns = (a) => (a.cases && a.cases.length ? `<div class="cases">${a.cases.map((c, i) => `<button type="button" class="fchip${i === 0 ? ' active' : ''}" data-case="${c.image ? imgData(c.image, `${sh.id} case ${c.label}`) : ''}" data-case-n="${a.n}"${c.marks ? ` data-case-marks="${esc(JSON.stringify(c.marks))}"` : ''}${c.imageMobile ? ` data-case-m="${imgData(c.imageMobile, `${sh.id} case ${c.label} mobile`)}"` : ''}${c.marksMobile ? ` data-case-marks-m="${esc(JSON.stringify(c.marksMobile))}"` : ''}>${esc(c.label)}</button>`).join('')}</div>` : '');
+    const caseBtns = (a) => ((a.cases || []).forEach((c) => { if (c.state && !allStates.some((y) => y.id === c.state && y.caseOf)) fail(`${sh.id}: cases의 state는 caseOf가 있는 상태여야 합니다: ${c.state}`); }), a.cases && a.cases.length ? `<div class="cases">${a.cases.map((c, i) => `<button type="button" class="fchip${i === 0 ? ' active' : ''}" data-case="${c.image ? imgData(c.image, `${sh.id} case ${c.label}`) : ''}"${c.state ? ` data-case-state="${esc(c.state)}"` : ''} data-case-n="${a.n}"${c.marks ? ` data-case-marks="${esc(JSON.stringify(c.marks))}"` : ''}${c.imageMobile ? ` data-case-m="${imgData(c.imageMobile, `${sh.id} case ${c.label} mobile`)}"` : ''}${c.marksMobile ? ` data-case-marks-m="${esc(JSON.stringify(c.marksMobile))}"` : ''}>${esc(c.label)}</button>`).join('')}</div>` : '');
     // go: 다른 화면으로 이동하는 버튼 {label, sheet, state?, n?} (문서 안의 어느 챕터 시트든 가능). 예: 동의 후 '추가 회원정보 입력' 화면으로
     const goBtns = (a) => [].concat(a.go || []).map((g) => {
       if (!(spec.chapters || []).some((c) => (c.sheets || []).some((y) => y.id === g.sheet))) fail(`${sh.id}: 디스크립션 ${a.n}번 이동 대상 시트가 없습니다: ${g.sheet}`);
@@ -168,7 +173,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
     const firstState = devs[d0]?.states?.[0]?.id;
     const ownLists = keys.filter((k) => devs[k]).flatMap((k) => devs[k].states).filter((s, i, a) => s.annotations && a.findIndex((x) => x.id === s.id) === i);
     const annos = `<ol class="annos${ownLists.some((s) => s.id === firstState) ? '' : ' on'}" data-for="*">${(sh.annotations || []).map(annoLi).join('')}</ol>`
-      + ownLists.map((s) => `<ol class="annos${s.id === firstState ? ' on' : ''}" data-for="${esc(s.id)}">${s.annotations.map(annoLi).join('')}</ol>`).join('');
+      + ownLists.map((s) => `<ol class="annos${s.request ? ' req' : ''}${s.id === firstState ? ' on' : ''}" data-for="${esc(s.id)}">${s.annotations.map(annoLi).join('')}</ol>`).join('');
     const b = sh.blocks || {};
     const policyFile = b.policyHtml ?? ch.policyHtml;
     const policyBody = policyFile ? (() => { const f = path.resolve(dir, policyFile); if (!fs.existsSync(f)) fail(`정책 본문 파일이 없습니다: ${policyFile}`); return revHtml(fs.readFileSync(f, 'utf8')); })() : (b.policy && b.policy.length ? list(b.policy) : '');
@@ -208,7 +213,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
     return `<section class="spec-sheet${first ? ' on' : ''}" data-sheet="${esc(sh.id)}">
 <div class="stage-row"><div class="stage-head"><div class="stage-caption"><h2>${esc(sh.title)}</h2>${kindTag}<span class="stage-info">${info}</span></div>${tools.replace(/<\/div>$/, `<div class="stage-zoom">${zoom}</div></div>`)}</div></div>
 <div class="spec-body"><div class="stage"><div class="viewport">${views}</div></div>
-<aside class="side" aria-label="화면 설명"><div class="side-head"><span>화면 설명</span></div><div class="side-scroll">${intro}${annos}</div></aside></div>
+<aside class="side" aria-label="화면 설명"><div class="side-head"><span class="t-desc">화면 설명</span>${ownLists.some((s) => s.request) ? '<span class="t-req">확인요청사항</span>' : ''}</div><div class="side-scroll">${intro}${annos}</div></aside></div>
 ${drawers}${bar}</section>`;
   };
 
@@ -240,7 +245,9 @@ ${drawers}${bar}</section>`;
     const note = noteF ? `<div class="chapter-note">${fs.readFileSync(noteF, 'utf8')}</div>` : '';
     return `<div class="spec-chapter${i === 0 ? ' on' : ''}" data-chapter="${esc(c.id)}">${note}${subtabs}${htmls.join('\n')}</div>`;
   }).join('\n');
-  const nav = chapters.map((c, i) => `${c.divider ? '<hr class="tab-div" aria-hidden="true">' : ''}<button type="button" class="tab${i === 0 ? ' active' : ''}" data-chapter-btn="${esc(c.id)}">${icon(c.icon)}<span class="tab-label">${esc(c.title)}</span>${c.badge ? badge(c.badge) : ''}${chRev[i] ? revTag : ''}</button>`).join('');
+  // 번호 마커 ON/OFF: 왼쪽 메뉴(LNB) 맨 아래. 문서 전체에 함께 적용하며, LNB가 상단 탭으로 바뀌는 폭에서는 숨기고 번호를 항상 표시한다
+  const marksBtn = '<button type="button" class="marks-btn" role="switch" aria-checked="true">번호 마커<span class="marks-sw" aria-hidden="true"></span></button>';
+  const nav = chapters.map((c, i) => `${c.divider ? '<hr class="tab-div" aria-hidden="true">' : ''}<button type="button" class="tab${i === 0 ? ' active' : ''}" data-chapter-btn="${esc(c.id)}">${icon(c.icon)}<span class="tab-label">${esc(c.title)}</span>${c.badge ? badge(c.badge) : ''}${chRev[i] ? revTag : ''}</button>`).join('') + marksBtn;
 
   const script = `(function(){
 var $=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
@@ -249,6 +256,9 @@ function pick(btns,on){btns.forEach(function(b){b.classList.toggle('active',b===
 $('[data-chapter-btn]').forEach(function(b){b.addEventListener('click',function(){pick($('[data-chapter-btn]'),b);$('.spec-chapter').forEach(function(c){c.classList.toggle('on',c.getAttribute('data-chapter')===b.getAttribute('data-chapter-btn'));});});});
 // shadow DOM(선언형)을 지원하지 않는 브라우저용 폴백
 $('.page-html > template').forEach(function(t){var h=t.parentNode;if(!h.shadowRoot){var r=h.attachShadow({mode:'open'});r.appendChild(t.content.cloneNode(true));}});
+// 화면 시안(data-fit): 영역 폭이 바뀔 때마다 축소 비율을 다시 계산한다
+var FO=new ResizeObserver(function(es){es.forEach(function(e){var h=e.target,w=h.clientWidth;if(w)h.style.setProperty('--fit',w/ +h.getAttribute('data-fit'));});});$('.page-html[data-fit]').forEach(function(h){FO.observe(h);});
+var MARKS=true,mOn=true,mq=matchMedia('(min-width: 1024px)');function setMarks(){MARKS=mOn||!mq.matches;document.body.classList.toggle('marks-off',!MARKS);$('.page-html').forEach(function(h){h.toggleAttribute('data-marks-off',!MARKS);});$('.marks-btn').forEach(function(x){x.setAttribute('aria-checked',String(mOn));});}$('.marks-btn').forEach(function(b){b.addEventListener('click',function(){mOn=!mOn;setMarks();});});mq.addEventListener('change',setMarks);
 $('.spec-chapter').forEach(function(ch){
   $('[data-sheet-btn]',ch).forEach(function(b){b.addEventListener('click',function(){pick($('[data-sheet-btn]',ch),b);$('.spec-sheet',ch).forEach(function(s){s.classList.toggle('on',s.getAttribute('data-sheet')===b.getAttribute('data-sheet-btn'));});});});
   $('.spec-sheet',ch).forEach(function(sh){
@@ -257,8 +267,8 @@ $('.spec-chapter').forEach(function(ch){
     var dev=act('[data-dev-btn]','data-dev-btn','pc'),st=act('[data-state-btn]','data-state-btn',''),sel=null;
     function show(){$('.spec-view',sh).forEach(function(v){v.classList.toggle('on',v.getAttribute('data-dev')===dev&&v.getAttribute('data-state')===st);});$('.viewport',sh).forEach(function(v){v.setAttribute('data-dev',dev);});$('[data-menu]',sh).forEach(function(m){var a=$('[data-state-btn].active',m)[0],mb=$('.menu-btn',m)[0];mb.classList.toggle('active',!!a);$('.menu-label',mb)[0].textContent=m.getAttribute('data-menu')+(a?' · '+a.getAttribute('data-menu-label'):'')+' ▾';$('.menu-list',m)[0].hidden=true;});$('.ovl',sh).forEach(function(o){o.hidden=true;});$('.mark,.annos > li:not(.note)',sh).forEach(function(e){e.classList.remove('sel','hot');});sel=null;var own=$('.annos[data-for="'+st+'"]',sh)[0];$('.annos',sh).forEach(function(o){o.classList.toggle('on',own?o===own:o.getAttribute('data-for')==='*');});resetCase();}
     var caseN=null,caseNs=[];
-    function resetCase(){caseN=null;caseNs=[];$('.canvas img[data-orig]',sh).forEach(function(i){i.src=i.getAttribute('data-orig');});$('.canvas .cm',sh).forEach(function(m){m.remove();});$('.canvas',sh).forEach(function(c){c.classList.remove('case-on');});$('.cases',sh).forEach(function(g){$('[data-case]',g).forEach(function(b,i){b.classList.toggle('active',i===0);});});}
-    $('[data-case]',sh).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var v=$('.spec-view.on',sh)[0];if(!v)return;var n=b.getAttribute('data-case-n');resetCase();var im=$('.canvas > img',v)[0],cv=$('.canvas',v)[0];if(!im.getAttribute('data-orig'))im.setAttribute('data-orig',im.src);var mob=v.getAttribute('data-dev')==='mobile',src=(mob&&b.getAttribute('data-case-m'))||b.getAttribute('data-case');
+    function resetCase(){caseN=null;caseNs=[];$('.spec-view',sh).forEach(function(v){v.classList.toggle('on',v.getAttribute('data-dev')===dev&&v.getAttribute('data-state')===st);});$('.canvas img[data-orig]',sh).forEach(function(i){i.src=i.getAttribute('data-orig');});$('.canvas .cm',sh).forEach(function(m){m.remove();});$('.canvas',sh).forEach(function(c){c.classList.remove('case-on');});$('.cases',sh).forEach(function(g){$('[data-case]',g).forEach(function(b,i){b.classList.toggle('active',i===0);});});}
+    $('[data-case]',sh).forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var v=$('.spec-view.on',sh)[0];if(!v)return;var n=b.getAttribute('data-case-n');resetCase();if(!$('.canvas > img',v)[0]){var cs=b.getAttribute('data-case-state'),cv2=cs&&$('.spec-view[data-state="'+cs+'"]',sh)[0];if(cv2){$('.spec-view',sh).forEach(function(x){x.classList.toggle('on',x===cv2);});caseN=n;var ph=$('.page-html',cv2)[0];caseNs=[].slice.call(ph.shadowRoot.querySelectorAll('.mark')).map(function(m){return m.getAttribute('data-n');});}$('[data-case]',b.parentNode).forEach(function(x){x.classList.toggle('active',x===b);});focus(n,false);return;}var im=$('.canvas > img',v)[0],cv=$('.canvas',v)[0];if(!im.getAttribute('data-orig'))im.setAttribute('data-orig',im.src);var mob=v.getAttribute('data-dev')==='mobile',src=(mob&&b.getAttribute('data-case-m'))||b.getAttribute('data-case');
       if(src||b.getAttribute('data-case-marks')){if(src)im.src=src;caseN=n;var ms=(mob&&b.getAttribute('data-case-m')&&b.getAttribute('data-case-marks-m'))||b.getAttribute('data-case-marks'),dm=$('.mark[data-n="'+n+'"]',cv)[0],list=ms?JSON.parse(ms):(dm?[{n:n,x:parseFloat(dm.style.left),y:parseFloat(dm.style.top),w:parseFloat(dm.style.width),h:parseFloat(dm.style.height)}]:[]);cv.classList.add('case-on');caseNs=list.map(function(m){return String(m.n);});{list.forEach(function(m){var d=document.createElement('div');d.className='mark cm';d.setAttribute('data-n',String(m.n));d.style.left=m.x+'%';d.style.top=m.y+'%';d.style.width=m.w+'%';d.style.height=m.h+'%';d.innerHTML='<span class="n">'+m.n+'</span>';d.addEventListener('click',function(){pickN(String(m.n),true);});cv.insertBefore(d,cv.querySelector('.ovl'));});}}
       $('[data-case]',b.parentNode).forEach(function(x){x.classList.toggle('active',x===b);});focus(n,false);});});
     // 케이스 전환 중 다른 번호를 누르면 기본 화면으로 돌아간 뒤 해당 번호로 이동
@@ -279,8 +289,8 @@ $('.spec-chapter').forEach(function(ch){
       var m=items(n).filter(function(e){return e.classList.contains('mark')&&e.offsetParent;})[0];if(m&&!noMarkScroll)m.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});
       var li=items(n).filter(function(e){return e.tagName==='LI';})[0];if(li&&scrollList)li.scrollIntoView({block:'nearest',behavior:'smooth'});}
     mk().forEach(function(e){var n=e.getAttribute('data-n');
-      e.addEventListener('mouseenter',function(){hot(n,true);});e.addEventListener('mouseleave',function(){hot(n,false);});
-      e.addEventListener('click',function(){var sc=e.tagName==='LI'&&e.getAttribute('data-showcase');if(sc){var p=sc.split(':'),cb=$('.cases [data-case-n="'+p[0]+'"]',sh)[+p[1]];if(cb){if(!cb.classList.contains('active')||caseN!==p[0])cb.click();pickN(n,false);return;}}var o=e.tagName==='LI'&&e.getAttribute('data-opens');if(o){var ov=$('.spec-view.on .ovl[data-ovl="'+o+'"]',sh)[0];if(ov){noMarkScroll=true;pickN(n,false);noMarkScroll=false;ovl(o,true);ov.scrollIntoView({block:'start',inline:'nearest',behavior:'smooth'});return;}}pickN(n,e.classList.contains('mark'));});});
+      e.addEventListener('mouseenter',function(){if(MARKS||e.tagName==='LI')hot(n,true);});e.addEventListener('mouseleave',function(){hot(n,false);});
+      e.addEventListener('click',function(){if(!MARKS&&e.tagName!=='LI')return;var sc=e.tagName==='LI'&&e.getAttribute('data-showcase');if(sc){var p=sc.split(':'),cb=$('.cases [data-case-n="'+p[0]+'"]',sh)[+p[1]];if(cb){if(!cb.classList.contains('active')||caseN!==p[0])cb.click();pickN(n,false);return;}}var o=e.tagName==='LI'&&e.getAttribute('data-opens');if(o){var ov=$('.spec-view.on .ovl[data-ovl="'+o+'"]',sh)[0];if(ov){noMarkScroll=true;pickN(n,false);noMarkScroll=false;ovl(o,true);ov.scrollIntoView({block:'start',inline:'nearest',behavior:'smooth'});return;}}pickN(n,e.classList.contains('mark'));});});
     $('[data-panel-btn]',sh).forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-panel-btn'),was=b.classList.contains('active');
       $('[data-panel-btn]',sh).forEach(function(x){x.classList.remove('active');x.setAttribute('aria-expanded','false');});$('.spec-drawer',sh).forEach(function(d){d.classList.remove('on');});
       if(!was){b.classList.add('active');b.setAttribute('aria-expanded','true');$('.spec-drawer[data-panel="'+k+'"]',sh).forEach(function(d){d.classList.add('on');});}PANEL=was?null:k;});});
@@ -312,6 +322,12 @@ $('.original-view').forEach(function(b){b.addEventListener('click',function(){va
 $('[data-try-html]').forEach(function(b){b.addEventListener('click',function(){window.open(blobUrl('data:text/html;charset=utf-8;base64,'+b.getAttribute('data-try-html'),'text/html;charset=utf-8'),'_blank','noopener');});});
 // 2차 탭: 방향키·Home·End로 이동
 $('.tabs.sub').forEach(function(strip){var tabs=$('[data-sheet-btn]',strip);strip.setAttribute('role','tablist');tabs.forEach(function(t,i){t.setAttribute('role','tab');t.addEventListener('keydown',function(e){var d={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1}[e.key];if(d===undefined)return;e.preventDefault();tabs[d].focus();tabs[d].click();});});});
+// 주소 앵커: #시트. 1차(LNB)·2차(상단) 탭에만 붙인다. 상태 칩·모달·번호 선택은 주소에 남기지 않아 새로고침하면 기본 상태로 돌아간다
+var SYNC=false;
+function setHash(){var sh=$('.spec-chapter.on .spec-sheet.on')[0];if(!sh)return;var h='#'+encodeURIComponent(sh.getAttribute('data-sheet'));if(h!==location.hash)history.replaceState(null,'',h);}
+function openHash(){var id=decodeURIComponent(location.hash.slice(1).split('/')[0]);if(!id)return;var sh=$('.spec-sheet').filter(function(s){return s.getAttribute('data-sheet')===id;})[0];if(!sh)return;SYNC=true;var ch=sh.closest('.spec-chapter');$('[data-chapter-btn="'+ch.getAttribute('data-chapter')+'"]')[0].click();$('[data-sheet-btn]',ch).forEach(function(b){if(b.getAttribute('data-sheet-btn')===id)b.click();});SYNC=false;setHash();}
+$('[data-chapter-btn],[data-sheet-btn]').forEach(function(b){b.addEventListener('click',function(){if(!SYNC)setHash();});});
+window.addEventListener('hashchange',openHash);openHash();
 })();`;
   return { nav, body, script };
 }
