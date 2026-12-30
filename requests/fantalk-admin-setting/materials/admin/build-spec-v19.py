@@ -3,7 +3,9 @@
 먼저: (cwd=materials/admin) FT_V14=1 FT_V15=1 FT_V17=1 FT_V18=1 FT_V19=1 로 build-real-v12.py · build-fantalk-v15.py · build-auth-v19.py 실행"""
 import json, os, re, subprocess, copy
 from PIL import Image
+import importlib.util as _u
 R = 'requests/fantalk-admin-setting'; V = f'{R}/v1.9'; M = f'{R}/materials/admin'
+_s = _u.spec_from_file_location('auth', f'{M}/build-auth-v19.py'); AU = _u.module_from_spec(_s); _s.loader.exec_module(AU)
 def meas(html, sel, w, h):
     r = subprocess.run(['node', 'tools/capture/measure.mjs', html, json.dumps(sel), '', str(h)], capture_output=True, text=True, env={**os.environ, 'CAP_W': str(w)})
     assert r.returncode == 0, (html, r.stderr); return json.loads(r.stdout.strip().splitlines()[-1])
@@ -62,18 +64,18 @@ rv[0]['lines'] = [CP('팬톡 AI 연동을 해제하시겠습니까?\nAI 상담 �
 # ── 계정 인증 (신규)
 W = 1100; Ah = lambda n: round(bottom(f'{M}/real/{n}.html', '.loginBox', W)) + 68
 SEL = {1: ['#hd'], 2: ['#api'], 3: ['#ck'], 4: ['#inId'], 5: ['#inPw'], 6: ['#pwNote'], 7: ['#btnOk'], 8: ['#btnCancel']}
-hs = {n: Ah(n) for n in ('bp-auth', 'bp-auth-login', 'bp-auth-err')}; hs['bp-auth-done'] = Ah('bp-auth-done')
-for n, h in hs.items(): shot(f'{M}/real/{n}.html', n, W, h)
+hs = {n: Ah(n) for n in ('bp-auth', 'bp-auth-full', 'bp-auth-login', 'bp-auth-err')}; hs['bp-auth-done'] = Ah('bp-auth-done')
+for n, h in hs.items(): shot(f'{M}/real/{n}.html', n, W, h, scroll=True)
 mk = lambda n, sel: meas(f'{M}/real/{n}.html', sel, W, hs[n])
 auth = {'id': 'bp-auth', 'tab': '계정 인증', 'icon': 'user-plus', 'title': '블로그페이 계정 인증', 'menuPath': '블로그페이 > 계정 인증 (새 탭 · GNB와 LNB가 없는 단독 페이지)', 'kind': 'new', 'rev': '1.9',
   'intro': ['팬톡 AI 연동을 위해 OpenAPI 사용에 동의하고 비밀번호로 계정을 확인하는 화면. 블로그페이와 팬톡 어느 쪽에서 시작해도 같은 화면으로 진입'],
   'devices': {'pc': {'states': [
     {'id': 'default', 'label': '입력', 'image': 'screens/bp-auth.webp', 'marks': mk('bp-auth', SEL), 'annotations': [
       A(1, '제목 · 안내 문구', [CP('블로그페이 계정 인증\n팬톡 AI 연동을 위해 블로그페이 계정을 확인합니다.')]),
-      A(2, 'OpenAPI 사용 권한 안내', [CP('OpenAPI 사용 권한 안내\n- 팬톡이 OpenAPI로 쇼핑몰의 상품 · 주문 정보를 조회하고 변경할 수 있습니다.\n- 이 권한은 팬톡 AI 연동을 해제할 때까지 유지됩니다.')]),
+      A(2, 'OpenAPI 사용 권한 안내', ['영역 높이는 고정하고, 내용이 넘치면 영역 안에서 스크롤', '빨간색 문구는 확인 후 확정', CP(AU.NOTICE_TEXT)], cases=[{'label': '기본'}, {'label': '전체 내용', 'image': 'screens/bp-auth-full.webp', 'marks': mk('bp-auth-full', {2: ['#api']})}]),
       A(3, '체크박스 - OpenAPI 사용 동의', ['필수 동의이며, 팬톡 연결 화면의 연동 약관 동의와 별도로 받음', CP('[필수] OpenAPI 사용 권한 부여에 동의합니다.')]),
       A(4, '아이디', ['블로그페이에 로그인된 상태면 로그인한 아이디를 노출하고 수정 불가', '로그인되어 있지 않으면 직접 입력'], cases=[{'label': '로그인 상태'}, {'label': '로그인 안 됨', 'image': 'screens/bp-auth-login.webp', 'marks': mk('bp-auth-login', {4: ['#inId']})}]),
-      A(5, '비밀번호', ['로그인 상태여도 비밀번호를 입력해야 인증 가능', '인증에 실패하면 입력란 아래에 오류 안내를 노출하고 다시 입력'], cases=[{'label': '기본'}, {'label': '인증 실패', 'image': 'screens/bp-auth-err.webp', 'marks': mk('bp-auth-err', {5: ['#inPw', '#err']})}]),
+      A(5, '비밀번호', ['로그인 상태여도 비밀번호를 입력해야 인증 가능', '인증에 실패하면 입력란 아래에 오류 안내를 노출하고 다시 입력. 아이디와 비밀번호 중 무엇이 틀렸는지는 구분해 알리지 않음'], cases=[{'label': '기본'}, {'label': '인증 실패', 'image': 'screens/bp-auth-err.webp', 'marks': mk('bp-auth-err', {5: ['#inPw', '#err']})}]),
       A(6, '비밀번호 처리 안내', [CP('비밀번호는 블로그페이에서만 확인하며 팬톡에 전달하지 않습니다.')]),
       A(7, '버튼 - 동의하고 인증하기', ['아이디 · 비밀번호 입력과 필수 동의 시 활성', '클릭 시 계정을 확인하고, 성공하면 OpenAPI 토큰을 발급해 팬톡에 전달', {'t': '인증 성공 → ', 'go': {'sheet': 'bp-auth', 'state': 'done', 'label': '인증 완료'}}]),
       A(8, '버튼 - 취소', ['클릭 시 아무것도 저장하지 않고 탭을 닫음'])]},
@@ -81,9 +83,12 @@ auth = {'id': 'bp-auth', 'tab': '계정 인증', 'icon': 'user-plus', 'title': '
       A(1, '완료 안내 문구', ['안내 노출 후 같은 탭에서 팬톡으로 자동 이동', CP('계정이 확인되었습니다\n팬톡으로 이동해 약관 동의와 AI 설정을 이어서 진행합니다.')]),
       A(2, '버튼 - 팬톡으로 이동', ['자동으로 이동하지 않을 때 클릭하면 팬톡으로 이동', '팬톡에 로그인되어 있지 않으면 기존 팬톡 로그인 · 가입 후 이어서 진행', {'t': '이동 화면 → ', 'go': {'sheet': 'ag-conn', 'state': 'default', 'label': '블로그페이 연결'}}])]}]}, 'mobile': None},
   'annotations': [], 'blocks': {'policyHtml': 'policy/bp-auth.html', 'flow': None, 'questions': [
-    {'k': '토큰 전달 방식', 'v': '인증 완료 후 OpenAPI 토큰을 **팬톡에 안전하게 전달하는 방식** 개발 · 팬톡 확인 필요'},
-    {'k': '이탈 시 토큰 폐기', 'v': '약관에 동의하지 않고 나간 경우 발급된 토큰의 **폐기 가능 여부와 폐기 시점** 개발 확인 필요'},
-    {'k': 'OpenAPI 동의 문구', 'v': '팬톡이 사용하는 OpenAPI 목록을 확인한 뒤 **권한 안내 · 동의 문구 ISMS 확인** 필요'},
+    {'k': 'OpenAPI 사용 범위', 'v': '팬톡이 실제로 쓰는 OpenAPI 목록을 확인하고, **쓰지 않는 기능(삭제 등)과 개인정보(계좌번호, 비밀번호 등)를 제외할 수 있는지** 개발 확인 필요 (ISMS-P 2.5.1 최소 권한)'},
+    {'k': '조회 개인정보 항목', 'v': '게시글의 IP 주소 · 첨부파일 · 비밀번호는 개발자 문서의 응답 예시에만 있어 **실제 응답 항목** 개발 확인 필요'},
+    {'k': '동의의 성격', 'v': '판매자의 **권한 부여 동의로 충분한지, 개인정보 처리 위탁 문서에도 포함해야 하는지** ISMS 확인 필요 (ISMS-P 2.3.2, 3.3.2)'},
+    {'k': '약관 동의 전 토큰', 'v': '연동 약관에 동의하기 전에는 **팬톡이 토큰을 사용하지 않도록** 하고, 동의 없이 나가면 폐기할 수 있는지 개발 · 팬톡 확인 필요'},
+    {'k': '토큰 전달 · 폐기', 'v': '토큰의 **암호화 전달 방식**과, 연동 해제 시 팬톡에서 지우는 것 외에 **블로그페이에서도 무효 처리할 수 있는지** 개발 · 팬톡 확인 필요 (ISMS-P 2.7.1, 2.10.5)'},
+    {'k': '인증 실패 횟수', 'v': '블로그페이 로그인에 **실패 횟수 제한이 있는지, 이 화면에도 같이 적용되는지** 개발 확인 필요 (ISMS-P 2.5.3)'},
     {'k': '판매자용 상담창', 'v': '판매자용 상담창에서 사용하는 OpenAPI도 **이 동의에 포함할지, 연동 해제 시 상담창에 영향이 있는지** 확인 필요'}]}}
 # ── 팬톡 연결
 Cn = f'{M}/fantalk-src/ft-conn.html'; ch = round(bottom(Cn, '#btnOk', 1568)) + 61; shot(Cn, 'ft-conn', 1568, ch)
