@@ -23,4 +23,4 @@ div.add { margin: 0 -8px 8px; padding: 0 8px; }
 .mark.in.add.hot, .mark.in.add.sel { background: var(--warning-soft); }
 .doc-tbl td.lbl { background: #fafafa; font-weight: 700; color: #171717; }
 .doc-tbl.fn { table-layout: fixed; }
-.clause .doc-tbl.fn td:first-child { width: auto; }
+.clause .doc-tbl.fn th:first-child, .clause .doc-tbl.fn td:first-child { width: auto; }
