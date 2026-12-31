@@ -60,9 +60,7 @@ for sid in ('default', 'prep', 'done', 'off'):
         if a['title'].startswith('버튼 - 연동하기'):
             if sid == 'default': a['lines'] = [N('클릭 시 블로그페이 계정 인증 화면을 새 탭으로 노출'), GO]
             if sid == 'prep': a['lines'] = [N('클릭 시 팬톡에서 남은 연동 설정을 새 탭으로 이어서 진행 (계정 인증 · 약관 동의 생략)')]
-rv = lm['revoke']['annotations']
-rv[0]['lines'] = [CP('팬톡 AI 연동을 해제하시겠습니까?\n해제 시 AI 상담이 중단되고 연동 동의가 철회됩니다.')]; rv[0]['rev'] = '1.9'
-for k in ('default', 'prep', 'revoke'): lm[k]['rev'] = '1.9'
+for k in ('default', 'prep'): lm[k]['rev'] = '1.9'
 # ── 계정 인증 (신규)
 W = 1100; Ah = lambda n: round(bottom(f'{M}/real/{n}.html', '.loginBox', W)) + 68
 SEL = {1: ['#hd'], 2: ['#api'], 3: ['#ck'], 4: ['#inId'], 5: ['#inPw'], 6: ['#pwNote'], 7: ['#btnOk'], 8: ['#btnCancel']}
@@ -85,7 +83,7 @@ auth = {'id': 'bp-auth', 'tab': '계정 인증', 'icon': 'user-plus', 'title': '
       A(1, '완료 안내 문구', ['안내 노출 후 같은 탭에서 팬톡 에이전트로 자동 이동', CP('블로그페이 계정 인증이 완료되었습니다\n팬톡에서 약관 동의와 AI 설정을 이어서 진행해 주세요.')]),
       A(2, '버튼 - 팬톡으로 이동', ['자동으로 이동하지 않을 때 클릭하면 팬톡 에이전트로 이동', '팬톡에 로그인되어 있지 않으면 기존 팬톡 로그인 · 가입 후 이어서 진행', {'t': '이동 화면 → ', 'go': {'sheet': 'ag-conn', 'state': 'default', 'label': '블로그페이 연결'}}])]}]}, 'mobile': None},
   'annotations': [], 'blocks': {'policyHtml': 'policy/bp-auth.html', 'flow': None, 'questions': [
-    {'k': '로그인 실패 횟수', 'v': '블로그페이 로그인이 잠기는 **실패 횟수가 몇 회인지** 개발 확인 필요'}]}}
+    {'k': '인증 실패 횟수', 'v': '블로그페이 로그인의 **실패 제한 횟수**와, 이 화면에서 횟수를 초과하면 **로그인된 관리자도 로그아웃되는지** 개발 확인 필요'}]}}
 # ── 팬톡 연결
 Cn = f'{M}/fantalk-src/ft-conn.html'; ch = round(bottom(Cn, '#btnOk', 1568)) + 61; shot(Cn, 'ft-conn', 1568, ch)
 ac = SH['ag-conn']; st = ac['devices']['pc']['states'][0]; an = {a['title']: a for a in st['annotations']}

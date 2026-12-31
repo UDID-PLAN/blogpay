@@ -192,7 +192,7 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
             '<div class="modal-footer"><button type="button" class="btn btn-default" id="tCloseBtn">닫기</button></div></div></div></div>'))
         s.body['class'] = (s.body.get('class') or []) + ['modal-open']
     if revoke_alert:
-        s.body.append(H('<div id="nAlert"><h4>sample.shop.blogpay.co.kr 내용:</h4><p id="nMsg">팬톡 AI 연동을 해제하시겠습니까?<br>' + ('해제 시 AI 상담이 중단되고 연동 동의가 철회됩니다.' if V19 else 'AI 상담 및 주문 처리가 중단되며 약관 동의도 철회됩니다.') + '</p>'
+        s.body.append(H('<div id="nAlert"><h4>sample.shop.blogpay.co.kr 내용:</h4><p id="nMsg">팬톡 AI 연동을 해제하시겠습니까?<br>AI 상담 및 주문 처리가 중단되며 약관 동의도 철회됩니다.</p>'
                         '<div class="b"><span id="mOk">확인</span><span class="c" id="mCancel">취소</span></div></div>'))
     return str(s)
 
