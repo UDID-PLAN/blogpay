@@ -204,7 +204,7 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
     if api_modal:
         import importlib.util as _u
         sp = _u.spec_from_file_location('auth', Path(__file__).resolve().parent / 'build-auth-v19.py'); au = _u.module_from_spec(sp); sp.loader.exec_module(au)
-        body = ''.join(f'<div class="clause"><b>{i}. {k}</b>' + ''.join(f'<p>- {x}</p>' for x, _ in v) + '</div>' for i, (k, v) in enumerate(au.NOTICE, 1))
+        body = '<p style="margin:0 0 10px;font-size:13px"><b>쇼핑몰 정보 이용 권한 안내 (블로그페이 API)</b></p>' + ''.join(f'<div class="clause"><b>{i}. {k}</b>' + ''.join(f'<p>- {x}</p>' for x, _ in v) + '</div>' for i, (k, v) in enumerate(au.NOTICE, 1))
         s.body.append(H('<div class="modal-backdrop fade in"></div><div class="modal fade in" style="display:block" id="mTerms"><div class="modal-dialog"><div class="modal-content">'
             '<div class="modal-header"><button type="button" class="close" id="tClose"><span>×</span></button><h4 class="modal-title">쇼핑몰 정보 이용 권한 안내</h4></div>'
             f'<div class="modal-body"><div id="tbox" style="height:300px;overflow-y:scroll;border:1px solid #cbd5e1;background:#fff;padding:12px 14px;font-size:12px;line-height:1.6">{body}</div></div>'
