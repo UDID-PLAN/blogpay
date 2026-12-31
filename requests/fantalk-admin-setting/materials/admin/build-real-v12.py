@@ -6,6 +6,7 @@
 import re, pathlib
 from bs4 import BeautifulSoup
 import os
+from pathlib import Path
 V15 = os.environ.get('FT_V15') == '1'  # v1.5 : 연동 설정의 [팬톡 대시보드] 삭제 · 메뉴명 AI 업무 목록
 V14 = os.environ.get('FT_V14') == '1'  # v1.4 빌드에서만 켬 (v1.3 산출물 재생성 시 기존 모양 유지)
 
@@ -67,7 +68,7 @@ def sec(id_, title, right, body):
             f'<div class="down-wrap active"><span class="sec-tit">{title}</span><div class="float_r">{right}</div></div>'
             f'</td></tr><tr><td class="table-pt10 table-pb10">{body}</td></tr></tbody></table></div>')
 
-def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=None, limit=True, terms_modal=False, approve=False, ust=None, notice=False):
+def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=None, limit=True, terms_modal=False, approve=False, ust=None, notice=False, api_txt=None, api_modal=False):
     """consent: 동의완료 여부 / linked: 연동완료 여부 / ver_txt: 연동 약관 행 우측 기록 문구"""
     s = BeautifulSoup(SRC.read_text(encoding='utf-8'), 'html.parser')
     for t in s.find_all('script'):
@@ -122,8 +123,15 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
         cons = '<span class="stt on" id="cState">동의완료</span><span class="muted" id="cRec">' + (ver_txt or 'v3.0 2026-12-14 14:20 동의') + '</span><a href="javascript:;" class="btn btn-default btn-sm" id="btnTerms" style="margin-left:8px">약관 보기</a>'
     else:
         cons = '<span class="stt off" id="cState">미동의</span>' + (f'<span class="muted" id="cRec">{ver_txt}</span>' if ver_txt else '')
+    api = ''
+    if V19:  # v1.9 : 블로그페이 API 사용 동의 줄 (연동 약관보다 먼저 받으므로 위에 둠)
+        if consent:
+            a = '<span class="stt on" id="aState">동의완료</span><span class="muted" id="aRec">v1.0 2026-12-14 14:18 동의</span><a href="javascript:;" class="btn btn-default btn-sm" id="btnApi" style="margin-left:8px">약관 보기</a>'
+        else:
+            a = '<span class="stt off" id="aState">미동의</span>' + (f'<span class="muted" id="aRec">{api_txt}</span>' if api_txt else '')
+        api = f'<tr id="rApi"><th class="text-center">쇼핑몰 정보 이용 권한</th><td>{a}</td></tr>'
     card1_body = ('<table class="table table-bordered al" style="margin:0"><colgroup><col width="15%"><col width=""></colgroup><tbody>'
-        f'<tr id="rUse"><th class="text-center">팬톡 AI 사용 여부</th><td>{use}</td></tr>'
+        f'<tr id="rUse"><th class="text-center">팬톡 AI 사용 여부</th><td>{use}</td></tr>{api}'
         f'<tr id="rConsent"><th class="text-center">연동 약관</th><td>{cons}</td></tr></tbody></table>')
     dash = ('' if V15 else ('<a href="javascript:;" class="btn btn-primary btn-sm" id="btnDash">팬톡 대시보드 ↗</a>' if linked
             else '<a href="javascript:;" class="btn btn-default btn-sm disabled" id="btnDash">팬톡 대시보드 ↗</a>'))
@@ -191,6 +199,15 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
             f'<div class="modal-body"><div id="tbox" style="height:300px;overflow-y:scroll;border:1px solid #cbd5e1;background:#fff;padding:12px 14px;font-size:12px;line-height:1.6">{TERMS}</div></div>'
             '<div class="modal-footer"><button type="button" class="btn btn-default" id="tCloseBtn">닫기</button></div></div></div></div>'))
         s.body['class'] = (s.body.get('class') or []) + ['modal-open']
+    if api_modal:
+        import importlib.util as _u
+        sp = _u.spec_from_file_location('auth', Path(__file__).resolve().parent / 'build-auth-v19.py'); au = _u.module_from_spec(sp); sp.loader.exec_module(au)
+        body = ''.join(f'<div class="clause"><b>{i}. {k}</b>' + ''.join(f'<p>- {x}</p>' for x, _ in v) + '</div>' for i, (k, v) in enumerate(au.NOTICE, 1))
+        s.body.append(H('<div class="modal-backdrop fade in"></div><div class="modal fade in" style="display:block" id="mTerms"><div class="modal-dialog"><div class="modal-content">'
+            '<div class="modal-header"><button type="button" class="close" id="tClose"><span>×</span></button><h4 class="modal-title">쇼핑몰 정보 이용 권한 안내 (블로그페이 API)</h4></div>'
+            f'<div class="modal-body"><div id="tbox" style="height:300px;overflow-y:scroll;border:1px solid #cbd5e1;background:#fff;padding:12px 14px;font-size:12px;line-height:1.6">{body}</div></div>'
+            '<div class="modal-footer"><button type="button" class="btn btn-default" id="tCloseBtn">닫기</button></div></div></div></div>'))
+        s.body['class'] = (s.body.get('class') or []) + ['modal-open']
     if revoke_alert:
         s.body.append(H('<div id="nAlert"><h4>sample.shop.blogpay.co.kr 내용:</h4><p id="nMsg">팬톡 AI 연동을 해제하시겠습니까?<br>AI 상담 및 주문 처리가 중단되며 약관 동의도 철회됩니다.</p>'
                         '<div class="b"><span id="mOk">확인</span><span class="c" id="mCancel">취소</span></div></div>'))
@@ -202,7 +219,7 @@ V18 = os.environ.get('FT_V18') == '1'  # v1.8 : 준비 중 화면의 연동 변�
 HIST_PREP = [('2026-12-14 14:20:18', '약관 동의', 'label-info', '팬톡 연결 화면에서 약관 동의', '팬톡(sel***)')] if V18 else []
 REVOKE_ROW = '관리자가 연동 해제, 약관 동의 철회'
 if V19:
-    HIST_API = ('2026-12-14 14:18:05', '정보 이용 동의', 'label-info', '블로그페이 계정 인증 화면에서 쇼핑몰 정보 이용(블로그페이 API) 동의', 'sam***', '-')
+    HIST_API = ('2026-12-14 14:18:05', '정보 이용 동의', 'label-info', '블로그페이 계정 인증 화면에서 쇼핑몰 정보 이용(블로그페이 API) 동의', 'sam***', 'v1.0')
     HIST_PREP = HIST_PREP + [HIST_API]
     HIST_DONE = [HIST_DONE[0], ('2026-12-14 14:35:40', '연동', 'label-success', 'AI 업무 설정 후 연동 완료', '팬톡(sel***)')] + HIST_PREP
     REVOKE_ROW = '관리자가 연동 해제, 약관 및 쇼핑몰 정보 이용(블로그페이 API) 동의 철회'
@@ -211,11 +228,12 @@ STATES = {
   'c-link-done':       dict(consent=True, linked=True, hist=HIST_DONE),
   'c-link-off':        dict(consent=True, linked=True, hist=HIST_DONE, ust='off'),
   'c-link-prep':       dict(consent=True, linked=False, hist=HIST_PREP, ust='prep'),
-  'c-link-revoked':    dict(consent=False, linked=False, ver_txt='v3.0 2026-12-14 16:02 동의철회', hist=[('2026-12-14 16:02:11', '연동해제', 'label-danger', REVOKE_ROW)] + HIST_DONE),
+  'c-link-revoked':    dict(consent=False, linked=False, ver_txt='v3.0 2026-12-14 16:02 동의철회', api_txt='v1.0 2026-12-14 16:02 동의철회', hist=[('2026-12-14 16:02:11', '연동해제', 'label-danger', REVOKE_ROW)] + HIST_DONE),
   'c-link-consent':    dict(consent=False, linked=False, hist=[], consent_modal=0),
   'c-link-approve':    dict(consent=False, linked=False, hist=[], consent_modal=4, approve=True),
   'c-link-consent-on': dict(consent=False, linked=False, hist=[], consent_modal=4),
   'c-link-terms':      dict(consent=True, linked=True, hist=HIST_DONE, terms_modal=True),
+  **({'c-link-api': dict(consent=True, linked=True, hist=HIST_DONE, api_modal=True)} if V19 else {}),
   'c-link-revoke':     dict(consent=True, linked=True, hist=HIST_DONE, revoke_alert=True),
 }
 for f in OUT.glob('c-link-*.html'):

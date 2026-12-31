@@ -30,25 +30,31 @@ s['version'] = '1.9'; s['date'] = '2026-12-31'
 s['revisions'].insert(0, {'version': 'v1.9', 'date': '2026-12-31', 'reason': '연동 인증 방식 변경', 'changes': [
   '블로그페이 계정 인증 : 화면 신규 추가 (블로그페이 API 사용 동의, 비밀번호 입력)',
   '블로그페이 연결 : 아이디 · 비밀번호 입력 삭제, 연동 약관 동의만 진행',
-  '연동 설정 : 연동 변경 이력에 블로그페이 API 사용 동의 추가, 연동 해제 시 함께 철회'], 'author': '최수빈', 'reviewer': '-'})
+  '연동 설정 : 블로그페이 API 사용 동의 상태 · 약관 보기 추가, 연동 해제 시 함께 철회'], 'author': '최수빈', 'reviewer': '-'})
 SH = {x['id']: x for c in s['chapters'] for x in c['sheets']}
 A = lambda n, t, l, **k: {'n': n, 'title': t, 'lines': l, **k}
 CP = lambda c: {'t': '문구', 'copy': c}
 N = lambda t: f'[[1.9|{t}]]'
 # ── 연동 설정
 lm = {x['id']: x for x in SH['link-main']['devices']['pc']['states']}
-LINK = {1: ['#uState'], 3: ['#cState', '#cRec', '#btnTerms'], 4: ['#btnAgent'], 5: ['#cAllow'], 6: ['#cHist']}
-for sid, f, extra in [('prep', 'c-link-prep', {2: ['#btnLink'], 3: ['#cState']}), ('done', 'c-link-done', {2: ['#btnUnlink'], 7: ['#btnOff']}), ('off', 'c-link-off', {2: ['#btnUnlink'], 7: ['#btnOn']}),
-                      ('terms', 'c-link-terms', None), ('revoke', 'c-link-revoke', None)]:
-    html = f'{M}/real/{f}.html'; h = round(bottom(html, '#cHist', 1920)) + 92
-    shot(html, f, 1920, h, scroll=(sid == 'terms'))
-    old = lm[sid]['marks']
+# 블로그페이 API 사용 동의를 3번으로 추가하고 기존 3번 이후는 1씩 민다
+for k in ('default', 'prep', 'done', 'off'):
+    for a in lm[k]['annotations']:
+        if a['n'] >= 3: a['n'] += 1
+    ln = ['약관 버전·시각 노출'] + ([] if k == 'default' else ['[약관 보기] 클릭 시 약관 팝업 노출', {'t': '팝업 → ', 'go': {'sheet': 'link-main', 'state': 'api', 'label': 'API 약관 보기'}}])
+    lm[k]['annotations'].insert(2, A(3, '블로그페이 API 사용 동의 - 미동의 / 동의완료', ln, rev='1.9'))
+_st = SH['link-main']['devices']['pc']['states']
+lm['api'] = {'id': 'api', 'label': 'API 약관 보기', 'image': 'screens/c-link-api.webp', 'rev': '1.9', 'marks': [], 'annotations': [A(1, '약관 본문', ['약관 내용은 별도 정리']), A(2, '버튼 - 닫기', [])]}
+_st.insert(next(i for i, x in enumerate(_st) if x['id'] == 'terms'), lm['api'])
+LINK = {1: ['#uState'], 3: ['#aState', '#aRec', '#btnApi'], 4: ['#cState', '#cRec', '#btnTerms'], 5: ['#btnAgent'], 6: ['#cAllow'], 7: ['#cHist']}
+for sid, f, extra in [('default', 'c-link-before', {2: ['#btnLink'], 3: ['#aState'], 4: ['#cState']}), ('prep', 'c-link-prep', {2: ['#btnLink']}), ('done', 'c-link-done', {2: ['#btnUnlink'], 8: ['#btnOff']}), ('off', 'c-link-off', {2: ['#btnUnlink'], 8: ['#btnOn']}),
+                      ('api', 'c-link-api', None), ('terms', 'c-link-terms', None), ('revoke', 'c-link-revoke', None)]:
+    html = f'{M}/real/{f}.html'; h = max(1270, round(bottom(html, '#cHist', 1920)) + 92)
+    shot(html, f, 1920, h, scroll=(sid in ('api', 'terms')))
     if extra is not None:
         lm[sid]['marks'] = meas(html, {**LINK, **extra}, 1920, h)
-    else:
-        H0 = Image.open(f'{R}/v1.8/screens/{f}.webp').size[1]
-        for m in old: m['y'] = round(m['y'] * H0 / h, 2); m['h'] = round(m['h'] * H0 / h, 2)
-_r = f'{M}/real/c-link-revoke.html'; lm['revoke']['marks'] = meas(_r, {1: ['#nMsg'], 2: ['#mCancel'], 3: ['#mOk']}, 1920, round(bottom(_r, '#cHist', 1920)) + 92)
+    elif sid in ('api', 'terms'): lm[sid]['marks'] = meas(html, {1: ['#tbox'], 2: ['#tCloseBtn']}, 1920, h)
+_r = f'{M}/real/c-link-revoke.html'; lm['revoke']['marks'] = meas(_r, {1: ['#nMsg'], 2: ['#mCancel'], 3: ['#mOk']}, 1920, max(1270, round(bottom(_r, '#cHist', 1920)) + 92))
 html = f'{M}/real/c-link-revoked.html'; h = round(bottom(html, '#cHist', 1920)) + 92; shot(html, 'c-link-revoked', 1920, h)
 for a in lm['default']['annotations']:
     for c in a.get('cases', []):
@@ -60,7 +66,7 @@ for sid in ('default', 'prep', 'done', 'off'):
         if a['title'].startswith('버튼 - 연동하기'):
             if sid == 'default': a['lines'] = [N('클릭 시 블로그페이 계정 인증 화면을 새 탭으로 노출'), GO]
             if sid == 'prep': a['lines'] = [N('클릭 시 팬톡에서 남은 연동 설정을 새 탭으로 이어서 진행 (계정 인증 · 약관 동의 생략)')]
-for k in ('default', 'prep'): lm[k]['rev'] = '1.9'
+for k in ('default', 'prep', 'done', 'off'): lm[k]['rev'] = '1.9'
 # ── 계정 인증 (신규)
 W = 1100; Ah = lambda n: round(bottom(f'{M}/real/{n}.html', '.loginBox', W)) + 68
 SEL = {1: ['#hd'], 2: ['#api'], 3: ['#ck'], 4: ['#inId'], 5: ['#inPw'], 6: ['#pwNote'], 7: ['#btnOk'], 8: ['#btnCancel']}
@@ -123,5 +129,12 @@ for c in s['chapters']:
                 if p['label'].startswith('블로그페이 [연결하기] 클릭'): p['label'] = '블로그페이 [연결하기] 클릭 (계정 인증 화면이 새 탭으로 열림)'
                 out.append(p)
             f['steps'] = out
+def shift(o):
+    if isinstance(o, dict):
+        if o.get('sheet') == 'link-main' and o.get('state') in ('default', 'prep', 'done', 'off') and o.get('n', 0) >= 3: o['n'] += 1
+        for v in o.values(): shift(v)
+    elif isinstance(o, list):
+        for v in o: shift(v)
+shift(s)
 print('흐름 수정', cnt)
 json.dump(s, open(f'{V}/spec.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
