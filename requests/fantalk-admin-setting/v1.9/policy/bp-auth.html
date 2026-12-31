@@ -2,8 +2,9 @@
 <div class="plist-row"><span class="plist-k">인증 화면</span><div class="plist-v">블로그페이에서 띄우는 단독 페이지이며, 블로그페이와 팬톡 어느 쪽에서 시작해도 이 화면에서 인증함</div></div>
 <div class="plist-row"><span class="plist-k">OpenAPI 사용 동의</span><div class="plist-v">팬톡에 OpenAPI 사용 권한을 부여하는 <strong>필수 동의</strong>임. 연동 약관 동의와 별도로 토큰 발급 전에 받음. 받는 곳, 사용 목적, 권한 범위, 조회되는 개인정보, 유지 기간, 동의 거부 시 제한을 안내함</div></div>
 <div class="plist-row"><span class="plist-k">비밀번호</span><div class="plist-v">로그인 상태여도 비밀번호를 입력해야 함. 블로그페이에서만 확인하고 <strong>저장하거나 팬톡에 전달하지 않음</strong></div></div>
-<div class="plist-row"><span class="plist-k">토큰 발급</span><div class="plist-v">인증에 성공하면 OpenAPI 토큰을 발급해 팬톡에 암호화하여 전달함. 팬톡 전용 API 토큰은 비밀번호 없이 별도로 발급함</div></div>
+<div class="plist-row"><span class="plist-k">토큰 발급</span><div class="plist-v">인증에 성공하면 OpenAPI 토큰을 발급해 팬톡에 전달함. 팬톡 전용 API 토큰은 비밀번호 없이 별도로 발급함</div></div>
 <div class="plist-row"><span class="plist-k">동의 이력</span><div class="plist-v">동의 일시와 블로그페이 관리자 아이디를 연동 변경 이력에 기록함</div></div>
+<div class="plist-row"><span class="plist-k">인증 실패 횟수</span><div class="plist-v">블로그페이 로그인의 실패 횟수 제한을 동일하게 적용함</div></div>
 <div class="plist-row"><span class="plist-k">인증 실패 · 이탈</span><div class="plist-v">인증에 실패하거나 인증 전에 화면을 벗어나면 토큰을 발급하지 않고 동의 이력도 남기지 않음</div></div>
-<div class="plist-row"><span class="plist-k">인증 후 이탈</span><div class="plist-v">약관에 동의하지 않고 나가면 <strong>사용 전</strong>으로 유지하고 발급된 토큰은 폐기함</div></div>
+<div class="plist-row"><span class="plist-k">인증 후 이탈</span><div class="plist-v">약관에 동의하지 않고 나가면 <strong>사용 전</strong>으로 유지하고 팬톡은 받은 토큰을 삭제함. 다시 연동하려면 계정 인증부터 진행함</div></div>
 </div>

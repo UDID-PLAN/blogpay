@@ -12,7 +12,7 @@ CSS = """body{background:#f8fafc!important;padding:0!important;min-width:0!impor
 section.loginRenewal .loginBox p.txt span{margin-bottom:24px}
 .api{background:#f8fafc;border:2px solid #e2e8f0;border-radius:10px;padding:14px 6px 14px 16px}.api>b{display:block;color:#1e293b;font-size:15px;font-weight:600;margin-bottom:8px}
 .sc{height:220px;overflow-y:scroll;padding-right:12px;font-size:13px;line-height:1.6;color:#64748b}.sc.full{height:auto;overflow:visible}.sc::-webkit-scrollbar{width:8px}.sc::-webkit-scrollbar-track{background:#e9eef4;border-radius:4px}.sc::-webkit-scrollbar-thumb{background:#a3b1c2;border-radius:4px}
-.sc dl{margin:0;word-break:keep-all}.sc dt{color:#1e293b;font-weight:600;margin-top:10px}.sc dt:first-child{margin-top:0}.sc dd{margin:2px 0 0;padding-left:10px;text-indent:-10px}.sc .q{color:#ef4444}
+.sc dl{margin:0;word-break:keep-all}.sc dt{color:#1e293b;font-weight:600;margin-top:10px}.sc dt:first-child{margin-top:0}.sc dd{margin:2px 0 0;padding-left:10px;text-indent:-10px}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
 section.loginRenewal{width:600px!important;max-width:none!important}
 .agr{display:flex;align-items:center;gap:8px;margin:14px 0 18px;font-size:14px;color:#1e293b}.agr i{width:18px;height:18px;border-radius:4px;background:#3b82f6;display:flex;align-items:center;justify-content:center;flex:none}.agr i::after{content:'';width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-2px}.agr em{font-style:normal;font-weight:600;color:#3b82f6}
@@ -25,7 +25,7 @@ NOTICE = [
   ('사용 목적', [('구매자 문의 답변', 0), ('판매자 문의 답변 (판매자용 상담창)', 1)]),
   ('권한 범위', [('상품 : 조회, 등록, 수정, 상태 변경, 복사, 삭제', 1), ('주문 : 조회, 상태 변경, 송장 변경, 삭제', 1), ('게시글 : 조회, 작성, 수정, 상태 변경, 삭제 (답글 포함)', 1), ('배송 : 묶음 그룹, 배송비 조회', 1)]),
   ('조회되는 개인정보', [('주문 : 회원번호, 주문자명, 전화번호, 이메일, IP 주소, 수령인명, 수령인 연락처, 우편번호, 주소, 배송 요청사항, 입금자명, 은행명, 계좌번호, 예금주, 현금영수증 번호, 주문 비밀번호', 1), ('게시글 : 회원번호, 작성자명, 전화번호, 이메일, IP 주소, 문의 내용, 첨부파일, 게시글 비밀번호', 1)]),
-  ('유지 기간', [('동의한 날부터 팬톡 AI 연동을 해제할 때까지 유지되며, 해제하면 인증 토큰을 폐기합니다.', 1)]),
+  ('유지 기간', [('동의한 날부터 팬톡 AI 연동을 해제할 때까지 유지되며, 해제하면 인증 토큰을 삭제합니다.', 1)]),
   ('인증 정보 보호', [('비밀번호는 계정 확인에만 사용하며, 저장하거나 팬톡에 전달하지 않습니다.', 0), ('인증 토큰은 암호화하여 전송하고 보관합니다.', 1)]),
   ('동의를 거부할 권리', [('동의를 거부할 수 있습니다. 거부하면 팬톡 AI 연동을 이용할 수 없으며, 다른 블로그페이 기능은 그대로 이용할 수 있습니다.', 0)]),
   ('함께 확인할 내용', [('개인정보 처리 위탁 · 재위탁, 국외 이전, 기록 보관 기간은 다음 단계의 팬톡AI 연동 서비스 이용약관에서 안내합니다.', 0)])]
@@ -44,5 +44,5 @@ def form(login=True, err=False, full=False):
 DONE = ('<p class="txt" id="hd">계정이 확인되었습니다<span id="sub">팬톡으로 이동해 약관 동의와 AI 설정을 이어서 진행합니다.</span></p>'
         '<p class="nt" id="mv" style="text-align:center">자동으로 이동하지 않으면 아래 버튼을 눌러 주세요.</p><button type="button" id="btnGo">팬톡으로 이동</button>')
 if __name__ == '__main__':
-  for n, b in {'bp-auth': form(), 'bp-auth-full': form(full=True), 'bp-auth-login': form(login=False), 'bp-auth-err': form(err=True), 'bp-auth-done': DONE}.items():
+  for n, b in {'bp-auth': form(), 'bp-auth-login': form(login=False), 'bp-auth-err': form(err=True), 'bp-auth-done': DONE}.items():
     (OUT / f'{n}.html').write_text(page(b), encoding='utf-8'); print(n)
