@@ -68,7 +68,7 @@ def sec(id_, title, right, body):
             f'<div class="down-wrap active"><span class="sec-tit">{title}</span><div class="float_r">{right}</div></div>'
             f'</td></tr><tr><td class="table-pt10 table-pb10">{body}</td></tr></tbody></table></div>')
 
-def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=None, limit=True, terms_modal=False, approve=False, ust=None, notice=False, api_txt=None, api_modal=False):
+def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=None, limit=True, terms_modal=False, approve=False, ust=None, notice=False, api_modal=False):
     """consent: 동의완료 여부 / linked: 연동완료 여부 / ver_txt: 연동 약관 행 우측 기록 문구"""
     s = BeautifulSoup(SRC.read_text(encoding='utf-8'), 'html.parser')
     for t in s.find_all('script'):
@@ -123,16 +123,18 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
         cons = '<span class="stt on" id="cState">동의완료</span><span class="muted" id="cRec">' + (ver_txt or 'v3.0 2026-12-14 14:20 동의') + '</span><a href="javascript:;" class="btn btn-default btn-sm" id="btnTerms" style="margin-left:8px">약관 보기</a>'
     else:
         cons = '<span class="stt off" id="cState">미동의</span>' + (f'<span class="muted" id="cRec">{ver_txt}</span>' if ver_txt else '')
-    api = ''
-    if V19:  # v1.9 : 블로그페이 API 사용 동의 줄 (연동 약관보다 먼저 받으므로 위에 둠)
+    lab = '연동 약관'
+    if V19:  # v1.9 : 동의는 2가지지만 상태는 한 줄로 묶고 [약관 보기]만 2개
+        lab = '약관 동의'
         if consent:
-            a = '<span class="stt on" id="aState">동의완료</span><span class="muted" id="aRec">v1.0 2026-12-14 14:18 동의</span><a href="javascript:;" class="btn btn-default btn-sm" id="btnApi" style="margin-left:8px">약관 보기</a>'
+            cons = ('<span class="stt on" id="cState">동의완료</span><span class="muted" id="cRec">2026-12-14 14:20 동의</span>'
+                    '<a href="javascript:;" class="btn btn-default btn-sm" id="btnApi" style="margin-left:8px">쇼핑몰 정보 이용 권한 보기</a> '
+                    '<a href="javascript:;" class="btn btn-default btn-sm" id="btnTerms">연동 약관 보기</a>')
         else:
-            a = '<span class="stt off" id="aState">미동의</span>' + (f'<span class="muted" id="aRec">{api_txt}</span>' if api_txt else '')
-        api = f'<tr id="rApi"><th class="text-center">쇼핑몰 정보 이용 권한</th><td>{a}</td></tr>'
+            cons = '<span class="stt off" id="cState">미동의</span>' + ('<span class="muted" id="cRec">2026-12-14 16:02 동의철회</span>' if ver_txt else '')
     card1_body = ('<table class="table table-bordered al" style="margin:0"><colgroup><col width="15%"><col width=""></colgroup><tbody>'
-        f'<tr id="rUse"><th class="text-center">팬톡 AI 사용 여부</th><td>{use}</td></tr>{api}'
-        f'<tr id="rConsent"><th class="text-center">연동 약관</th><td>{cons}</td></tr></tbody></table>')
+        f'<tr id="rUse"><th class="text-center">팬톡 AI 사용 여부</th><td>{use}</td></tr>'
+        f'<tr id="rConsent"><th class="text-center">{lab}</th><td>{cons}</td></tr></tbody></table>')
     dash = ('' if V15 else ('<a href="javascript:;" class="btn btn-primary btn-sm" id="btnDash">팬톡 대시보드 ↗</a>' if linked
             else '<a href="javascript:;" class="btn btn-default btn-sm disabled" id="btnDash">팬톡 대시보드 ↗</a>'))
     c1 = sec('cBase', '서비스 연동', dash, card1_body)
@@ -228,7 +230,7 @@ STATES = {
   'c-link-done':       dict(consent=True, linked=True, hist=HIST_DONE),
   'c-link-off':        dict(consent=True, linked=True, hist=HIST_DONE, ust='off'),
   'c-link-prep':       dict(consent=True, linked=False, hist=HIST_PREP, ust='prep'),
-  'c-link-revoked':    dict(consent=False, linked=False, ver_txt='v3.0 2026-12-14 16:02 동의철회', api_txt='v1.0 2026-12-14 16:02 동의철회', hist=[('2026-12-14 16:02:11', '연동해제', 'label-danger', REVOKE_ROW)] + HIST_DONE),
+  'c-link-revoked':    dict(consent=False, linked=False, ver_txt='v3.0 2026-12-14 16:02 동의철회', hist=[('2026-12-14 16:02:11', '연동해제', 'label-danger', REVOKE_ROW)] + HIST_DONE),
   'c-link-consent':    dict(consent=False, linked=False, hist=[], consent_modal=0),
   'c-link-approve':    dict(consent=False, linked=False, hist=[], consent_modal=4, approve=True),
   'c-link-consent-on': dict(consent=False, linked=False, hist=[], consent_modal=4),

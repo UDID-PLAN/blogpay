@@ -30,24 +30,27 @@ s['version'] = '1.9'; s['date'] = '2026-12-31'
 s['revisions'].insert(0, {'version': 'v1.9', 'date': '2026-12-31', 'reason': '연동 인증 방식 변경', 'changes': [
   '블로그페이 계정 인증 : 화면 신규 추가 (블로그페이 API 사용 동의, 비밀번호 입력)',
   '블로그페이 연결 : 아이디 · 비밀번호 입력 삭제, 연동 약관 동의만 진행',
-  '연동 설정 : 블로그페이 API 사용 동의 상태 · 약관 보기 추가, 연동 해제 시 함께 철회'], 'author': '최수빈', 'reviewer': '-'})
+  '연동 설정 : 블로그페이 API 약관 보기 추가, 연동 해제 시 두 동의 함께 철회'], 'author': '최수빈', 'reviewer': '-'})
 SH = {x['id']: x for c in s['chapters'] for x in c['sheets']}
 A = lambda n, t, l, **k: {'n': n, 'title': t, 'lines': l, **k}
 CP = lambda c: {'t': '문구', 'copy': c}
 N = lambda t: f'[[1.9|{t}]]'
 # ── 연동 설정
 lm = {x['id']: x for x in SH['link-main']['devices']['pc']['states']}
-# 블로그페이 API 사용 동의를 3번으로 추가하고 기존 3번 이후는 1씩 민다
+# 약관 동의 : 상태는 한 줄, [약관 보기]는 2개
 for k in ('default', 'prep', 'done', 'off'):
     for a in lm[k]['annotations']:
-        if a['n'] >= 3: a['n'] += 1
-    ln = ['약관 버전·시각 노출'] + ([] if k == 'default' else ['[약관 보기] 클릭 시 약관 팝업 노출', {'t': '팝업 → ', 'go': {'sheet': 'link-main', 'state': 'api', 'label': 'API 약관 보기'}}])
-    lm[k]['annotations'].insert(2, A(3, '블로그페이 API 사용 동의 - 미동의 / 동의완료', ln, rev='1.9'))
+        if a['n'] == 3:
+            a['title'] = '약관 동의 - 미동의 / 동의완료'
+            a['lines'] = [N('블로그페이 API 사용 동의와 연동 약관 동의를 모두 마치면 동의완료로 노출'), '동의 시각 노출']
+            if k != 'default': a['lines'] += [N('[쇼핑몰 정보 이용 권한 보기] · [연동 약관 보기] 클릭 시 약관 팝업 노출'),
+                {'t': '팝업 → ', 'go': {'sheet': 'link-main', 'state': 'api', 'label': 'API 약관 보기'}}, {'t': '팝업 → ', 'go': {'sheet': 'link-main', 'state': 'terms', 'label': '연동 약관 보기'}}]
+lm['terms']['label'] = '연동 약관 보기'
 _st = SH['link-main']['devices']['pc']['states']
 lm['api'] = {'id': 'api', 'label': 'API 약관 보기', 'image': 'screens/c-link-api.webp', 'rev': '1.9', 'marks': [], 'annotations': [A(1, '약관 본문', ['약관 내용은 별도 정리']), A(2, '버튼 - 닫기', [])]}
 _st.insert(next(i for i, x in enumerate(_st) if x['id'] == 'terms'), lm['api'])
-LINK = {1: ['#uState'], 3: ['#aState', '#aRec', '#btnApi'], 4: ['#cState', '#cRec', '#btnTerms'], 5: ['#btnAgent'], 6: ['#cAllow'], 7: ['#cHist']}
-for sid, f, extra in [('default', 'c-link-before', {2: ['#btnLink'], 3: ['#aState'], 4: ['#cState']}), ('prep', 'c-link-prep', {2: ['#btnLink']}), ('done', 'c-link-done', {2: ['#btnUnlink'], 8: ['#btnOff']}), ('off', 'c-link-off', {2: ['#btnUnlink'], 8: ['#btnOn']}),
+LINK = {1: ['#uState'], 3: ['#cState', '#cRec', '#btnApi', '#btnTerms'], 4: ['#btnAgent'], 5: ['#cAllow'], 6: ['#cHist']}
+for sid, f, extra in [('default', 'c-link-before', {2: ['#btnLink'], 3: ['#cState']}), ('prep', 'c-link-prep', {2: ['#btnLink']}), ('done', 'c-link-done', {2: ['#btnUnlink'], 7: ['#btnOff']}), ('off', 'c-link-off', {2: ['#btnUnlink'], 7: ['#btnOn']}),
                       ('api', 'c-link-api', None), ('terms', 'c-link-terms', None), ('revoke', 'c-link-revoke', None)]:
     html = f'{M}/real/{f}.html'; h = max(1270, round(bottom(html, '#cHist', 1920)) + 92)
     shot(html, f, 1920, h, scroll=(sid in ('api', 'terms')))
@@ -129,12 +132,5 @@ for c in s['chapters']:
                 if p['label'].startswith('블로그페이 [연결하기] 클릭'): p['label'] = '블로그페이 [연결하기] 클릭 (계정 인증 화면이 새 탭으로 열림)'
                 out.append(p)
             f['steps'] = out
-def shift(o):
-    if isinstance(o, dict):
-        if o.get('sheet') == 'link-main' and o.get('state') in ('default', 'prep', 'done', 'off') and o.get('n', 0) >= 3: o['n'] += 1
-        for v in o.values(): shift(v)
-    elif isinstance(o, list):
-        for v in o: shift(v)
-shift(s)
 print('흐름 수정', cnt)
 json.dump(s, open(f'{V}/spec.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
