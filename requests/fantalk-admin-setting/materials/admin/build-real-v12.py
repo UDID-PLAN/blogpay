@@ -192,7 +192,7 @@ def page(consent, linked, hist, revoke_alert=False, ver_txt=None, consent_modal=
             '<div class="modal-footer"><button type="button" class="btn btn-default" id="tCloseBtn">닫기</button></div></div></div></div>'))
         s.body['class'] = (s.body.get('class') or []) + ['modal-open']
     if revoke_alert:
-        s.body.append(H('<div id="nAlert"><h4>sample.shop.blogpay.co.kr 내용:</h4><p id="nMsg">팬톡 AI 연동을 해제하시겠습니까?<br>AI 상담 및 주문 처리가 중단되며 ' + ('약관 및 쇼핑몰 정보 이용 동의도' if V19 else '약관 동의도') + ' 철회됩니다.</p>'
+        s.body.append(H('<div id="nAlert"><h4>sample.shop.blogpay.co.kr 내용:</h4><p id="nMsg">팬톡 AI 연동을 해제하시겠습니까?<br>' + ('해제 시 AI 상담이 중단되고 연동 동의가 철회됩니다.' if V19 else 'AI 상담 및 주문 처리가 중단되며 약관 동의도 철회됩니다.') + '</p>'
                         '<div class="b"><span id="mOk">확인</span><span class="c" id="mCancel">취소</span></div></div>'))
     return str(s)
 
@@ -202,10 +202,10 @@ V18 = os.environ.get('FT_V18') == '1'  # v1.8 : 준비 중 화면의 연동 변�
 HIST_PREP = [('2026-12-14 14:20:18', '약관 동의', 'label-info', '팬톡 연결 화면에서 약관 동의', '팬톡(sel***)')] if V18 else []
 REVOKE_ROW = '관리자가 연동 해제, 약관 동의 철회'
 if V19:
-    HIST_API = ('2026-12-14 14:18:05', '정보 이용 동의', 'label-info', '블로그페이 계정 인증 화면에서 쇼핑몰 정보 이용 동의', 'sam***', '-')
+    HIST_API = ('2026-12-14 14:18:05', '정보 이용 동의', 'label-info', '블로그페이 계정 인증 화면에서 쇼핑몰 정보 이용(블로그페이 API) 동의', 'sam***', '-')
     HIST_PREP = HIST_PREP + [HIST_API]
     HIST_DONE = [HIST_DONE[0], ('2026-12-14 14:35:40', '연동', 'label-success', 'AI 업무 설정 후 연동 완료', '팬톡(sel***)')] + HIST_PREP
-    REVOKE_ROW = '관리자가 연동 해제, 약관 및 쇼핑몰 정보 이용 동의 철회'
+    REVOKE_ROW = '관리자가 연동 해제, 약관 및 쇼핑몰 정보 이용(블로그페이 API) 동의 철회'
 STATES = {
   'c-link-before':     dict(consent=False, linked=False, hist=[]),
   'c-link-done':       dict(consent=True, linked=True, hist=HIST_DONE),

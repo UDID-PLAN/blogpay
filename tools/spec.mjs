@@ -139,7 +139,7 @@ export function renderSpec(spec, { dir, fail, warn }) {
         const idx = [];
         while (i < states.length && states[i].group === g) { idx.push(i); i++; }
         i--;
-        out.push(`<span class="menu" data-menu="${esc(g)}"><button type="button" class="fchip menu-btn" data-menu-btn="${esc(g)}" aria-haspopup="true">${icon('bell')}<span class="menu-label">${esc(g)} ▾</span></button><span class="menu-list" hidden>${idx.map((k) => `<button type="button" class="fchip" data-state-btn="${esc(states[k].id)}" data-state-devs="${(states[k].devs || []).join(' ')}" data-menu-label="${esc(states[k].label)}">${esc(states[k].label)}</button>`).join('')}</span></span>`);
+        out.push(`<span class="menu" data-menu="${esc(g)}"><button type="button" class="fchip menu-btn" data-menu-btn="${esc(g)}" aria-haspopup="true">${icon('bell')}<span class="menu-label">${esc(g)} ▾</span>${idx.some((k) => isRev(states[k].rev)) ? revTag : ''}</button><span class="menu-list" hidden>${idx.map((k) => `<button type="button" class="fchip" data-state-btn="${esc(states[k].id)}" data-state-devs="${(states[k].devs || []).join(' ')}" data-menu-label="${esc(states[k].label)}">${esc(states[k].label)}${isRev(states[k].rev) ? revTag : ''}</button>`).join('')}</span></span>`);
       }
       return out.join('');
     };
