@@ -47,7 +47,7 @@ for k in ('default', 'prep', 'done', 'off'):
                 {'t': '팝업 → ', 'go': {'sheet': 'link-main', 'state': 'api', 'label': 'API 약관 보기'}}, {'t': '팝업 → ', 'go': {'sheet': 'link-main', 'state': 'terms', 'label': '연동 약관 보기'}}]
 lm['terms']['label'] = '연동 약관 보기'
 _st = SH['link-main']['devices']['pc']['states']
-lm['api'] = {'id': 'api', 'label': 'API 약관 보기', 'image': 'screens/c-link-api.webp', 'rev': '1.9', 'marks': [], 'annotations': [A(1, '약관 본문', ['약관 내용은 별도 정리']), A(2, '버튼 - 닫기', [])]}
+lm['api'] = {'id': 'api', 'label': 'API 약관 보기', 'image': 'screens/c-link-api.webp', 'rev': '1.9', 'marks': [], 'annotations': [A(1, '약관 본문', []), A(2, '버튼 - 닫기', [])]}
 _st.insert(next(i for i, x in enumerate(_st) if x['id'] == 'terms'), lm['api'])
 LINK = {1: ['#uState'], 3: ['#cState', '#cRec', '#btnApi', '#btnTerms'], 4: ['#btnAgent'], 5: ['#cAllow'], 6: ['#cHist']}
 for sid, f, extra in [('default', 'c-link-before', {2: ['#btnLink'], 3: ['#cState']}), ('prep', 'c-link-prep', {2: ['#btnLink']}), ('done', 'c-link-done', {2: ['#btnUnlink'], 7: ['#btnOff']}), ('off', 'c-link-off', {2: ['#btnUnlink'], 7: ['#btnOn']}),
