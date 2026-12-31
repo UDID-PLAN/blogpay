@@ -10,8 +10,8 @@ LINKS = ''.join(f'<link rel="stylesheet" href="{F}{c}">' for c in ('pretendard.c
 # 로그인 화면에 없는 요소(권한 안내 · 동의 · 오류)만 추가. 색상은 로그인 화면 값 사용
 CSS = """body{background:#f8fafc!important;padding:0!important;min-width:0!important}
 section.loginRenewal .loginBox p.txt span{margin-bottom:24px}
-.api{background:#f8fafc;border:2px solid #e2e8f0;border-radius:10px;padding:14px 6px 14px 16px}.api>b{display:block;color:#1e293b;font-size:15px;font-weight:600;margin-bottom:8px}
-.sc{height:220px;overflow-y:scroll;padding-right:12px;font-size:13px;line-height:1.6;color:#64748b}.sc.full{height:auto;overflow:visible}.sc::-webkit-scrollbar{width:8px}.sc::-webkit-scrollbar-track{background:#e9eef4;border-radius:4px}.sc::-webkit-scrollbar-thumb{background:#a3b1c2;border-radius:4px}
+.api{background:#f8fafc;border:2px solid #e2e8f0;border-radius:10px;overflow:hidden}.api b{display:block;color:#1e293b;font-size:15px;font-weight:600;margin-bottom:8px}
+.sc{height:280px;box-sizing:border-box;overflow-y:scroll;padding:14px 16px;font-size:13px;line-height:1.6;color:#64748b}.sc.full{height:auto;overflow:visible}.sc::-webkit-scrollbar{width:10px}.sc::-webkit-scrollbar-track{background:#f1f5f9}.sc::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:5px;border:2px solid #f1f5f9}
 .sc dl{margin:0;word-break:keep-all}.sc dt{color:#1e293b;font-weight:600;margin-top:10px}.sc dt:first-child{margin-top:0}.sc dd{margin:2px 0 0;padding-left:10px;text-indent:-10px}
 html::-webkit-scrollbar,body::-webkit-scrollbar{display:none}
 section.loginRenewal{width:600px!important;max-width:none!important}
@@ -35,7 +35,7 @@ page = lambda b: f'<!doctype html><html lang="ko"><head><meta charset="utf-8"><t
 def form(login=True, err=False, full=False):
     idf = '<input id="inId" type="text" value="sample_admin" disabled>' if login else '<input id="inId" type="text" placeholder="아이디">'
     return ('<p class="txt" id="hd">블로그페이 계정 인증<span id="sub">팬톡 AI를 연동할 블로그페이 계정을 확인해 주세요.</span></p>'
-      f'<div class="api" id="api"><b>쇼핑몰 정보 이용 권한 안내 (블로그페이 API)</b><div class="sc{" full" if full else ""}">{NHTML}</div></div>'
+      f'<div class="api" id="api"><div class="sc{" full" if full else ""}"><b>쇼핑몰 정보 이용 권한 안내 (블로그페이 API)</b>{NHTML}</div></div>'
       '<div class="agr" id="ck"><i></i><span><em>[필수]</em> 쇼핑몰 정보 이용 권한(블로그페이 API) 부여에 동의합니다.</span></div>'
       f'{idf}<input id="inPw" type="password" class="{"er" if err else ""}" value="{"password1" if login else ""}" placeholder="비밀번호">'
       + ('<p class="er-t" id="err">아이디 또는 비밀번호가 맞지 않습니다. 다시 입력해 주세요.</p>' if err else '') +
